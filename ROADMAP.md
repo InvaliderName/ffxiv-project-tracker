@@ -20,18 +20,19 @@
 - [ ] Erhalt vorhandener Daten beim Update prüfen
 - [ ] Verbleibende Ingame-Prüfungen nachholen
 
-## Phase 2 – Generische Kernlogik, in Prüfung
+## Phase 2 – Generische Kernlogik, in manueller Abnahme
+
+[Abschlussbericht Phase 2](PHASE_2_ABSCHLUSS.md) · Testversion 0.2.0.0 veröffentlicht. Phase 3 nicht begonnen.
 
 - [x] Presets, Entwurf, stabile IDs, Validierung und zentrale Verteilung
 - [x] Projekte, Auswahlinstanzen, projektweite Phasen und manuelle Fortschrittspflege
 - [x] Gemeinsame Bestandszuteilung je Projekt, Qualitätsregeln und Quellenauswahl
 - [x] Lokale Versionen, unabhängige Projektkopien, Archiv, Reset, Sicherung und Migration
 - [x] Technische Testansicht und automatisierte Kernprüfungen
-- [ ] Testrelease über das bestehende Repository
+- [x] Testrelease über das bestehende Repository, 116 Prüfungen bestanden, öffentliche Downloads verifiziert
 - [ ] Manuelle Abnahme einschließlich Datenerhalt beim Update
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
-
 
 3. Benutzeroberfläche und vollständiger Preset-Editor einschließlich Suche, Validierung und visueller Verteilung.
 4. Clipboard-Import mit Vorschau sowie Import und Export von Presets.
