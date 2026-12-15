@@ -2,7 +2,7 @@
 
 ## Phase 2 – Prüfplan für 0.2.0.0
 
-Lokal wurden mit Roslyn, .NET 10 und den vorhandenen Dalamud-Referenzen 116 Prüfungen einschließlich 42 aus Phase 1 ausgeführt. Der [Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49614840504) bestätigte alle 116 Prüfungen, die Kompilierung der Testoberfläche ohne Warnungen und Fehler sowie die Paketprüfung. Der [Release-Job](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49615263367) bestätigte die veröffentlichten Downloads per Hashvergleich. Die nachstehenden Projektprüfungen stehen noch aus.
+Lokal wurden mit Roslyn, .NET 10 und den vorhandenen Dalamud-Referenzen 116 Prüfungen einschließlich 42 aus Phase 1 ausgeführt. Der [Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49614840504) bestätigte alle 116 Prüfungen, die Kompilierung der Testoberfläche ohne Warnungen und Fehler sowie die Paketprüfung. Der [Release-Job](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49615263367) bestätigte die veröffentlichten Downloads per Hashvergleich. Die nachstehenden Projektprüfungen sind teilweise bestätigt.
 
 ### Datenerhalt beim Update
 
@@ -18,9 +18,9 @@ Testentwurf in Version 0 mit drei gleich großen Steps, vollständiger Verteilun
 
 | Fall | Soll |
 |---|---|
-| Preset mit 90 und drei Steps à 30 speichern, Soll auf 80 reduzieren | Bestätigt – Overallocated und 10 Überschuss. Entwurf mit 80 erhalten, Datei enthält ausschließlich Version 1 mit 90 und drei Steps à 30. |
-| Soll auf 100 korrigieren, neue Version speichern | Drei erledigte Steps lassen 10 offen. Phasenabschluss entfernt den Rest, Wiederöffnen bringt 10 zurück. |
-| Zwei Instanzen mit Standardmengen | 180 Any insgesamt plus einmal 5 NQ und 10 HQ. Ein Step senkt nur eine Instanz um 30. |
+| Preset mit 90 und drei Steps à 30 speichern, Soll auf 80 reduzieren | Bestätigt – Overallocated und 10 Überschuss. Entwurf mit 80 erhalten, Datei enthielt beim abgelehnten Speichern ausschließlich Version 1 mit 90 und drei Steps à 30. |
+| Soll auf 100 korrigieren, neue Version speichern | Korrektur und Speicherung bestätigt. Auch unverändertes Speichern erzeugt eine neue Version. Noch zu prüfen: Drei erledigte Steps lassen 10 offen. Phasenabschluss entfernt den Rest, Wiederöffnen bringt 10 zurück. |
+| Zwei Instanzen mit korrigiertem Soll | Bestätigt – 200 Any insgesamt plus einmal 5 NQ und 10 HQ. Exklusive Anforderungen zuerst bedient, keine Doppelanrechnung. Offen bleibt die getrennte Fortschrittspflege. |
 | Quellen umschalten | Company anfangs aus. Exklusive Qualität vor Any. Summe angerechnet höchstens vorhandener zugelassener Bestand. |
 | Ohne Anbieter und ohne Bestand | Projektfortschritt und Rest sichtbar, Fehlmenge unbekannt. Mit Cache identische Berechnung wie Current. |
 | Inactive, Archived, wieder Active | Inaktiv editierbar, Archiv gesperrt, Fortschritt nach Wiederherstellung erhalten. |
