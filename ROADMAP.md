@@ -31,6 +31,7 @@
 - [x] Technische Testansicht und automatisierte Kernprüfungen
 - [x] Testrelease über das bestehende Repository, 116 Prüfungen bestanden, öffentliche Downloads verifiziert
 - [x] Wiederverbindung nach Update und Anzeige des Testentwurfs im Spiel bestätigt
+- [x] Preset gespeichert, Überverteilung abgelehnt und Erhalt von Entwurf und gespeicherter Version geprüft
 - [ ] Manuelle Abnahme der weiteren Projektfunktionen
 
 ## Beschlossene Reihenfolge, noch nicht implementiert

@@ -8,7 +8,7 @@ Lokal wurden mit Roslyn, .NET 10 und den vorhandenen Dalamud-Referenzen 116 Prü
 
 Bestätigt am 15.12.2026 für 0.1.0.1 → 0.2.0.0 bei deaktiviertem Allagan Tools. Itemauswahl, Cached, Abrufzeit, Lager- und Qualitätsmengen blieben erhalten. SHA-256 der Cache-Datei vor und nach dem Update identisch. Wiederverbindung in 0.2.0.0 mit Current und neuer Abrufzeit bestätigt. Anzahl aktiver Installationen noch nicht separat bestätigt.
 
-Testentwurf in Version 0 mit drei gleich großen Steps, vollständiger Verteilung, einmaligem Qualitätsbedarf und materialfreier Aufgabe angezeigt. Speichern und Validierung noch offen.
+Testentwurf in Version 0 mit drei gleich großen Steps, vollständiger Verteilung, einmaligem Qualitätsbedarf und materialfreier Aufgabe angezeigt. Erstes Speichern und Ablehnung der Überverteilung bestätigt.
 
 1. In 0.1.0.1 ein Item mit bekanntem Bestand auswählen. Allagan Tools deaktivieren und Cached abwarten. Auswahl, letzten Abruf, Gesamt- und Einzelmengen notieren.
 2. In /xlplugins Project Tracker im bisherigen Kanal auf 0.2.0.0 aktualisieren. Keine Neuinstallation, keine Cache-Dateien löschen.
@@ -18,7 +18,7 @@ Testentwurf in Version 0 mit drei gleich großen Steps, vollständiger Verteilun
 
 | Fall | Soll |
 |---|---|
-| Preset mit 90 und drei Steps à 30 speichern, Soll auf 80 reduzieren | Speichern meldet 10 Überschuss. Entwurf bleibt, letzte Version unverändert. |
+| Preset mit 90 und drei Steps à 30 speichern, Soll auf 80 reduzieren | Bestätigt – Overallocated und 10 Überschuss. Entwurf mit 80 erhalten, Datei enthält ausschließlich Version 1 mit 90 und drei Steps à 30. |
 | Soll auf 100 korrigieren, neue Version speichern | Drei erledigte Steps lassen 10 offen. Phasenabschluss entfernt den Rest, Wiederöffnen bringt 10 zurück. |
 | Zwei Instanzen mit Standardmengen | 180 Any insgesamt plus einmal 5 NQ und 10 HQ. Ein Step senkt nur eine Instanz um 30. |
 | Quellen umschalten | Company anfangs aus. Exklusive Qualität vor Any. Summe angerechnet höchstens vorhandener zugelassener Bestand. |
