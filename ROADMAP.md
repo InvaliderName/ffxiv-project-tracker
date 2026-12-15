@@ -9,7 +9,8 @@
 - [x] GitHub-Repository und erfolgreicher Actions-Lauf
 - [x] Testrelease 0.1.0.0, 36 Prüfungen und öffentlicher Download mit Hashvergleich
 - [x] Diagnosefenster 0.1.0.0 im Spiel geöffnet, Allagan Tools verbunden
-- [ ] Erster erfolgreicher Abruf nach Update auf 0.1.0.1 und Installationsweg bestätigen
+- [x] Update auf 0.1.0.1, erfolgreicher Abruf mit Current, Itemanzeige und lokale Speicherung bestätigt
+- [ ] Erstinstallationsweg und Erhalt vorhandener Daten beim Update prüfen
 - [ ] Manuelle Ingame-Matrix einschließlich Update und abschließende Abnahme
 
 ## Beschlossene Reihenfolge, noch nicht implementiert

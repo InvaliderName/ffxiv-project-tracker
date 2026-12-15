@@ -12,19 +12,20 @@ Windows, Dalamud 15.0.4.3, Referenz Allagan Tools 1.15.1.1. Roslyn-Kompilierung 
 
 ## Offen
 
-- 0.1.0.0 im Spiel geöffnet, IPC verbunden, erster Abruf mit Sammelfehler zu Slot oder Owner abgewiesen. Platzhalter korrekt. Mit 0.1.0.1 erneut prüfen, ob Current erreicht wird. Bei Fehler genaue Meldung notieren.
 
-- Öffentliche Downloads von repo.json und latest.zip per SHA-256 im Release-Job bestätigt. Installation und Update in Dalamud offen. Lokales .NET SDK fehlt.
+- Öffentliche Downloads von repo.json und latest.zip per SHA-256 im Release-Job bestätigt. Erstinstallationsweg und Datenerhalt über ein Update noch offen. Lokales .NET SDK fehlt.
 - Owner erscheinen als IDs. Nur erfasste Quellen des aktiven Charakters werden summiert. Eine noch nie erfasste Quelle fehlt in der Liste. Verfügbarkeit und Entnahmerechte in der FC sind nicht geprüft.
 - Leerantworten oder dauerhaft entfernte bisherige Lager können den Cache auf Cached halten. Echte Owner-Wechsel und leere Lager im Spiel prüfen. Keine automatische Löschung. Dateien vorher sichern.
 - Numerisches IPC-Format ohne explizite Versionskennung. Nach Allagan-Tools-Updates erneut mit bekannten Beständen vergleichen. Gleichzeitige Umlagerungen können bis zur Folgeabfrage sichtbar sein.
 - Last beim ersten Aufbau der lokalen Itemliste und bei vielen Ownern im Spiel prüfen. Bei defekter Hauptdatei und ebenfalls ungültiger Sicherung ist ein neuer erfolgreicher Abruf nötig.
 
-## Ingame-Abnahme – erster Abruf offen
+## Ingame-Abnahme – teilweise bestätigt
+
+Am 15.12.2026 bestätigte Dalamud das Update auf 0.1.0.1. Erster erfolgreicher Abruf nach dem Slotfehler in 0.1.0.0. Itemauswahl und Mengen der Anzeige stimmen mit den lokalen Dateien überein. Inventar, beide Saddlebags, Retainer, FC-Truhe und Kristalle erscheinen als Quellen. Die tatsächlichen Einzelbestände sind noch abzugleichen. Alle nicht ausdrücklich bestätigten Prüfungen bleiben offen.
 
 | Test | Erwartung |
 |---|---|
-| Start mit Allagan Tools | /ptracker zeigt Verbindung und nach Abruf Current |
+| Start mit Allagan Tools | Bestätigt für 0.1.0.1 – verbunden und Current |
 | Start ohne Anbieter und ohne Cache | Platzhalter statt Null und verständliche Meldung |
 | Deaktivieren im Betrieb | Cached mit identischer Zeit und identischen Mengen |
 | Plugin oder Spiel ohne Anbieter neu starten | Cached bleibt für denselben Charakter erhalten |
@@ -38,6 +39,6 @@ Windows, Dalamud 15.0.4.3, Referenz Allagan Tools 1.15.1.1. Roslyn-Kompilierung 
 | FC-Truhe öffnen | Einmaliger Bestand beim FC-Owner |
 | Charakter wechseln und zurück | Getrennte Daten, keine Vermischung |
 | Aktualisieren anklicken | Neuer Zeitstempel bei Erfolg, alter Stand bei Fehler |
-| Plugin aktualisieren | Itemauswahl und Cache erhalten, keine zweite Installation |
+| Plugin aktualisieren | Versionswechsel bestätigt. Offen bleibt, ob Itemauswahl und Cache erhalten bleiben und nur eine Installation aktiv ist |
 
 Ohne Cache mit einem bisher ungenutzten Charakter testen. Vor dem Update ausgewähltes Item und Mengen notieren. Für den Cache-Test nach dem Update Allagan Tools zunächst deaktiviert lassen.
