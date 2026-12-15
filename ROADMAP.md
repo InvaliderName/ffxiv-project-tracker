@@ -40,6 +40,7 @@
 - [x] Bearbeitung unter Inactive, Archivsperre und Rückkehr zu Active mit erhaltenem Fortschritt im Spiel geprüft
 - [x] Preset-Version, Projektstatus, Instanzfortschritt, Inventarquellen und Restbedarf nach dem Neuladen des Plugins im Spiel geprüft
 - [x] Mengenänderung von v3 auf v6 im Spiel übernommen und Erhalt des Step-Fortschritts sowie Restbedarf beider Instanzen geprüft
+- [x] Reset abgebrochen und bestätigt, Migrations- und Reset-Sicherungen lokal auf Inhalt und Prüfsumme geprüft
 - [ ] Manuelle Abnahme der weiteren Projektfunktionen
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
