@@ -1,0 +1,14 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Author>InvaliderName</Author>
+    <Name>Project Tracker</Name>
+    <Punchline>Diagnose für Materialbestände aus Allagan Tools.</Punchline>
+    <Description>Phase 1 – Inventar nach Quelle und Qualität prüfen. Öffnen mit /ptracker. Allagan Tools ist optional.</Description>
+    <RepoUrl>https://github.com/InvaliderName/ffxiv-project-tracker</RepoUrl>
+    <Tags>inventory;tracker;materials</Tags>
+    <Use_DalamudPackager>false</Use_DalamudPackager>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ProjectTracker.Core/ProjectTracker.Core.csproj" />
+  </ItemGroup>
+</Project>

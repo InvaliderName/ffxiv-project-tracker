@@ -1,0 +1,35 @@
+# Prüfstand und bekannte Einschränkungen
+
+## Lokal geprüft
+
+Windows, Dalamud 15.0.4.3, Referenz Allagan Tools 1.15.1.1. Roslyn-Kompilierung gegen lokale .NET-10- und Dalamud-Assemblies. 28 synthetische Kernprüfungen bestanden. Paketinhalt, Assembly-Versionen und JSON lokal geprüft. Dies ist kein SDK-/Actions-Lauf und kein Nachweis des Verhaltens im Spiel.
+
+## Offen
+
+- GitHub-Einrichtung, CI, öffentlicher Download und regulärer Updatepfad noch unbestätigt. Lokales .NET SDK fehlt.
+- Owner erscheinen als IDs. Nur erfasste Quellen des aktiven Charakters werden summiert. Eine noch nie erfasste Quelle fehlt in der Liste. Verfügbarkeit und Entnahmerechte in der FC sind nicht geprüft.
+- Leerantworten oder dauerhaft entfernte bisherige Lager können den Cache auf Cached halten. Echte Owner-Wechsel und leere Lager im Spiel prüfen. Keine automatische Löschung. Dateien vorher sichern.
+- Numerisches IPC-Format ohne explizite Versionskennung. Nach Allagan-Tools-Updates erneut mit bekannten Beständen vergleichen. Gleichzeitige Umlagerungen können bis zur Folgeabfrage sichtbar sein.
+- Last beim ersten Aufbau der lokalen Itemliste und bei vielen Ownern im Spiel prüfen. Cache-Sicherung .bak wird nicht automatisch zurückgespielt.
+
+## Ingame-Abnahme – alle Punkte offen
+
+| Test | Erwartung |
+|---|---|
+| Start mit Allagan Tools | /ptracker zeigt Verbindung und nach Abruf Current |
+| Start ohne Anbieter und ohne Cache | Platzhalter statt Null und verständliche Meldung |
+| Deaktivieren im Betrieb | Cached mit identischer Zeit und identischen Mengen |
+| Plugin oder Spiel ohne Anbieter neu starten | Cached bleibt für denselben Charakter erhalten |
+| Anbieter wieder aktivieren | Current nach erfolgreichem Abruf |
+| Neustart ohne Cache mit Anbieter | Erster gültiger Abruf erzeugt Bestand |
+| Item erhalten, dann entfernen | Passende Zu- und Abnahme nach Aktualisierung |
+| Stapel zum Retainer verschieben und zurück | Quellen wechseln, Summe bleibt gleich |
+| Mehrmals aktualisieren, Stapel aufteilen | Keine doppelten Mengen |
+| HQ und NQ vergleichen | Beide Teilmengen und Summe stimmen |
+| Beide Saddlebags separat öffnen | Richtige Zuordnung, Premium nur sofern verfügbar |
+| FC-Truhe öffnen | Einmaliger Bestand beim FC-Owner |
+| Charakter wechseln und zurück | Getrennte Daten, keine Vermischung |
+| Aktualisieren anklicken | Neuer Zeitstempel bei Erfolg, alter Stand bei Fehler |
+| Plugin aktualisieren | Itemauswahl und Cache erhalten, keine zweite Installation |
+
+Ohne Cache mit einem bisher ungenutzten Charakter testen. Vor dem Update ausgewähltes Item und Mengen notieren. Für den Cache-Test nach dem Update Allagan Tools zunächst deaktiviert lassen.

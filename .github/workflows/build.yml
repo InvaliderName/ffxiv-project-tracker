@@ -1,0 +1,77 @@
+name: Build and verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Approved version to publish, e.g. 0.1.0.0 (empty for CI only)'
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Fetch Dalamud API 15
+        shell: pwsh
+        run: |
+          $target = Join-Path $env:RUNNER_TEMP Dalamud
+          Invoke-WebRequest https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile dalamud.zip
+          Get-FileHash dalamud.zip
+          Expand-Archive dalamud.zip -DestinationPath $target
+          $version = (Get-Item "$target/Dalamud.dll").VersionInfo.FileVersion
+          if ($version -notlike '15.*') { throw "Unexpected Dalamud $version" }
+          "DALAMUD_HOME=$target" >> $env:GITHUB_ENV
+      - name: Test inventory and persistence
+        run: dotnet run --project tests/ProjectTracker.Tests -c Release
+      - name: Build
+        run: dotnet build src/ProjectTracker -c Release -o artifacts/bin
+      - name: Verify package
+        run: ./build/Package.ps1 -InputDirectory artifacts/bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProjectTracker
+          path: |
+            artifacts/package/latest.zip
+            artifacts/package/repo.json
+  publish:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release != ''
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency: projecttracker-release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ProjectTracker
+      - name: Publish and verify public downloads
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.release }}
+        run: |
+          $manifest = (Get-Content repo.json -Raw | ConvertFrom-Json)
+          if ($env:VERSION -cne $manifest.AssemblyVersion -or $env:VERSION -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw 'Wrong version' }
+          $repo = $env:GITHUB_REPOSITORY
+          $tag = "v$env:VERSION"
+          $prior = gh release list -R $repo --limit 1 --exclude-drafts --json tagName --jq '.[0].tagName'
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot check previous release' }
+          if ($prior -and [version]$prior.TrimStart('v') -ge [version]$env:VERSION) { throw 'Version must increase' }
+          gh release create $tag latest.zip repo.json -R $repo --target $env:GITHUB_SHA --title "Project Tracker $tag" --generate-notes --latest
+          if ($LASTEXITCODE -ne 0) { throw 'Release failed' }
+          foreach ($file in 'repo.json','latest.zip') {
+            $url = if ($file -eq 'repo.json') { "https://github.com/$repo/releases/latest/download/repo.json" } else { $manifest.DownloadLinkInstall }
+            Invoke-WebRequest $url -OutFile "public-$file" -MaximumRetryCount 4 -RetryIntervalSec 5
+            if ((Get-FileHash $file).Hash -ne (Get-FileHash "public-$file").Hash) { throw "Mismatch $file" }
+          }

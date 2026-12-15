@@ -1,0 +1,86 @@
+using ProjectTracker.Core;
+
+var root = Directory.CreateTempSubdirectory("TrackerTests-");
+var checks = 0;
+void Check(bool ok, string name)
+{
+    if (!ok) throw new Exception(name);
+    Console.WriteLine("OK " + name);
+    checks++;
+}
+void Reject(Action action, string test)
+{
+    try { action(); }
+    catch (InvalidDataException) { Check(true, test); return; }
+    throw new Exception("Accepted invalid input: " + test);
+}
+static ulong[] Row(ulong owner, ulong slot, ulong amount, ulong category = 1, ulong flags = 0)
+{
+    var a = new ulong[25];
+    a[2] = amount == 0 ? 0UL : 42;
+    a[3] = amount;
+    a[6] = flags;
+    a[20] = category * 10;
+    a[21] = category;
+    a[22] = slot;
+    a[23] = owner;
+    return a;
+}
+static Snapshot Read(params ulong[][] rows) => Decoder.Read(1, [1], _ => rows, null);
+
+try
+{
+    var cache = new Cache(root.FullName);
+    var session = new InventorySession(cache);
+    session.Switch(1);
+    Check(session.Data == null && session.Status == "—", "cold start");
+    var main = Row(1, 0, 7);
+    var data = Decoder.Read(1, [1, 2, 2, 3], id => id switch
+    {
+        1 => [main, main.ToArray(), Row(1, 1, 2, 1, 1), Row(1, 0, 1, 2), Row(1, 0, 1, 3)],
+        2 => [Row(2, 0, 3, 4), Row(2, 0, 80, 9)],
+        _ => [Row(3, 0, 4, 8)]
+    }, null);
+    Check(data.Places.Length == 5, "distinct sources and owners");
+    Check(data.Rows.Sum(r => r.Nq) == 16 && data.Rows.Sum(r => r.Hq) == 2, "HQ/NQ, duplicate slot, market excluded");
+    Check(data.Breakdown(99).All(r => r.Nq + r.Hq == 0), "absent item on known sources");
+    Check(Read(main, Row(1, 1, 7)).Rows.Single().Nq == 14, "identical stacks in different slots");
+    Check(Read(Row(1, 0, uint.MaxValue), Row(1, 1, 2)).Rows.Single().Nq > uint.MaxValue, "64-bit sum");
+    Reject(() => Read(), "empty IPC");
+    Reject(() => Read(Row(1, 0, 0)), "empty snapshot");
+    Reject(() => Read(new ulong[24]), "short IPC");
+    Reject(() => Read(Row(2, 0, 1)), "owner mismatch");
+    Reject(() => Read(main, Row(1, 0, 9)), "slot conflict");
+    Reject(() => Read(Row(1, 0, 1, 77)), "category mismatch");
+    Reject(() => Read(Row(1, 0, 1UL << 32)), "invalid quantity");
+    var crystal = Row(1, 0, 1, 13);
+    crystal[3] = 0;
+    Check(Read(main, crystal).Rows.Length == 1, "empty crystal counter");
+    Reject(() => Read(main, Row(1, 1, 3, 4)), "retainer assigned to player");
+    Reject(() => Decoder.Read(1, [1,2], id => id == 1 ? [main] : [], null), "empty secondary owner");
+    session.Refresh(_ => data);
+    Check(session.Status == "Current", "connected");
+    session.Disconnect();
+    Check(session.Status == "Cached", "disconnect");
+    session = new InventorySession(new Cache(root.FullName));
+    session.Switch(1);
+    Check(session.Status == "Cached" && data.Rows.SequenceEqual(session.Data!.Rows), "restart and reload");
+    Reject(() => session.Refresh(last => Decoder.Read(1, [1], _ => [main], last)), "missing source");
+    Reject(() => session.Refresh(_ => Read()), "failed refresh");
+    Check(session.Status == "Cached" && cache.Load(1)!.Success == data.Success, "cache unchanged");
+    session.Switch(2);
+    Check(session.Data == null, "character isolated");
+    Reject(() => session.Refresh(_ => data), "cross-character write");
+    session.Switch(1);
+    session.Refresh(last => Decoder.Read(1, [1,2,3], id => id switch {
+        1 => [Row(1, 0, 0), Row(1, 0, 1, 2), Row(1, 0, 1, 3)],
+        2 => [Row(2, 0, 10, 4), Row(2, 1, 2, 4, 1)],
+        _ => [Row(3, 0, 4, 8)] }, last));
+    Check(session.Current && cache.Load(1)!.Rows.Sum(r => r.Nq + r.Hq) == 18, "reconnect and move stacks");
+    Check(root.GetFiles("*.bak").Length == 1, "backup retained");
+    Reject(() => cache.Save(1, data with { Schema = 2 }), "unknown schema");
+    session.Switch(0);
+    Check(session.Data == null, "logout clears view");
+    Console.WriteLine($"{checks} checks passed");
+}
+finally { root.Delete(true); }

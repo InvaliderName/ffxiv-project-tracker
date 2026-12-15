@@ -1,0 +1,21 @@
+# Roadmap
+
+## Phase 1 – Technisches Fundament, in Abnahme
+
+- [x] Lokales Git-Projekt, Lizenz, Regeln, Architektur und Testmatrix
+- [x] Plugin, optionale IPC, Cache und Diagnose implementiert
+- [x] Lokale Kompilierung, simulierte Kernprüfungen und Paketprüfung
+- [x] Build- und Release-Workflow definiert
+- [ ] GitHub-Repository und erfolgreicher Actions-Lauf
+- [ ] Release, öffentlicher Download und Installation über Dalamud
+- [ ] Manuelle Ingame-Matrix einschließlich Update und abschließende Abnahme
+
+## Beschlossene Reihenfolge, noch nicht implementiert
+
+2. Generische Kernlogik, Datenmodelle, Projektfortschritt, Materialberechnung und Persistenz.
+3. Benutzeroberfläche und vollständiger Preset-Editor einschließlich Suche, Validierung und visueller Verteilung.
+4. Clipboard-Import mit Vorschau sowie Import und Export von Presets.
+5. Einfache manuell erstellte Presets testen und Bedienung verbessern.
+6. Erst jetzt Built-ins erstellen. Zodiac möglichst mit dem eigenen Editor anlegen, exportieren und integrieren. Fehlende generische Fähigkeiten zuerst untersuchen.
+
+Spätere Optionen ohne Implementierungsfreigabe umfassen wiederholbare Projekte, weitere Anforderungstypen, automatische Erkennung, Kosten, weitere Inventarquellen, projektübergreifende Planung und Synchronisierung.
