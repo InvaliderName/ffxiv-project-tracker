@@ -14,6 +14,7 @@
 - [x] Automatische Wiederverbindung nach Reaktivierung von Allagan Tools im Spiel bestätigt
 - [x] Kristalltransfer vom Charakter zum Retainer mit unveränderter Summe im Cache geprüft
 - [x] Custom Repository der installierten Version und automatische Aktualisierung beim Transfer bestätigt
+- [x] HQ-/NQ-Mischbestand über Inventar, Retainer und FC-Truhe im Spiel geprüft
 - [ ] Erhalt vorhandener Daten beim Update prüfen
 - [ ] Manuelle Ingame-Matrix einschließlich Update und abschließende Abnahme
 
