@@ -21,7 +21,7 @@ Testentwurf in Version 0 mit drei gleich großen Steps, vollständiger Verteilun
 | Preset mit 90 und drei Steps à 30 speichern, Soll auf 80 reduzieren | Bestätigt – Overallocated und 10 Überschuss. Entwurf mit 80 erhalten, Datei enthielt beim abgelehnten Speichern ausschließlich Version 1 mit 90 und drei Steps à 30. |
 | Soll auf 100 korrigieren, neue Version speichern | Korrektur und Speicherung bestätigt. Auch unverändertes Speichern erzeugt eine neue Version. Noch zu prüfen: Drei erledigte Steps lassen 10 offen. Phasenabschluss entfernt den Rest, Wiederöffnen bringt 10 zurück. |
 | Zwei Instanzen mit korrigiertem Soll | Bestätigt – 200 Any insgesamt plus einmal 5 NQ und 10 HQ. Exklusive Anforderungen zuerst bedient, keine Doppelanrechnung. Offen bleibt die getrennte Fortschrittspflege. |
-| Quellen umschalten | Company anfangs aus. Exklusive Qualität vor Any. Summe angerechnet höchstens vorhandener zugelassener Bestand. |
+| Quellen umschalten | Bestätigt – Company anfangs aus, nach Aktivierung im Projekt gespeichert. Der zusätzliche HQ-Bestand wurde einmal für HQ Only angerechnet. NQ Only, Any und Fortschritt blieben unverändert. |
 | Ohne Anbieter und ohne Bestand | Projektfortschritt und Rest sichtbar, Fehlmenge unbekannt. Mit Cache identische Berechnung wie Current. |
 | Inactive, Archived, wieder Active | Inaktiv editierbar, Archiv gesperrt, Fortschritt nach Wiederherstellung erhalten. |
 | Plugin neu laden | Projekt, Quellen und Fortschritt bleiben erhalten. |
