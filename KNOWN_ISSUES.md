@@ -2,9 +2,11 @@
 
 ## Phase 2 – Prüfplan für 0.2.0.0
 
-Lokal wurden mit Roslyn, .NET 10 und den vorhandenen Dalamud-Referenzen 116 Prüfungen einschließlich 42 aus Phase 1 ausgeführt. Der [Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49614840504) bestätigte alle 116 Prüfungen, die Kompilierung der Testoberfläche ohne Warnungen und Fehler sowie die Paketprüfung. Der [Release-Job](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49615263367) bestätigte die veröffentlichten Downloads per Hashvergleich. Alle folgenden Ingame-Prüfungen sind offen.
+Lokal wurden mit Roslyn, .NET 10 und den vorhandenen Dalamud-Referenzen 116 Prüfungen einschließlich 42 aus Phase 1 ausgeführt. Der [Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49614840504) bestätigte alle 116 Prüfungen, die Kompilierung der Testoberfläche ohne Warnungen und Fehler sowie die Paketprüfung. Der [Release-Job](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49615263367) bestätigte die veröffentlichten Downloads per Hashvergleich. Die nachstehenden Projektprüfungen stehen noch aus.
 
 ### Datenerhalt beim Update
+
+Bestätigt am 15.12.2026 für 0.1.0.1 → 0.2.0.0 bei deaktiviertem Allagan Tools. Itemauswahl, Cached, Abrufzeit, Lager- und Qualitätsmengen blieben erhalten. SHA-256 der Cache-Datei vor und nach dem Update identisch. Wiederverbindung in 0.2.0.0 und Anzahl aktiver Installationen noch nicht separat bestätigt.
 
 1. In 0.1.0.1 ein Item mit bekanntem Bestand auswählen. Allagan Tools deaktivieren und Cached abwarten. Auswahl, letzten Abruf, Gesamt- und Einzelmengen notieren.
 2. In /xlplugins Project Tracker im bisherigen Kanal auf 0.2.0.0 aktualisieren. Keine Neuinstallation, keine Cache-Dateien löschen.
@@ -40,7 +42,7 @@ Windows, Dalamud 15.0.4.3, Referenz Allagan Tools 1.15.1.1. Roslyn-Kompilierung 
 ## Phase 1 – verbleibende Punkte
 
 
-- Öffentliche Downloads von repo.json und latest.zip per SHA-256 im Release-Job bestätigt. Custom Repository für die installierte Version bestätigt. Datenerhalt über ein Update noch offen. Lokales .NET SDK fehlt.
+- Öffentliche Downloads von repo.json und latest.zip per SHA-256 im Release-Job bestätigt. Custom Repository für die installierte Version bestätigt. Datenerhalt beim Update auf 0.2.0.0 bestätigt. Lokales .NET SDK fehlt.
 - Owner erscheinen als IDs. Nur erfasste Quellen des aktiven Charakters werden summiert. Eine noch nie erfasste Quelle fehlt in der Liste. Verfügbarkeit und Entnahmerechte in der FC sind nicht geprüft.
 - Leerantworten oder dauerhaft entfernte bisherige Lager können den Cache auf Cached halten. Echte Owner-Wechsel und leere Lager im Spiel prüfen. Keine automatische Löschung. Dateien vorher sichern.
 - Numerisches IPC-Format ohne explizite Versionskennung. Nach Allagan-Tools-Updates erneut mit bekannten Beständen vergleichen. Gleichzeitige Umlagerungen können bis zur Folgeabfrage sichtbar sein.
@@ -66,6 +68,6 @@ Am 15.12.2026 bestätigte Dalamud das Update auf 0.1.0.1. Erster erfolgreicher A
 | FC-Truhe öffnen | Bestätigt – die im Spielprotokoll belegte HQ-Einlagerung erscheint einmal beim FC-Owner und einmal in der Gesamtsumme. |
 | Charakter wechseln und zurück | Ingame mangels Zweitcharakter nicht durchführbar. Charaktertrennung nur automatisiert geprüft. |
 | Aktualisieren anklicken | Neuer Zeitstempel bei Erfolg, alter Stand bei Fehler |
-| Plugin aktualisieren | Versionswechsel bestätigt. Offen bleibt, ob Itemauswahl und Cache erhalten bleiben und nur eine Installation aktiv ist |
+| Plugin aktualisieren | Versionswechsel, Itemauswahl und Cache bestätigt. Anzahl aktiver Installationen noch offen. |
 
 Ohne Cache mit einem bisher ungenutzten Charakter testen. Vor dem Update ausgewähltes Item und Mengen notieren. Für den Cache-Test nach dem Update Allagan Tools zunächst deaktiviert lassen.

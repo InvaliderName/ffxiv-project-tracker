@@ -17,7 +17,7 @@
 - [x] Kristalltransfer vom Charakter zum Retainer mit unveränderter Summe im Cache geprüft
 - [x] Custom Repository der installierten Version und automatische Aktualisierung beim Transfer bestätigt
 - [x] HQ-/NQ-Mischbestand über Inventar, Retainer und FC-Truhe im Spiel geprüft
-- [ ] Erhalt vorhandener Daten beim Update prüfen
+- [x] Itemauswahl und unveränderten Inventarcache beim Update auf 0.2.0.0 bestätigt
 - [ ] Verbleibende Ingame-Prüfungen nachholen
 
 ## Phase 2 – Generische Kernlogik, in manueller Abnahme
@@ -30,7 +30,7 @@
 - [x] Lokale Versionen, unabhängige Projektkopien, Archiv, Reset, Sicherung und Migration
 - [x] Technische Testansicht und automatisierte Kernprüfungen
 - [x] Testrelease über das bestehende Repository, 116 Prüfungen bestanden, öffentliche Downloads verifiziert
-- [ ] Manuelle Abnahme einschließlich Datenerhalt beim Update
+- [ ] Manuelle Abnahme der Projektfunktionen und Wiederverbindung nach Update
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
 
