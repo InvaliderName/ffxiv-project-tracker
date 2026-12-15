@@ -35,6 +35,15 @@ try
     session.Switch(1);
     Check(session.Data == null && session.Status == "—", "cold start");
     var main = Row(1, 0, 7);
+    var padding = Row(0, 0, 0, 3);
+    var padded = Read(main, padding, Row(0, 0, 0));
+    Check(padded.Places.Length == 1 && padded.Rows.Single().Nq == 7, "ignore unowned padding without inventing sources");
+    Reject(() => Read(padding), "padding alone cannot establish stock");
+    Reject(() => Read(main, Row(0, 1, 3)), "unowned occupied slot");
+    Reject(() => Read(main, Row(2, 1, 0)), "foreign empty slot");
+    var malformed = Row(0, 1, 0);
+    malformed[3] = 1;
+    Reject(() => Read(main, malformed), "unowned amount without item");
     var data = Decoder.Read(1, [1, 2, 2, 3], id => id switch
     {
         1 => [main, main.ToArray(), Row(1, 1, 2, 1, 1), Row(1, 0, 1, 2), Row(1, 0, 1, 3)],
@@ -66,6 +75,9 @@ try
     session.Switch(1);
     Check(session.Status == "Cached" && data.Rows.SequenceEqual(session.Data!.Rows), "restart and reload");
     Reject(() => session.Refresh(last => Decoder.Read(1, [1], _ => [main], last)), "missing source");
+    Reject(() => session.Refresh(last => Decoder.Read(1, [1,2,3], id => id switch {
+        1 => [main, Row(1, 0, 1, 2), padding],
+        2 => [Row(2, 0, 3, 4)], _ => [Row(3, 0, 4, 8)] }, last)), "padding cannot replace known source");
     Reject(() => session.Refresh(_ => Read()), "failed refresh");
     Check(session.Status == "Cached" && cache.Load(1)!.Success == data.Success, "cache unchanged");
     session.Switch(2);

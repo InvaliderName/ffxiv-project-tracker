@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.0.1 – 2026-12-15 (Phase-1-Test)
+
+- Leere IPC-Platzhalter ohne Owner werden übersprungen. Getrennte Diagnosen für Owner, Slot, Wertebereich und Mengen. Sechs zusätzliche Regressionstests.
+
 - Einmaligen Auslöser des ersten Testreleases entfernt. Weitere Veröffentlichungen nur nach manueller Freigabe.
 
 ## 0.1.0.0 – 2026-12-15 (Phase-1-Test)

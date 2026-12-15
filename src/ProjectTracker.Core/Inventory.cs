@@ -62,11 +62,18 @@ public static class Decoder
                         throw new InvalidDataException("Unbekannte Inventarkategorie.");
                     continue;
                 }
-                if (row[23] != owner || row[20] > uint.MaxValue || row[22] > int.MaxValue ||
-                    row[2] > uint.MaxValue || row[3] > uint.MaxValue || row[6] > byte.MaxValue ||
-                    (row[2] == 0 && row[3] != 0) ||
+                // CriticalCommonLib.Inventory.FillSlots creates unowned empty placeholders.
+                // They prove neither stock nor coverage of an inventory.
+                if (row[23] == 0 && row[2] == 0 && row[3] == 0) continue;
+                if (row[23] != owner)
+                    throw new InvalidDataException($"{source}: Owner {(row[23] == 0 ? "fehlt" : "weicht ab")} (Item {row[2]}, Menge {row[3]}).");
+                if (row[20] > uint.MaxValue || row[22] > int.MaxValue)
+                    throw new InvalidDataException($"{source}: Ungültiger Container {row[20]} oder Slot {row[22]}.");
+                if (row[2] > uint.MaxValue || row[3] > uint.MaxValue || row[6] > byte.MaxValue)
+                    throw new InvalidDataException($"{source}: Item, Menge oder Flags außerhalb des Wertebereichs.");
+                if ((row[2] == 0 && row[3] != 0) ||
                     (row[2] != 0 && row[3] == 0 && source != Source.Crystals))
-                    throw new InvalidDataException("Ungültiger Slot oder falscher Owner.");
+                    throw new InvalidDataException($"{source}: Unplausible Menge {row[3]} für Item {row[2]}.");
                 places.Add(new(owner, source));
                 var key = (owner, row[20], row[22]);
                 var value = (source, (uint)row[2], (uint)row[3], (row[6] & 1) != 0);

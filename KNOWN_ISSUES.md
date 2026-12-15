@@ -10,13 +10,15 @@ Windows, Dalamud 15.0.4.3, Referenz Allagan Tools 1.15.1.1. Roslyn-Kompilierung 
 
 ## Offen
 
+- 0.1.0.0 im Spiel geöffnet, IPC verbunden, erster Abruf mit Sammelfehler zu Slot oder Owner abgewiesen. Platzhalter korrekt. Mit 0.1.0.1 erneut prüfen, ob Current erreicht wird. Bei Fehler genaue Meldung notieren.
+
 - Öffentliche Downloads von repo.json und latest.zip per SHA-256 im Release-Job bestätigt. Installation und Update in Dalamud offen. Lokales .NET SDK fehlt.
 - Owner erscheinen als IDs. Nur erfasste Quellen des aktiven Charakters werden summiert. Eine noch nie erfasste Quelle fehlt in der Liste. Verfügbarkeit und Entnahmerechte in der FC sind nicht geprüft.
 - Leerantworten oder dauerhaft entfernte bisherige Lager können den Cache auf Cached halten. Echte Owner-Wechsel und leere Lager im Spiel prüfen. Keine automatische Löschung. Dateien vorher sichern.
 - Numerisches IPC-Format ohne explizite Versionskennung. Nach Allagan-Tools-Updates erneut mit bekannten Beständen vergleichen. Gleichzeitige Umlagerungen können bis zur Folgeabfrage sichtbar sein.
 - Last beim ersten Aufbau der lokalen Itemliste und bei vielen Ownern im Spiel prüfen. Bei defekter Hauptdatei und ebenfalls ungültiger Sicherung ist ein neuer erfolgreicher Abruf nötig.
 
-## Ingame-Abnahme – alle Punkte offen
+## Ingame-Abnahme – erster Abruf offen
 
 | Test | Erwartung |
 |---|---|

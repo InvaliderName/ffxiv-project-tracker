@@ -6,7 +6,7 @@ Eigenständiges Dalamud-Plugin für FFXIV. Phase 1 liefert eine Inventardiagnose
 
 Voraussetzungen sind XIVLauncher mit Dalamud API 15 und optional Allagan Tools (Referenz 1.15.1.1). Für die erste Bestandsabfrage muss Allagan Tools aktiv sein.
 
-Für die Testversion 0.1.0.0 unter /xlsettings → Experimental → Custom Plugin Repositories die folgende Adresse hinzufügen, aktivieren und speichern.
+Für die aktuelle Testversion unter /xlsettings → Experimental → Custom Plugin Repositories die folgende Adresse hinzufügen, aktivieren und speichern.
 
     https://github.com/InvaliderName/ffxiv-project-tracker/releases/latest/download/repo.json
 
