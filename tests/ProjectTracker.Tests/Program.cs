@@ -79,6 +79,18 @@ try
     Check(session.Current && cache.Load(1)!.Rows.Sum(r => r.Nq + r.Hq) == 18, "reconnect and move stacks");
     Check(root.GetFiles("*.bak").Length == 1, "backup retained");
     Reject(() => cache.Save(1, data with { Schema = 2 }), "unknown schema");
+    Reject(() => Decoder.Read(1, null!, _ => [main], null), "missing owner list");
+    Reject(() => Decoder.Read(1, [1], _ => null!, null), "missing inventory");
+    Reject(() => cache.Save(1, data with { Rows = null! }), "missing rows");
+    Reject(() => cache.Save(1, data with { Places = null! }), "missing places");
+    Reject(() => cache.Save(1, data with { Rows = [null!] }), "missing row");
+    var file = Path.Combine(root.FullName, "inventory-1.json");
+    File.WriteAllText(file, "{");
+    session.Switch(1);
+    Check(session.Status == "Cached" && session.Data!.Success == data.Success, "restore valid backup");
+    Check(cache.Load(1)!.Success == data.Success, "recovered cache persists");
+    File.Delete(file);
+    Check(cache.Load(1)!.Success == data.Success, "recover missing primary");
     session.Switch(0);
     Check(session.Data == null, "logout clears view");
     Console.WriteLine($"{checks} checks passed");

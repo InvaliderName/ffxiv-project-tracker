@@ -9,7 +9,20 @@ public sealed class Cache(string folder)
     public Snapshot? Load(ulong id)
     {
         var path = PathFor(id);
-        if (!File.Exists(path)) return null;
+        if (!File.Exists(path) && !File.Exists(path + ".bak")) return null;
+        try { return Read(path, id); }
+        catch (Exception ex) when (ex is InvalidDataException or JsonException or OverflowException or FileNotFoundException)
+        {
+            if (!File.Exists(path + ".bak")) throw;
+            var recovered = Read(path + ".bak", id);
+            if (File.Exists(path)) File.Move(path, path + "." + Guid.NewGuid().ToString("N") + ".bak");
+            File.Copy(path + ".bak", path);
+            return recovered;
+        }
+    }
+
+    private static Snapshot Read(string path, ulong id)
+    {
         var data = JsonSerializer.Deserialize<Snapshot>(File.ReadAllBytes(path))
             ?? throw new InvalidDataException("Leere Cache-Datei.");
         data.Validate(id);

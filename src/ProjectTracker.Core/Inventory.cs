@@ -12,9 +12,9 @@ public record Snapshot(int Schema, ulong Character, DateTimeOffset Success, Loca
     public void Validate(ulong expected)
     {
         if (Schema != 1 || Character != expected || expected == 0 || Success == default ||
-            Places.Length == 0 || !Places.Contains(new Location(expected, Source.Bags)) ||
+            Places is not { Length: > 0 } || !Places.Contains(new Location(expected, Source.Bags)) ||
             Places.Distinct().Count() != Places.Length || Places.Any(p => !ValidPlace(p, expected)) ||
-            Rows.Length == 0 || Rows.Any(r => r.Item == 0 || !Places.Contains(r.Place) ||
+            Rows is not { Length: > 0 } || Rows.Any(r => r is null || r.Item == 0 || !Places.Contains(r.Place) ||
                 r.Nq < 0 || r.Hq < 0 || checked(r.Nq + r.Hq) == 0) ||
             Rows.DistinctBy(r => (r.Place, r.Item)).Count() != Rows.Length)
             throw new InvalidDataException("Ungültiger oder leerer Inventarstand.");
@@ -40,6 +40,7 @@ public static class Decoder
     public static Snapshot Read(ulong character, IEnumerable<ulong> owners,
         Func<ulong, IEnumerable<ulong[]>> fetch, Snapshot? previous)
     {
+        if (owners == null) throw new InvalidDataException("Owner-Liste fehlt.");
         var ids = owners.Distinct().Order().ToArray();
         if (character == 0 || !ids.Contains(character) || ids.Contains(0UL))
             throw new InvalidDataException("Charakter oder Owner fehlen.");
@@ -49,7 +50,7 @@ public static class Decoder
         foreach (var owner in ids)
         {
             var received = false;
-            foreach (var row in fetch(owner))
+            foreach (var row in fetch(owner) ?? throw new InvalidDataException("Inventarantwort fehlt."))
             {
                 received = true;
                 if (row is not { Length: >= 25 } || row[21] > uint.MaxValue)
