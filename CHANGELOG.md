@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0.0 – 2026-12-15 (Phase-1-Test)
+
 ### Hinzugefügt
 
 - Wiederherstellung aus validierter Sicherung bei beschädigter oder fehlender Cache-Datei. Zusätzliche Prüfungen für unvollständige Antworten und fehlende Cache-Felder.

@@ -18,7 +18,7 @@ ProjectTracker bindet Dalamud API 15 an. Plugin steuert Lebenszyklus, Framework-
 
 Ein InternalName ProjectTracker. Dalamud speichert Settings Version 1 mit SelectedItem. Im selben Plugin-Konfigurationsbereich stehen inventory-{ContentId}.json mit Schema 1, Charakter-ID, UTC-Abrufzeit, Quellen (Owner, Kategorie) und aggregierten Zeilen (Quelle, Item-ID, NQ, HQ). Temporäre Datei im selben Ordner, atomarer Austausch mit .bak. Bei fehlender oder beschädigter Hauptdatei wird eine gültige Sicherung desselben Charakters als Cached geladen. Beschädigte Dateien werden vor Wiederherstellung separat aufbewahrt. Ein Charakterwechsel entfernt sofort die alte Ansicht. Die Diagnose aggregiert nie über mehrere eingeloggte Charaktere hinweg.
 
-Ein Versionswert in Directory.Build.props, ein Paket und ein öffentliches repo.json aus dem aktuellen Release. ZIP-Links enthalten den konkreten Tag. GitHub Actions prüft Build und Paket, nur manuelle Freigabe auf main mit exakt passender Versionsnummer erlaubt Veröffentlichung. Keine Konfigurationsdateien im ZIP.
+Ein Versionswert in Directory.Build.props, ein Paket und ein öffentliches repo.json aus dem aktuellen Release. ZIP-Links enthalten den konkreten Tag. GitHub Actions prüft Build und Paket, einmalige Freigabe des initialen Test-Commits auf main, danach nur manuelle Freigabe auf main mit exakt passender Versionsnummer erlaubt Veröffentlichung. Keine Konfigurationsdateien im ZIP.
 
 ## Beschlossen für spätere Phasen, noch nicht implementiert
 

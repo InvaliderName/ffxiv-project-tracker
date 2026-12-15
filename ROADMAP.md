@@ -6,7 +6,7 @@
 - [x] Plugin, optionale IPC, Cache und Diagnose implementiert
 - [x] Lokale Kompilierung, simulierte Kernprüfungen und Paketprüfung
 - [x] Build- und Release-Workflow definiert
-- [ ] GitHub-Repository und erfolgreicher Actions-Lauf
+- [x] GitHub-Repository und erfolgreicher Actions-Lauf
 - [ ] Release, öffentlicher Download und Installation über Dalamud
 - [ ] Manuelle Ingame-Matrix einschließlich Update und abschließende Abnahme
 

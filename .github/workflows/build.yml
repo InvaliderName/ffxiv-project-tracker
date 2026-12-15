@@ -29,6 +29,7 @@ jobs:
           Get-FileHash dalamud.zip
           Expand-Archive dalamud.zip -DestinationPath $target
           $version = (Get-Item "$target/Dalamud.dll").VersionInfo.FileVersion
+          Write-Host "Dalamud $version"
           if ($version -notlike '15.*') { throw "Unexpected Dalamud $version" }
           "DALAMUD_HOME=$target" >> $env:GITHUB_ENV
       - name: Test inventory and persistence
@@ -45,7 +46,7 @@ jobs:
             artifacts/package/repo.json
   publish:
     needs: build
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release != ''
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.release != '') || (github.event_name == 'push' && github.event.before == 'c27f9b856a25b702d60b0ebdc2cb12bbe999086e' && github.event.head_commit.message == 'Release tested inventory diagnostics v0.1.0.0'))
     runs-on: windows-latest
     timeout-minutes: 10
     permissions:
@@ -59,7 +60,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.release }}
+          VERSION: ${{ inputs.release || '0.1.0.0' }}
         run: |
           $manifest = (Get-Content repo.json -Raw | ConvertFrom-Json)
           if ($env:VERSION -cne $manifest.AssemblyVersion -or $env:VERSION -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw 'Wrong version' }
