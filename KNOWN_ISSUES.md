@@ -13,7 +13,7 @@ Windows, Dalamud 15.0.4.3, Referenz Allagan Tools 1.15.1.1. Roslyn-Kompilierung 
 ## Offen
 
 
-- Öffentliche Downloads von repo.json und latest.zip per SHA-256 im Release-Job bestätigt. Erstinstallationsweg und Datenerhalt über ein Update noch offen. Lokales .NET SDK fehlt.
+- Öffentliche Downloads von repo.json und latest.zip per SHA-256 im Release-Job bestätigt. Custom Repository für die installierte Version bestätigt. Datenerhalt über ein Update noch offen. Lokales .NET SDK fehlt.
 - Owner erscheinen als IDs. Nur erfasste Quellen des aktiven Charakters werden summiert. Eine noch nie erfasste Quelle fehlt in der Liste. Verfügbarkeit und Entnahmerechte in der FC sind nicht geprüft.
 - Leerantworten oder dauerhaft entfernte bisherige Lager können den Cache auf Cached halten. Echte Owner-Wechsel und leere Lager im Spiel prüfen. Keine automatische Löschung. Dateien vorher sichern.
 - Numerisches IPC-Format ohne explizite Versionskennung. Nach Allagan-Tools-Updates erneut mit bekannten Beständen vergleichen. Gleichzeitige Umlagerungen können bis zur Folgeabfrage sichtbar sein.
@@ -21,7 +21,7 @@ Windows, Dalamud 15.0.4.3, Referenz Allagan Tools 1.15.1.1. Roslyn-Kompilierung 
 
 ## Ingame-Abnahme – teilweise bestätigt
 
-Am 15.12.2026 bestätigte Dalamud das Update auf 0.1.0.1. Erster erfolgreicher Abruf nach dem Slotfehler in 0.1.0.0. Itemauswahl und Mengen der Anzeige stimmen mit den lokalen Dateien überein. Inventar, beide Saddlebags, Retainer, FC-Truhe und Kristalle erscheinen als Quellen. Die tatsächlichen Einzelbestände sind noch abzugleichen. Alle nicht ausdrücklich bestätigten Prüfungen bleiben offen.
+Am 15.12.2026 bestätigte Dalamud das Update auf 0.1.0.1. Erster erfolgreicher Abruf nach dem Slotfehler in 0.1.0.0. Itemauswahl und Mengen der Anzeige stimmen mit den lokalen Dateien überein. Inventar, beide Saddlebags, Retainer, FC-Truhe und Kristalle erscheinen als Quellen. Bei einer Kristallsorte stimmen alle positiven Einzelmengen und die Summe mit Allagan Tools überein. Für Saddlebags und FC-Truhe fehlt der Mengenvergleich. Alle nicht ausdrücklich bestätigten Prüfungen bleiben offen.
 
 | Test | Erwartung |
 |---|---|
@@ -32,7 +32,7 @@ Am 15.12.2026 bestätigte Dalamud das Update auf 0.1.0.1. Erster erfolgreicher A
 | Anbieter wieder aktivieren | Bestätigt – ohne manuellen Abruf von Cached auf Current gewechselt, neuer Zeitstempel bei unveränderten Einzelmengen und gleicher Summe |
 | Neustart ohne Cache mit Anbieter | Erster gültiger Abruf erzeugt Bestand |
 | Item erhalten, dann entfernen | Passende Zu- und Abnahme nach Aktualisierung |
-| Stapel zum Retainer verschieben und zurück | Hinweg für Kristalle im Cache bestätigt. Abgang und Zugang gleich groß, Gesamtbestand unverändert. Rückweg und automatische Aktualisierung noch offen. |
+| Stapel zum Retainer verschieben und zurück | Hinweg für Kristalle im Cache bestätigt. Abgang und Zugang gleich groß, Gesamtbestand unverändert. Automatische Aktualisierung vom Nutzer bestätigt. Rückweg offen. |
 | Mehrmals aktualisieren, Stapel aufteilen | Keine doppelten Mengen |
 | HQ und NQ vergleichen | Beide Teilmengen und Summe stimmen |
 | Beide Saddlebags separat öffnen | Richtige Zuordnung, Premium nur sofern verfügbar |

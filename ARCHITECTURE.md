@@ -15,6 +15,10 @@ ProjectTracker bindet Dalamud API 15 an. Plugin steuert Lebenszyklus, Framework-
 - [FillSlots](https://github.com/Critical-Impact/CriticalCommonLib/blob/420f6880b16497a6d6356f6dbeda963364e4d5ef/Models/Inventory.cs) erzeugt leere Platzhalter ohne Owner. Sind Owner, Item und Menge gleichzeitig null, zählt die Zeile weder als Bestand noch als Nachweis einer Quelle. Für alle übrigen berücksichtigten Slots bleibt der exakte Owner-Abgleich Pflicht.
 - Fehler, unbekannte Formate, leere Antworten, fehlende bisherige Quellen und widersprüchliche IDs verhindern eine neue Momentaufnahme. Fehlende Daten bleiben als Platzhalter sichtbar. Current gilt nach erfolgreichem Abruf und Speicherung, Cached bei Ausfall oder nach Neustart bis zur nächsten erfolgreichen Abfrage. Keine eigene Altersbewertung der Allagan-Tools-Daten.
 
+### Anzeige der Lagerorte
+
+In Phase 1 bleiben Owner-IDs für die Diagnose erhalten. Die Namensauflösung entfällt. Für die spätere Materialübersicht zählen Bedarf, verfügbarer Bestand und Fehlmenge. Detaillierte Lagerorte mit Namen zeigt Allagan Tools.
+
 ### Speicherung und Auslieferung
 
 Ein InternalName ProjectTracker. Dalamud speichert Settings Version 1 mit SelectedItem. Im selben Plugin-Konfigurationsbereich stehen inventory-{ContentId}.json mit Schema 1, Charakter-ID, UTC-Abrufzeit, Quellen (Owner, Kategorie) und aggregierten Zeilen (Quelle, Item-ID, NQ, HQ). Temporäre Datei im selben Ordner, atomarer Austausch mit .bak. Bei fehlender oder beschädigter Hauptdatei wird eine gültige Sicherung desselben Charakters als Cached geladen. Beschädigte Dateien werden vor Wiederherstellung separat aufbewahrt. Ein Charakterwechsel entfernt sofort die alte Ansicht. Die Diagnose aggregiert nie über mehrere eingeloggte Charaktere hinweg.

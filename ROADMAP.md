@@ -13,7 +13,8 @@
 - [x] Wechsel auf Cached, Itemwechsel ohne Anbieter und Wiederherstellung nach vollständigem Spielneustart geprüft
 - [x] Automatische Wiederverbindung nach Reaktivierung von Allagan Tools im Spiel bestätigt
 - [x] Kristalltransfer vom Charakter zum Retainer mit unveränderter Summe im Cache geprüft
-- [ ] Erstinstallationsweg und Erhalt vorhandener Daten beim Update prüfen
+- [x] Custom Repository der installierten Version und automatische Aktualisierung beim Transfer bestätigt
+- [ ] Erhalt vorhandener Daten beim Update prüfen
 - [ ] Manuelle Ingame-Matrix einschließlich Update und abschließende Abnahme
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
