@@ -6,6 +6,10 @@ namespace ProjectTracker.Core;
 // No implicit rollback: a damaged record must not silently become an older or empty project.
 internal static class Storage
 {
+    private static readonly JsonSerializerOptions Strict = new()
+    {
+        UnmappedMemberHandling = System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow
+    };
     private sealed record Envelope(int Schema, string Hash, JsonElement Data);
 
     public static IEnumerable<Guid> Ids(string directory)
@@ -21,11 +25,11 @@ internal static class Storage
     {
         try
         {
-            var envelope = JsonSerializer.Deserialize<Envelope>(File.ReadAllBytes(path));
-            if (envelope?.Schema != 1) throw new InvalidDataException("Unbekanntes Speicherformat.");
+            var envelope = JsonSerializer.Deserialize<Envelope>(File.ReadAllBytes(path), Strict);
+            if (envelope == null || envelope.Schema is not (1 or 2)) throw new InvalidDataException("Unbekanntes Speicherformat.");
             var hash = Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(envelope.Data.GetRawText())));
             if (hash != envelope.Hash) throw new InvalidDataException("Prüfsumme ungültig.");
-            var result = envelope.Data.Deserialize<T>() ?? throw new InvalidDataException("Leere Daten.");
+            var result = envelope.Data.Deserialize<T>(Strict) ?? throw new InvalidDataException("Leere Daten.");
             validate(result);
             return result;
         }
@@ -47,10 +51,17 @@ internal static class Storage
         {
             using (var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             {
-                JsonSerializer.Serialize(stream, new Envelope(1, hash, element));
+                JsonSerializer.Serialize(stream, new Envelope(2, hash, element));
                 stream.Flush(true);
             }
             Read(temp, validate);
+            if (File.Exists(path))
+            {
+                Read(path, validate);
+                using var source = JsonDocument.Parse(File.ReadAllBytes(path));
+                if (source.RootElement.GetProperty("Schema").GetInt32() == 1)
+                    backup ??= "schema1";
+            }
             if (backup != null)
             {
                 var copy = path + "." + backup + "." + Guid.NewGuid().ToString("N") + ".bak";
@@ -168,7 +179,7 @@ public sealed class ProjectStore
         var stored = Latest(input);
         stored.Editable();
         if (input.Status != stored.Status) throw new InvalidOperationException("Status separat ändern.");
-        return Commit(stored with { Name = input.Name, Inventory = Copies.Of(input.Inventory), Done = Copies.Of(input.Done) });
+        return Commit(stored with { Name = input.Name, Inventory = Copies.Of(input.Inventory), Done = Copies.Of(input.Done), Rules = Copies.Of(input.Rules) });
     }
 
     public Project ChangeStatus(Project input, ProjectStatus status) => Commit(Latest(input) with { Status = status });
@@ -177,20 +188,36 @@ public sealed class ProjectStore
     {
         var project = Latest(input);
         project.Editable();
-        return Commit(project with { Done = [] }, "reset");
+        return Commit(project with { Done = [], Rules = [] }, "reset");
     }
 
-    public Migration Preview(Project input, int version, IEnumerable<Guid>? selected = null)
+    public Migration PreviewEdit(Project input, Preset draft, List<Binding>? bindings = null, IEnumerable<Guid>? selected = null)
+    {
+        var current = Latest(input);
+        current.Editable();
+        return Migration.Plan(current, draft, selected, localBindings: bindings ?? current.Bindings);
+    }
+
+    public Project Edit(Project input, Preset draft, string name, List<Binding>? bindings = null, IEnumerable<Guid>? selected = null)
+    {
+        var plan = PreviewEdit(input, draft, bindings, selected);
+        return Commit(plan.Result with { Name = name }, "edit");
+    }
+
+    public Migration Preview(Project input, int version, IEnumerable<Guid>? selected = null,
+        IReadOnlyDictionary<string, Choice>? choices = null)
     {
         var project = Latest(input);
-        return Migration.Plan(project, presets.Load(project.Definition.Id, version), selected);
+        return Migration.Plan(project, presets.Load(project.Definition.Id, version), selected, choices);
     }
 
-    public Project Upgrade(Project input, int version, IEnumerable<Guid>? selected = null)
+    public Project Upgrade(Project input, int version, IEnumerable<Guid>? selected = null,
+        IReadOnlyDictionary<string, Choice>? choices = null)
     {
         var project = Latest(input);
         project.Editable();
-        var plan = Migration.Plan(project, presets.Load(project.Definition.Id, version), selected);
+        var plan = Migration.Plan(project, presets.Load(project.Definition.Id, version), selected, choices);
+        if (plan.Conflicts.Count != 0) throw new InvalidOperationException("Konflikte zuerst lösen.");
         return Commit(plan.Result, "migration");
     }
 }

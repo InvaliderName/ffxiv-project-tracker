@@ -24,12 +24,13 @@ public sealed class Plugin : IDalamudPlugin
     private readonly IPluginLog log;
     private readonly AllaganTools tools;
     private readonly InventorySession session;
+    private readonly GameGoals goals;
     private readonly Diagnostics ui;
     private long probeAt, refreshAt, retryAt;
     private bool registered;
 
     public Plugin(IDalamudPluginInterface pi, ICommandManager commands, IFramework framework,
-        IPlayerState player, IClientState client, IDataManager data, IPluginLog log)
+        IPlayerState player, IClientState client, IDataManager data, IPluginLog log, IUnlockState unlock)
     {
         this.pi = pi;
         this.commands = commands;
@@ -42,7 +43,9 @@ public sealed class Plugin : IDalamudPlugin
         Settings settings;
         try { settings = pi.GetPluginConfig() as Settings ?? new Settings(); }
         catch (Exception ex) { log.Warning(ex, "Einstellungen konnten nicht geladen werden."); settings = new(); }
-        ui = new(session, data, settings, () => pi.SavePluginConfig(settings), pi.GetPluginConfigDirectory());
+        goals = new(pi.GetPluginConfigDirectory(), player, unlock, data, log);
+        ui = new(session, data, settings, () => pi.SavePluginConfig(settings), pi.GetPluginConfigDirectory(), goals);
+        goals.Saved += ui.Updated;
         try
         {
             tools.Start();
@@ -75,6 +78,7 @@ public sealed class Plugin : IDalamudPlugin
         try
         {
             var id = client.IsLoggedIn && player.IsLoaded ? player.ContentId : 0;
+            goals.Tick(id, now, ui.Request);
             if (session.Character != id)
             {
                 ui.Error = "";
@@ -118,6 +122,7 @@ public sealed class Plugin : IDalamudPlugin
 
     public void Dispose()
     {
+        goals.Saved -= ui.Updated;
         framework.Update -= Update;
         pi.UiBuilder.Draw -= Draw;
         pi.UiBuilder.OpenMainUi -= Open;

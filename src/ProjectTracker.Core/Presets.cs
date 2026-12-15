@@ -23,6 +23,7 @@ public abstract record Node
 public sealed record Instance : Node;
 public sealed record Step : Node
 {
+    public bool Manual { get; set; }
     public List<Material> Materials { get; init; } = [];
 }
 
@@ -32,6 +33,7 @@ public sealed record Phase : Node
     public bool Once { get; set; }
     public Guid? Target { get; set; }
     public List<Material> Materials { get; init; } = [];
+    public List<Requirement> Goals { get; init; } = [];
     public List<Step> Steps { get; init; } = [];
 
     public void Assign(Guid stepId, Material value)
@@ -50,21 +52,28 @@ public sealed record Preset : Node
     public int Version { get; init; }
     public DateTimeOffset Created { get; init; }
     public DateTimeOffset Modified { get; init; }
+    public List<Role> Roles { get; init; } = [];
     public List<Instance> Instances { get; init; } = [];
     public List<Phase> Phases { get; init; } = [];
 
     public Preset Duplicate(string name)
     {
         var copy = Copies.Of(this);
-        var ids = Instances.ToDictionary(x => x.Id, _ => Guid.NewGuid());
+        var ids = Instances.Cast<Node>().Concat(Roles).Concat(Phases.SelectMany(p => p.Steps)).ToDictionary(x => x.Id, _ => Guid.NewGuid());
         return copy with
         {
             Id = Guid.NewGuid(), Name = name, Version = 0, Created = default, Modified = default,
+            Roles = copy.Roles.Select(r => r with { Id = ids[r.Id] }).ToList(),
             Instances = copy.Instances.Select(i => i with { Id = ids[i.Id] }).ToList(),
             Phases = copy.Phases.Select(p => p with
             {
                 Id = Guid.NewGuid(), Target = p.Target is Guid t ? ids[t] : null,
-                Steps = p.Steps.Select(s => s with { Id = Guid.NewGuid() }).ToList()
+                Steps = p.Steps.Select(s => s with { Id = ids[s.Id] }).ToList(),
+                Goals = p.Goals.Select(g => g with
+                {
+                    Id = Guid.NewGuid(), Step = g.Step is Guid step ? ids[step] : null,
+                    Target = g.Target with { Role = g.Target.Role is Guid role ? ids[role] : null }
+                }).ToList()
             }).ToList()
         };
     }
@@ -131,6 +140,7 @@ public static class Validation
         if (draft.Schema != 1 || draft.Version < 0) errors.Add("Ungültige Schema- oder Inhaltsversion.");
         CheckNode(draft, "Preset");
         if (draft.Phases.Count == 0) errors.Add("Mindestens eine Phase erforderlich.");
+        foreach (var role in draft.Roles) CheckNode(role, $"Rolle {role.Name}");
         foreach (var i in draft.Instances) CheckNode(i, $"Instanz {i.Name}");
         foreach (var p in draft.Phases)
         {
@@ -139,6 +149,13 @@ public static class Validation
             if (p.Target is Guid t && (p.Once || !draft.Instances.Any(i => i.Id == t)))
                 errors.Add($"{path}: ungültige Instanzreferenz {t}.");
             CheckLines(p.Materials, path);
+            foreach (var g in p.Goals)
+            {
+                CheckNode(g, $"{path}, Ziel {g.Name}");
+                if (!g.Target.Valid || g.Step is Guid id && !p.Steps.Any(s => s.Id == id) ||
+                    g.Target.Role is Guid role && !draft.Roles.Any(r => r.Id == role))
+                    errors.Add($"{path}, Ziel {g.Name}: Typ, Wert oder Verknüpfung ungültig.");
+            }
             foreach (var s in p.Steps)
             {
                 var step = $"{path}, Step {s.Name}";

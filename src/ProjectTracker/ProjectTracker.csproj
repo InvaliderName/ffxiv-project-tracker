@@ -3,7 +3,7 @@
     <Author>InvaliderName</Author>
     <Name>Project Tracker</Name>
     <Punchline>Projekte, Fortschritt und Materialbedarf für FFXIV.</Punchline>
-    <Description>Phase 2 – Projektkern und technische Testansicht. Öffnen mit /ptracker. Allagan Tools ist optional.</Description>
+    <Description>Phase 2.6 – Mounts, Joblevel und individuelle Projekte. Öffnen mit /ptracker. Allagan Tools ist optional.</Description>
     <RepoUrl>https://github.com/InvaliderName/ffxiv-project-tracker</RepoUrl>
     <Tags>inventory;tracker;materials</Tags>
     <Use_DalamudPackager>false</Use_DalamudPackager>

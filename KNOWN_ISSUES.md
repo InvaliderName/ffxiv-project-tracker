@@ -1,5 +1,13 @@
 # Prüfstand und bekannte Einschränkungen
 
+## Phase 2.6 – technische Testversion, noch keine Ingame-Abnahme
+
+- [20 manuelle Fälle](PHASE_2_6_ABSCHLUSS.md) offen. 184 lokale automatisierte Prüfungen einschließlich der bisherigen Suite. Keine Aussage über tatsächliche Spielwerte durch synthetische Tests.
+- Gemeinsame Jobindizes, Questfreischaltung, Limited Jobs, Level-Sync, Zeitpunkt der ersten gültigen Mount-Abfrage und lokalisierte Katalogeinträge im Spiel prüfen. Negative Messungen bei fehlendem Nachweis nicht erzwingen.
+- Technische Testansicht ohne vollständigen Editor. Rollen, Bindungen und Neuzuordnung entfallener Instanzen nur im Kern. Technische Konfliktpfade können IDs enthalten. Bei strukturell ungültigem Merge nur explizite Gesamtwahl. Keine weiteren Anbieter.
+- Schemawechsel erst beim Schreiben. Vor einem Downgrade alte Dateien aus geprüften Sicherungen wiederherstellen. Automatisch erreichbare Ziele können nach Reset erneut abschließen.
+- Alte offene Ingame-Prüfungen bleiben gültig.
+
 ## Phase 2.5 – offene Forschungsfragen, keine Fehler der Testversion
 
 Die [Recherche und der spätere Testplan](PHASE_2_5_RECHERCHE.md) sind dokumentiert. Insbesondere Jobzugang bei geteilter Erfahrung, Desynthesegrenze, Retainer-EP, Schiffsgenerationen, Slotfreischaltungen sowie Vollständigkeit nativer Lager sind vor einer Nutzung zu prüfen. Keine neuen Ingame-Tests in Phase 2.5.

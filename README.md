@@ -1,6 +1,6 @@
 # Project Tracker
 
-Eigenständiges Dalamud-Plugin für FFXIV. Version 0.2.0.0 verbindet die Inventardiagnose mit Projektverwaltung, manueller Fortschrittspflege und Materialberechnung. Die Projektansicht dient der technischen Abnahme.
+Eigenständiges Dalamud-Plugin für FFXIV. Version 0.2.6.0 verbindet Mount- und Jobziele sowie die Inventardiagnose mit Projektverwaltung, manueller Fortschrittspflege und Materialberechnung. Die Projektansicht dient der technischen Abnahme.
 
 ## Installation
 
@@ -22,7 +22,17 @@ Mit /ptracker öffnen. Ein Item per ID oder Teil des Namens in der Clientsprache
 
 Das Plugin liest die Lager des aktiven Charakters einschließlich bekannter Retainer, Saddlebags, FC-Truhe und Kristalle. Keine Spielaktionen, keine externe Übertragung. Die lokalen Cache-Dateien enthalten Owner-IDs. Bitte nicht in Issues hochladen. Für FFXIV gelten die Regeln von Square Enix zu Drittanbieter-Tools.
 
-## Phase 2 ausprobieren
+## Phase 2.6 ausprobieren
+
+Die [Testmatrix und der Abschlussbericht](PHASE_2_6_ABSCHLUSS.md) beschreiben die Abnahme. Beim Update von 0.2.0.0 vorhandene Daten behalten. Die erste Änderung einer alten Datei erstellt eine geprüfte Sicherung. Ein Downgrade kann neue Dateien nicht lesen.
+
+1. /ptracker → **Projekte (Test) → Presets → Leeres Test-Preset**. Für Materialtests alternativ das Beispiel mit einem ausgewählten Item verwenden.
+2. Mount nach Name oder ID suchen, Treffer anklicken, **Ziel hinzufügen** unter der Phase oder dem gewünschten Step wählen. Für einen Job **Joblevel statt Mount** einschalten, Ziellevel eingeben und einen Treffer auswählen. Für einen automatisch prüfbaren Step zuerst **Leeren Step ergänzen**. Eine **Manuelle Aufgabe** braucht auch bei erfüllten Zielen einen Haken.
+3. **Preset speichern** und **Projekt erzeugen**. Die Ansicht zeigt Ist/Soll, Current, Cached oder Unbekannt sowie Met, Unmet oder Unknown. **Ziele aktualisieren** funktioniert auch ohne Allagan Tools. Das globale Aktualisieren prüft zusätzlich die Inventarverbindung.
+4. **Erledigt setzen** und **Offen halten** ändern die Projektwertung, **Automatisch** entfernt die Ausnahme. Bei bereits abgeschlossenem Abschnitt den Haken ausdrücklich entfernen. **Sperre lösen** erlaubt erneuten automatischen Abschluss. Reset leert den Fortschritt. Bereits erreichte Liveziele können danach wieder abschließen.
+5. **Dieses Projekt bearbeiten** für einen unabhängigen Entwurf wählen, Mengen oder Ziele ändern, Vorschau und Sicherung bestätigen. Ein Tab- oder Entwurfswechsel verwirft den ungespeicherten lokalen Entwurf. Unter **Presets** das Original ändern und speichern. Im Projekt **Preset-Update prüfen**, Konflikte einzeln entscheiden und Übernahme bestätigen. Bei ungültiger Kombination gilt die Entscheidung ausdrücklich für die gesamte Struktur.
+
+## Materialprojekt ausprobieren
 
 1. Vor dem Update die [Prüfung zum Datenerhalt](KNOWN_ISSUES.md) durchführen. Unter /ptracker ein Item suchen und auswählen. Das geht auch ohne erfolgreichen Inventarabruf.
 2. **Projekte (Test) → Presets → Test-Preset aus gewähltem Item** anklicken. Das erzeugt nur einen Entwurf. Die drei Phasen testen Material pro Instanz, einmaligen Qualitätsbedarf und eine Aufgabe ohne Material.

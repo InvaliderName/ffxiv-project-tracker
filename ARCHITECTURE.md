@@ -1,5 +1,29 @@
 # Architektur und Entscheidungen
 
+## Maßgeblicher Stand ab 0.2.6.0
+
+Phase 2.5 ist abgenommen. Die folgenden Entscheidungen ersetzen abweichende frühere Vorschläge. Allagan Tools bleibt optionaler Standard. Native Inventare, Providerwechsel und EXP-Erfassung entfallen. Kein Statistikprofil. Verbrauch und manuelle Aufgaben bleiben erhalten. Mindestbestand, Erwerb und Abschlusszähler bleiben geplant.
+
+### Zustandsziele und historische Abschlüsse
+
+Phase.Goals enthält Requirement mit stabiler Node-ID, Name, Beschreibung, optionaler Step-ID derselben Phase und GoalTarget. Kind und Row identifizieren Mount (boolesche Freischaltung) oder JobLevel (Level als decimal, ganzzahliges positives Minimum). Dezimalvergleich ohne Binärgleitkomma ist im Kern getestet. Die Phase bleibt alleiniger Besitzer. PhaseDistribution verteilt ausschließlich Verbrauch. Preset.Duplicate vergibt neue IDs und setzt Verweise um. Rolle ist eine optionale abstrakte Node-ID. Nur das Projekt hält Binding mit Owner, Objektschlüssel und Verwaisungsmerkmal. Fehlende oder verwaiste Bindung liefert unbekannt. Die beiden aktuellen Provider bedienen nur den Charakter, gebundene Testobjekte sind synthetisch.
+
+Project.Evaluate verarbeitet nur Active. Ein Step mit mindestens einem Ziel, ohne Verbrauch und ohne Manual kann bei durchgängig erfüllten Zielen automatisch abschließen. Ein leerer Step bleibt eine manuelle Aufgabe. Die Phase benötigt alle Steps, vollständig verteilten und erledigten Verbrauch sowie sämtliche Ziele. Reine Materialphasen behalten SetProgress und die bisherige Zuteilung. Einzelne manuelle Abschlüsse bei Inactive sind möglich, automatische Buchungen gesperrt. Archived bleibt schreibgeschützt bis zur Statusänderung.
+
+Progress speichert dauerhafte Abschlüsse je PhaseKey. Ein späterer Rückgang ändert keinen Abschluss. Messwert und Projektwertung bleiben getrennt. ExceptionRule speichert Confirmed oder Hold je PhaseKey und Node. Automatic entfernt die Regel. Nur ein aktueller positiver Nachweis oder eine manuelle Bestätigung erfüllt ein Ziel für die Automatik. Bewusster manueller Abschnittsabschluss trotz ungeklärter Ziele benötigt Bestätigung. Wiederöffnen eines Abschnitts mit Zustandszielen setzt eine Sperre am Abschnitt. Ein geöffneter Step öffnet seine Phase. Sperre lösen oder explizit abschließen, um wieder fortzufahren. Reset sichert und entfernt Done und Rules, erhält Basis, lokale Definition, Bindungen und Einstellungen. Eine neue gültige Messung kann sofort wieder abschließen.
+
+### Datenfluss
+
+GameGoals nutzt IPlayerState, IUnlockState und Lumina. Katalogsuche bei Eingabe, Messung nur referenzierter Ziele in aktiven und inaktiven Projekten, identische Query einmal je Durchlauf. Framework-Prüfung bei Charakterwechsel, Öffnen, Projektaktionen, manuell und sonst nach drei Sekunden. Login erfordert IsLoaded und passende ContentId. Logout verwirft Livewerte. Kein eigener Hook. Ein Fehler einer Abfrage lässt andere weiterlaufen. IsMountUnlocked prüft die Mount-Zeile. GetClassJobLevel verwendet die gewählte Klasse unabhängig von Sync. Bei geteiltem Index und abgeleitetem Job wird zusätzlich die gültige UnlockQuest geprüft. Fehlender eindeutiger Nachweis bleibt unbekannt. Kein Itemersatz und keine EXP.
+
+Observations trennt den aktuellen Durchlauf vom letzten gültigen Wert. Reading enthält Query, Charakter, Zeitpunkt, Herkunft sowie Freischaltung oder Zahl und Zugang. Fehler gelten für den jeweiligen Durchlauf. observations-{ContentId}.json speichert zuletzt erfolgreiche Werte getrennt vom Inventar und schreibt bei Wertänderung. Der gespeicherte Zeitpunkt entspricht dem letzten persistierten Abruf. Cached darf allein keinen automatischen Abschluss auslösen. Die separate Cached-Berechnung von Balance bleibt unverändert.
+
+### Lokale Änderungen und Speicher
+
+Project.Draft kopiert die Definition. PreviewEdit und Edit verwenden Validation und Migration.Plan. Basis enthält ab der ersten lokalen Bearbeitung oder Übernahme die unveränderte Referenz. Ohne Basis gilt die ursprüngliche Definition. Bei gelöschter Vorlage bleibt Edit möglich. Merge vergleicht pro stabiler ID, MaterialKey und Eigenschaft. Ziele werden atomar verglichen, gemeinsame Reihenfolge und Ergänzungen zusammengeführt. Bei Löschen gegen Bearbeiten oder Entfernung einer gebundenen Rolle sind explizite Entscheidungen nötig. Ergibt die Kombination ungültige Zuordnungen oder Mengen, ist eine ausdrückliche Wahl der gesamten Struktur erforderlich. Die Übernahme prüft Revision und Vorschau erneut. Neue oder geänderte Ziele, Step-Zuordnungen und Bindungen öffnen betroffene Abschnitte und entfernen unpassende Ausnahmen. Unveränderte IDs behalten kompatiblen Fortschritt. Lokale Projektnamen werden nicht aus Vorlagen überschrieben.
+
+Storage.Read akzeptiert Dateihülle 1 oder 2, prüft den SHA-256 der unveränderten Nutzdaten und lehnt unbekannte JSON-Felder und nicht unterstützte Typen ab. Die additive Preset-Struktur behält ihre interne Schema-Kennung 1, die versionierte äußere Hülle wechselt auf 2. Lesen allein migriert nichts. Erst bei einem Schreibvorgang wird eine temporäre Datei gespült, wieder gelesen, die Originaldatei vor Austausch separat gesichert und validiert (schema1, edit, migration oder reset). File.Replace mit zusätzlicher .bak. Keine künstliche Inhaltsversion. Alte Versionen können neue Hüllen nicht lesen. Für Rückkehr zur alten Version geprüfte Sicherung bei deaktiviertem Plugin verwenden. Keine automatische Rücksetzung.
+
 ## Implementiert in Phase 1
 
 ProjectTracker bindet Dalamud API 15 an. Plugin steuert Lebenszyklus, Framework-Takt und Settings. Diagnostics zeigt Bestände und sucht über Lumina in der Clientsprache. AllaganTools kapselt sämtliche Aufrufe. ProjectTracker.Core enthält nur .NET-10-Code für Decoder, Snapshot, Cache und InventorySession. Die Konsolentests nutzen synthetische Slots. Es gibt keine Abhängigkeit von einer installierten InventoryTools-DLL.
@@ -72,9 +96,9 @@ Pro Instanz, Phase, konkreter Item-ID und Qualitätsregel (HQ, NQ, beliebig) bes
 
 Offene Phase = Gesamtbedarf minus Zuordnungen abgeschlossener Steps. Geschlossene Phase = null Rest und alle Steps geschlossen. Nur bei vorhandenen, vollständig erledigten Steps mit vollständiger Abdeckung ist ein automatischer Phasenabschluss möglich. Unverteilter Rest bleibt sonst offen. Phasen und Steps jederzeit wieder öffnen und korrigieren können. Inventarbewegungen ändern niemals Fortschritt. Bei der Bestandszuweisung exklusive Qualitätsanforderungen zuerst bedienen und denselben Bestand innerhalb der Berechnung nur einmal verwenden.
 
-### Einzelnes Projekt bearbeiten (für Phase 3 geplant)
+### Einzelnes Projekt bearbeiten (Kern ab 2.6, vollständige Oberfläche geplant)
 
-Änderungen an Name, Phasen, Steps und Mengen eines Projekts sollen nur für dieses Projekt gelten. Das ursprüngliche Preset und weitere Projekte bleiben unverändert. Die referenzierte Vorlagenversion bleibt als Vergleichsbasis erhalten. Bei späteren Preset-Updates müssen lokale Anpassungen erkennbar bleiben. Konflikte dürfen erst nach einer ausdrücklichen Entscheidung aufgelöst werden. Die technische Umsetzung ist noch offen.
+Änderungen an Name, Phasen, Steps und Mengen eines Projekts sollen nur für dieses Projekt gelten. Das ursprüngliche Preset und weitere Projekte bleiben unverändert. Die referenzierte Vorlagenversion bleibt als Vergleichsbasis erhalten. Bei späteren Preset-Updates müssen lokale Anpassungen erkennbar bleiben. Konflikte dürfen erst nach einer ausdrücklichen Entscheidung aufgelöst werden. Der Kern ist in 2.6 umgesetzt.
 
 ### Vollständiger Editor und Suche (Phase 3)
 
@@ -96,9 +120,9 @@ Mehrere Active-Projekte möglich. Active und Inactive manuell bearbeitbar. Archi
 
 Materialverbrauch, Mindestbestand, Beobachtung, manuelle Aufgaben und Inhaltszähler getrennt betrachten. Inhalte zunächst manuell zählen, automatische Erkennung erst später untersuchen. Falls verfügbar nur passenden aktiven Projekten anrechnen, mehreren gleichzeitig erlauben und manuelle Korrektur bewahren. Keine vorbereitenden Gameplay-Hooks oder Listener in Phase 1 und 2.
 
-## Recherche 2.5 – Vorschläge, noch nicht beschlossen
+## Historischer Vorschlag 2.5 – maßgeblich sind die Entscheidungen oben
 
-[Bericht und Entscheidungsfragen](PHASE_2_5_RECHERCHE.md) vom 16.12.2026. Der produktive Stand bleibt Schema 1 mit Allagan Tools. Die folgenden Punkte sind weder implementiert noch im Spiel geprüft.
+[Bericht und Entscheidungsfragen](PHASE_2_5_RECHERCHE.md) vom 16.12.2026. Stand vor Phase 2.6.
 
 - Verbrauch und gemeinsame HQ-/NQ-Zuteilung erhalten. Zusätzliche Ziele über stabile IDs und typisierte Werte ergänzen. Aktuelle Beobachtungen von dauerhaften Projektabschlüssen trennen.
 - Bei gemischten Phasen alle Pflichtziele in die Abschlussprüfung aufnehmen. Manuelle Ausnahmen, Bindungen und lokale Abweichungen eigenständig speichern. Schema 1 vor jeder Konvertierung prüfen und sichern.

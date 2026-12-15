@@ -6,7 +6,7 @@ using ProjectTracker.Core;
 
 namespace ProjectTracker;
 
-internal sealed class Diagnostics(InventorySession session, IDataManager data, Settings settings, Action save, string root)
+internal sealed class Diagnostics(InventorySession session, IDataManager data, Settings settings, Action save, string root, GameGoals goals)
 {
     public bool Open, Request, Connected;
     public string Error = "";
@@ -21,6 +21,7 @@ internal sealed class Diagnostics(InventorySession session, IDataManager data, S
 
     private ProjectPanel? panel;
     private bool projects;
+    public void Updated(Project p) => panel?.Updated(p);
     public void ClearProjects() => panel = null;
 
     public void Draw()
@@ -38,6 +39,7 @@ internal sealed class Diagnostics(InventorySession session, IDataManager data, S
             ImGui.TextColored(session.Current ? Green : Gold, session.Status);
             ImGui.SameLine();
             ImGui.TextUnformatted(session.Data is { } s ? $"Letzte Abfrage: {s.Success.LocalDateTime:G}" : "Noch kein erfolgreicher Abruf");
+            if (goals.Warning.Length > 0) ImGui.TextWrapped(goals.Warning);
             if (Error.Length > 0) ImGui.TextColored(Gold, Error);
             ImGui.Separator();
             names ??= data.GetExcelSheet<Item>().Where(x => x.RowId != 0 && !x.Name.IsEmpty)
@@ -57,12 +59,12 @@ internal sealed class Diagnostics(InventorySession session, IDataManager data, S
                 save();
                 break;
             }
-            if (ImGui.Button(projects ? "Zur Inventardiagnose" : "Projekte (Test)")) projects = !projects;
+            if (ImGui.Button(projects ? "Zur Inventardiagnose" : "Projekte (Test)")) { projects = !projects; goals.Requested = true; }
             if (projects)
             {
                 ImGui.SameLine();
                 ImGui.TextUnformatted(names.GetValueOrDefault(settings.SelectedItem, "Oben ein Item wählen"));
-                panel ??= new ProjectPanel(root, session.Character, names);
+                panel ??= new ProjectPanel(root, session.Character, names, goals);
                 panel.Draw(session, settings.SelectedItem);
                 return;
             }

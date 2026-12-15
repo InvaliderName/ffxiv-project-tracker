@@ -18,6 +18,12 @@ Vor jedem Auftrag README.md, CHANGELOG.md, ROADMAP.md, ARCHITECTURE.md, KNOWN_IS
 4. Fehler, Grenzen, offene Fragen und ausstehende manuelle Prüfungen in KNOWN_ISSUES.md führen. Behobene Fehler dort entfernen und im Changelog dokumentieren.
 5. Tests ergänzen und ausführen. Lokale, CI- und Ingame-Ergebnisse getrennt belegen. Keine ungetestete Funktion als bestanden dokumentieren. Betroffene Dokumentation zusammen mit der Änderung committen.
 
+## Zustandsziele ab Phase 2.6
+
+- Nur projektbezogene Spielwerte lesen, keine XP- oder Statistikprofile. Nur öffentliche Dalamud-Dienste für Mounts und Joblevel. Native Inventarerfassung ist zurückgestellt.
+- Automatische Buchungen nur für Active und mit aktuellem Nachweis oder bewusster manueller Entscheidung. Historische Abschlüsse von Messwerten trennen. Ausnahmen beim Wiederöffnen respektieren.
+- Beim Bearbeiten und Aktualisieren Basis, lokale Definition und neue Vorlage vergleichen. Unbekannte Formate unverändert lassen. Vor Schemawechsel Original sichern und prüfen.
+
 ## Schutz von Projektständen
 
 - Presets charakterübergreifend, Projekte und Fortschritt charakterbezogen speichern. Niemals Bestände fremder Charaktere anrechnen.

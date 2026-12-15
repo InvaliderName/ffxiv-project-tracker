@@ -46,12 +46,19 @@
 - [ ] Bei Gelegenheit Projektansicht ohne Anbieter mit und ohne Cache sowie Projektdaten nach vollständigem Spielneustart prüfen
 - [x] Formale Abnahme der Kernfunktionalität und durchgeführten Funktionstests am 16.12.2026
 
-## Phase 2.5 – Recherche abgeschlossen, Entscheidungen offen
+## Phase 2.5 – Recherche am 16.12.2026 formal abgenommen
 
 - [x] [Datenquellen, Lizenzen, Machbarkeit, Risiken und Editorfolgen](PHASE_2_5_RECHERCHE.md) untersucht
-- [ ] Gemeinsam über Liveziele, Abschlussregeln, Projektbindungen und Reihenfolge entscheiden
+- [x] Kernschritt mit Mounts und Jobleveln beschlossen. Native Inventarerfassung zurückgestellt.
 
-Vorgeschlagen ist ein kleiner Kernschritt mit Joblevel und Mount vor dem Editor. Ein nativer Inventarversuch wäre separat zu bewerten. Weder dieser Vorschlag noch Phase 3 sind zur Umsetzung freigegeben.
+## Phase 2.6 – implementiert, praktische Abnahme offen
+
+- [x] Typisierte Zustandsziele, gemischte Steps, historische Abschlüsse und persistente Ausnahmen
+- [x] Mount- und Jobabfragen über Dalamud, keine XP-Erfassung
+- [x] Rollen und Bindungen im Kern, lokaler Entwurf und Drei-Wege-Vergleich mit Konflikten
+- [x] Dateihülle 2, geprüfte Sicherungen, Schema-1-Leser, erweiterte technische Testansicht
+- [x] 184 lokale Prüfungen einschließlich 116 bisheriger Prüfungen
+- [ ] Praktische [Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) und formale Abnahme
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
 

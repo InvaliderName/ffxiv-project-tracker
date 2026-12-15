@@ -15,7 +15,7 @@ public readonly record struct PhaseKey(Guid? Instance, Guid Phase);
 public sealed record PhaseRun(PhaseKey Key, Phase Definition);
 public sealed record Progress(PhaseKey Key, bool Closed, HashSet<Guid> Steps);
 
-public sealed record Project
+public sealed partial record Project
 {
     public Guid Id { get; init; } = Guid.NewGuid();
     public required ulong Character { get; init; }
@@ -46,19 +46,24 @@ public sealed record Project
         if (Status == ProjectStatus.Archived) throw new InvalidOperationException("Archiviertes Projekt zuerst wiederherstellen.");
     }
 
-    public void SetProgress(PhaseKey key, bool complete, Guid? step = null)
+    public void SetProgress(PhaseKey key, bool complete, Guid? step = null, Observations? values = null, bool confirmed = false)
     {
         Editable();
         var phase = Runs().Single(x => x.Key == key).Definition;
+        if (step.HasValue && !phase.Steps.Any(s => s.Id == step.Value))
+            throw new ArgumentException("Unbekannter Step.");
+        if (complete && !confirmed && NeedsConfirmation(key, step, values))
+            throw new InvalidOperationException("Offene Ziele ausdrücklich bestätigen.");
+        if (phase.Goals.Count > 0)
+            Override(key, step ?? phase.Id, complete ? Rule.Automatic : Rule.Hold);
         var completed = State(key).Steps.ToHashSet();
         bool closed;
         if (step is Guid id)
         {
-            if (!phase.Steps.Any(s => s.Id == id)) throw new ArgumentException("Unbekannter Step.");
             if (completed.Contains(id) == complete) return;
             if (complete) completed.Add(id);
             else completed.Remove(id);
-            closed = complete && completed.Count == phase.Steps.Count &&
+            closed = complete && Status == ProjectStatus.Active && phase.Goals.Count == 0 && completed.Count == phase.Steps.Count &&
                 PhaseDistribution.Calculate(phase).Items.All(x => x.Unassigned == 0);
         }
         else
@@ -85,6 +90,16 @@ public sealed record Project
         var runs = Runs().ToDictionary(x => x.Key, x => x.Definition);
         if (runs.Count == 0 || Done.DistinctBy(x => x.Key).Count() != Done.Count)
             throw new InvalidDataException("Keine passende Phase oder doppelter Fortschritt.");
+        if (Basis != null && (Basis.Id != Definition.Id || Basis.Version != Definition.Version || Validation.Errors(Basis).Count != 0))
+            throw new InvalidDataException("Ungültige Vorlagenbasis.");
+        if (Bindings.DistinctBy(b => b.Role).Count() != Bindings.Count ||
+            Bindings.Any(b => b.Owner == 0 || string.IsNullOrWhiteSpace(b.ObjectKey) || !Definition.Roles.Any(r => r.Id == b.Role)))
+            throw new InvalidDataException("Ungültige Bindung.");
+        if (Rules.DistinctBy(r => (r.Key, r.Node)).Count() != Rules.Count ||
+            Rules.Any(r => !runs.TryGetValue(r.Key, out var ph) || !Enum.IsDefined(r.Mode) ||
+                !(ph.Goals.Any(g => g.Id == r.Node) || r.Mode == Rule.Hold &&
+                  (ph.Id == r.Node || ph.Steps.Any(s => s.Id == r.Node)))))
+            throw new InvalidDataException("Ungültige Ausnahme.");
         foreach (var p in Done)
             if (!runs.TryGetValue(p.Key, out var phase) || p.Steps.Except(phase.Steps.Select(s => s.Id)).Any() ||
                 (p.Closed && p.Steps.Count != phase.Steps.Count))

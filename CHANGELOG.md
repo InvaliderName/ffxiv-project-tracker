@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Phase 2.6 ergänzt Mount-Freischaltungen und Joblevel mit getrennten Zustandsdaten, technischen Such- und Testfunktionen und automatischen Abschlüssen für Active.
+- Manuelle Ausnahmen, Sperren nach Wiederöffnen, Bestätigung offener Ziele und erweiterter Reset. Gemischte Phasen prüfen jetzt zusätzlich sämtliche Pflichtziele.
+- Unabhängige Projektentwürfe, Rollen, Drei-Wege-Vergleich, explizite Konfliktauflösung und geprüfte Sicherung beim ersten Schreiben von Schema 1 in Hülle 2.
+- Phase 2.5 formal abgenommen. Keine Änderung der Inventar-IPC.
+
 - Dokumentation vom 16.12.2026 – Phase 2 formal abgenommen und [Phase 2.5](PHASE_2_5_RECHERCHE.md) als Recherche abgeschlossen. Keine Änderungen an Plugin, Datenformaten oder Abhängigkeiten.
 
 ## 0.2.0.0 – 2026-12-15 (Phase-2-Test)
