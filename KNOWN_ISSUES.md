@@ -23,6 +23,7 @@ Testentwurf in Version 0 mit drei gleich großen Steps, vollständiger Verteilun
 | Zwei Instanzen mit korrigiertem Soll | Bestätigt – 200 Any insgesamt plus einmal 5 NQ und 10 HQ. Exklusive Anforderungen zuerst bedient, keine Doppelanrechnung. Bestätigt – 90 erledigt in A, B unverändert. Die Testansicht zeigt die Fehlmengen je Qualitätsregel, keine zusätzliche Summe pro Item. |
 | Quellen umschalten | Bestätigt – Company anfangs aus, nach Aktivierung im Projekt gespeichert. Der zusätzliche HQ-Bestand wurde einmal für HQ Only angerechnet. NQ Only, Any und Fortschritt blieben unverändert. |
 | Ohne Anbieter und ohne Bestand | Projektfortschritt und Rest sichtbar, Fehlmenge unbekannt. Mit Cache identische Berechnung wie Current. |
+| Instanz A, materialfreien Step „Prüfen“ wieder öffnen | Im Spiel bestätigt – beim Entfernen des Hakens verschwindet auch der Haken der Phase „Aufgabe“. |
 | Inactive, Archived, wieder Active | Inaktiv editierbar, Archiv gesperrt, Fortschritt nach Wiederherstellung erhalten. |
 | Plugin neu laden | Projekt, Quellen und Fortschritt bleiben erhalten. |
 | Neue Preset-Version, Step hinzufügen oder löschen | Projekt bleibt bis zur Übernahme unverändert. Vorschau, Sicherung und Zuordnung über IDs prüfen. |

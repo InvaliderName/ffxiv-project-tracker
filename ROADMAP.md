@@ -36,6 +36,7 @@
 - [x] Zuschalten und Speichern der FC-Truhe ohne doppelte Anrechnung geprüft
 - [x] Getrennten Instanzfortschritt und unverteilten Restbedarf nach dem letzten Step geprüft
 - [x] Manuellen Phasenabschluss und Wiederöffnen mit Erhalt der erledigten Steps im Spiel geprüft
+- [x] Automatisches Wiederöffnen einer Phase über einen materialfreien Step im Spiel geprüft
 - [ ] Manuelle Abnahme der weiteren Projektfunktionen
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
