@@ -18,7 +18,7 @@ Phase 2.5 ist formal abgenommen. Phase 2.6 ist implementiert, die gemeinsame pra
 
 Lokal mit Roslyn, .NET 10 und den installierten Dalamud-15.0.4.3-Referenzen kompiliert. 184 Prüfungen bestanden, davon 116 unveränderte Bestandsprüfungen und 68 neue. Die bisherigen Materialtests decken HQ/NQ vor Any, gemeinsamen Bestand, Quellen, projektweite und instanzbezogene Bedarfe, Cached und unbekannte Fehlmengen ab. Neue Tests nutzen synthetische Messwerte und temporäre Dateien. Sie prüfen unter anderem Ausnahme- und Abschlussregeln, gemeinsame Jobindizes, verwaiste Rollen, Schema-1-Lesen, Sicherungsinhalt, unbekannte Felder und Formate, Konflikte und isolierte Entwürfe. Der Unterbrechungstest simuliert eine liegengebliebene temporäre Datei, keinen Stromausfall.
 
-GitHub-Build und Veröffentlichung werden im Anschluss separat verifiziert.
+[Implementierung und Tests](https://github.com/InvaliderName/ffxiv-project-tracker/commit/bf538d74d8ea768af2d10bbd1abde0124898b4f4) · [Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49677110046). GitHub Actions bestätigte 184 Prüfungen, Dalamud 15.0.4.3, 0 Warnungen, 0 Fehler und ein gültiges Paket 0.2.6.0. Das lokale Paket bestand ebenfalls die Manifest- und Strukturprüfung. Die Veröffentlichung wird separat verifiziert.
 
 ## Ingame-Testmatrix – alle Fälle offen
 

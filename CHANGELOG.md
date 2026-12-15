@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.6.0 – 2026-12-16 (Phase-2.6-Test)
+
 - Phase 2.6 ergänzt Mount-Freischaltungen und Joblevel mit getrennten Zustandsdaten, technischen Such- und Testfunktionen und automatischen Abschlüssen für Active.
 - Manuelle Ausnahmen, Sperren nach Wiederöffnen, Bestätigung offener Ziele und erweiterter Reset. Gemischte Phasen prüfen jetzt zusätzlich sämtliche Pflichtziele.
 - Unabhängige Projektentwürfe, Rollen, Drei-Wege-Vergleich, explizite Konfliktauflösung und geprüfte Sicherung beim ersten Schreiben von Schema 1 in Hülle 2.
