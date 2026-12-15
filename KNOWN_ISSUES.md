@@ -32,7 +32,7 @@ Am 15.12.2026 bestätigte Dalamud das Update auf 0.1.0.1. Erster erfolgreicher A
 | Anbieter wieder aktivieren | Bestätigt – ohne manuellen Abruf von Cached auf Current gewechselt, neuer Zeitstempel bei unveränderten Einzelmengen und gleicher Summe |
 | Neustart ohne Cache mit Anbieter | Erster gültiger Abruf erzeugt Bestand |
 | Item erhalten, dann entfernen | Passende Zu- und Abnahme nach Aktualisierung |
-| Stapel zum Retainer verschieben und zurück | Quellen wechseln, Summe bleibt gleich |
+| Stapel zum Retainer verschieben und zurück | Hinweg für Kristalle im Cache bestätigt. Abgang und Zugang gleich groß, Gesamtbestand unverändert. Rückweg und automatische Aktualisierung noch offen. |
 | Mehrmals aktualisieren, Stapel aufteilen | Keine doppelten Mengen |
 | HQ und NQ vergleichen | Beide Teilmengen und Summe stimmen |
 | Beide Saddlebags separat öffnen | Richtige Zuordnung, Premium nur sofern verfügbar |
