@@ -6,6 +6,8 @@ Windows, Dalamud 15.0.4.3, Referenz Allagan Tools 1.15.1.1. Roslyn-Kompilierung 
 
 ## GitHub Actions
 
+[Build 5](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49479338343) für 0.1.0.1 bestanden. 42 Prüfungen, keine Compilerwarnungen oder Fehler. ZIP und Manifest nach Veröffentlichung per Hashvergleich bestätigt.
+
 [Build 3](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49476606521) unter Windows mit .NET SDK 10.0.405, Dalamud.NET.Sdk 15.0.0 und Dalamud 15.0.4.3. 36 synthetische Prüfungen bestanden, Build ohne Compilerwarnungen und Fehler. Paket und Manifest validiert. Keine Aussage über die tatsächliche IPC im Spiel.
 
 ## Offen

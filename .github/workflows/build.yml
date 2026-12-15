@@ -46,7 +46,7 @@ jobs:
             artifacts/package/repo.json
   publish:
     needs: build
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.release != '') || (github.event_name == 'push' && github.event.before == 'a34176e387656319027ff0f52a72085e6b3033ec' && github.event.head_commit.message == 'Publish approved Phase 1 IPC regression test v0.1.0.1'))
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release != ''
     runs-on: windows-latest
     timeout-minutes: 10
     permissions:
@@ -60,7 +60,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.release || '0.1.0.1' }}
+          VERSION: ${{ inputs.release }}
         run: |
           $manifest = (Get-Content repo.json -Raw | ConvertFrom-Json)
           if ($env:VERSION -cne $manifest.AssemblyVersion -or $env:VERSION -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw 'Wrong version' }
