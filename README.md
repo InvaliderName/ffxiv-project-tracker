@@ -6,7 +6,7 @@ Eigenständiges Dalamud-Plugin für FFXIV. Phase 1 liefert eine Inventardiagnose
 
 Voraussetzungen sind XIVLauncher mit Dalamud API 15 und optional Allagan Tools (Referenz 1.15.1.1). Für die erste Bestandsabfrage muss Allagan Tools aktiv sein.
 
-Nach dem ersten veröffentlichten Build unter /xlsettings → Experimental → Custom Plugin Repositories die folgende Adresse hinzufügen, aktivieren und speichern.
+Für die Testversion 0.1.0.0 unter /xlsettings → Experimental → Custom Plugin Repositories die folgende Adresse hinzufügen, aktivieren und speichern.
 
     https://github.com/InvaliderName/ffxiv-project-tracker/releases/latest/download/repo.json
 
@@ -21,6 +21,13 @@ Mit /ptracker öffnen. Ein Item per ID oder Teil des Namens in der Clientsprache
 - **—** bedeutet kein erfolgreicher Abruf für diesen Charakter. Eine Null gilt nur für eine erfasste Quelle.
 
 Das Plugin liest die Lager des aktiven Charakters einschließlich bekannter Retainer, Saddlebags, FC-Truhe und Kristalle. Keine Spielaktionen, keine externe Übertragung. Die lokalen Cache-Dateien enthalten Owner-IDs. Bitte nicht in Issues hochladen. Für FFXIV gelten die Regeln von Square Enix zu Drittanbieter-Tools.
+
+## Aufbau
+
+- src/ProjectTracker enthält Einstiegspunkt, IPC-Adapter und Diagnosefenster.
+- src/ProjectTracker.Core enthält Bestandsberechnung, Sitzungszustand und Cache.
+- tests/ProjectTracker.Tests prüft synthetische Daten ohne Spielclient.
+- build/Package.ps1 prüft ZIP und Manifest. .github/workflows/build.yml automatisiert Build, Tests und freigegebene Releases.
 
 ## Entwicklung
 

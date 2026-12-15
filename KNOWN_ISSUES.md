@@ -1,12 +1,16 @@
 # Prüfstand und bekannte Einschränkungen
 
-## Lokal geprüft
+## Lokal geprüft (erster Stand)
 
 Windows, Dalamud 15.0.4.3, Referenz Allagan Tools 1.15.1.1. Roslyn-Kompilierung gegen lokale .NET-10- und Dalamud-Assemblies. 28 synthetische Kernprüfungen bestanden. Paketinhalt, Assembly-Versionen und JSON lokal geprüft. Dies ist kein SDK-/Actions-Lauf und kein Nachweis des Verhaltens im Spiel.
 
+## GitHub Actions
+
+[Build 3](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49476606521) unter Windows mit .NET SDK 10.0.405, Dalamud.NET.Sdk 15.0.0 und Dalamud 15.0.4.3. 36 synthetische Prüfungen bestanden, Build ohne Compilerwarnungen und Fehler. Paket und Manifest validiert. Keine Aussage über die tatsächliche IPC im Spiel.
+
 ## Offen
 
-- Öffentlicher Download und regulärer Updatepfad noch unbestätigt. Lokales .NET SDK fehlt.
+- Öffentliche Downloads von repo.json und latest.zip per SHA-256 im Release-Job bestätigt. Installation und Update in Dalamud offen. Lokales .NET SDK fehlt.
 - Owner erscheinen als IDs. Nur erfasste Quellen des aktiven Charakters werden summiert. Eine noch nie erfasste Quelle fehlt in der Liste. Verfügbarkeit und Entnahmerechte in der FC sind nicht geprüft.
 - Leerantworten oder dauerhaft entfernte bisherige Lager können den Cache auf Cached halten. Echte Owner-Wechsel und leere Lager im Spiel prüfen. Keine automatische Löschung. Dateien vorher sichern.
 - Numerisches IPC-Format ohne explizite Versionskennung. Nach Allagan-Tools-Updates erneut mit bekannten Beständen vergleichen. Gleichzeitige Umlagerungen können bis zur Folgeabfrage sichtbar sein.

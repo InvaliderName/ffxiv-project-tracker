@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Einmaligen Auslöser des ersten Testreleases entfernt. Weitere Veröffentlichungen nur nach manueller Freigabe.
+
 ## 0.1.0.0 – 2026-12-15 (Phase-1-Test)
 
 ### Hinzugefügt

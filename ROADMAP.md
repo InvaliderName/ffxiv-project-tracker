@@ -7,7 +7,8 @@
 - [x] Lokale Kompilierung, simulierte Kernprüfungen und Paketprüfung
 - [x] Build- und Release-Workflow definiert
 - [x] GitHub-Repository und erfolgreicher Actions-Lauf
-- [ ] Release, öffentlicher Download und Installation über Dalamud
+- [x] Testrelease 0.1.0.0, 36 Prüfungen und öffentlicher Download mit Hashvergleich
+- [ ] Installation über Dalamud
 - [ ] Manuelle Ingame-Matrix einschließlich Update und abschließende Abnahme
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
