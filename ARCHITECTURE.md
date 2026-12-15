@@ -72,6 +72,10 @@ Pro Instanz, Phase, konkreter Item-ID und Qualitätsregel (HQ, NQ, beliebig) bes
 
 Offene Phase = Gesamtbedarf minus Zuordnungen abgeschlossener Steps. Geschlossene Phase = null Rest und alle Steps geschlossen. Nur bei vorhandenen, vollständig erledigten Steps mit vollständiger Abdeckung ist ein automatischer Phasenabschluss möglich. Unverteilter Rest bleibt sonst offen. Phasen und Steps jederzeit wieder öffnen und korrigieren können. Inventarbewegungen ändern niemals Fortschritt. Bei der Bestandszuweisung exklusive Qualitätsanforderungen zuerst bedienen und denselben Bestand innerhalb der Berechnung nur einmal verwenden.
 
+### Einzelnes Projekt bearbeiten (für Phase 3 geplant)
+
+Änderungen an Name, Phasen, Steps und Mengen eines Projekts sollen nur für dieses Projekt gelten. Das ursprüngliche Preset und weitere Projekte bleiben unverändert. Die referenzierte Vorlagenversion bleibt als Vergleichsbasis erhalten. Bei späteren Preset-Updates müssen lokale Anpassungen erkennbar bleiben. Konflikte dürfen erst nach einer ausdrücklichen Entscheidung aufgelöst werden. Die technische Umsetzung ist noch offen.
+
 ### Vollständiger Editor und Suche (Phase 3)
 
 Add Phase, Add Item, Add Step, Add Item to Step, Bearbeiten, Löschen und Sortieren. Phase Items durchsucht vorhandene Anforderungen, All Items den gesamten Itemkatalog. Neue Step-Items bei fehlender Phasenanforderung einmalig mit gleicher Menge ergänzen. Eine bestehende Menge nie automatisch erhöhen. Beim Löschen von Steps oder Step-Items den Phasenbedarf beibehalten.
