@@ -26,7 +26,8 @@ Testentwurf in Version 0 mit drei gleich großen Steps, vollständiger Verteilun
 | Instanz A, materialfreien Step „Prüfen“ wieder öffnen | Im Spiel bestätigt – beim Entfernen des Hakens verschwindet auch der Haken der Phase „Aufgabe“. |
 | Inactive, Archived, wieder Active | Im Spiel bestätigt – unter Inactive ließ sich ein Step ändern. Archived sperrte den Fortschritt. Nach der Rückkehr zu Active war der Fortschritt erhalten und wieder bearbeitbar. |
 | Plugin neu laden | Im Spiel bestätigt – Preset-Version, Projekt, Status, Fortschritt beider Instanzen und Inventarquellen blieben erhalten. Der Restbedarf stimmte nach dem Neuladen weiterhin. Ein vollständiger Spielneustart wurde für diese Projektdaten noch nicht geprüft. |
-| Vorschau einer Mengenänderung | Im Spiel bestätigt – das aktive Projekt bleibt auf v3 mit 100 pro Instanz und drei erledigten Steps in A. Die Vorschau für v6 zeigt die Umbenennung und 100 → 150. Übernahme und Sicherung noch offen. |
+| Vorschau einer Mengenänderung | Im Spiel bestätigt – das aktive Projekt bleibt auf v3 mit 100 pro Instanz und drei erledigten Steps in A. Die Vorschau für v6 zeigt die Umbenennung und 100 → 150. |
+| Übernahme von v6 nach Mengenänderung | Im Spiel bestätigt – je Instanz 150 Onyx (Any). In A bleiben drei Steps erledigt (90 erledigt, 60 offen), in B bleiben 150 offen. Insgesamt 210 von 300 offen. Prüfung der Sicherungsdatei steht aus. |
 | Neue Preset-Version, Step hinzufügen oder löschen | Projekt bleibt bis zur Übernahme unverändert. Vorschau, Sicherung und Zuordnung über IDs prüfen. |
 | Reset abbrechen, dann bestätigen | Abbruch ändert nichts. Bestätigung legt Sicherung an, alle Instanzen wieder offen, Name und Einstellungen erhalten. |
 | Vorlage duplizieren und Original löschen | Projekt aus dem Original bleibt eigenständig nutzbar. |
