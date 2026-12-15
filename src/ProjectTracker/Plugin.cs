@@ -42,11 +42,11 @@ public sealed class Plugin : IDalamudPlugin
         Settings settings;
         try { settings = pi.GetPluginConfig() as Settings ?? new Settings(); }
         catch (Exception ex) { log.Warning(ex, "Einstellungen konnten nicht geladen werden."); settings = new(); }
-        ui = new(session, data, settings, () => pi.SavePluginConfig(settings));
+        ui = new(session, data, settings, () => pi.SavePluginConfig(settings), pi.GetPluginConfigDirectory());
         try
         {
             tools.Start();
-            registered = commands.AddHandler(Command, new CommandInfo((_, _) => Open()) { HelpMessage = "Inventardiagnose öffnen" });
+            registered = commands.AddHandler(Command, new CommandInfo((_, _) => Open()) { HelpMessage = "Project Tracker öffnen" });
             if (!registered) throw new InvalidOperationException("Befehl bereits belegt.");
             pi.UiBuilder.Draw += Draw;
             pi.UiBuilder.OpenMainUi += Open;
@@ -80,6 +80,7 @@ public sealed class Plugin : IDalamudPlugin
                 ui.Error = "";
                 ui.Connected = false;
                 ui.Request = true;
+                ui.ClearProjects();
                 session.Switch(id);
             }
             if (id == 0) return;

@@ -1,6 +1,33 @@
 # Prüfstand und bekannte Einschränkungen
 
-## Lokal geprüft (erster Stand)
+## Phase 2 – Prüfplan für 0.2.0.0
+
+Lokal wurden mit Roslyn, .NET 10 und den vorhandenen Dalamud-Referenzen 116 Prüfungen einschließlich 42 aus Phase 1 ausgeführt. Die Testoberfläche wurde kompiliert. Alle folgenden Ingame-Prüfungen sind offen.
+
+### Datenerhalt beim Update
+
+1. In 0.1.0.1 ein Item mit bekanntem Bestand auswählen. Allagan Tools deaktivieren und Cached abwarten. Auswahl, letzten Abruf, Gesamt- und Einzelmengen notieren.
+2. In /xlplugins Project Tracker im bisherigen Kanal auf 0.2.0.0 aktualisieren. Keine Neuinstallation, keine Cache-Dateien löschen.
+3. Ohne Allagan Tools /ptracker öffnen. Version, genau eine aktive Installation, Cached, Item, Zeit und Einzelmengen vergleichen. Erst danach Allagan Tools aktivieren und selbstständigen Wechsel auf Current prüfen.
+
+### Weitere Ingame-Prüfungen
+
+| Fall | Soll |
+|---|---|
+| Preset mit 90 und drei Steps à 30 speichern, Soll auf 80 reduzieren | Speichern meldet 10 Überschuss. Entwurf bleibt, letzte Version unverändert. |
+| Soll auf 100 korrigieren, neue Version speichern | Drei erledigte Steps lassen 10 offen. Phasenabschluss entfernt den Rest, Wiederöffnen bringt 10 zurück. |
+| Zwei Instanzen mit Standardmengen | 180 Any insgesamt plus einmal 5 NQ und 10 HQ. Ein Step senkt nur eine Instanz um 30. |
+| Quellen umschalten | Company anfangs aus. Exklusive Qualität vor Any. Summe angerechnet höchstens vorhandener zugelassener Bestand. |
+| Ohne Anbieter und ohne Bestand | Projektfortschritt und Rest sichtbar, Fehlmenge unbekannt. Mit Cache identische Berechnung wie Current. |
+| Inactive, Archived, wieder Active | Inaktiv editierbar, Archiv gesperrt, Fortschritt nach Wiederherstellung erhalten. |
+| Plugin neu laden | Projekt, Quellen und Fortschritt bleiben erhalten. |
+| Neue Preset-Version, Step hinzufügen oder löschen | Projekt bleibt bis zur Übernahme unverändert. Vorschau, Sicherung und Zuordnung über IDs prüfen. |
+| Reset abbrechen, dann bestätigen | Abbruch ändert nichts. Bestätigung legt Sicherung an, alle Instanzen wieder offen, Name und Einstellungen erhalten. |
+| Vorlage duplizieren und Original löschen | Projekt aus dem Original bleibt eigenständig nutzbar. |
+
+Die technische Oberfläche bearbeitet Mengen, Steps und die synthetische Struktur in begrenztem Umfang. Individuelle Owner-Ausschlüsse und Neuzuordnung entfallener Instanzen sind Kernfunktionen ohne eigene Bedienelemente. Sicherungen verbleiben lokal. Bei Datenfehlern siehe [Wiederherstellung](ARCHITECTURE.md). Vollständiger Editor und visuelle Migrationsvorschau folgen erst nach separater Freigabe.
+
+## Phase 1 – lokal geprüft (erster Stand)
 
 Windows, Dalamud 15.0.4.3, Referenz Allagan Tools 1.15.1.1. Roslyn-Kompilierung gegen lokale .NET-10- und Dalamud-Assemblies. 28 synthetische Kernprüfungen bestanden. Paketinhalt, Assembly-Versionen und JSON lokal geprüft. Dies ist kein SDK-/Actions-Lauf und kein Nachweis des Verhaltens im Spiel.
 
@@ -10,7 +37,7 @@ Windows, Dalamud 15.0.4.3, Referenz Allagan Tools 1.15.1.1. Roslyn-Kompilierung 
 
 [Build 3](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49476606521) unter Windows mit .NET SDK 10.0.405, Dalamud.NET.Sdk 15.0.0 und Dalamud 15.0.4.3. 36 synthetische Prüfungen bestanden, Build ohne Compilerwarnungen und Fehler. Paket und Manifest validiert. Keine Aussage über die tatsächliche IPC im Spiel.
 
-## Offen
+## Phase 1 – verbleibende Punkte
 
 
 - Öffentliche Downloads von repo.json und latest.zip per SHA-256 im Release-Job bestätigt. Custom Repository für die installierte Version bestätigt. Datenerhalt über ein Update noch offen. Lokales .NET SDK fehlt.
@@ -19,7 +46,7 @@ Windows, Dalamud 15.0.4.3, Referenz Allagan Tools 1.15.1.1. Roslyn-Kompilierung 
 - Numerisches IPC-Format ohne explizite Versionskennung. Nach Allagan-Tools-Updates erneut mit bekannten Beständen vergleichen. Gleichzeitige Umlagerungen können bis zur Folgeabfrage sichtbar sein.
 - Last beim ersten Aufbau der lokalen Itemliste und bei vielen Ownern im Spiel prüfen. Bei defekter Hauptdatei und ebenfalls ungültiger Sicherung ist ein neuer erfolgreicher Abruf nötig.
 
-## Ingame-Abnahme – teilweise bestätigt
+## Phase 1 – Kernfunktionalität abgenommen, Einzelprüfungen teilweise offen
 
 Am 15.12.2026 bestätigte Dalamud das Update auf 0.1.0.1. Erster erfolgreicher Abruf nach dem Slotfehler in 0.1.0.0. Itemauswahl und Mengen der Anzeige stimmen mit den lokalen Dateien überein. Inventar, beide Saddlebags, Retainer, FC-Truhe und Kristalle erscheinen als Quellen. Bei einer Kristallsorte stimmen alle positiven Einzelmengen und die Summe mit Allagan Tools überein. Für die Saddlebags fehlt der Mengenvergleich. Alle nicht ausdrücklich bestätigten Prüfungen bleiben offen.
 

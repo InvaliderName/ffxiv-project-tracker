@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Generische Presets mit unabhängigen Entwürfen, Versionshistorie, gesammelter Validierung und zentraler Step-Verteilung.
+- Charaktergebundene Projekte mit eigenen Strukturkopien, Instanzen, einmaligen Phasen, manueller Fortschrittspflege, Zuständen und Wiederherstellung aus dem Archiv.
+- Projektweite Bestandszuteilung mit Qualitätsvorrang, Teilansichten, optionaler FC-Truhe und je Projekt ausschließbaren Ownern im Kern.
+- Getrennte atomare Speicherung mit Prüfsummen, Rücksetz- und Migrationssicherungen sowie Versionsvergleich.
+- Technische Testansicht unter /ptracker mit synthetischem Entwurf, Mengenbearbeitung, Projekten, Quellen, Reset-Bestätigung und Versionsübernahme.
+
 ## 0.1.0.1 – 2026-12-15 (Phase-1-Test)
 
 - Leere IPC-Platzhalter ohne Owner werden übersprungen. Getrennte Diagnosen für Owner, Slot, Wertebereich und Mengen. Sechs zusätzliche Regressionstests.

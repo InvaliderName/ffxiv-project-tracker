@@ -1,6 +1,6 @@
 # Project Tracker
 
-Eigenständiges Dalamud-Plugin für FFXIV. Phase 1 liefert eine Inventardiagnose für die spätere Materialplanung. Projekte, Fortschritt und Vorlagen folgen erst nach Abnahme.
+Eigenständiges Dalamud-Plugin für FFXIV. Version 0.2.0.0 verbindet die Inventardiagnose mit Projektverwaltung, manueller Fortschrittspflege und Materialberechnung. Die Projektansicht dient der technischen Abnahme.
 
 ## Installation
 
@@ -22,10 +22,21 @@ Mit /ptracker öffnen. Ein Item per ID oder Teil des Namens in der Clientsprache
 
 Das Plugin liest die Lager des aktiven Charakters einschließlich bekannter Retainer, Saddlebags, FC-Truhe und Kristalle. Keine Spielaktionen, keine externe Übertragung. Die lokalen Cache-Dateien enthalten Owner-IDs. Bitte nicht in Issues hochladen. Für FFXIV gelten die Regeln von Square Enix zu Drittanbieter-Tools.
 
+## Phase 2 ausprobieren
+
+1. Vor dem Update die [Prüfung zum Datenerhalt](KNOWN_ISSUES.md) durchführen. Unter /ptracker ein Item suchen und auswählen. Das geht auch ohne erfolgreichen Inventarabruf.
+2. **Projekte (Test) → Presets → Test-Preset aus gewähltem Item** anklicken. Das erzeugt nur einen Entwurf. Die drei Phasen testen Material pro Instanz, einmaligen Qualitätsbedarf und eine Aufgabe ohne Material.
+3. Mengen ändern und **Preset speichern**. Bei einer Überverteilung bleiben Entwurf und alle Fehlermeldungen sichtbar. Erst eine erfolgreiche Speicherung erzeugt eine Version. Ein Wechsel zu einem anderen Entwurf verwirft nicht gespeicherte Eingaben.
+4. Eine oder beide Instanzen auswählen, Projektnamen eingeben und **Projekt erzeugen**. Die gespeicherte Preset-Version ist maßgeblich. Vorhandene Projekte unter **Projekte** auswählen. Änderungen an Fortschritt und Quellen werden sofort gespeichert.
+5. Company aktiviert die FC-Truhe. Unter Gesamt, Projektweit, A und B stehen die Summen und Phasenwerte. „Angerechnet“ ist auf den Restbedarf begrenzt. — kennzeichnet unbekannte Bestände und Fehlmengen. Der Status Archived sperrt Bearbeitung bis zum Wechsel auf Active oder Inactive.
+6. Zum Versionstest ein bestehendes Preset erneut speichern und am Projekt **Preset-Update prüfen** wählen. Übernahme und Reset legen Sicherungen an. Ein Reset erfordert eine Bestätigung. Der Button **Listen aktualisieren** aktualisiert die Dateiauswahl, **Aktualisieren** oben fordert neue Inventardaten an.
+
+Die Testansicht ersetzt keinen vollständigen Editor. Die Suchauswahl bestimmt das Item beim Erzeugen des Entwurfs. Die Vorlage ist anschließend unabhängig von der Diagnoseauswahl. Projektdateien und Backups enthalten lokale Nutzerdaten. Einzelheiten zur Sicherung und Wiederherstellung stehen in [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Aufbau
 
 - src/ProjectTracker enthält Einstiegspunkt, IPC-Adapter und Diagnosefenster.
-- src/ProjectTracker.Core enthält Bestandsberechnung, Sitzungszustand und Cache.
+- src/ProjectTracker.Core enthält Inventar, Presets, Fortschritt, Materialberechnung, Speicherung und Migration.
 - tests/ProjectTracker.Tests prüft synthetische Daten ohne Spielclient.
 - build/Package.ps1 prüft ZIP und Manifest. .github/workflows/build.yml automatisiert Build, Tests und freigegebene Releases.
 

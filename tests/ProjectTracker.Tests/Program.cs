@@ -105,6 +105,7 @@ try
     Check(cache.Load(1)!.Success == data.Success, "recover missing primary");
     session.Switch(0);
     Check(session.Data == null, "logout clears view");
+    ProjectTests.Run(root.FullName, Check);
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

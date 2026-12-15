@@ -1,0 +1,154 @@
+namespace ProjectTracker.Core;
+
+public enum ProjectStatus { Active, Inactive, Archived }
+
+public sealed record InventoryOptions
+{
+    public HashSet<Source> Sources { get; init; } = [Source.Bags, Source.Crystals, Source.Retainer,
+        Source.Saddlebag, Source.Premium];
+    public HashSet<ulong> ExcludedOwners { get; init; } = [];
+    public bool Includes(Location location) => Sources.Contains(location.Source) && !ExcludedOwners.Contains(location.Owner);
+}
+
+// null means project-wide. Guid.Empty denotes the default instance of an unparameterised preset.
+public readonly record struct PhaseKey(Guid? Instance, Guid Phase);
+public sealed record PhaseRun(PhaseKey Key, Phase Definition);
+public sealed record Progress(PhaseKey Key, bool Closed, HashSet<Guid> Steps);
+
+public sealed record Project
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required ulong Character { get; init; }
+    public required string Name { get; set; }
+    public required Preset Definition { get; init; }
+    public required List<Guid> Selected { get; init; }
+    public ProjectStatus Status { get; set; }
+    public InventoryOptions Inventory { get; init; } = new();
+    public List<Progress> Done { get; init; } = [];
+    public DateTimeOffset Created { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset Modified { get; init; } = DateTimeOffset.UtcNow;
+    public int Revision { get; init; }
+
+    public IEnumerable<PhaseRun> Runs()
+    {
+        foreach (var phase in Definition.Phases)
+        {
+            if (phase.Once) yield return new(new(null, phase.Id), phase);
+            else foreach (var id in Selected)
+                if (phase.Target == null || phase.Target == id) yield return new(new(id, phase.Id), phase);
+        }
+    }
+
+    public Progress State(PhaseKey key) => Done.SingleOrDefault(x => x.Key == key) ?? new(key, false, []);
+
+    internal void Editable()
+    {
+        if (Status == ProjectStatus.Archived) throw new InvalidOperationException("Archiviertes Projekt zuerst wiederherstellen.");
+    }
+
+    public void SetProgress(PhaseKey key, bool complete, Guid? step = null)
+    {
+        Editable();
+        var phase = Runs().Single(x => x.Key == key).Definition;
+        var completed = State(key).Steps.ToHashSet();
+        bool closed;
+        if (step is Guid id)
+        {
+            if (!phase.Steps.Any(s => s.Id == id)) throw new ArgumentException("Unbekannter Step.");
+            if (completed.Contains(id) == complete) return;
+            if (complete) completed.Add(id);
+            else completed.Remove(id);
+            closed = complete && completed.Count == phase.Steps.Count &&
+                PhaseDistribution.Calculate(phase).Items.All(x => x.Unassigned == 0);
+        }
+        else
+        {
+            closed = complete;
+            if (closed) completed.UnionWith(phase.Steps.Select(s => s.Id));
+            // An explicit reopen keeps all steps. Only a subsequent step transition can auto-close.
+        }
+        Done.RemoveAll(x => x.Key == key);
+        if (closed || completed.Count > 0) Done.Add(new(key, closed, completed));
+    }
+
+    internal void Validate(ulong owner)
+    {
+        if (owner == 0 || Character != owner || Id == Guid.Empty || Revision < 1 || string.IsNullOrWhiteSpace(Name) ||
+            !Enum.IsDefined(Status) || Created == default || Modified == default ||
+            Definition.Version < 1 || Definition.Created == default || Definition.Modified == default ||
+            Validation.Errors(Definition).Count != 0 || Inventory.Sources.Any(x => !Enum.IsDefined(x)) ||
+            Inventory.ExcludedOwners.Contains(0))
+            throw new InvalidDataException("Ungültiges Projekt oder falscher Charakter.");
+        var allowed = Definition.Instances.Select(i => i.Id).DefaultIfEmpty(Guid.Empty);
+        if (Selected.Count == 0 || Selected.Distinct().Count() != Selected.Count || Selected.Except(allowed).Any())
+            throw new InvalidDataException("Ungültige Instanzauswahl.");
+        var runs = Runs().ToDictionary(x => x.Key, x => x.Definition);
+        if (runs.Count == 0 || Done.DistinctBy(x => x.Key).Count() != Done.Count)
+            throw new InvalidDataException("Keine passende Phase oder doppelter Fortschritt.");
+        foreach (var p in Done)
+            if (!runs.TryGetValue(p.Key, out var phase) || p.Steps.Except(phase.Steps.Select(s => s.Id)).Any() ||
+                (p.Closed && p.Steps.Count != phase.Steps.Count))
+                throw new InvalidDataException("Ungültige Fortschrittsreferenz.");
+    }
+}
+
+public record Demand(MaterialKey Key, long Total, long Completed, long? Nq, long? Hq)
+{
+    public long Remaining => Total - Completed;
+    public long? Credited => Nq + Hq;
+    public long? Missing => Remaining - Credited;
+}
+
+public record Line(PhaseKey Phase, Demand Demand);
+public record Balance(string Freshness, Line[] Lines)
+{
+    // All views project the same allocation. Never spend the inventory again for a subtotal.
+    public Demand[] ByPhase(PhaseKey key) => Sum(Lines.Where(l => l.Phase == key));
+    public Demand[] ByInstance(Guid? id) => Sum(Lines.Where(l => l.Phase.Instance == id));
+    public Demand[] Total() => Sum(Lines);
+
+    private static Demand[] Sum(IEnumerable<Line> lines) =>
+        lines.Select(l => l.Demand).GroupBy(x => x.Key).Select(g =>
+            new Demand(g.Key, g.Sum(x => x.Total), g.Sum(x => x.Completed),
+                g.Any(x => x.Nq == null) ? null : g.Sum(x => x.Nq),
+                g.Any(x => x.Hq == null) ? null : g.Sum(x => x.Hq))).ToArray();
+
+    public static Balance Calculate(Project project, Snapshot? snapshot, bool current)
+    {
+        if (snapshot?.Character != project.Character) snapshot = null;
+        snapshot?.Validate(project.Character);
+        var known = snapshot != null && (project.Inventory.Sources.Count == 0 ||
+            snapshot.Places.Any(project.Inventory.Includes));
+        var companyOwners = (snapshot?.Places ?? []).Where(x => x.Source == Source.Company)
+            .Select(x => x.Owner).ToHashSet();
+        var pool = (snapshot?.Rows ?? []).Where(x => project.Inventory.Includes(x.Place) &&
+                (project.Inventory.Sources.Contains(Source.Company) || !companyOwners.Contains(x.Place.Owner)))
+            .GroupBy(x => x.Item).ToDictionary(g => g.Key, g => (Nq: g.Sum(x => x.Nq), Hq: g.Sum(x => x.Hq)));
+        List<Line> lines = [];
+        foreach (var run in project.Runs())
+        {
+            var progress = project.State(run.Key);
+            foreach (var item in PhaseDistribution.Calculate(run.Definition).Items)
+            {
+                var done = progress.Closed ? item.Total :
+                    item.Steps.Where(s => progress.Steps.Contains(s.Step)).Sum(s => s.Quantity);
+                lines.Add(new(run.Key, new(item.Key, item.Total, done, null, null)));
+            }
+        }
+        if (known)
+        {
+            // Stable ordering retains phase and selected-instance order within both priority groups.
+            foreach (var index in Enumerable.Range(0, lines.Count).OrderBy(i => lines[i].Demand.Key.Quality == Quality.Any))
+            {
+                var line = lines[index];
+                var d = line.Demand;
+                var available = pool.GetValueOrDefault(d.Key.Item);
+                long nq = d.Key.Quality == Quality.HqOnly ? 0 : Math.Min(available.Nq, d.Remaining);
+                long hq = d.Key.Quality == Quality.NqOnly ? 0 : Math.Min(available.Hq, d.Remaining - nq);
+                pool[d.Key.Item] = (available.Nq - nq, available.Hq - hq);
+                lines[index] = line with { Demand = d with { Nq = nq, Hq = hq } };
+            }
+        }
+        return new(!known ? "—" : current ? "Current" : "Cached", lines.ToArray());
+    }
+}

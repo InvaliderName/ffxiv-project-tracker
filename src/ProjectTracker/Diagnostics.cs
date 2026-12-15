@@ -6,7 +6,7 @@ using ProjectTracker.Core;
 
 namespace ProjectTracker;
 
-internal sealed class Diagnostics(InventorySession session, IDataManager data, Settings settings, Action save)
+internal sealed class Diagnostics(InventorySession session, IDataManager data, Settings settings, Action save, string root)
 {
     public bool Open, Request, Connected;
     public string Error = "";
@@ -18,6 +18,10 @@ internal sealed class Diagnostics(InventorySession session, IDataManager data, S
     private Stock[] rows = [];
     private static readonly Vector4 Gold = new(1, .78f, .27f, 1);
     private static readonly Vector4 Green = new(.43f, .91f, .72f, 1);
+
+    private ProjectPanel? panel;
+    private bool projects;
+    public void ClearProjects() => panel = null;
 
     public void Draw()
     {
@@ -52,6 +56,15 @@ internal sealed class Diagnostics(InventorySession session, IDataManager data, S
                 search = "";
                 save();
                 break;
+            }
+            if (ImGui.Button(projects ? "Zur Inventardiagnose" : "Projekte (Test)")) projects = !projects;
+            if (projects)
+            {
+                ImGui.SameLine();
+                ImGui.TextUnformatted(names.GetValueOrDefault(settings.SelectedItem, "Oben ein Item wählen"));
+                panel ??= new ProjectPanel(root, session.Character, names);
+                panel.Draw(session, settings.SelectedItem);
+                return;
             }
             if (session.Data == null) { ImGui.TextUnformatted("Bestand: —"); return; }
             if (shown != session.Data || selected != settings.SelectedItem)

@@ -2,8 +2,8 @@
   <PropertyGroup>
     <Author>InvaliderName</Author>
     <Name>Project Tracker</Name>
-    <Punchline>Diagnose für Materialbestände aus Allagan Tools.</Punchline>
-    <Description>Phase 1 – Inventar nach Quelle und Qualität prüfen. Öffnen mit /ptracker. Allagan Tools ist optional.</Description>
+    <Punchline>Projekte, Fortschritt und Materialbedarf für FFXIV.</Punchline>
+    <Description>Phase 2 – Projektkern und technische Testansicht. Öffnen mit /ptracker. Allagan Tools ist optional.</Description>
     <RepoUrl>https://github.com/InvaliderName/ffxiv-project-tracker</RepoUrl>
     <Tags>inventory;tracker;materials</Tags>
     <Use_DalamudPackager>false</Use_DalamudPackager>

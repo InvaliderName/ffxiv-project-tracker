@@ -1,8 +1,8 @@
 # Roadmap
 
-## Phase 1 – Technisches Fundament, Umsetzung abgeschlossen
+## Phase 1 – Technisches Fundament, Kernfunktionalität abgenommen
 
-[Abschlussbericht Phase 1](PHASE_1_ABSCHLUSS.md) · Kernfunktionen im Spiel bestätigt. Restprüfungen und formelle Abnahme offen. Phase 2 ist in Planung.
+[Abschlussbericht Phase 1](PHASE_1_ABSCHLUSS.md) · Kernfunktionalität abgenommen. Restprüfungen bleiben in KNOWN_ISSUES.md.
 
 - [x] Lokales Git-Projekt, Lizenz, Regeln, Architektur und Testmatrix
 - [x] Plugin, optionale IPC, Cache und Diagnose implementiert
@@ -18,11 +18,21 @@
 - [x] Custom Repository der installierten Version und automatische Aktualisierung beim Transfer bestätigt
 - [x] HQ-/NQ-Mischbestand über Inventar, Retainer und FC-Truhe im Spiel geprüft
 - [ ] Erhalt vorhandener Daten beim Update prüfen
-- [ ] Verbleibende Ingame-Prüfungen und abschließende Abnahme
+- [ ] Verbleibende Ingame-Prüfungen nachholen
+
+## Phase 2 – Generische Kernlogik, in Prüfung
+
+- [x] Presets, Entwurf, stabile IDs, Validierung und zentrale Verteilung
+- [x] Projekte, Auswahlinstanzen, projektweite Phasen und manuelle Fortschrittspflege
+- [x] Gemeinsame Bestandszuteilung je Projekt, Qualitätsregeln und Quellenauswahl
+- [x] Lokale Versionen, unabhängige Projektkopien, Archiv, Reset, Sicherung und Migration
+- [x] Technische Testansicht und automatisierte Kernprüfungen
+- [ ] Testrelease über das bestehende Repository
+- [ ] Manuelle Abnahme einschließlich Datenerhalt beim Update
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
 
-2. Generische Kernlogik, Datenmodelle, Projektfortschritt, Materialberechnung und Persistenz.
+
 3. Benutzeroberfläche und vollständiger Preset-Editor einschließlich Suche, Validierung und visueller Verteilung.
 4. Clipboard-Import mit Vorschau sowie Import und Export von Presets.
 5. Einfache manuell erstellte Presets testen und Bedienung verbessern.

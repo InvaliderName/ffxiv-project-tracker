@@ -1,0 +1,154 @@
+using System.Text.Json;
+
+namespace ProjectTracker.Core;
+
+public enum Quality { Any, NqOnly, HqOnly }
+public enum Allocation { Unallocated, PartiallyAllocated, FullyAllocated, Overallocated }
+
+public readonly record struct MaterialKey(uint Item, Quality Quality);
+public sealed record Material(uint Item, int Quantity, Quality Quality = Quality.Any,
+    string? Acquisition = null, string? Notes = null)
+{
+    [System.Text.Json.Serialization.JsonIgnore]
+    public MaterialKey Key => new(Item, Quality);
+}
+
+public abstract record Node
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public string Name { get; set; } = "";
+    public string Description { get; set; } = "";
+}
+
+public sealed record Instance : Node;
+public sealed record Step : Node
+{
+    public List<Material> Materials { get; init; } = [];
+}
+
+public sealed record Phase : Node
+{
+    // List position is the ordering key. A targeted phase applies to one variant.
+    public bool Once { get; set; }
+    public Guid? Target { get; set; }
+    public List<Material> Materials { get; init; } = [];
+    public List<Step> Steps { get; init; } = [];
+
+    public void Assign(Guid stepId, Material value)
+    {
+        var step = Steps.Single(s => s.Id == stepId);
+        if (!Materials.Any(x => x.Key == value.Key)) Materials.Add(value);
+        int index = step.Materials.FindIndex(x => x.Key == value.Key);
+        if (index < 0) step.Materials.Add(value);
+        else step.Materials[index] = value;
+    }
+}
+
+public sealed record Preset : Node
+{
+    public int Schema { get; init; } = 1;
+    public int Version { get; init; }
+    public DateTimeOffset Created { get; init; }
+    public DateTimeOffset Modified { get; init; }
+    public List<Instance> Instances { get; init; } = [];
+    public List<Phase> Phases { get; init; } = [];
+
+    public Preset Duplicate(string name)
+    {
+        var copy = Copies.Of(this);
+        var ids = Instances.ToDictionary(x => x.Id, _ => Guid.NewGuid());
+        return copy with
+        {
+            Id = Guid.NewGuid(), Name = name, Version = 0, Created = default, Modified = default,
+            Instances = copy.Instances.Select(i => i with { Id = ids[i.Id] }).ToList(),
+            Phases = copy.Phases.Select(p => p with
+            {
+                Id = Guid.NewGuid(), Target = p.Target is Guid t ? ids[t] : null,
+                Steps = p.Steps.Select(s => s with { Id = Guid.NewGuid() }).ToList()
+            }).ToList()
+        };
+    }
+}
+
+internal static class Copies
+{
+    public static T Of<T>(T value) => JsonSerializer.Deserialize<T>(JsonSerializer.SerializeToUtf8Bytes(value))!;
+}
+
+public record Portion(Guid Step, string Name, long Quantity);
+public record Distribution(MaterialKey Key, long Total, long Assigned, Portion[] Steps)
+{
+    public long Unassigned => Math.Max(0, Total - Assigned);
+    public long Excess => Math.Max(0, Assigned - Total);
+    public Allocation Status => Excess > 0 ? Allocation.Overallocated :
+        Assigned == 0 ? Allocation.Unallocated :
+        Unassigned == 0 ? Allocation.FullyAllocated : Allocation.PartiallyAllocated;
+}
+
+public record PhaseDistribution(Distribution[] Items)
+{
+    public Allocation Status => Items.Any(x => x.Status == Allocation.Overallocated) ? Allocation.Overallocated :
+        Items.All(x => x.Status == Allocation.Unallocated) ? Allocation.Unallocated :
+        Items.All(x => x.Status == Allocation.FullyAllocated) ? Allocation.FullyAllocated :
+        Allocation.PartiallyAllocated;
+
+    public static PhaseDistribution Calculate(Phase phase)
+    {
+        var totals = phase.Materials.GroupBy(x => x.Key).ToDictionary(g => g.Key, g => g.Sum(x => (long)x.Quantity));
+        var shares = phase.Steps.SelectMany(step => step.Materials.GroupBy(m => m.Key)
+            .Select(g => (g.Key, Part: new Portion(step.Id, step.Name, g.Sum(m => (long)m.Quantity)))))
+            .ToLookup(x => x.Key, x => x.Part);
+        return new(totals.Keys.Union(shares.Select(g => g.Key)).Select(key =>
+            new Distribution(key, totals.GetValueOrDefault(key), shares[key].Sum(s => s.Quantity), shares[key].ToArray())).ToArray());
+    }
+}
+
+public static class Validation
+{
+    public static List<string> Errors(Preset draft, Func<uint, bool>? knownItem = null)
+    {
+        List<string> errors = [];
+        HashSet<Guid> ids = [];
+        void CheckNode(Node node, string path)
+        {
+            if (node.Id == Guid.Empty || !ids.Add(node.Id)) errors.Add($"{path}: ID fehlt oder ist doppelt ({node.Id}).");
+            if (string.IsNullOrWhiteSpace(node.Name)) errors.Add($"{path}: Name fehlt.");
+        }
+
+        void CheckLines(List<Material> lines, string path)
+        {
+            HashSet<MaterialKey> keys = [];
+            foreach (var m in lines)
+            {
+                var label = $"{path}, Item {m.Item} ({m.Quality}), Menge {m.Quantity}";
+                if (m.Item == 0 || knownItem?.Invoke(m.Item) == false) errors.Add($"{label}: unbekannte Item-ID.");
+                if (!Enum.IsDefined(m.Quality)) errors.Add($"{label}: ungültige Qualität.");
+                if (m.Quantity <= 0) errors.Add($"{label}: Menge muss positiv sein.");
+                if (!keys.Add(m.Key)) errors.Add($"{label}: doppelte Materialzeile.");
+            }
+        }
+
+        if (draft.Schema != 1 || draft.Version < 0) errors.Add("Ungültige Schema- oder Inhaltsversion.");
+        CheckNode(draft, "Preset");
+        if (draft.Phases.Count == 0) errors.Add("Mindestens eine Phase erforderlich.");
+        foreach (var i in draft.Instances) CheckNode(i, $"Instanz {i.Name}");
+        foreach (var p in draft.Phases)
+        {
+            var path = $"Phase {p.Name}";
+            CheckNode(p, path);
+            if (p.Target is Guid t && (p.Once || !draft.Instances.Any(i => i.Id == t)))
+                errors.Add($"{path}: ungültige Instanzreferenz {t}.");
+            CheckLines(p.Materials, path);
+            foreach (var s in p.Steps)
+            {
+                var step = $"{path}, Step {s.Name}";
+                CheckNode(s, step);
+                CheckLines(s.Materials, step);
+            }
+            foreach (var row in PhaseDistribution.Calculate(p).Items)
+                if (row.Excess > 0 || !p.Materials.Any(m => m.Key == row.Key))
+                    errors.Add($"{path}, Item {row.Key.Item} ({row.Key.Quality}): Bedarf {row.Total}, verteilt {row.Assigned}, Überschuss {row.Excess}.");
+        }
+        return errors;
+    }
+}

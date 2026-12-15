@@ -17,3 +17,9 @@ Vor jedem Auftrag README.md, CHANGELOG.md, ROADMAP.md, ARCHITECTURE.md, KNOWN_IS
 3. ROADMAP.md mit aktuellem Stand, abgeschlossenen Aufgaben und abgenommenen Phasen pflegen. Beschlossene, geplante und implementierte Funktionen getrennt ausweisen.
 4. Fehler, Grenzen, offene Fragen und ausstehende manuelle Prüfungen in KNOWN_ISSUES.md führen. Behobene Fehler dort entfernen und im Changelog dokumentieren.
 5. Tests ergänzen und ausführen. Lokale, CI- und Ingame-Ergebnisse getrennt belegen. Keine ungetestete Funktion als bestanden dokumentieren. Betroffene Dokumentation zusammen mit der Änderung committen.
+
+## Schutz von Projektständen
+
+- Presets charakterübergreifend, Projekte und Fortschritt charakterbezogen speichern. Niemals Bestände fremder Charaktere anrechnen.
+- Für alle Teilansichten dieselbe projektweite Bestandszuteilung verwenden. Keine Fortschrittsbuchung aus Inventaränderungen.
+- Reset und strukturelle Übernahme nur nach expliziter Entscheidung und erfolgreicher Sicherung. Tests ausschließlich in isolierten temporären Verzeichnissen durchführen.
