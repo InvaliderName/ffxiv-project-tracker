@@ -41,6 +41,6 @@ dotnet build src/ProjectTracker -c Release -o artifacts/bin
 
 Der Workflow baut bei Push und Pull Request. Nach ausdrücklicher Freigabe auf main „Build and verify“ manuell mit exakter vierteiliger Versionsnummer starten. Ohne Eingabe erfolgt keine Veröffentlichung. Version in Directory.Build.props und Changelog vorher abgleichen. Nur das einmal gebaute und geprüfte Paket wird veröffentlicht. Die letzte reguläre GitHub-Version liefert das Repository-Manifest.
 
-[Architektur](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Testmatrix und Grenzen](KNOWN_ISSUES.md) · [Änderungen](CHANGELOG.md) · [Entwicklungsregeln](AGENTS.md)
+[Abschlussbericht Phase 1](PHASE_1_ABSCHLUSS.md) · [Architektur](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Testmatrix und Grenzen](KNOWN_ISSUES.md) · [Änderungen](CHANGELOG.md) · [Entwicklungsregeln](AGENTS.md)
 
 Lizenz AGPL-3.0-only. Der Quellstand gehört zum jeweiligen Release-Tag. Keine Übernahme von Influx-Code.

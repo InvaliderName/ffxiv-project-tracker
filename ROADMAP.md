@@ -1,6 +1,8 @@
 # Roadmap
 
-## Phase 1 – Technisches Fundament, in Abnahme
+## Phase 1 – Technisches Fundament, Umsetzung abgeschlossen
+
+[Abschlussbericht Phase 1](PHASE_1_ABSCHLUSS.md) · Kernfunktionen im Spiel bestätigt. Restprüfungen und formelle Abnahme offen. Phase 2 ist in Planung.
 
 - [x] Lokales Git-Projekt, Lizenz, Regeln, Architektur und Testmatrix
 - [x] Plugin, optionale IPC, Cache und Diagnose implementiert
@@ -16,7 +18,7 @@
 - [x] Custom Repository der installierten Version und automatische Aktualisierung beim Transfer bestätigt
 - [x] HQ-/NQ-Mischbestand über Inventar, Retainer und FC-Truhe im Spiel geprüft
 - [ ] Erhalt vorhandener Daten beim Update prüfen
-- [ ] Manuelle Ingame-Matrix einschließlich Update und abschließende Abnahme
+- [ ] Verbleibende Ingame-Prüfungen und abschließende Abnahme
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
 
