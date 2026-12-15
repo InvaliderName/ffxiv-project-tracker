@@ -34,6 +34,7 @@
 - [x] Preset gespeichert, Überverteilung abgelehnt und Erhalt von Entwurf und gespeicherter Version geprüft
 - [x] Teilverteilung gespeichert, Projekt mit zwei Instanzen erstellt und Qualitätsvorrang ohne FC-Truhe bestätigt
 - [x] Zuschalten und Speichern der FC-Truhe ohne doppelte Anrechnung geprüft
+- [x] Getrennten Instanzfortschritt und unverteilten Restbedarf nach dem letzten Step geprüft
 - [ ] Manuelle Abnahme der weiteren Projektfunktionen
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
