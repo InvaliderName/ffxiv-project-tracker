@@ -11,6 +11,7 @@
 - [x] Diagnosefenster 0.1.0.0 im Spiel geöffnet, Allagan Tools verbunden
 - [x] Update auf 0.1.0.1, erfolgreicher Abruf mit Current, Itemanzeige und lokale Speicherung bestätigt
 - [x] Wechsel auf Cached, Itemwechsel ohne Anbieter und Wiederherstellung nach vollständigem Spielneustart geprüft
+- [x] Automatische Wiederverbindung nach Reaktivierung von Allagan Tools im Spiel bestätigt
 - [ ] Erstinstallationsweg und Erhalt vorhandener Daten beim Update prüfen
 - [ ] Manuelle Ingame-Matrix einschließlich Update und abschließende Abnahme
 

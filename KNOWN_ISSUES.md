@@ -29,7 +29,7 @@ Am 15.12.2026 bestätigte Dalamud das Update auf 0.1.0.1. Erster erfolgreicher A
 | Start ohne Anbieter und ohne Cache | Platzhalter statt Null und verständliche Meldung |
 | Deaktivieren im Betrieb | Bestätigt – Wechsel auf Cached, Bestand erhalten, Itemwechsel im Cache möglich |
 | Plugin oder Spiel ohne Anbieter neu starten | Bestätigt nach Spielneustart mit deaktiviertem Allagan Tools – Cached, Itemauswahl, Abrufzeit, Summe und Einzelmengen unverändert |
-| Anbieter wieder aktivieren | Current nach erfolgreichem Abruf |
+| Anbieter wieder aktivieren | Bestätigt – ohne manuellen Abruf von Cached auf Current gewechselt, neuer Zeitstempel bei unveränderten Einzelmengen und gleicher Summe |
 | Neustart ohne Cache mit Anbieter | Erster gültiger Abruf erzeugt Bestand |
 | Item erhalten, dann entfernen | Passende Zu- und Abnahme nach Aktualisierung |
 | Stapel zum Retainer verschieben und zurück | Quellen wechseln, Summe bleibt gleich |
