@@ -95,3 +95,11 @@ Mehrere Active-Projekte möglich. Active und Inactive manuell bearbeitbar. Archi
 ### Mögliche Erweiterungen
 
 Materialverbrauch, Mindestbestand, Beobachtung, manuelle Aufgaben und Inhaltszähler getrennt betrachten. Inhalte zunächst manuell zählen, automatische Erkennung erst später untersuchen. Falls verfügbar nur passenden aktiven Projekten anrechnen, mehreren gleichzeitig erlauben und manuelle Korrektur bewahren. Keine vorbereitenden Gameplay-Hooks oder Listener in Phase 1 und 2.
+
+## Recherche 2.5 – Vorschläge, noch nicht beschlossen
+
+[Bericht und Entscheidungsfragen](PHASE_2_5_RECHERCHE.md) vom 16.12.2026. Der produktive Stand bleibt Schema 1 mit Allagan Tools. Die folgenden Punkte sind weder implementiert noch im Spiel geprüft.
+
+- Verbrauch und gemeinsame HQ-/NQ-Zuteilung erhalten. Zusätzliche Ziele über stabile IDs und typisierte Werte ergänzen. Aktuelle Beobachtungen von dauerhaften Projektabschlüssen trennen.
+- Bei gemischten Phasen alle Pflichtziele in die Abschlussprüfung aufnehmen. Manuelle Ausnahmen, Bindungen und lokale Abweichungen eigenständig speichern. Schema 1 vor jeder Konvertierung prüfen und sichern.
+- Abdeckung und Herkunft je Datenquelle neben Current, Cached und unbekannt erfassen. Keine Bestände konkurrierender Anbieter addieren. Native Erfassung unabhängig vom Editor bewerten.

@@ -20,7 +20,7 @@
 - [x] Itemauswahl und unveränderten Inventarcache beim Update auf 0.2.0.0 bestätigt
 - [ ] Verbleibende Ingame-Prüfungen nachholen
 
-## Phase 2 – Generische Kernlogik, wesentliche Ingame-Tests abgeschlossen
+## Phase 2 – Generische Kernlogik, Kernfunktionalität formal abgenommen
 
 [Abschlussbericht Phase 2](PHASE_2_ABSCHLUSS.md) · Testversion 0.2.0.0 veröffentlicht. Phase 3 nicht begonnen.
 
@@ -44,7 +44,14 @@
 - [x] Entfernen eines Steps von v6 auf v8 im Spiel geprüft und Fortschritt sowie Step-IDs mit der Migrationssicherung abgeglichen
 - [x] Vorlage dupliziert und Original gelöscht. Bestehendes Projekt mit Fortschritt und Materialberechnung im Spiel weiterverwendet.
 - [ ] Bei Gelegenheit Projektansicht ohne Anbieter mit und ohne Cache sowie Projektdaten nach vollständigem Spielneustart prüfen
-- [ ] Formale Abnahme durch den Nutzer
+- [x] Formale Abnahme der Kernfunktionalität und durchgeführten Funktionstests am 16.12.2026
+
+## Phase 2.5 – Recherche abgeschlossen, Entscheidungen offen
+
+- [x] [Datenquellen, Lizenzen, Machbarkeit, Risiken und Editorfolgen](PHASE_2_5_RECHERCHE.md) untersucht
+- [ ] Gemeinsam über Liveziele, Abschlussregeln, Projektbindungen und Reihenfolge entscheiden
+
+Vorgeschlagen ist ein kleiner Kernschritt mit Joblevel und Mount vor dem Editor. Ein nativer Inventarversuch wäre separat zu bewerten. Weder dieser Vorschlag noch Phase 3 sind zur Umsetzung freigegeben.
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
 

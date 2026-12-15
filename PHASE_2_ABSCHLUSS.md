@@ -2,7 +2,7 @@
 
 **15. Dezember 2026 · Project Tracker 0.2.0.0 · Technische Testversion**
 
-Die technische Kernfunktionalität von Phase 1 ist abgenommen. Die Projektlogik und die technische Testansicht von Phase 2 sind implementiert. Der Datenerhalt beim Update und die wesentlichen Projektfunktionen sind im Spiel bestätigt. Phase 2 ist zur formalen Abnahme bereit. Phase 3 wurde nicht begonnen.
+Die technische Kernfunktionalität von Phase 1 ist abgenommen. Die Projektlogik und die technische Testansicht von Phase 2 sind implementiert. Der Datenerhalt beim Update und die wesentlichen Projektfunktionen sind im Spiel bestätigt. Die technische Kernfunktionalität und die durchgeführten Funktionstests wurden am 16.12.2026 formal abgenommen. Phase 3 wurde nicht begonnen.
 
 ## Übergabe
 
@@ -67,4 +67,4 @@ Aus Phase 1 bleiben unter anderem der Mengenvergleich der Saddlebags, Start ohne
 
 ## Empfehlung
 
-Die Kernlogik ist aus technischer Sicht bereit für die Planung von Phase 3. Es gibt keinen bekannten blockierenden Befund aus den durchgeführten Prüfungen. Die geplante Oberfläche soll Projektbearbeitung, Vorlagenbearbeitung und Neuanlage klar unterscheiden und lokale Projektänderungen bei späteren Vorlagenupdates schützen. Die formale Abnahme und die Freigabe der nächsten Phase stehen aus.
+Die Kernlogik ist aus technischer Sicht bereit für die Planung von Phase 3. Es gibt keinen bekannten blockierenden Befund aus den durchgeführten Prüfungen. Die geplante Oberfläche soll Projektbearbeitung, Vorlagenbearbeitung und Neuanlage klar unterscheiden und lokale Projektänderungen bei späteren Vorlagenupdates schützen. Die Restprüfungen bleiben dokumentiert. Vor dem Editor folgt die [Recherche aus Phase 2.5](PHASE_2_5_RECHERCHE.md). Für die Umsetzung ist eine separate Freigabe erforderlich.

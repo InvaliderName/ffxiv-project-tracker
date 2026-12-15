@@ -1,6 +1,12 @@
 # Prüfstand und bekannte Einschränkungen
 
+## Phase 2.5 – offene Forschungsfragen, keine Fehler der Testversion
+
+Die [Recherche und der spätere Testplan](PHASE_2_5_RECHERCHE.md) sind dokumentiert. Insbesondere Jobzugang bei geteilter Erfahrung, Desynthesegrenze, Retainer-EP, Schiffsgenerationen, Slotfreischaltungen sowie Vollständigkeit nativer Lager sind vor einer Nutzung zu prüfen. Keine neuen Ingame-Tests in Phase 2.5.
+
 ## Phase 2 – Prüfstand für 0.2.0.0
+
+Kernfunktionalität und durchgeführte Funktionstests am 16.12.2026 formal abgenommen. Die verbleibenden Prüfungen sind weiterhin offen und blockieren die Planung nicht.
 
 Lokal wurden mit Roslyn, .NET 10 und den vorhandenen Dalamud-Referenzen 116 Prüfungen einschließlich 42 aus Phase 1 ausgeführt. Der [Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49614840504) bestätigte alle 116 Prüfungen, die Kompilierung der Testoberfläche ohne Warnungen und Fehler sowie die Paketprüfung. Der [Release-Job](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49615263367) bestätigte die veröffentlichten Downloads per Hashvergleich. Die wesentlichen Projektprüfungen im Spiel sind abgeschlossen. Offene Fälle sind separat gekennzeichnet.
 

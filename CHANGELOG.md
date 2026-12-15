@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Dokumentation vom 16.12.2026 – Phase 2 formal abgenommen und [Phase 2.5](PHASE_2_5_RECHERCHE.md) als Recherche abgeschlossen. Keine Änderungen an Plugin, Datenformaten oder Abhängigkeiten.
+
 ## 0.2.0.0 – 2026-12-15 (Phase-2-Test)
 
 - Generische Presets mit unabhängigen Entwürfen, Versionshistorie, gesammelter Validierung und zentraler Step-Verteilung.
