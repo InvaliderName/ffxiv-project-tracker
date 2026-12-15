@@ -30,7 +30,8 @@
 - [x] Lokale Versionen, unabhängige Projektkopien, Archiv, Reset, Sicherung und Migration
 - [x] Technische Testansicht und automatisierte Kernprüfungen
 - [x] Testrelease über das bestehende Repository, 116 Prüfungen bestanden, öffentliche Downloads verifiziert
-- [ ] Manuelle Abnahme der Projektfunktionen und Wiederverbindung nach Update
+- [x] Wiederverbindung nach Update und Anzeige des Testentwurfs im Spiel bestätigt
+- [ ] Manuelle Abnahme der weiteren Projektfunktionen
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
 

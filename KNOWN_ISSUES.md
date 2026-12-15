@@ -6,7 +6,9 @@ Lokal wurden mit Roslyn, .NET 10 und den vorhandenen Dalamud-Referenzen 116 Prü
 
 ### Datenerhalt beim Update
 
-Bestätigt am 15.12.2026 für 0.1.0.1 → 0.2.0.0 bei deaktiviertem Allagan Tools. Itemauswahl, Cached, Abrufzeit, Lager- und Qualitätsmengen blieben erhalten. SHA-256 der Cache-Datei vor und nach dem Update identisch. Wiederverbindung in 0.2.0.0 und Anzahl aktiver Installationen noch nicht separat bestätigt.
+Bestätigt am 15.12.2026 für 0.1.0.1 → 0.2.0.0 bei deaktiviertem Allagan Tools. Itemauswahl, Cached, Abrufzeit, Lager- und Qualitätsmengen blieben erhalten. SHA-256 der Cache-Datei vor und nach dem Update identisch. Wiederverbindung in 0.2.0.0 mit Current und neuer Abrufzeit bestätigt. Anzahl aktiver Installationen noch nicht separat bestätigt.
+
+Testentwurf in Version 0 mit drei gleich großen Steps, vollständiger Verteilung, einmaligem Qualitätsbedarf und materialfreier Aufgabe angezeigt. Speichern und Validierung noch offen.
 
 1. In 0.1.0.1 ein Item mit bekanntem Bestand auswählen. Allagan Tools deaktivieren und Cached abwarten. Auswahl, letzten Abruf, Gesamt- und Einzelmengen notieren.
 2. In /xlplugins Project Tracker im bisherigen Kanal auf 0.2.0.0 aktualisieren. Keine Neuinstallation, keine Cache-Dateien löschen.
