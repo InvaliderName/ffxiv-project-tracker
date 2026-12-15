@@ -18,7 +18,16 @@ Phase 2.5 ist formal abgenommen. Phase 2.6 ist implementiert, die gemeinsame pra
 
 Lokal mit Roslyn, .NET 10 und den installierten Dalamud-15.0.4.3-Referenzen kompiliert. 184 Prüfungen bestanden, davon 116 unveränderte Bestandsprüfungen und 68 neue. Die bisherigen Materialtests decken HQ/NQ vor Any, gemeinsamen Bestand, Quellen, projektweite und instanzbezogene Bedarfe, Cached und unbekannte Fehlmengen ab. Neue Tests nutzen synthetische Messwerte und temporäre Dateien. Sie prüfen unter anderem Ausnahme- und Abschlussregeln, gemeinsame Jobindizes, verwaiste Rollen, Schema-1-Lesen, Sicherungsinhalt, unbekannte Felder und Formate, Konflikte und isolierte Entwürfe. Der Unterbrechungstest simuliert eine liegengebliebene temporäre Datei, keinen Stromausfall.
 
-[Implementierung und Tests](https://github.com/InvaliderName/ffxiv-project-tracker/commit/bf538d74d8ea768af2d10bbd1abde0124898b4f4) · [Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49677110046). GitHub Actions bestätigte 184 Prüfungen, Dalamud 15.0.4.3, 0 Warnungen, 0 Fehler und ein gültiges Paket 0.2.6.0. Das lokale Paket bestand ebenfalls die Manifest- und Strukturprüfung. Die Veröffentlichung wird separat verifiziert.
+[Implementierung und Tests](https://github.com/InvaliderName/ffxiv-project-tracker/commit/bf538d74d8ea768af2d10bbd1abde0124898b4f4) · [Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49677110046). GitHub Actions bestätigte 184 Prüfungen, Dalamud 15.0.4.3, 0 Warnungen, 0 Fehler und ein gültiges Paket 0.2.6.0. Das lokale Paket bestand ebenfalls die Manifest- und Strukturprüfung. Der [Release-Commit](https://github.com/InvaliderName/ffxiv-project-tracker/commit/e258027e17d365b5c7b4fd5d15f876613f6693b5) wurde im [Release-Workflow](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49677399431) mit allen 184 Prüfungen, 0 Warnungen und 0 Fehlern erneut gebaut. Der Workflow hat [v0.2.6.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.2.6.0) veröffentlicht und beide öffentlichen Downloads per SHA-256 verifiziert. Die GitHub-Release-Metadaten bestätigen die Prüfsummen. Kein zweiter Kanal und keine parallele Installation.
+
+| Datei | SHA-256 |
+|---|---|
+| latest.zip | `83c0523d25e2a1ee640787006ca546ab25820431d4d98a830183a8d31cee0032` |
+| repo.json | `3856898502d93f102a3e16d80204cd5cab881195849719a970e107367350e665` |
+
+Der Anschluss bietet keinen direkten Start von workflow_dispatch. Wie bei Phase 2 erlaubte eine einmalige Bedingung im bestehenden Workflow nur den vorgesehenen Push auf main mit exakt passendem Repository, Vorgängercommit und Release-Text. Der Abschlusscommit stellt den bisherigen Workflow wieder her. Keine weiteren Veröffentlichungen freigegeben.
+
+**Update:** Unter /xlplugins die vorhandene Installation aktualisieren. Die [bestehende Repository-URL](https://github.com/InvaliderName/ffxiv-project-tracker/releases/latest/download/repo.json) bleibt identisch. Vorher die Ausgangswerte aus Test 1 notieren. Keine Installation oder Änderung der produktiven Daten durch den Entwicklungsauftrag vorgenommen.
 
 ## Ingame-Testmatrix – alle Fälle offen
 
