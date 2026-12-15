@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0.0 – 2026-12-15 (Phase-2-Test)
+
 - Generische Presets mit unabhängigen Entwürfen, Versionshistorie, gesammelter Validierung und zentraler Step-Verteilung.
 - Charaktergebundene Projekte mit eigenen Strukturkopien, Instanzen, einmaligen Phasen, manueller Fortschrittspflege, Zuständen und Wiederherstellung aus dem Archiv.
 - Projektweite Bestandszuteilung mit Qualitätsvorrang, Teilansichten, optionaler FC-Truhe und je Projekt ausschließbaren Ownern im Kern.

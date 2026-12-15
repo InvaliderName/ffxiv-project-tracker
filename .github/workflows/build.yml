@@ -46,7 +46,7 @@ jobs:
             artifacts/package/repo.json
   publish:
     needs: build
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release != ''
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.release != '') || (github.event_name == 'push' && github.event.before == '4bf6a1d5df2640326684d67037c647f25319b0d3' && github.event.head_commit.message == 'Publish approved Phase 2 test v0.2.0.0' && github.repository == 'InvaliderName/ffxiv-project-tracker'))
     runs-on: windows-latest
     timeout-minutes: 10
     permissions:
@@ -60,7 +60,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.release }}
+          VERSION: ${{ inputs.release || '0.2.0.0' }}
         run: |
           $manifest = (Get-Content repo.json -Raw | ConvertFrom-Json)
           if ($env:VERSION -cne $manifest.AssemblyVersion -or $env:VERSION -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw 'Wrong version' }

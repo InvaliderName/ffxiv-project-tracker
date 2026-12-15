@@ -2,7 +2,7 @@
 
 ## Phase 2 – Prüfplan für 0.2.0.0
 
-Lokal wurden mit Roslyn, .NET 10 und den vorhandenen Dalamud-Referenzen 116 Prüfungen einschließlich 42 aus Phase 1 ausgeführt. Die Testoberfläche wurde kompiliert. Alle folgenden Ingame-Prüfungen sind offen.
+Lokal wurden mit Roslyn, .NET 10 und den vorhandenen Dalamud-Referenzen 116 Prüfungen einschließlich 42 aus Phase 1 ausgeführt. Der [Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49614840504) bestätigte alle 116 Prüfungen, die Kompilierung der Testoberfläche ohne Warnungen und Fehler sowie die Paketprüfung. Alle folgenden Ingame-Prüfungen sind offen.
 
 ### Datenerhalt beim Update
 
