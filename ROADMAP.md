@@ -20,7 +20,7 @@
 - [x] Itemauswahl und unveränderten Inventarcache beim Update auf 0.2.0.0 bestätigt
 - [ ] Verbleibende Ingame-Prüfungen nachholen
 
-## Phase 2 – Generische Kernlogik, in manueller Abnahme
+## Phase 2 – Generische Kernlogik, wesentliche Ingame-Tests abgeschlossen
 
 [Abschlussbericht Phase 2](PHASE_2_ABSCHLUSS.md) · Testversion 0.2.0.0 veröffentlicht. Phase 3 nicht begonnen.
 
@@ -42,7 +42,9 @@
 - [x] Mengenänderung von v3 auf v6 im Spiel übernommen und Erhalt des Step-Fortschritts sowie Restbedarf beider Instanzen geprüft
 - [x] Reset abgebrochen und bestätigt, Migrations- und Reset-Sicherungen lokal auf Inhalt und Prüfsumme geprüft
 - [x] Entfernen eines Steps von v6 auf v8 im Spiel geprüft und Fortschritt sowie Step-IDs mit der Migrationssicherung abgeglichen
-- [ ] Manuelle Abnahme der weiteren Projektfunktionen
+- [x] Vorlage dupliziert und Original gelöscht. Bestehendes Projekt mit Fortschritt und Materialberechnung im Spiel weiterverwendet.
+- [ ] Bei Gelegenheit Projektansicht ohne Anbieter mit und ohne Cache sowie Projektdaten nach vollständigem Spielneustart prüfen
+- [ ] Formale Abnahme durch den Nutzer
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
 

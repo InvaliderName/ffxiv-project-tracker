@@ -1,8 +1,8 @@
 # Prüfstand und bekannte Einschränkungen
 
-## Phase 2 – Prüfplan für 0.2.0.0
+## Phase 2 – Prüfstand für 0.2.0.0
 
-Lokal wurden mit Roslyn, .NET 10 und den vorhandenen Dalamud-Referenzen 116 Prüfungen einschließlich 42 aus Phase 1 ausgeführt. Der [Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49614840504) bestätigte alle 116 Prüfungen, die Kompilierung der Testoberfläche ohne Warnungen und Fehler sowie die Paketprüfung. Der [Release-Job](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49615263367) bestätigte die veröffentlichten Downloads per Hashvergleich. Die nachstehenden Projektprüfungen sind teilweise bestätigt.
+Lokal wurden mit Roslyn, .NET 10 und den vorhandenen Dalamud-Referenzen 116 Prüfungen einschließlich 42 aus Phase 1 ausgeführt. Der [Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49614840504) bestätigte alle 116 Prüfungen, die Kompilierung der Testoberfläche ohne Warnungen und Fehler sowie die Paketprüfung. Der [Release-Job](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49615263367) bestätigte die veröffentlichten Downloads per Hashvergleich. Die wesentlichen Projektprüfungen im Spiel sind abgeschlossen. Offene Fälle sind separat gekennzeichnet.
 
 ### Datenerhalt beim Update
 
@@ -16,13 +16,13 @@ Testentwurf in Version 0 mit drei gleich großen Steps, vollständiger Verteilun
 
 ### Weitere Ingame-Prüfungen
 
-| Fall | Soll |
+| Fall | Ergebnis oder offenes Prüfziel |
 |---|---|
 | Preset mit 90 und drei Steps à 30 speichern, Soll auf 80 reduzieren | Bestätigt – Overallocated und 10 Überschuss. Entwurf mit 80 erhalten, Datei enthielt beim abgelehnten Speichern ausschließlich Version 1 mit 90 und drei Steps à 30. |
 | Soll auf 100 korrigieren, neue Version speichern | Korrektur und Speicherung bestätigt. Auch unverändertes Speichern erzeugt eine neue Version. Drei erledigte Steps lassen wie vorgesehen 10 offen. In Instanz A setzt der manuelle Phasenabschluss den Rest auf 0. Nach Wiederöffnung bleiben alle drei Steps erledigt und der unverteilte Rest beträgt wieder 10. Im Spiel bestätigt. |
 | Zwei Instanzen mit korrigiertem Soll | Bestätigt – 200 Any insgesamt plus einmal 5 NQ und 10 HQ. Exklusive Anforderungen zuerst bedient, keine Doppelanrechnung. Bestätigt – 90 erledigt in A, B unverändert. Die Testansicht zeigt die Fehlmengen je Qualitätsregel, keine zusätzliche Summe pro Item. |
 | Quellen umschalten | Bestätigt – Company anfangs aus, nach Aktivierung im Projekt gespeichert. Der zusätzliche HQ-Bestand wurde einmal für HQ Only angerechnet. NQ Only, Any und Fortschritt blieben unverändert. |
-| Ohne Anbieter und ohne Bestand | Projektfortschritt und Rest sichtbar, Fehlmenge unbekannt. Mit Cache identische Berechnung wie Current. |
+| Ohne Anbieter und ohne Bestand | Im Spiel noch offen – Projektfortschritt und Rest sichtbar, Fehlmenge unbekannt. Mit Cache identische Berechnung wie Current. |
 | Instanz A, materialfreien Step „Prüfen“ wieder öffnen | Im Spiel bestätigt – beim Entfernen des Hakens verschwindet auch der Haken der Phase „Aufgabe“. |
 | Inactive, Archived, wieder Active | Im Spiel bestätigt – unter Inactive ließ sich ein Step ändern. Archived sperrte den Fortschritt. Nach der Rückkehr zu Active war der Fortschritt erhalten und wieder bearbeitbar. |
 | Plugin neu laden | Im Spiel bestätigt – Preset-Version, Projekt, Status, Fortschritt beider Instanzen und Inventarquellen blieben erhalten. Der Restbedarf stimmte nach dem Neuladen weiterhin. Ein vollständiger Spielneustart wurde für diese Projektdaten noch nicht geprüft. |
@@ -30,7 +30,7 @@ Testentwurf in Version 0 mit drei gleich großen Steps, vollständiger Verteilun
 | Übernahme von v6 nach Mengenänderung | Im Spiel bestätigt – je Instanz 150 Onyx (Any). In A bleiben drei Steps erledigt (90 erledigt, 60 offen), in B bleiben 150 offen. Insgesamt 210 von 300 offen. Migrationssicherung lokal gelesen und SHA-256 geprüft – v3 mit 100 pro Instanz und drei erledigten Steps. |
 | Neue Preset-Version, Step hinzufügen oder löschen | Vorschau im Spiel bestätigt – v8 meldet die Umbenennung und das Entfernen von Step 3. In v6 ist Step 3 noch in beiden Instanzen sichtbar. A hat zwei erledigte Steps und 90 offen, B hat 150 offen. Nach Übernahme von v8 fehlt Step 3 in beiden Instanzen. In A bleiben Steps 1 und 2 erledigt und die Materialphase offen. Restbedarf unverändert bei 90 + 150 = 240 (Any). Lokaler Vergleich der v6-Sicherung mit v8 bestätigt gültige SHA-256-Prüfsummen, identische IDs der verbliebenen Steps und unveränderten Fortschritt. |
 | Reset abbrechen, dann bestätigen | Im Spiel bestätigt – Abbruch ohne Änderung, nach Bestätigung je 150 offen und 0 erledigt. Lokaler Vergleich mit der Reset-Sicherung (SHA-256 geprüft) bestätigt drei erledigte Steps vor dem Reset und leeren Fortschritt danach. Projekt-ID, Name, Definition v6, Instanzauswahl, Status und Quellen blieben erhalten. Keine Wiederherstellung durchgeführt. |
-| Vorlage duplizieren und Original löschen | Projekt aus dem Original bleibt eigenständig nutzbar. |
+| Vorlage duplizieren und Original löschen | Im Spiel bestätigt – nach dem Duplizieren und Löschen der Originalvorlage blieb das bestehende Projekt mit Fortschritt und Materialberechnung nutzbar. |
 
 Die technische Oberfläche bearbeitet Mengen, Steps und die synthetische Struktur in begrenztem Umfang. Individuelle Owner-Ausschlüsse und Neuzuordnung entfallener Instanzen sind Kernfunktionen ohne eigene Bedienelemente. Sicherungen verbleiben lokal. Bei Datenfehlern siehe [Wiederherstellung](ARCHITECTURE.md). Vollständiger Editor und visuelle Migrationsvorschau folgen erst nach separater Freigabe.
 

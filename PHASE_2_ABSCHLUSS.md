@@ -2,7 +2,7 @@
 
 **15. Dezember 2026 · Project Tracker 0.2.0.0 · Technische Testversion**
 
-Die technische Kernfunktionalität von Phase 1 ist abgenommen. Die Projektlogik und die technische Testansicht von Phase 2 sind implementiert. Die Ingame-Abnahme von Phase 2 und der Datenerhalt über das Update stehen aus. Phase 3 wurde nicht begonnen.
+Die technische Kernfunktionalität von Phase 1 ist abgenommen. Die Projektlogik und die technische Testansicht von Phase 2 sind implementiert. Der Datenerhalt beim Update und die wesentlichen Projektfunktionen sind im Spiel bestätigt. Phase 2 ist zur formalen Abnahme bereit. Phase 3 wurde nicht begonnen.
 
 ## Übergabe
 
@@ -44,17 +44,27 @@ Die GitHub-Anbindung unterstützte keinen direkten manuellen Workflow-Start. Die
 
 Die Tests nutzen temporäre Verzeichnisse und synthetische Daten. Sie prüfen unter anderem das Rechenbeispiel 90 Bedarf, 30 erledigt, 45 angerechnet und 15 fehlend, die Priorisierung von HQ und NQ, unveränderte gespeicherte Stände nach Fehlern, Charaktertrennung, Archivschutz und das tatsächliche Wiedereinlesen von Sicherungen. Die Prüfung von Assemblies und JSON ersetzt keinen Test in einem laufenden Spiel.
 
-## Manuelle Abnahme – alle folgenden Fälle offen
+## Manuelle Prüfung von 0.2.0.0
 
-1. **Vor dem Update** in 0.1.0.1 Allagan Tools deaktivieren. Bei Cached die Auswahl, Abrufzeit, Summe und Lagerwerte festhalten. Über /xlplugins auf 0.2.0.0 aktualisieren. Vor dem Aktivieren von Allagan Tools die Werte unter /ptracker vergleichen. Danach selbstständigen Wechsel auf Current prüfen.
-2. **Entwurf** unter /ptracker ein Item auswählen, Projekte (Test) → Presets → Test-Preset aus gewähltem Item. Zuerst speichern. Das Soll von 90 auf 80 setzen. Die drei Steps mit je 30 müssen 10 Überschuss auslösen. Auf 90 korrigieren, speichern, A und B auswählen und Projekt erzeugen.
-3. **Bedarf** ohne Fortschritt 180 Any über A und B sowie einmal 5 NQ und 10 HQ prüfen. Ein Step reduziert nur A um 30. Company umschalten und die Teilmengen mit der Diagnose abgleichen. Nach dem Wiederöffnen der gesamten Phase die abgeschlossenen Steps einzeln korrigieren.
-4. **Persistenz** inaktiv setzen, bearbeiten und Plugin neu laden. Projekt und Quellen vergleichen, archivieren, Schreibschutz prüfen und wieder aktivieren.
-5. **Migration** im gespeicherten Preset einen Step entfernen, speichern und das unveränderte Projekt prüfen. Preset-Update prüfen, Übernahme bestätigen und Fortschritt der übrigen Steps vergleichen. Bei Bedarf die Vorlage löschen und das Projekt erneut laden.
-6. **Reset** zuerst abbrechen, dann bestätigen. Fortschritt aller Instanzen muss leer sein. Einstellungen und Name bleiben bestehen. Die individuelle Sicherung muss vorhanden sein.
+| Bereich | Ergebnis im Spiel |
+|---|---|
+| Update | Bei deaktiviertem Allagan Tools blieben Auswahl, Abrufzeit und Bestände erhalten. Nach Reaktivierung wechselte die Anzeige selbstständig auf Current. |
+| Validierung | Drei Steps à 30 bei einem Soll von 80 ergaben 10 Überschuss. Der Entwurf blieb erhalten, der gespeicherte Stand unverändert. Die Korrektur auf 100 ließ sich speichern. |
+| Material und Quellen | Zwei Instanzen mit gemeinsamem Bestand, einmaligem Qualitätsbedarf und optionaler FC-Truhe geprüft. Exklusive Anforderungen erhielten Vorrang vor Any. |
+| Fortschritt | Getrennte Instanzen, unverteilte Restmenge, Phasenabschluss und Wiederöffnen mit erhaltenen Steps sowie Wiederöffnen über einen materialfreien Step bestätigt. |
+| Verwaltung | Inactive blieb bearbeitbar, Archived sperrte Änderungen. Nach der Rückkehr zu Active und nach Neuladen des Plugins blieb der Fortschritt erhalten. |
+| Migration | Die Vorschau ließ das Projekt unverändert. Nach Übernahme der Mengenänderung von v3 auf v6 blieben 90 erledigt. Nach dem späteren Reset und zwei erneut erledigten Steps entfernte v8 Step 3 aus beiden Instanzen. Von 300 blieben 240 offen. |
+| Reset | Abbruch ohne Änderung. Nach Bestätigung waren beide Instanzen zurückgesetzt, Definition, Status und Quellen erhalten. |
+| Unabhängigkeit | Nach Duplizieren der Vorlage und Löschen des Originals blieb das Projekt mit Fortschritt und Materialberechnung nutzbar. |
 
-Weitere offene Punkte aus Phase 1 sind insbesondere der Mengenabgleich für Saddlebags, Start ohne Cache, echte Zu- und Abgänge, Rücktransfer, Stapelteilung und manuelles Aktualisieren. Der Charakterwechsel wurde nur automatisiert geprüft. Den produktiven Cache für diese Tests nicht entfernen.
+Ergänzend wurden lokal der identische Cache-Hash vor und nach dem Update sowie Inhalt und Prüfsummen der Migrations- und Reset-Sicherungen geprüft. Beim Entfernen von Step 3 blieben die IDs der anderen Steps und der gespeicherte Fortschritt erhalten. Eine Wiederherstellung im laufenden Spiel wurde nicht durchgeführt.
+
+## Offene Prüfungen
+
+Für die Projektansicht stehen der Vergleich von Current und Cached sowie das Verhalten ganz ohne Bestand im Spiel aus. Der vollständige Spielneustart mit Projektdaten ist ebenfalls offen. Der Plugin-Neustart wurde geprüft. Den produktiven Cache für diese Tests erhalten.
+
+Aus Phase 1 bleiben unter anderem der Mengenvergleich der Saddlebags, Start ohne Cache, Zu- und Abgänge, Rücktransfer, Stapelteilung, manuelle Aktualisierung und die Anzahl aktiver Installationen offen. Der Charakterwechsel wurde mangels Zweitcharakter nur automatisiert geprüft. Details stehen in der [Testmatrix](KNOWN_ISSUES.md).
 
 ## Empfehlung
 
-Die Planung der Bedienoberfläche kann auf den vorhandenen Kernfunktionen aufbauen. Vor der Implementierung von Phase 3 sollten der Update-Test, die Qualitätsverteilung über mehrere Instanzen und die Sicherungen im Spiel abgenommen werden. Eine separate Freigabe bleibt erforderlich.
+Die Kernlogik ist aus technischer Sicht bereit für die Planung von Phase 3. Es gibt keinen bekannten blockierenden Befund aus den durchgeführten Prüfungen. Die geplante Oberfläche soll Projektbearbeitung, Vorlagenbearbeitung und Neuanlage klar unterscheiden und lokale Projektänderungen bei späteren Vorlagenupdates schützen. Die formale Abnahme und die Freigabe der nächsten Phase stehen aus.
