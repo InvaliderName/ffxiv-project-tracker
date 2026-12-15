@@ -24,7 +24,7 @@ Testentwurf in Version 0 mit drei gleich großen Steps, vollständiger Verteilun
 | Quellen umschalten | Bestätigt – Company anfangs aus, nach Aktivierung im Projekt gespeichert. Der zusätzliche HQ-Bestand wurde einmal für HQ Only angerechnet. NQ Only, Any und Fortschritt blieben unverändert. |
 | Ohne Anbieter und ohne Bestand | Projektfortschritt und Rest sichtbar, Fehlmenge unbekannt. Mit Cache identische Berechnung wie Current. |
 | Instanz A, materialfreien Step „Prüfen“ wieder öffnen | Im Spiel bestätigt – beim Entfernen des Hakens verschwindet auch der Haken der Phase „Aufgabe“. |
-| Inactive, Archived, wieder Active | Inaktiv editierbar, Archiv gesperrt, Fortschritt nach Wiederherstellung erhalten. |
+| Inactive, Archived, wieder Active | Im Spiel bestätigt – unter Inactive ließ sich ein Step ändern. Archived sperrte den Fortschritt. Nach der Rückkehr zu Active war der Fortschritt erhalten und wieder bearbeitbar. |
 | Plugin neu laden | Projekt, Quellen und Fortschritt bleiben erhalten. |
 | Neue Preset-Version, Step hinzufügen oder löschen | Projekt bleibt bis zur Übernahme unverändert. Vorschau, Sicherung und Zuordnung über IDs prüfen. |
 | Reset abbrechen, dann bestätigen | Abbruch ändert nichts. Bestätigung legt Sicherung an, alle Instanzen wieder offen, Name und Einstellungen erhalten. |

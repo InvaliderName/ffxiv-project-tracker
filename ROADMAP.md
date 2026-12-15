@@ -37,6 +37,7 @@
 - [x] Getrennten Instanzfortschritt und unverteilten Restbedarf nach dem letzten Step geprüft
 - [x] Manuellen Phasenabschluss und Wiederöffnen mit Erhalt der erledigten Steps im Spiel geprüft
 - [x] Automatisches Wiederöffnen einer Phase über einen materialfreien Step im Spiel geprüft
+- [x] Bearbeitung unter Inactive, Archivsperre und Rückkehr zu Active mit erhaltenem Fortschritt im Spiel geprüft
 - [ ] Manuelle Abnahme der weiteren Projektfunktionen
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
