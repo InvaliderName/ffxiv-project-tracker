@@ -29,13 +29,13 @@ Der Anschluss bietet keinen direkten Start von workflow_dispatch. Wie bei Phase 
 
 **Update:** Unter /xlplugins die vorhandene Installation aktualisieren. Die [bestehende Repository-URL](https://github.com/InvaliderName/ffxiv-project-tracker/releases/latest/download/repo.json) bleibt identisch. Vorher die Ausgangswerte aus Test 1 notieren. Keine Installation oder Änderung der produktiven Daten durch den Entwicklungsauftrag vorgenommen.
 
-## Ingame-Testmatrix – alle Fälle offen
+## Ingame-Testmatrix – Abnahme läuft
 
 Vor dem Update die Namen, Versionen, aktiven und archivierten Projekte, den Fortschritt und die Quellenauswahl notieren. Keine produktiven Dateien löschen. Für Änderungen nur Testprojekte verwenden.
 
 | Nr. | Handlung | Erwartung |
 |---|---|---|
-| 1 | In /xlplugins von 0.2.0.0 aktualisieren, vorhandene Projekte und Vorlagen öffnen | IDs, Versionen, Quellen, Fortschritt, Archiv, gelöschte Ursprungsvorlage und Cache bleiben nutzbar. Erstes Speichern erzeugt Sicherung |
+| 1 | Update 0.2.0.0 → 0.2.6.0 | Teilbestätigung am 16.12.2026. Aktives Projekt v8 trotz gelöschter Vorlage geöffnet, Archiv gelistet. Onyx, Current, alle sechs Quellen und beide erledigten Steps in A erhalten. Any-Rest A 90, B 150, NQ fehlen 2, HQ fehlen 3. Beide Projektdateien noch in Hülle 1 mit gültigen Prüfsummen. Vorlagen- und Archivinhalt, ID-Vergleich, Offline-Cache und Sicherung beim ersten Schreiben noch nicht separat geprüft. |
 | 2 | Bereits bekanntes Mount als einziges Phasenziel | Current, erfüllt, automatischer Abschluss |
 | 3 | Unbekanntes Mount wählen | bei gültigem Nachweis nicht erfüllt. Itembesitz genügt nicht |
 | 4 | Aktiven Job mit Ziel auf aktuellem Level wählen | Ist entspricht Jobfenster, Ziel erfüllt |
