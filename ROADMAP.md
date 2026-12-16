@@ -63,6 +63,7 @@
 - [x] Bereits freigeschaltetes Mount im Spiel erkannt und gespeicherten Phasenabschluss ohne manuelle Ausnahme geprüft
 - [x] Nicht freigeschaltetes Mount im Spiel als unerfüllt erkannt, kein Abschluss gespeichert
 - [x] Gleichzeitige Auswertung von fünf Jobzielen im Spiel und gespeicherten Phasenabschluss ohne manuelle Ausnahme geprüft
+- [x] Fünf Level abgeglichen und gespeicherte Sperre nach Wiederöffnen und Aktualisieren der Zielphase geprüft
 - [ ] Praktische [Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) und formale Abnahme
 
 ## Beschlossene Reihenfolge, noch nicht implementiert

@@ -39,14 +39,14 @@ Vor dem Update die Namen, Versionen, aktiven und archivierten Projekte, den Fort
 | 2 | Bereits bekanntes Mount als einziges Phasenziel | Im Spiel bestätigt – Current, Met, Automatic und Haken bei der Zielphase. Lokal ist die passende Phase als abgeschlossen gespeichert, ohne manuelle Ausnahme. |
 | 3 | Noch nicht freigeschaltetes Mount wählen | Im Spiel bestätigt – Ist False, Current, Unmet, Automatic. Phase offen, lokal kein Abschluss und keine Ausnahme gespeichert. Besitz des unbenutzten Mount-Items nicht separat geprüft. |
 | 4 | Aktiven Job mit Ziel auf aktuellem Level wählen | Aktiven Job und Level noch ausdrücklich mit dem Jobfenster abgleichen |
-| 5 | Anderen Job auswählen | Mehrere nicht ausgerüstete Jobs gleichzeitig als Current angezeigt. Levelabgleich und geteilter Index mit gesperrtem Job noch offen |
-| 6 | Handwerker und Sammler wählen | Carpenter und Miner als Current und Met angezeigt. Unabhängiger Levelabgleich offen |
-| 7 | Limited Job wählen, falls möglich | Blue Mage liefert einen eigenen Wert unter dem des aktiven Handwerkers. Current und Met bestätigt, Abgleich mit Jobübersicht offen |
+| 5 | Anderen Job auswählen | Mehrere nicht ausgerüstete Jobs gleichzeitig als Current angezeigt. Levelabgleich vom Nutzer bestätigt. Geteilter Index mit gesperrtem Job noch offen |
+| 6 | Handwerker und Sammler wählen | Carpenter und Miner als Current und Met angezeigt. Levelabgleich vom Nutzer bestätigt |
+| 7 | Limited Job wählen, falls möglich | Blue Mage liefert einen eigenen Wert unter dem des aktiven Handwerkers. Current und Met sowie Levelabgleich vom Nutzer bestätigt |
 | 8 | Level-Sync aktivieren | echtes Level bleibt erhalten |
 | 9 | Materialbeispiel um Mount, Jobziel oberhalb des Istwerts und manuelle Aufgabe ergänzen | Material-Steps allein schließen die Phase nicht |
 | 10 | Alle Bedingungen erfüllen oder einzelnes offenes Ziel manuell bestätigen | Reine Zielphase mit fünf erfüllten Jobzielen abgeschlossen, lokal ohne manuelle Ausnahmen gespeichert. Gemischte Phase und manuelle Korrektur noch offen |
-| 11 | Automatische Phase und automatischen Step öffnen | Fortschritt gezielt geöffnet, andere Steps erhalten |
-| 12 | Aktualisieren und Plugin neu laden | kein sofortiger Wiederabschluss bei Sperre |
+| 11 | Automatische Phase und automatischen Step öffnen | Zielphase im Spiel wieder geöffnet, gespeicherte Phasensperre geprüft. Automatischer Step separat offen |
+| 12 | Aktualisieren und Plugin neu laden | Nach mehrfachem Aktualisieren blieb die Phase offen. Plugin-Neustart mit aktiver Sperre noch offen |
 | 13 | Ziel offen halten, auf Automatisch zurückstellen, Abschnittssperre lösen | neue Bewertung mit aktuellem Nachweis |
 | 14 | Reset abbrechen, dann bestätigen | Sicherung, keine Ausnahmen mehr. Reale Ziele können wieder schließen |
 | 15 | Inactive, Archived und zurück zu Active | keine automatische Buchung in beiden passiven Zuständen, Archiv gesperrt, neue Auswertung beim Aktivieren |
