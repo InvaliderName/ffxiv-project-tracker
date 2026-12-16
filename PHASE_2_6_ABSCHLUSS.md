@@ -38,13 +38,13 @@ Vor dem Update die Namen, Versionen, aktiven und archivierten Projekte, den Fort
 | 1 | Update 0.2.0.0 → 0.2.6.0 | Teilbestätigung am 16.12.2026. Aktives Projekt v8 trotz gelöschter Vorlage geöffnet, Archiv gelistet. Onyx, Current, alle sechs Quellen und beide erledigten Steps in A erhalten. Any-Rest A 90, B 150, NQ fehlen 2, HQ fehlen 3. Beide Projektdateien noch in Hülle 1 mit gültigen Prüfsummen. Vorlagen- und Archivinhalt, ID-Vergleich, Offline-Cache und Sicherung beim ersten Schreiben noch nicht separat geprüft. |
 | 2 | Bereits bekanntes Mount als einziges Phasenziel | Im Spiel bestätigt – Current, Met, Automatic und Haken bei der Zielphase. Lokal ist die passende Phase als abgeschlossen gespeichert, ohne manuelle Ausnahme. |
 | 3 | Noch nicht freigeschaltetes Mount wählen | Im Spiel bestätigt – Ist False, Current, Unmet, Automatic. Phase offen, lokal kein Abschluss und keine Ausnahme gespeichert. Besitz des unbenutzten Mount-Items nicht separat geprüft. |
-| 4 | Aktiven Job mit Ziel auf aktuellem Level wählen | Ist entspricht Jobfenster, Ziel erfüllt |
-| 5 | Anderen Job auswählen | richtiges Level ohne Wechsel. Geteilten Index mit gesperrtem Job separat prüfen |
-| 6 | Handwerker und Sammler wählen | individuelle Werte |
-| 7 | Limited Job wählen, falls möglich | tatsächlicher Wert |
+| 4 | Aktiven Job mit Ziel auf aktuellem Level wählen | Aktiven Job und Level noch ausdrücklich mit dem Jobfenster abgleichen |
+| 5 | Anderen Job auswählen | Mehrere nicht ausgerüstete Jobs gleichzeitig als Current angezeigt. Levelabgleich und geteilter Index mit gesperrtem Job noch offen |
+| 6 | Handwerker und Sammler wählen | Carpenter und Miner als Current und Met angezeigt. Unabhängiger Levelabgleich offen |
+| 7 | Limited Job wählen, falls möglich | Blue Mage liefert einen eigenen Wert unter dem des aktiven Handwerkers. Current und Met bestätigt, Abgleich mit Jobübersicht offen |
 | 8 | Level-Sync aktivieren | echtes Level bleibt erhalten |
 | 9 | Materialbeispiel um Mount, Jobziel oberhalb des Istwerts und manuelle Aufgabe ergänzen | Material-Steps allein schließen die Phase nicht |
-| 10 | Alle Bedingungen erfüllen oder einzelnes offenes Ziel manuell bestätigen | Phase schließt, echte Messung bleibt sichtbar |
+| 10 | Alle Bedingungen erfüllen oder einzelnes offenes Ziel manuell bestätigen | Reine Zielphase mit fünf erfüllten Jobzielen abgeschlossen, lokal ohne manuelle Ausnahmen gespeichert. Gemischte Phase und manuelle Korrektur noch offen |
 | 11 | Automatische Phase und automatischen Step öffnen | Fortschritt gezielt geöffnet, andere Steps erhalten |
 | 12 | Aktualisieren und Plugin neu laden | kein sofortiger Wiederabschluss bei Sperre |
 | 13 | Ziel offen halten, auf Automatisch zurückstellen, Abschnittssperre lösen | neue Bewertung mit aktuellem Nachweis |

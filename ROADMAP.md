@@ -62,6 +62,7 @@
 - [x] Aktives Projekt v8 nach Update mit unverändertem Fortschritt, Quellen und Materialwerten im Spiel geöffnet
 - [x] Bereits freigeschaltetes Mount im Spiel erkannt und gespeicherten Phasenabschluss ohne manuelle Ausnahme geprüft
 - [x] Nicht freigeschaltetes Mount im Spiel als unerfüllt erkannt, kein Abschluss gespeichert
+- [x] Gleichzeitige Auswertung von fünf Jobzielen im Spiel und gespeicherten Phasenabschluss ohne manuelle Ausnahme geprüft
 - [ ] Praktische [Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) und formale Abnahme
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
