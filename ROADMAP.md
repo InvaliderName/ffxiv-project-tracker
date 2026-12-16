@@ -72,7 +72,7 @@
 - [x] Lokale Mengenänderung am Altprojekt, Fortschrittserhalt und Sicherung beim Wechsel auf Hülle 2 geprüft
 - [x] Lokalen Materialbedarf und Step-Fortschritt nach Plugin-Neustart im Spiel bestätigt
 - [x] Lokale Umbenennung, zusätzlichen Step und Mengenänderung mit zweitem Projekt und gemeinsamer Vorlage verglichen
-- [x] Mengenkonflikt in der Update-Vorschau ohne Überschreiben des lokalen Bedarfs im Spiel geprüft
+- [x] Mengenkonflikt im Spiel mit „Vorlage wählen“ gelöst, lokalen Step und Migrationssicherung geprüft
 - [ ] Praktische [Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) und formale Abnahme
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
