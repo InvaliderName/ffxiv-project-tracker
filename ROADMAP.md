@@ -71,7 +71,7 @@
 - [x] Joblevel und beide Mount-Zustände ohne Allagan Tools bei Cached-Inventar im Spiel geprüft
 - [x] Lokale Mengenänderung am Altprojekt, Fortschrittserhalt und Sicherung beim Wechsel auf Hülle 2 geprüft
 - [x] Lokalen Materialbedarf und Step-Fortschritt nach Plugin-Neustart im Spiel bestätigt
-- [x] Lokale Umbenennung und zusätzlichen Step mit zweitem Projekt und gemeinsamer Vorlage verglichen
+- [x] Lokale Umbenennung, zusätzlichen Step und Mengenänderung mit zweitem Projekt und gemeinsamer Vorlage verglichen
 - [ ] Praktische [Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) und formale Abnahme
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
