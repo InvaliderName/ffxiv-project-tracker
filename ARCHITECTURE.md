@@ -88,6 +88,8 @@ Preview vergleicht Texte und Hinweise, Mengen je Qualität, Reihenfolge, Instanz
 
 ## Verbindliche Konzeptregeln und spätere Erweiterungen
 
+Für Phase 3 ist die individuelle Benennung von Instanzen vorgesehen. Das Preset gibt Namen vor. Beim Anlegen und späteren Bearbeiten eines Projekts kann der Nutzer jede Instanz lokal umbenennen. Die Änderung gilt nur für diese Projektkopie. Auswahl, Reihenfolge, Phasenzuordnung, Fortschritt und Materialbedarf bleiben über die stabile Instanz-ID erhalten. Bei Vorlagenupdates gelten die bestehenden Konfliktregeln auch für Namen. Die Testoberfläche von 0.2.6.0 zeigt Instanznamen bereits an, bietet aber kein Eingabefeld dafür.
+
 ### Presets und Fortschritt
 
 Built-in und Custom verwenden dasselbe Modell mit stabilen IDs, separaten Schema- und Inhaltsversionen. Projekte speichern Name, individuelle Auswahl der Instanzen, referenzierte Vorlagenversion mit unveränderlicher Strukturkopie, Quellen, Einstellungen, Zustand und manuellen Fortschritt getrennt von den Vorlagen. Bedarf kann je Instanz unterschiedlich sein.

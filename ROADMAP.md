@@ -77,7 +77,7 @@
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
 
-3. Benutzeroberfläche und vollständiger Preset-Editor einschließlich Suche, Validierung und visueller Verteilung. Einzelne Projekte unabhängig bearbeiten und umbenennen können. Die Oberfläche soll das Bearbeiten eines Projekts, das Ändern der Vorlage und das Anlegen eines weiteren Projekts klar unterscheiden.
+3. Benutzeroberfläche und vollständiger Preset-Editor einschließlich Suche, Validierung und visueller Verteilung. Einzelne Projekte unabhängig bearbeiten und umbenennen können. Instanzen im Preset benennen und ihre Namen beim Erstellen oder Bearbeiten eines Projekts individuell anpassen können. Die Oberfläche soll das Bearbeiten eines Projekts, das Ändern der Vorlage und das Anlegen eines weiteren Projekts klar unterscheiden.
 4. Clipboard-Import mit Vorschau sowie Import und Export von Presets.
 5. Einfache manuell erstellte Presets testen und Bedienung verbessern.
 6. Erst jetzt Built-ins erstellen. Zodiac möglichst mit dem eigenen Editor anlegen, exportieren und integrieren. Fehlende generische Fähigkeiten zuerst untersuchen.
