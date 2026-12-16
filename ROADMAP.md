@@ -73,7 +73,8 @@
 - [x] Lokalen Materialbedarf und Step-Fortschritt nach Plugin-Neustart im Spiel bestätigt
 - [x] Lokale Umbenennung, zusätzlichen Step und Mengenänderung mit zweitem Projekt und gemeinsamer Vorlage verglichen
 - [x] Mengenkonflikt im Spiel mit „Vorlage wählen“ und „Lokal behalten“ gelöst, lokalen Step und beide Migrationssicherungen geprüft
-- [ ] Praktische [Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) und formale Abnahme
+- [x] [Abschlussbericht mit Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) erstellt. 9 Fälle bestätigt, 7 teilweise bestätigt und 4 offen.
+- [ ] Offene praktische Prüfungen nachholen und formale Abnahme dokumentieren
 
 ## Beschlossene Reihenfolge, noch nicht implementiert
 
