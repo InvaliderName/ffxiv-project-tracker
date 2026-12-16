@@ -60,6 +60,7 @@
 - [x] 184 lokale Prüfungen einschließlich 116 bisheriger Prüfungen
 - [x] [Testversion 0.2.6.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.2.6.0) veröffentlicht, 184 Prüfungen auf Windows und beide öffentlichen Downloads verifiziert
 - [x] Aktives Projekt v8 nach Update mit unverändertem Fortschritt, Quellen und Materialwerten im Spiel geöffnet
+- [x] Bereits freigeschaltetes Mount im Spiel erkannt und gespeicherten Phasenabschluss ohne manuelle Ausnahme geprüft
 - [ ] Praktische [Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) und formale Abnahme
 
 ## Beschlossene Reihenfolge, noch nicht implementiert

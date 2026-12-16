@@ -36,7 +36,7 @@ Vor dem Update die Namen, Versionen, aktiven und archivierten Projekte, den Fort
 | Nr. | Handlung | Erwartung |
 |---|---|---|
 | 1 | Update 0.2.0.0 → 0.2.6.0 | Teilbestätigung am 16.12.2026. Aktives Projekt v8 trotz gelöschter Vorlage geöffnet, Archiv gelistet. Onyx, Current, alle sechs Quellen und beide erledigten Steps in A erhalten. Any-Rest A 90, B 150, NQ fehlen 2, HQ fehlen 3. Beide Projektdateien noch in Hülle 1 mit gültigen Prüfsummen. Vorlagen- und Archivinhalt, ID-Vergleich, Offline-Cache und Sicherung beim ersten Schreiben noch nicht separat geprüft. |
-| 2 | Bereits bekanntes Mount als einziges Phasenziel | Current, erfüllt, automatischer Abschluss |
+| 2 | Bereits bekanntes Mount als einziges Phasenziel | Im Spiel bestätigt – Current, Met, Automatic und Haken bei der Zielphase. Lokal ist die passende Phase als abgeschlossen gespeichert, ohne manuelle Ausnahme. |
 | 3 | Unbekanntes Mount wählen | bei gültigem Nachweis nicht erfüllt. Itembesitz genügt nicht |
 | 4 | Aktiven Job mit Ziel auf aktuellem Level wählen | Ist entspricht Jobfenster, Ziel erfüllt |
 | 5 | Anderen Job auswählen | richtiges Level ohne Wechsel. Geteilten Index mit gesperrtem Job separat prüfen |
