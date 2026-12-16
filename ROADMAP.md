@@ -69,6 +69,7 @@
 - [x] Reset mit Phasen- und Einzelzielsperre, geprüfter Sicherung und automatischem Neuabschluss bestätigt
 - [x] Ausbleibenden automatischen Abschluss unter Inactive und Archived, Archivsperre und Neuabschluss unter Active im Spiel geprüft
 - [x] Joblevel und beide Mount-Zustände ohne Allagan Tools bei Cached-Inventar im Spiel geprüft
+- [x] Lokale Mengenänderung am Altprojekt, Fortschrittserhalt und Sicherung beim Wechsel auf Hülle 2 geprüft
 - [ ] Praktische [Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) und formale Abnahme
 
 ## Beschlossene Reihenfolge, noch nicht implementiert

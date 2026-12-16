@@ -35,7 +35,7 @@ Vor dem Update die Namen, Versionen, aktiven und archivierten Projekte, den Fort
 
 | Nr. | Handlung | Erwartung |
 |---|---|---|
-| 1 | Update 0.2.0.0 → 0.2.6.0 | Teilbestätigung am 16.12.2026. Aktives Projekt v8 trotz gelöschter Vorlage geöffnet, Archiv gelistet. Onyx, Current, alle sechs Quellen und beide erledigten Steps in A erhalten. Any-Rest A 90, B 150, NQ fehlen 2, HQ fehlen 3. Beide Projektdateien noch in Hülle 1 mit gültigen Prüfsummen. Vorlagen- und Archivinhalt, ID-Vergleich, Offline-Cache und Sicherung beim ersten Schreiben noch nicht separat geprüft. |
+| 1 | Update 0.2.0.0 → 0.2.6.0 | Teilbestätigung am 16.12.2026. Aktives Projekt v8 trotz gelöschter Vorlage geöffnet, Archiv gelistet. Onyx, Current, alle sechs Quellen und beide erledigten Steps in A erhalten. Any-Rest A 90, B 150, NQ fehlen 2, HQ fehlen 3. Beide Projektdateien noch in Hülle 1 mit gültigen Prüfsummen. Beim ersten Bearbeiten Wechsel auf Hülle 2 bestätigt. Beide Sicherungen der Revision 52 sind bytegleich und enthalten Hülle 1. Prüfsummen aller drei Dateien gültig. Projekt-ID, Charakter, Auswahl, Quellen, Status und Fortschritt stimmen überein. Vorlagen- und Archivinhalt sowie Offline-Cache noch separat prüfen. |
 | 2 | Bereits bekanntes Mount als einziges Phasenziel | Im Spiel bestätigt – Current, Met, Automatic und Haken bei der Zielphase. Lokal ist die passende Phase als abgeschlossen gespeichert, ohne manuelle Ausnahme. |
 | 3 | Noch nicht freigeschaltetes Mount wählen | Im Spiel bestätigt – Ist False, Current, Unmet, Automatic. Phase offen, lokal kein Abschluss und keine Ausnahme gespeichert. Besitz des unbenutzten Mount-Items nicht separat geprüft. |
 | 4 | Aktiven Job mit Ziel auf aktuellem Level wählen | Aktiven Job und Level noch ausdrücklich mit dem Jobfenster abgleichen |
@@ -52,7 +52,7 @@ Vor dem Update die Namen, Versionen, aktiven und archivierten Projekte, den Fort
 | 15 | Inactive, Archived und zurück zu Active | Im Spiel bestätigt. Nach Lösen der Sperre und Aktualisieren blieb die Phase unter Inactive offen. Unter Archived blieb sie offen und schreibgeschützt. Nach Rückkehr zu Active schloss sie automatisch. Lokal sind Active und der Abschluss ohne Ausnahme gespeichert. |
 | 16 | Allagan Tools deaktivieren und Ziele aktualisieren | Im Spiel bestätigt. Bei deaktiviertem Allagan Tools blieb das Inventar auf Cached. Joblevel und beide Mount-Abfragen zeigten Current, das freigeschaltete Mount Met und das gesperrte Mount Unmet. |
 | 17 | Plugin neu laden | Phasensperre nach Neustart bestätigt. Lokale Änderungen, weitere Ausnahmen, Abschlüsse und Cached bei Ausfall noch separat prüfen. |
-| 18 | Projekt lokal umbenennen, Menge ändern und Step hinzufügen | Vorlage und andere Projekte unverändert |
+| 18 | Projekt lokal umbenennen, Menge ändern und Step hinzufügen | Teilweise bestätigt. Onyx Any lokal von 150 auf 160 je Instanz geändert. Basis bleibt 150, Version 8, beide Steps erhalten. Soll 320, erledigt 60, Rest A 100 und B 160. Umbenennung, neuer Step und Abgleich mit vorhandener Vorlage und zweitem Projekt offen. |
 | 19 | Lokalen Step und separaten Vorlagen-Step ergänzen, Vorlagenmenge ändern und Update prüfen | beide Ergänzungen und neue Menge bleiben bei unabhängigen Änderungen erhalten |
 | 20 | Dieselbe Menge lokal und in Vorlage verschieden ändern | Konflikt, kein stilles Überschreiben, Auswahl je Konflikt und Sicherung vor Übernahme |
 
