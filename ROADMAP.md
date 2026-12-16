@@ -66,6 +66,7 @@
 - [x] Fünf Level abgeglichen und gespeicherte Sperre nach Wiederöffnen und Aktualisieren der Zielphase geprüft
 - [x] Phasensperre nach Plugin-Neustart und erneuten automatischen Abschluss nach Lösen der Sperre im Spiel geprüft
 - [x] Einzelziel bei unverändertem Messwert offen gehalten und erneuten Abschluss nach Rückkehr zur Automatik geprüft
+- [x] Reset mit Phasen- und Einzelzielsperre, geprüfter Sicherung und automatischem Neuabschluss bestätigt
 - [ ] Praktische [Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) und formale Abnahme
 
 ## Beschlossene Reihenfolge, noch nicht implementiert

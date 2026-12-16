@@ -48,7 +48,7 @@ Vor dem Update die Namen, Versionen, aktiven und archivierten Projekte, den Fort
 | 11 | Automatische Phase und automatischen Step öffnen | Zielphase im Spiel wieder geöffnet, gespeicherte Phasensperre geprüft. Automatischer Step separat offen |
 | 12 | Aktualisieren und Plugin neu laden | Nach mehrfachem Aktualisieren blieb die Phase offen. Auch nach dem Neuladen des Plugins blieb die Phase mit aktiver Sperre offen. Im Spiel bestätigt. |
 | 13 | Ziel offen halten, Abschnittssperre lösen, Ziel auf Automatisch zurückstellen | Im Spiel bestätigt. „Offen halten“ am Einzelziel verhinderte trotz gelöster Phasensperre den Abschluss. Der Istwert blieb sichtbar und unverändert. Nach „Automatisch“ schloss die Phase erneut. Lokal ist der Abschluss ohne Ausnahme gespeichert. |
-| 14 | Reset abbrechen, dann bestätigen | Sicherung, keine Ausnahmen mehr. Reale Ziele können wieder schließen |
+| 14 | Reset abbrechen, dann bestätigen | Bestätigter Reset im Spiel erfolgreich. Sicherung mit offener Phase und zwei Sperren (Phase und Einzelziel), danach automatischer Abschluss ohne Ausnahmen. Beide Prüfsummen gültig, Definition, Auswahl, Status und Quellen unverändert. Abbruch in 0.2.6.0 noch separat prüfen. |
 | 15 | Inactive, Archived und zurück zu Active | keine automatische Buchung in beiden passiven Zuständen, Archiv gesperrt, neue Auswertung beim Aktivieren |
 | 16 | Allagan Tools deaktivieren und Ziele aktualisieren | Mount und Job unabhängig, Inventar ggf. Cached |
 | 17 | Plugin neu laden | Phasensperre nach Neustart bestätigt. Lokale Änderungen, weitere Ausnahmen, Abschlüsse und Cached bei Ausfall noch separat prüfen. |
