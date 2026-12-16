@@ -46,12 +46,12 @@ Vor dem Update die Namen, Versionen, aktiven und archivierten Projekte, den Fort
 | 9 | Materialbeispiel um Mount, Jobziel oberhalb des Istwerts und manuelle Aufgabe ergänzen | Material-Steps allein schließen die Phase nicht |
 | 10 | Alle Bedingungen erfüllen oder einzelnes offenes Ziel manuell bestätigen | Reine Zielphase mit fünf erfüllten Jobzielen abgeschlossen, lokal ohne manuelle Ausnahmen gespeichert. Gemischte Phase und manuelle Korrektur noch offen |
 | 11 | Automatische Phase und automatischen Step öffnen | Zielphase im Spiel wieder geöffnet, gespeicherte Phasensperre geprüft. Automatischer Step separat offen |
-| 12 | Aktualisieren und Plugin neu laden | Nach mehrfachem Aktualisieren blieb die Phase offen. Plugin-Neustart mit aktiver Sperre noch offen |
-| 13 | Ziel offen halten, auf Automatisch zurückstellen, Abschnittssperre lösen | neue Bewertung mit aktuellem Nachweis |
+| 12 | Aktualisieren und Plugin neu laden | Nach mehrfachem Aktualisieren blieb die Phase offen. Auch nach dem Neuladen des Plugins blieb die Phase mit aktiver Sperre offen. Im Spiel bestätigt. |
+| 13 | Ziel offen halten, auf Automatisch zurückstellen, Abschnittssperre lösen | Nach „Sperre lösen“ schloss die Phase automatisch. Lokal ist der Abschluss ohne Ausnahme gespeichert. „Offen halten“ und „Automatisch“ am Einzelziel noch separat prüfen. |
 | 14 | Reset abbrechen, dann bestätigen | Sicherung, keine Ausnahmen mehr. Reale Ziele können wieder schließen |
 | 15 | Inactive, Archived und zurück zu Active | keine automatische Buchung in beiden passiven Zuständen, Archiv gesperrt, neue Auswertung beim Aktivieren |
 | 16 | Allagan Tools deaktivieren und Ziele aktualisieren | Mount und Job unabhängig, Inventar ggf. Cached |
-| 17 | Plugin neu laden | Projektänderungen, Ausnahmen und Abschlüsse erhalten. Bei Ausfall letzten Wert nur als Cached anzeigen |
+| 17 | Plugin neu laden | Phasensperre nach Neustart bestätigt. Lokale Änderungen, weitere Ausnahmen, Abschlüsse und Cached bei Ausfall noch separat prüfen. |
 | 18 | Projekt lokal umbenennen, Menge ändern und Step hinzufügen | Vorlage und andere Projekte unverändert |
 | 19 | Lokalen Step und separaten Vorlagen-Step ergänzen, Vorlagenmenge ändern und Update prüfen | beide Ergänzungen und neue Menge bleiben bei unabhängigen Änderungen erhalten |
 | 20 | Dieselbe Menge lokal und in Vorlage verschieden ändern | Konflikt, kein stilles Überschreiben, Auswahl je Konflikt und Sicherung vor Übernahme |
