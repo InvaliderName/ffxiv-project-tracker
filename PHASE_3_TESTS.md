@@ -44,7 +44,7 @@ Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Pro
 - [ ] 22. Ein- und Ausklappverhalten.
 - [ ] 23. Appearance- und Icon-Einstellungen.
 - [ ] 24. Inventarquellenauswahl.
-- [ ] 25. Cached in Diagnostics bestätigt. Wechsel zu Current, Anzeige im Projekt und fehlende Daten noch offen.
+- [ ] 25. Nach Aktivierung von Allagan Tools wechselte Diagnostics laut Nutzer ohne manuelle Aktualisierung von Cached zu Current. Der Cache enthält einen neueren Abruf mit unverändert 3 NQ und 9 HQ Onyx, davon 2 HQ in der FC-Truhe. Anzeige im Projekt und fehlende Inventardaten bleiben offen.
 - [ ] 26. Save as Preset.
 - [ ] 27. Projekterstellung aus einem Preset.
 - [ ] 28. Gelbe Preset-Referenz bei struktureller Abweichung.

@@ -49,7 +49,7 @@ Der einmalige Push-Auslöser wurde nach der Veröffentlichung entfernt. Weitere 
 
 ## Offene Prüfungen
 
-[Fall 25](PHASE_3_TESTS.md) ist teilweise bestätigt. Als Nächstes den Wechsel zu Current prüfen. Danach mit einem freien Projekt und zwei unterschiedlich benannten Instanzen prüfen, ob der direkte Rest und die Steps zusammen genau den Phasenbedarf ergeben. Anschließend Gruppen, Abbruch, Konflikte und Speicherung testen. Zuletzt Fenster, Skalierung, Drag & Drop, Icon-Zuordnungen und Diagnostics prüfen.
+[Fall 25](PHASE_3_TESTS.md) ist teilweise bestätigt. Nach Aktivierung von Allagan Tools wechselte Diagnostics laut Nutzer ohne manuelle Aktualisierung von Cached zu Current. Der Cache enthält einen neueren Abruf mit unverändert 3 NQ und 9 HQ Onyx, davon 2 HQ in der FC-Truhe. Als Nächstes mit einem freien Projekt und zwei unterschiedlich benannten Instanzen prüfen, ob der direkte Rest und die Steps zusammen genau den Phasenbedarf ergeben. Anschließend Gruppen, Abbruch, Konflikte und Speicherung testen. Zuletzt Fenster, Skalierung, Drag & Drop, Icon-Zuordnungen und Diagnostics prüfen.
 
 Bei nicht eindeutigen Namen oder überlappenden Fremdgruppen kann die Fusion eine Klärung verlangen. Komplexe Konflikte zeigen teilweise technische Werte. Eine Änderung der Anzeige ist erst nach der visuellen Prüfung zu bewerten. Der Bereich Built-in bleibt leer. Die [ausstehenden Prüfungen früherer Phasen](KNOWN_ISSUES.md) bleiben bestehen. Phase 4 wurde nicht begonnen.
 

@@ -4,7 +4,7 @@
 
 0.3.0.0 ist veröffentlicht. Beide Downloads sind geprüft. Erststart und Sicherung bestätigt. Cached in der Inventarsuche bestätigt. Bei aufgeklappter Inventarliste mit vielen leeren Quellen bleibt dem Bericht nur wenig Platz.
 
-[Fall 25](PHASE_3_TESTS.md) ist teilweise bestätigt, 31 weitere Fälle sind offen. Insbesondere Fensterskalierung, Drag & Drop, Icon-Zuordnung, lange Namen, Fokus, Kombinationsfälle der Gruppen und den Wechsel zu Current prüfen. Der Built-in-Bereich bleibt absichtlich leer. Dialoge für komplexe Fusionskonflikte können technische Daten enthalten.
+[Fall 25](PHASE_3_TESTS.md) ist teilweise bestätigt, 31 weitere Fälle sind offen. Insbesondere Fensterskalierung, Drag & Drop, Icon-Zuordnung, lange Namen, Fokus, Kombinationsfälle der Gruppen und den Projektindikator bei fehlendem Bestand prüfen. Die automatische Wiederverbindung in Diagnostics ist bestätigt. Der Built-in-Bereich bleibt absichtlich leer. Dialoge für komplexe Fusionskonflikte können technische Daten enthalten.
 
 Die Gruppenfusion verweigert mehrdeutige Namen oder überlappende untergeordnete Fremdgruppen. Vor der Fusion Namen präzisieren oder Gruppen lösen. Die neue Oberfläche und die Umstellung des Datenverzeichnisses sind noch nicht im Spiel geprüft.
 

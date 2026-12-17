@@ -114,3 +114,7 @@ Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Pro
 ## Cached nach Update
 
 Diagnostics in 0.3.0.0 bestätigt Cached. Onyx stimmt mit dem gespeicherten Stand überein. 3 NQ und 7 HQ beim Retainer sowie 2 HQ in der FC-Truhe ergeben 12 insgesamt. Nächster Schritt ist der automatische Wechsel auf Current nach Aktivierung von Allagan Tools.
+
+## Wiederverbindung
+
+Nach Aktivierung von Allagan Tools wechselte Diagnostics laut Nutzer ohne manuelle Aktualisierung von Cached zu Current. Der Cache enthält einen neueren Abruf mit unverändert 3 NQ und 9 HQ Onyx, davon 2 HQ in der FC-Truhe. Nächster Schritt ist Fall 1 mit einem freien Projekt ohne Vorlage.
