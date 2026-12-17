@@ -126,3 +126,7 @@ Fall 1 teilweise bestätigt. Im freien Entwurf sind Projektname, umbenannte Inst
 ## Freies Projekt gespeichert
 
 Fall 1 bestätigt. Das gespeicherte aktive Projekt hat eine benannte Instanz, eine offene Phase ohne Steps und keine Vorlagenbindung. Persönliche Quellen sind aktiv, die FC-Truhe ist ausgeschlossen. Progress zeigt Current und 10 von 120 Onyx Any (8 %). Nächster Schritt ist der Abgleich der Spalten in Materials.
+
+## Materialtabelle
+
+Materials zeigt für Onyx Any 120 Required, 10 Amount, 110 Missing und 8 %. Die Werte stimmen mit Progress überein. Sortierung und Filter bleiben offen. Nächster Schritt ist der Vergleich mit aktivierter FC-Truhe.

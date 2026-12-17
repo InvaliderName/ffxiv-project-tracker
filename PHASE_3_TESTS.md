@@ -2,7 +2,7 @@
 
 Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Projektbereich sichtbar. Lesender SHA-256-Vergleich aller 24 Dateien im bisherigen Projektordner und 8 Dateien im Vorlagenordner mit der Sicherung ergab 32 Übereinstimmungen. Die bisherige Itemauswahl ist gespeichert und der letzte Inventarstand stammt aus der Zeit vor dem Erststart. Diagnostics in 0.3.0.0 bestätigt Cached. Onyx stimmt mit dem gespeicherten Stand überein. 3 NQ und 7 HQ beim Retainer sowie 2 HQ in der FC-Truhe ergeben 12 insgesamt.
 
-**Fall 1 bestätigt, Fälle 24 und 25 teilweise bestätigt, 29 Fälle offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
+**Fall 1 bestätigt, Fälle 17, 24 und 25 teilweise bestätigt, 28 Fälle offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
 
 | Szenarien | Ablauf | Soll |
 |---|---|---|
@@ -36,7 +36,7 @@ Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Pro
 - [ ] 14. Automatische Fortschrittserfassung und Vererbung.
 - [ ] 15. Manuelle Requirements innerhalb automatisierter Strukturen.
 - [ ] 16. Manuelle Overrides.
-- [ ] 17. Materials-Tabelle einschließlich Sortierung und Filter.
+- [ ] 17. Materials zeigt für Onyx Any 120 Required, 10 Amount, 110 Missing und 8 %. Die Werte stimmen mit Progress überein. Sortierung und Filter bleiben offen.
 - [ ] 18. Wechsel zwischen integrierter und separater Navigation.
 - [ ] 19. Ordnerverwaltung.
 - [ ] 20. Temporäre und permanente Projektfenster.
