@@ -52,3 +52,7 @@ Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Pro
 - [ ] 30. Reset Project.
 - [ ] 31. Persistenz nach Neustart.
 - [ ] 32. Diagnostics-Anzeige, Clipboard und Dateiexport.
+
+## Fensterfokus · ergänzende Prüfung offen
+
+Hauptfenster, beide Editoren, Einstellungen, Pop-outs und Dialoge jeweils bei überlappenden Fenstern öffnen und erneut aufrufen. Das angeforderte Fenster soll vorne liegen und direkt Eingaben annehmen. Danach zu einem anderen Fenster wechseln und prüfen, dass das vorige den Fokus nicht zurückholt. Beim Project Editor wurde ein Öffnen im Hintergrund gemeldet.
