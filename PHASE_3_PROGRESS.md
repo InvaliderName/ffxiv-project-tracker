@@ -129,7 +129,7 @@ Fall 1 bestätigt. Das gespeicherte aktive Projekt hat eine benannte Instanz, ei
 
 ## Materialtabelle
 
-Materials zeigt für Onyx Any 120 Required, 10 Amount, 110 Missing und 8 %. Die Werte stimmen mit Progress überein. Sortierung und Filter bleiben offen. Nächster Schritt ist der Vergleich mit aktivierter FC-Truhe.
+Materials zeigt für Onyx Any 120 Required, 10 Amount, 110 Missing und 8 %. Die Werte stimmen mit Progress überein. Auch nach der Duplizierung stimmt die Summe mit Progress überein. Sortierung und Filter bleiben offen. Nächster Schritt ist der Vergleich mit aktivierter FC-Truhe.
 
 ## Projektspezifische Inventarquellen
 
@@ -145,4 +145,4 @@ Nach manuellem Abschluss des Steps zeigt Progress 100 Onyx als erledigt. Die Pha
 
 ## Instanz dupliziert und umbenannt
 
-Revision 7 enthält zwei ausgewählte Instanzen mit eigenen Step-IDs. Im Original bleibt ein Step abgeschlossen, die umbenannte Kopie startet offen. Progress rechnet die 12 Onyx nur im Original an. Aus 20 und 120 Restbedarf ergeben sich 140 insgesamt und 128 fehlende Onyx. Der Vergleich mit Materials steht noch aus.
+Revision 7 enthält zwei ausgewählte Instanzen mit eigenen Step-IDs. Im Original bleibt ein Step abgeschlossen, die umbenannte Kopie startet offen. Progress rechnet die 12 Onyx nur im Original an. Aus 20 und 120 Restbedarf ergeben sich 140 insgesamt und 128 fehlende Onyx. Der Nutzer bestätigt in Materials für beide Instanzen zusammen 140 Required, 12 Amount und 128 Missing.
