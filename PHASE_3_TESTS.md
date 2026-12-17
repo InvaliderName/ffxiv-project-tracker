@@ -2,7 +2,7 @@
 
 Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Projektbereich sichtbar. Lesender SHA-256-Vergleich aller 24 Dateien im bisherigen Projektordner und 8 Dateien im Vorlagenordner mit der Sicherung ergab 32 Übereinstimmungen. Die bisherige Itemauswahl ist gespeichert und der letzte Inventarstand stammt aus der Zeit vor dem Erststart. Diagnostics in 0.3.0.0 bestätigt Cached. Onyx stimmt mit dem gespeicherten Stand überein. 3 NQ und 7 HQ beim Retainer sowie 2 HQ in der FC-Truhe ergeben 12 insgesamt.
 
-**Fälle 1 und 24 bestätigt, Fälle 12, 13, 17 und 25 teilweise bestätigt, 26 Fälle offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
+**Fälle 1, 12 und 24 bestätigt, Fälle 13, 17 und 25 teilweise bestätigt, 26 Fälle offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
 
 | Szenarien | Ablauf | Soll |
 |---|---|---|
@@ -31,8 +31,8 @@ Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Pro
 - [ ] 9. Verschieben zwischen Synchronisierungsgruppen.
 - [ ] 10. Aufheben einer Gruppierung.
 - [ ] 11. Optionale Strukturfusion.
-- [ ] 12. Materialzuordnung und Live-Validierung. Fall 12 teilweise bestätigt. Im ungespeicherten Entwurf zeigt der Editor für Onyx Any 100/120 und PartiallyAllocated in Gelb. 20 bleiben unverteilt. Die Projektdatei enthält weiterhin 120 und keinen Step. Bei 100/90 erscheint Overallocated in Rot. Der Speicherversuch meldet 10 Überschuss und lässt den Entwurf offen. Die Projektdatei bleibt bei Revision 2 mit Bedarf 120 ohne Step. Die Meldung nennt nur die Item-ID. Korrektur und erneutes Speichern stehen aus.
-- [ ] 13. Ungültiger Entwurf und Fehleranzeige beim Speichern. Teilweise bestätigt. Nach der Korrektur prüfen, dass die Meldung verschwindet. Nach der Nachbesserung im Projekt- und Preset-Editor „Onyx (Any)“ als Itembezeichnung prüfen.
+- [x] 12. Materialzuordnung und Live-Validierung. Fall 12 bestätigt. Im ungespeicherten Entwurf zeigt der Editor für Onyx Any 100/120 und PartiallyAllocated in Gelb. 20 bleiben unverteilt. Die Projektdatei enthält weiterhin 120 und keinen Step. Bei 100/90 erscheint Overallocated in Rot. Der Speicherversuch meldet 10 Überschuss und lässt den Entwurf offen. Die Projektdatei bleibt bei Revision 2 mit Bedarf 120 ohne Step. Die Meldung nennt nur die Item-ID. Nach Korrektur auf 120 enthält Revision 3 einen Step mit 100 Onyx. Progress zeigt 12/20 direkt und 0/100 im Step. Die 12 vorhandenen Onyx zählen einmal.
+- [ ] 13. Ungültiger Entwurf und Fehleranzeige beim Speichern. Teilweise bestätigt. Ablehnung, Erhalt des Entwurfs und Speichern nach Korrektur bestätigt. Mehrere gleichzeitige Fehler noch prüfen. Nach der Nachbesserung im Projekt- und Preset-Editor „Onyx (Any)“ als Itembezeichnung prüfen.
 - [ ] 14. Automatische Fortschrittserfassung und Vererbung.
 - [ ] 15. Manuelle Requirements innerhalb automatisierter Strukturen.
 - [ ] 16. Manuelle Overrides.
