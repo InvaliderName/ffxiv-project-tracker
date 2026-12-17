@@ -1,15 +1,344 @@
+using System.Numerics;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.Textures;
 using ProjectTracker.Core;
+using Item = Lumina.Excel.Sheets.Item;
+using Mount = Lumina.Excel.Sheets.Mount;
+
 namespace ProjectTracker;
 
 internal sealed partial class Tracker
 {
+    private readonly Dictionary<Guid, Filters> filters = [];
+    private readonly Dictionary<uint,ISharedImmediateTexture?> icons = [];
+    private readonly Dictionary<Guid,(Preset Local,Preset Current,bool Different)> comparison = [];
+    private void Icon(uint row,bool enabled,GoalKind? kind = null)
+    {
+        if (!settings.Icons || !enabled) return;
+        try
+        {
+            uint icon = kind switch
+            {
+                GoalKind.Mount => data.GetExcelSheet<Mount>().TryGetRow(row,out var mount) ? (uint)mount.Icon : 0u,
+                GoalKind.JobLevel => 62100u + row,
+                _ => data.GetExcelSheet<Item>().TryGetRow(row,out var item) ? (uint)item.Icon : 0u
+            };
+            if (icon == 0) return;
+            if (!icons.TryGetValue(icon,out var texture))
+            {
+                icons[icon] = null;
+                icons[icon] = texture = Textures.GetFromGameIcon(new GameIconLookup(icon));
+            }
+            if (texture != null && texture.TryGetWrap(out var wrap,out _))
+            {
+                ImGui.Image(wrap.Handle,new Vector2(ImGui.GetTextLineHeight()));
+                Same();
+            }
+        }
+        catch (Exception) { /* Text remains usable if an optional icon cannot load. */ }
+    }
+
+    private static Vector4 Color(double? ratio) => ratio == null ? Gray : ratio <= 0 ? Red : ratio >= 1 ? Green : Gold;
+    private void Bar(string name,long? amount,long total,bool? closed=null,float width=-1)
+    {
+        double? ratio = total > 0 ? (double?)amount / total : closed == true ? 1 : 0;
+        if (closed == false && ratio >= 1) ratio = .99;
+        var pos = ImGui.GetCursorScreenPos();
+        float w = Math.Max(1,width < 0 ? ImGui.GetContentRegionAvail().X : width);
+        float h = ImGui.GetFrameHeight();
+        var draw = ImGui.GetWindowDrawList();
+        var edge = pos + new Vector2(w,h);
+        var tone = Color(ratio);
+        uint Tint(Vector4 c,float alpha) => ImGui.GetColorU32(new Vector4(c.X,c.Y,c.Z,alpha));
+        draw.AddRectFilled(pos,edge,Tint(tone,.14f),3);
+        if (ratio > 0)
+        {
+            var end = pos + new Vector2(w*(float)Math.Min(1,ratio.Value),h);
+            var col = Tint(tone,.42f);
+            var start = settings.Gradient ? Tint(tone,.18f) : col;
+            draw.AddRectFilledMultiColor(pos,end,start,col,col,start);
+        }
+        var suffix = closed == true ? "Done" : amount == null ? $"? / {total}" :
+            $"{amount} / {total}  {(closed == false && amount == total ? "Open" : $"{Math.Min(1,ratio ?? 0)*100:0}%")}";
+        var size = ImGui.CalcTextSize(suffix);
+        var offset = new Vector2(5,(h-size.Y)*.5f);
+        ImGui.PushClipRect(pos,edge,true);
+        draw.AddText(pos+new Vector2(Math.Max(2,w-size.X-6),offset.Y),0xffffffff,suffix);
+        if (w > size.X+16)
+        {
+            ImGui.PushClipRect(pos,edge-new Vector2(size.X+12,0),true);
+            draw.AddText(pos+offset,0xffffffff,name);
+            ImGui.PopClipRect();
+        }
+        ImGui.PopClipRect();
+        ImGui.Dummy(new Vector2(w,h));
+    }
+
     partial void ProjectView(Project p,bool pop)
     {
-        Text(p.Name);
-        if (!pop) { Same(); if (Btn("Pop out")) OpenProject(p.Id,true); }
-        DrawProgress(p.Definition,p);
+        ImGui.PushID(p.Id.ToString());
+        try
+        {
+            var d=p.Definition;
+            Text(p.Name);
+            if (ImGui.BeginPopupContextItem("project")) { try { Actions(p.Id,false); } finally { ImGui.EndPopup(); } }
+            Same(); ImGui.TextColored(p.Status==ProjectStatus.Active ? Green : Gray,p.Status.ToString());
+            if (!pop) { Same(); if (Btn("Pop out")) OpenProject(p.Id,true); }
+            Same(); if (Btn("Settings")) ProjectSettings(p);
+            if (p.Status!=ProjectStatus.Archived) { Same(); if (Btn("Edit")) EditProject(p); }
+            Same();
+            var has = session.Data != null;
+            ImGui.TextColored(!has ? Red : session.Current ? Green : Gold, has ? session.Status : "No inventory");
+            Tip($"Allagan Tools · {(Connected ? "connected" : "offline")}\nLast success: {session.Data?.Success.LocalDateTime:G}\n{Error}\nClick to refresh");
+            if (ImGui.IsItemClicked()) Request=true;
+            if (!p.Standalone)
+            {
+                var current = presets.GetValueOrDefault(d.Id);
+                var basis = current ?? p.Basis ?? d;
+                if (!comparison.TryGetValue(p.Id,out var prior) || !ReferenceEquals(d,prior.Local) || !ReferenceEquals(basis,prior.Current))
+                    comparison[p.Id]=prior=(d,basis,!Structure.Equivalent(d,basis));
+                Text("Preset"); Same();
+                if (prior.Different) ImGui.TextColored(Gold,basis.Name); else Text(basis.Name);
+                Tip(current == null ? "Preset unavailable" : "Compare project and preset");
+                if (ImGui.IsItemClicked() && current != null) ComparePreset(p,current);
+            }
+            var balance = Balance.Calculate(p,session.Data,session.Current);
+            Bar("Project · phases",p.Done.Count(x=>x.Closed),p.Runs().Count());
+            Tabs("project", () =>
+            {
+                Tab("Progress",()=>Hierarchy(d,p,balance));
+                Tab("Materials",()=>Materials(p,balance));
+            });
+        }
+        finally { ImGui.PopID(); }
     }
-    partial void PresetView(Preset d) => DrawProgress(d,null);
-    partial void DrawProgress(Preset d,Project? p);
+
+    partial void PresetView(Preset d)
+    {
+        Text(d.Name);
+        Same(); if (Btn("Edit")) EditPreset(d);
+        Same(); if (Btn("Create Project")) FromPreset(d);
+        Hierarchy(d,null,null);
+    }
+
+    partial void EditPreset(Preset d);
+    partial void FromPreset(Preset d);
+    partial void EditProject(Project p);
+    partial void ProjectSettings(Project p);
+    partial void ComparePreset(Project p,Preset current);
+
+    private void Mark(Project p, PhaseKey key, Guid? step,bool complete)
+    {
+        void Apply()
+        {
+            var next=p.SnapshotCopy();
+            next.SetProgress(key,complete,step,goals.Values,true);
+            Keep(store.Save(next));
+        }
+        if (complete && p.NeedsConfirmation(key,step,goals.Values)) Ask("Complete despite open goals?",null,_=>Apply());
+        else Apply();
+    }
+
+    private void Hierarchy(Preset d,Project? p,Balance? balance,bool edit=false)
+    {
+        var tree = new Structure(d);
+        Guid owner = edit ? Guid.Empty : p?.Id ?? d.Id;
+        var state = p == null && !edit ? catalog : layout;
+        if (!state.Expanded.TryGetValue(owner,out var expanded)) state.Expanded[owner]=expanded=[];
+        var nodes = tree.Nodes.ToArray();
+        void Toggle(IEnumerable<Node> subset,bool value)
+        {
+            foreach(var node in subset) expanded[node.Id]=value;
+            dirty |= settings.Remember && !edit;
+        }
+        if (Btn("++","Expand all")) Toggle(nodes,true);
+        Same(); if (Btn("--","Collapse all")) Toggle(nodes,false);
+        if (p!=null)
+        {
+            Same(); if (Btn("- Steps","Collapse completed steps")) Toggle(nodes.OfType<Step>().Where(s=>p.Done.Any(x=>x.Steps.Contains(s.Id))),false);
+            Same(); if (Btn("- Phases","Collapse completed phases")) Toggle(d.Phases.Where(ph=>p.Done.Any(x=>x.Key.Phase==ph.Id && x.Closed)),false);
+            Same(); if (Btn("Refresh goals")) goals.Requested=true;
+        }
+        if (d.Description.Length>0) ImGui.TextWrapped(d.Description);
+        int room = Math.Max(0,(int)(ImGui.GetContentRegionAvail().Y/ImGui.GetFrameHeightWithSpacing())-2);
+        bool Row(Node n,Node parent,PhaseKey? key,bool? done,long count,long total,bool initial)
+        {
+            if (!expanded.TryGetValue(n.Id,out var open)) expanded[n.Id]=open=initial;
+            if (Btn(open?"-":"+")) { expanded[n.Id]=open=!open; dirty |= settings.Remember && !edit; }
+            Same();
+            if (key.HasValue && p!=null && done.HasValue)
+            {
+                var flag=done.Value;
+                ImGui.BeginDisabled(p.Status==ProjectStatus.Archived);
+                if (ImGui.Checkbox("##done",ref flag)) Mark(p,key.Value,n is Step ? n.Id : null,flag);
+                ImGui.EndDisabled(); Same();
+                if (p.Mode(key.Value,n.Id)==Rule.Hold)
+                {
+                    if (Btn("Release hold")) SetMode(p,key.Value,n.Id,Rule.Automatic);
+                    Same();
+                }
+            }
+            if (n.Group.HasValue) { ImGui.TextColored(Gold,"[=]"); Tip("Linked "+n.GetType().Name+" group"); Same(); }
+            if (edit) EditNode(tree,n,parent);
+            if (edit && n is Phase ph)
+            {
+                var status = PhaseDistribution.Calculate(ph).Status;
+                ImGui.TextColored(AllocationColor(status),status.ToString()); Same();
+            }
+            if (p==null) Text(n.Name); else Bar(n.Name,count,total,done);
+            Tip(n.Name+"\n"+n.Description);
+            if (ImGui.IsItemClicked()) { expanded[n.Id]=open=!open; dirty |= settings.Remember && !edit; }
+            return open;
+        }
+        void Section(Node node,Func<bool> header,Action content)
+        {
+            ImGui.PushID(node.Id.ToString());
+            try
+            {
+                if (!header()) return;
+                ImGui.Indent();
+                try { content(); } finally { ImGui.Unindent(); }
+            }
+            finally { ImGui.PopID(); }
+        }
+        foreach (var i in d.Instances.ToArray())
+        {
+            var phases = tree.Children(i).Cast<Phase>().ToArray();
+            Section(i,()=>Row(i,d,null,null,p?.Done.Count(x=>x.Key.Instance==i.Id && x.Closed)??0,phases.Length,d.Instances.Count==1),()=>
+            {
+                foreach(var phase in phases)
+                {
+                    var key = new PhaseKey(i.Id,phase.Id);
+                    var progress = p?.State(key) ?? new Progress(key,false,[]);
+                    var shares = balance?.Portions(new(key,phase),progress).ToArray();
+                    var dist=PhaseDistribution.Calculate(phase);
+                    bool initial = d.Instances.Count==1 && room>0;
+                    room-=1+phase.Steps.Count+phase.Materials.Count+phase.Goals.Count;
+                    Section(phase,()=>Row(phase,i,key,progress.Closed,progress.Steps.Count,phase.Steps.Count,initial),()=>
+                    {
+                        void Requirements(Node n,Guid? step)
+                        {
+                            if (edit) EditLines(tree,n,phase,dist);
+                            else if (shares!=null)
+                            {
+                                foreach(var share in shares.Where(s=>s.Step==(step??Guid.Empty)))
+                                {
+                                    Icon(share.Key.Item,settings.ProjectIcons);
+                                    var name=ItemName(share.Key.Item)+" · "+share.Key.Quality;
+                                    Bar(name,share.Completed ? share.Quantity : share.Credit,share.Quantity,share.Completed ? true : null);
+                                    Tip($"{name}\nAllocated {share.Quantity} · {(share.Completed ? "Completed" : $"Available {share.Credit?.ToString()??"?"}")}");
+                                }
+                            }
+                            else foreach(var m in Structure.Lines(n))
+                            {
+                                long qty=step==null ? dist.Items.First(x=>x.Key==m.Key).Unassigned : m.Quantity;
+                                if(qty>0) Text($"{ItemName(m.Item)} · {m.Quality} × {qty}");
+                            }
+                            if (!edit)
+                                foreach(var g in tree.Goals(n)) GoalRow(p,key,g);
+                        }
+                        Requirements(phase,null);
+                        foreach(var step in phase.Steps.ToArray())
+                            Section(step,()=>Row(step,phase,key,progress.Steps.Contains(step.Id),progress.Steps.Contains(step.Id)?1:0,1,false),()=>Requirements(step,step.Id));
+                    });
+                }
+            });
+        }
+    }
+
+    private static Vector4 AllocationColor(Allocation a) => a switch
+    {
+        Allocation.Overallocated=>Red, Allocation.PartiallyAllocated=>Gold, Allocation.FullyAllocated=>Green, _=>Vector4.One
+    };
+    partial void EditNode(Structure tree,Node n,Node parent);
+    partial void EditLines(Structure tree,Node n,Phase phase,PhaseDistribution dist);
+    private void SetMode(Project p,PhaseKey key,Guid node,Rule mode)
+    {
+        var next=p.SnapshotCopy();
+        next.Override(key,node,mode);
+        Keep(store.Save(next));
+    }
+    private void GoalRow(Project? p, PhaseKey key, Requirement g)
+    {
+        Icon(g.Target.Row,settings.ProjectIcons,g.Target.Kind);
+        if (p==null) { Text($"{g.Name} · {g.Target.Minimum?.ToString()??"Unlock"}"); return; }
+        var o=goals.Values.Get(p,g);
+        var mode=p.Mode(key,g.Id);
+        var status=mode==Rule.Automatic && p.AutomationSource(key,g)==null ? "Manual" : mode.ToString();
+        var label=$"{g.Name} · {o.Status} · {o.Compare(g.Target.Minimum)} · {status}";
+        if(g.Target.Minimum is decimal target) Bar(label,(long?)o.Value?.Number,(long)target);
+        else ImGui.TextColored(o.Value==null?Gray:o.Value.Unlocked==true?Green:Red,label);
+        Tip("Right-click to override. The actual reading remains unchanged.");
+        if(p.Status!=ProjectStatus.Archived && ImGui.BeginPopupContextItem("rule"+g.Id))
+        {
+            try
+            {
+                if (ImGui.MenuItem("Confirm manually")) SetMode(p,key,g.Id,Rule.Confirmed);
+                if (ImGui.MenuItem("Hold open")) SetMode(p,key,g.Id,Rule.Hold);
+                if (ImGui.MenuItem("Use definition")) SetMode(p,key,g.Id,Rule.Automatic);
+            }
+            finally { ImGui.EndPopup(); }
+        }
+    }
+
+    private void Materials(Project p,Balance b)
+    {
+        if (!filters.TryGetValue(p.Id,out var f)) filters[p.Id]=f=new();
+        if (f.Active && Btn("Reset filters")) filters[p.Id]=f=new();
+        if (!ImGui.BeginTable("stock",5,ImGuiTableFlags.Resizable|ImGuiTableFlags.RowBg|ImGuiTableFlags.ScrollY|ImGuiTableFlags.BordersInnerV)) return;
+        try
+        {
+            string[] labels = ["Name","Required","Amount","Missing",""];
+            foreach(var l in labels) ImGui.TableSetupColumn(l,ImGuiTableColumnFlags.WidthStretch,l=="Name"?3:l==""?2:1);
+            ImGui.TableSetupScrollFreeze(0,1);
+            ImGui.TableNextRow();
+            for(int i=0;i<4;i++)
+            {
+                ImGui.TableSetColumnIndex(i);
+                if (Btn(labels[i]+(f.Column==i ? f.Descending?" -":" +" : ""))) { f.Descending=f.Column==i && !f.Descending; f.Column=i; }
+                Same();
+                var active=i==0 ? f.Name.Length!=0 : f.Numbers[i-1].Mode!=0;
+                if(active) ImGui.PushStyleColor(ImGuiCol.Text,Gold);
+                if(Btn("v##filter"+i,"Filter "+labels[i])) ImGui.OpenPopup("filter"+i);
+                if(active) ImGui.PopStyleColor();
+                if(!ImGui.BeginPopup("filter"+i)) continue;
+                if(i==0) ImGui.InputText("Contains",ref f.Name,100);
+                else
+                {
+                    var n=f.Numbers[i-1];
+                    string[] options=["All","= 0","> 0","= X","< X","> X"];
+                    for(int j=0;j<options.Length;j++) if(ImGui.RadioButton(options[j],n.Mode==j)) n.Mode=j;
+                    if(n.Mode>=3) { ImGui.InputInt("X",ref n.Value); n.Value=Math.Max(0,n.Value); }
+                }
+                ImGui.EndPopup();
+            }
+            foreach(var d in f.Apply(b,ItemName))
+            {
+                ImGui.TableNextRow();
+                ImGui.TableSetColumnIndex(0);
+                Icon(d.Key.Item,settings.MaterialIcons);
+                var name=ItemName(d.Key.Item)+" · "+d.Key.Quality;
+                Text(name);
+                var amount=b.Amount(d);
+                ImGui.TableSetColumnIndex(1); Text(d.Remaining.ToString());
+                ImGui.TableSetColumnIndex(2); Text(amount?.ToString()??"?");
+                ImGui.TableSetColumnIndex(3); ImGui.TextColored(d.Missing==null?Gray:d.Missing==0?Green:Red,d.Missing?.ToString()??"?");
+                ImGui.TableSetColumnIndex(4); Bar("",amount,d.Remaining,d.Remaining==0?true:null);
+                if (ImGui.IsItemHovered())
+                {
+                    ImGui.BeginTooltip();
+                    Icon(d.Key.Item,settings.TipIcons);
+                    Text(name);
+                    Text($"Total {d.Total} · Done {d.Completed} · Remaining {d.Remaining} · Surplus {(amount==null?"?":b.Surplus.GetValueOrDefault(d.Key))}");
+                    foreach(var line in b.Lines.Where(l=>l.Demand.Key==d.Key))
+                    {
+                        var def=p.Definition;
+                        Text($"{def.Instances.Find(x=>x.Id==line.Phase.Instance)?.Name} / {def.Phases.Find(x=>x.Id==line.Phase.Phase)?.Name} · {line.Demand.Remaining}");
+                    }
+                    ImGui.EndTooltip();
+                }
+            }
+        }
+        finally { ImGui.EndTable(); }
+    }
 }

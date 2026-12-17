@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P3-C Projektansichten und Materialfilter – Progress und Materials nutzen eine gemeinsame Zuteilung.
+
 - P3-B Navigation und Fenster – Projects, Presets, Settings und Diagnostics teilen die Fenstersteuerung.
 
 - P3-A Core und Regression – Unabhängige Instanzen, Gruppen, Fusionsvorschau und vererbbare Zielauswertung sind im Core umgesetzt.

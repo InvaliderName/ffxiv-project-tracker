@@ -124,6 +124,19 @@ try
     Check(!restored.Expanded[id][id] && Layout.Load(root.FullName,2).Folders.Count==0,"character layout");
     restored.Remove(folder);
     Check(restored.InFolder.Count==0 && restored.Windows.Count==3,"folder removal");
+    Filters filters=new();
+    Balance view=new("Current",[new(new(null,id),new(new(1,Quality.Any),10,0,4,0)),
+        new(new(null,id),new(new(2,Quality.Any),15,0,null,null))]);
+    filters.Numbers[2].Mode=2;
+    filters.Numbers[1].Mode=2;
+    Check(filters.Apply(view,x=>"Test").Single().Key.Item==1,"unknown excluded in AND");
+    filters.Numbers[1].Mode=1;
+    Check(!filters.Apply(view,x=>"Test").Any(),"unknown not zero");
+    filters=new(){Column=1,Descending=true,Name="es"};
+    Check(filters.Apply(view,x=>"TEST").First().Key.Item==2,"descending substring");
+    var phase3 = new Phase { Id=id, Name="p", Materials=[new(1,10)], Steps=[new(){Name="s",Materials=[new(1,8)]}] };
+    var portions=view.Portions(new(new(null,id),phase3),new(new(null,id),false,[])).ToList();
+    Check(portions.Count==2 && portions.Sum(x=>x.Quantity)==10 && portions.Sum(x=>x.Credit)==4,"phase shares without reuse");
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

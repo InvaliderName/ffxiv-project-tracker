@@ -12,6 +12,10 @@ Unabhängige Instanzen, Gruppen, Fusionsvorschau und vererbbare Zielauswertung s
 
 Projects, Presets, Settings und Diagnostics teilen die Fenstersteuerung. Ordner und gespeicherte Fensterlisten liegen pro Charakter in layout-ID.json, die Preset-Navigation in layout-0.json. ImGui speichert Position und Größe unter stabilen Fenstertiteln. Die Wiederherstellung setzt separate Navigation, permanenten Fenstermodus und explizite Zustimmung voraus. Die Ansicht und Editoraktionen folgen in C und D.
 
+### P3-C Projektansichten und Materialfilter
+
+Progress und Materials nutzen eine gemeinsame Zuteilung. Direkter Rest erhält zuerst Kredit, anschließend offene Steps in Anzeigereihenfolge. Überschuss erscheint einmal bei Any oder der passenden exklusiven Qualität. Unbekannte Bestände erfüllen keinen numerischen Filter. Die Ansicht nutzt langlebige Dalamud-Texturreferenzen für Item-, Mount- und Jobicons und fällt auf Text zurück. Farbverlauf, Größen und Icon-Zuordnungen sind im Spiel zu prüfen.
+
 ## Maßgeblicher Stand ab 0.2.6.0
 
 Phase 2.5 ist abgenommen. Die folgenden Entscheidungen ersetzen abweichende frühere Vorschläge. Allagan Tools bleibt optionaler Standard. Native Inventare, Providerwechsel und EXP-Erfassung entfallen. Kein Statistikprofil. Verbrauch und manuelle Aufgaben bleiben erhalten. Mindestbestand, Erwerb und Abschlusszähler bleiben geplant.

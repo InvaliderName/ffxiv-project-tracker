@@ -125,6 +125,28 @@ public record Demand(MaterialKey Key, long Total, long Completed, long? Nq, long
 public record Line(PhaseKey Phase, Demand Demand);
 public record Balance(string Freshness, Line[] Lines)
 {
+    public Dictionary<MaterialKey,long> Surplus { get; init; } = [];
+    public long? Amount(Demand d) => d.Credited + Surplus.GetValueOrDefault(d.Key);
+
+    // Divide a single phase credit once, in display order. Closed rows no longer compete.
+    public IEnumerable<Share> Portions(PhaseRun run, Progress state)
+    {
+        var balances = ByPhase(run.Key).ToDictionary(d => d.Key);
+        foreach (var item in PhaseDistribution.Calculate(run.Definition).Items)
+        {
+            long? pool = balances[item.Key].Credited;
+            IEnumerable<Portion> parts = item.Steps;
+            if (item.Unassigned > 0) parts = parts.Prepend(new(Guid.Empty,run.Definition.Name,item.Unassigned));
+            foreach (var part in parts)
+            {
+                bool closed = state.Closed || state.Steps.Contains(part.Step);
+                long? credit = closed ? 0 : pool is long n ? Math.Min(n,part.Quantity) : null;
+                pool -= credit;
+                yield return new(part.Step,item.Key,part.Quantity,credit,closed);
+            }
+        }
+    }
+
     // All views project the same allocation. Never spend the inventory again for a subtotal.
     public Demand[] ByPhase(PhaseKey key) => Sum(Lines.Where(l => l.Phase == key));
     public Demand[] ByInstance(Guid? id) => Sum(Lines.Where(l => l.Phase.Instance == id));
@@ -172,6 +194,21 @@ public record Balance(string Freshness, Line[] Lines)
                 lines[index] = line with { Demand = d with { Nq = nq, Hq = hq } };
             }
         }
-        return new(!known ? "—" : current ? "Current" : "Cached", lines.ToArray());
+        var result = new Balance(!known ? "—" : current ? "Current" : "Cached", lines.ToArray());
+        if (known)
+            foreach (var g in result.Total().GroupBy(x => x.Key.Item))
+            {
+                var left = pool.GetValueOrDefault(g.Key);
+                foreach (var d in g.OrderByDescending(x => x.Key.Quality == Quality.Any))
+                {
+                    long nq = d.Key.Quality == Quality.HqOnly ? 0 : left.Nq;
+                    long hq = d.Key.Quality == Quality.NqOnly ? 0 : left.Hq;
+                    result.Surplus[d.Key] = nq + hq;
+                    left = (left.Nq - nq, left.Hq - hq);
+                }
+            }
+        return result;
     }
 }
+
+public record Share(Guid Step, MaterialKey Key, long Quantity, long? Credit, bool Completed);

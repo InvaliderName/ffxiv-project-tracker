@@ -6,8 +6,8 @@ Ziel ist 0.3.0.0 mit unabhängigen Instanzen und regulärer Oberfläche. [Verbin
 |---|---|---|
 | A | Instanzen, Gruppen, Fusion, Vererbung, Bedarf, Speicherung und Migration | Implementiert und lokal geprüft |
 | B | Navigation, Ordner, Fenster, Settings | Implementiert und lokal geprüft |
-| C | Progress, Materials, Icons, Filter und Bestandsstatus | In Bearbeitung |
-| D | Gemeinsamer Editor, Verwaltung, Auswahl, Validierung und Abgleich | Geplant |
+| C | Progress, Materials, Icons, Filter und Bestandsstatus | Implementiert und lokal geprüft |
+| D | Gemeinsamer Editor, Verwaltung, Auswahl, Validierung und Abgleich | In Bearbeitung |
 | E | Diagnostics, Regression, Dokumentation, Distribution und Abnahmematrix | Geplant |
 
 ## Checkpoint P3-00 · Vorbereitung
@@ -41,3 +41,11 @@ Projects, Presets, Settings und Diagnostics teilen die Fenstersteuerung. Ordner 
 224 lokale Prüfungen bestanden. Roslyn mit .NET 10 und Dalamud 15.0.4.3. Keine Ingame-Prüfung.
 
 Nächster Schritt: C · Projektansichten und Materialfilter.
+
+## P3-C Projektansichten und Materialfilter
+
+Progress und Materials nutzen eine gemeinsame Zuteilung. Direkter Rest erhält zuerst Kredit, anschließend offene Steps in Anzeigereihenfolge. Überschuss erscheint einmal bei Any oder der passenden exklusiven Qualität. Unbekannte Bestände erfüllen keinen numerischen Filter. Die Ansicht nutzt langlebige Dalamud-Texturreferenzen für Item-, Mount- und Jobicons und fällt auf Text zurück. Farbverlauf, Größen und Icon-Zuordnungen sind im Spiel zu prüfen.
+
+228 lokale Prüfungen bestanden. Roslyn mit .NET 10 und Dalamud 15.0.4.3. Keine Ingame-Prüfung.
+
+Nächster Schritt: D · Entwurfseditor, Projektaktionen und Synchronisierung.

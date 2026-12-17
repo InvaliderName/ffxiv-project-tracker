@@ -8,6 +8,8 @@ Der [Entwicklungsstand von Phase 3](PHASE_3_PROGRESS.md) wird getrennt von der l
 
 **Paket B** Projects, Presets, Settings und Diagnostics teilen die Fenstersteuerung.
 
+**Paket C** Progress und Materials nutzen eine gemeinsame Zuteilung.
+
 ## Installation
 
 Voraussetzungen sind XIVLauncher mit Dalamud API 15 und optional Allagan Tools (Referenz 1.15.1.1). Für die erste Bestandsabfrage muss Allagan Tools aktiv sein.
