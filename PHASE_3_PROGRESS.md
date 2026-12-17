@@ -8,7 +8,7 @@ Ziel ist 0.3.0.0 mit unabhängigen Instanzen und regulärer Oberfläche. [Verbin
 | B | Navigation, Ordner, Fenster, Settings | Implementiert und lokal geprüft |
 | C | Progress, Materials, Icons, Filter und Bestandsstatus | Implementiert und lokal geprüft |
 | D | Gemeinsamer Editor, Verwaltung, Auswahl, Validierung und Abgleich | Implementiert und lokal geprüft |
-| E | Diagnostics, Regression, Dokumentation, Distribution und Abnahmematrix | Build geprüft, Veröffentlichung blockiert |
+| E | Diagnostics, Regression, Dokumentation, Distribution und Abnahmematrix | Veröffentlicht, Ingame-Abnahme offen |
 
 ## Checkpoint P3-00 · Vorbereitung
 
@@ -86,9 +86,23 @@ Nächster Schritt: Windows-Build und Veröffentlichung von 0.3.0.0 prüfen.
 
 Der [Windows-Build 50131416215](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50131416215) zu [9235183](https://github.com/InvaliderName/ffxiv-project-tracker/commit/923518389623578823cf26b97f87b6be02d9d2ff) meldete Dalamud 15.0.4.3, 245 bestandene Prüfungen, 0 Warnungen, 0 Fehler und ein gültiges Paket 0.3.0.0. Das [CI-Artefakt](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50131416215/artifacts/17150613968) enthält latest.zip und repo.json. SHA-256 der inneren latest.zip laut Paketprüfung ist `33159A166C3E8DF8193DC374E0AEC4A7C6F68ADFCBB803BD81A2A0215F4FA869`.
 
-**Release offen.** Die automatische Freigabeprüfung hat die Veröffentlichung über den vorgesehenen Kanal blockiert. Der manuelle Workflow auf main ist unverändert. Die öffentliche Bereitstellung, der SHA-256-Abgleich beider Downloads und das Update in Dalamud stehen aus. Nach ausdrücklicher Veröffentlichungsfreigabe den Release-Workflow für 0.3.0.0 ausführen und die Nachweise ergänzen.
+**Historischer Zwischenstand vor Freigabe.** Die automatische Freigabeprüfung hat die Veröffentlichung über den vorgesehenen Kanal blockiert. Der manuelle Workflow auf main ist unverändert. Die öffentliche Bereitstellung, der SHA-256-Abgleich beider Downloads und das Update in Dalamud stehen aus. Nach ausdrücklicher Veröffentlichungsfreigabe den Release-Workflow für 0.3.0.0 ausführen und die Nachweise ergänzen.
 
 [Bericht](PHASE_3_ABSCHLUSS.md) und [32 offene Ingame-Szenarien](PHASE_3_TESTS.md). Keine Abnahme von Phase 3. Keine Freigabe für Phase 4.
 ## P3-E4 Release-Build
 
 Öffentliche Veröffentlichung am 17.12.2026 ausdrücklich freigegeben. Windows-Prüfung des Quellstands 9235183 erfolgreich. GitHub Actions baut den freigegebenen Release 0.3.0.0 über einen einmaligen, an Repository, Branch, Vorgänger und Committext gebundenen Auslöser. Nächster Schritt ist die Prüfung der öffentlichen Prüfsummen und die Rückkehr zur manuellen Auslösung. Alle Ingame-Fälle offen.
+
+
+## P3-E5 · Distribution abgeschlossen
+
+**[Version 0.3.0.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.0.0) am 17.12.2026 veröffentlicht.** Der [Release-Workflow](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50132266819) zu [6e985ff](https://github.com/InvaliderName/ffxiv-project-tracker/commit/6e985ffaea3e18dd45f0b7e0212eed7239d41361) bestätigte 245 Prüfungen, 0 Warnungen und 0 Fehler. Der Veröffentlichungsjob hat beide Dateien über die öffentlichen URLs heruntergeladen und mit den jeweiligen Build-Dateien verglichen. Die SHA-256-Werte beziehen sich auf den Release-Build.
+
+| Datei | SHA-256 |
+|---|---|
+| repo.json | `FB4CBA20E8B9B12396E495479B47FA116EA829A8BB79BE278CD06EFAD0CB3994` |
+| latest.zip | `93529EEEB834FC8EBE7CCA8B1CF2945F67A746A04EF10C60BAC0FAE3DDC17C75` |
+
+Der einmalige Push-Auslöser wurde nach der Veröffentlichung entfernt. Weitere Veröffentlichungen erfordern eine neue Freigabe.
+
+Nächster Schritt ist die technische und visuelle Ingame-Abnahme anhand der [32 offenen Szenarien](PHASE_3_TESTS.md). Keine lokale Installation ausgeführt. Phase 4 bleibt gesperrt.

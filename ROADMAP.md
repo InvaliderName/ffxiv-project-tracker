@@ -76,10 +76,10 @@
 - [x] [Abschlussbericht mit Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) erstellt. 9 Fälle bestätigt, 7 teilweise bestätigt und 4 offen.
 - [x] Technische Abnahme erteilt. Offene Einzelprüfungen bleiben dokumentiert
 
-## Phase 3 – Build geprüft, Release und Abnahme offen
+## Phase 3 – 0.3.0.0 veröffentlicht, Ingame-Abnahme offen
 
 - [x] [Diagnostik, 245 lokale und CI-Prüfungen sowie Abnahmematrix](PHASE_3_ABSCHLUSS.md)
-- [ ] Öffentliche Veröffentlichung und Prüfung der Downloads
+- [x] Paket E · [Veröffentlichung und Prüfung beider Downloads](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50132266819)
 - [ ] Technische und visuelle Ingame-Abnahme
 
 [Core-Redesign, UI und Editor](PHASE_3_PROGRESS.md) umfassen eigenständige Instanzen, Synchronisierungsgruppen, Strukturfusion, vererbbare Automatik, Diagnostik und Distribution. Die folgenden Punkte beschreiben die weitere Planung.

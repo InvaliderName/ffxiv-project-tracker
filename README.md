@@ -14,7 +14,7 @@ Unter /xlplugins nach Project Tracker suchen und installieren. Weitere Versionen
 
 ## Bedienung ab 0.3.0.0
 
-[Stand von Phase 3](PHASE_3_ABSCHLUSS.md) · Der geprüfte Build ist noch nicht über den Updatekanal veröffentlicht.
+[Stand von Phase 3](PHASE_3_ABSCHLUSS.md) · [Testversion 0.3.0.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.0.0) ist über den bestehenden Kanal verfügbar.
 
 Öffne `/ptracker`. Die erste Nutzung legt im vorhandenen Konfigurationsverzeichnis einen aktiven Bestand unter `tracker-v3` an. Die alten Testprojekte und Vorlagen erscheinen dort absichtlich nicht. Vorhandene Originale bleiben zusätzlich zur geprüften Sicherung unter `backups/pre-v3-…` bestehen. Itemauswahl und Allagan-Tools-Cache werden weiterverwendet.
 

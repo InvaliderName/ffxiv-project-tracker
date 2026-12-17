@@ -2,7 +2,7 @@
 
 ## Phase 3 · technische Testversion
 
-0.3.0.0 ist als CI-Artefakt gebaut. Veröffentlichung und Updateprüfung stehen aus.
+0.3.0.0 ist veröffentlicht. Beide Downloads sind geprüft. Das tatsächliche Update in Dalamud steht aus.
 
 Alle [32 Ingame-Szenarien](PHASE_3_TESTS.md) sind offen. Insbesondere Fensterskalierung, Drag & Drop, Icon-Zuordnung, lange Namen, Fokus, Kombinationsfälle der Gruppen und die tatsächliche Sicherung beim Update prüfen. Der Built-in-Bereich bleibt absichtlich leer. Dialoge für komplexe Fusionskonflikte können technische Daten enthalten.
 
