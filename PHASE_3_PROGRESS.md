@@ -110,3 +110,7 @@ Nächster Schritt ist die technische und visuelle Ingame-Abnahme anhand der [32 
 ## Erststart und Sicherung
 
 Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Projektbereich sichtbar. Lesender SHA-256-Vergleich aller 24 Dateien im bisherigen Projektordner und 8 Dateien im Vorlagenordner mit der Sicherung ergab 32 Übereinstimmungen. Die bisherige Itemauswahl ist gespeichert und der letzte Inventarstand stammt aus der Zeit vor dem Erststart. Die Anzeige unter Diagnostics ist noch offen. Nächster Schritt ist der Abgleich der Anzeige mit dem Cache vor Wiederverbindung.
+
+## Cached nach Update
+
+Diagnostics in 0.3.0.0 bestätigt Cached. Onyx stimmt mit dem gespeicherten Stand überein. 3 NQ und 7 HQ beim Retainer sowie 2 HQ in der FC-Truhe ergeben 12 insgesamt. Nächster Schritt ist der automatische Wechsel auf Current nach Aktivierung von Allagan Tools.
