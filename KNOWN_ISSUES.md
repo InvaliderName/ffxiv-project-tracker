@@ -1,5 +1,9 @@
 # Prüfstand und bekannte Einschränkungen
 
+## Phase 3 in Entwicklung
+
+Die Gruppenfusion verweigert mehrdeutige Namen oder überlappende untergeordnete Fremdgruppen. Vor der Fusion Namen präzisieren oder Gruppen lösen. Die neue Oberfläche und die Umstellung des Datenverzeichnisses sind noch nicht im Spiel geprüft.
+
 ## Phase 2.6 – technisch abgenommen, Einzelprüfungen offen
 
 - [Abschlussbericht und Testmatrix](PHASE_2_6_ABSCHLUSS.md) – 9 Fälle bestätigt, 7 teilweise bestätigt, 4 offen. Beide Konfliktentscheidungen samt Sicherungen sind geprüft.

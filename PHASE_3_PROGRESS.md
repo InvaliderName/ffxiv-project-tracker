@@ -17,3 +17,11 @@ Phase 2.6 technisch abgenommen. Offene Ingame-Fälle bleiben in KNOWN_ISSUES.md.
 Nächster Schritt ist der Abgleich der Quellkopie und der Basistests, danach Paket A. Die Definition soll je Instanz eigene Phasen halten. Testprojekte und Vorlagen nur nach Sicherung aus dem aktiven Bestand nehmen. Konfiguration und Inventarcache erhalten.
 
 Der jeweils letzte Abschnitt bezeichnet den gesicherten Stand. Den Commit über die Historie dieser Datei ermitteln.
+
+## P3-A1 Instanzmodell und Synchronisierung
+
+Schema 2 ordnet jede Phase genau einer Instanz über Target zu. Die Liste speichert die Reihenfolge je Eigentümer. Schema 1 bleibt für die bisherigen Regressionstests lesbar. Group steuert direkte Synchronisierung, Link die Zuordnung von Kindern. Structure erstellt isolierte Fusionsvorschauen. Bei überlappenden Gruppen ist vor der Fusion eine ausdrückliche Trennung erforderlich. Automatik gilt von der ersten aktivierten Ebene bis zum Ziel. Standalone trennt freie Projektdefinitionen von Vorlagen. Workspace.Prepare sichert und prüft die bisherigen Testdaten vor der Verwendung eines separaten Unterordners tracker-v3. Originale bleiben zusätzlich erhalten.
+
+184 Bestandsprüfungen vor dem Umbau und 216 lokale Prüfungen danach bestanden. Plugin kompiliert. Keine Ingame-Prüfung.
+
+Nächster Schritt: Grenzfälle der Fusion und Validierung testen und Paket A abschließen.

@@ -1,0 +1,114 @@
+using ProjectTracker.Core;
+
+internal static class StructureTests
+{
+    public static void Run(string root, Action<bool,string> check)
+    {
+        var d = Structure.Empty("Example");
+        Structure t = new(d);
+        var a = d.Instances[0];
+        var b = new Instance { Name = "B" };
+        d.Instances.Add(b);
+        var x = (Phase)t.Add(a, "X");
+        var y = (Phase)t.Add(b, "Y");
+        x.Materials.Add(new(1, 10));
+        y.Materials.Add(new(1, 20));
+        var group = Guid.NewGuid();
+        t.Join(a, group);
+        t.Join(b, group);
+        check(d.Phases.Count == 2 && x.Group == null, "joining preserves differences");
+        var z = (Phase)t.Add(a, "Z");
+        var other = d.Phases.Last();
+        check(z.Group == other.Group && z.Group != null && other.Target == b.Id, "child group");
+        var s = (Step)t.Add(z, "S");
+        t.MaterialChange(s, new(2, Quality.Any), new(2, 5));
+        check(other.Steps.Single().Materials.Single().Quantity == 5 && other.Materials.Count == 1, "single propagation");
+        t.Join(s, null);
+        t.MaterialChange(s, new(2, Quality.Any), new(2, 4));
+        check(other.Steps.Single().Materials.Single().Quantity == 5, "phase group independent from steps");
+        var last = t.Add(a,"Last");
+        t.Move(a,last,-1);
+        check(t.Children(b).Last().Id == other.Id, "mapped order");
+        last.Name = "changed";
+        t.Remove(a,last);
+        check(d.Phases.Count == 4, "delete by stable link");
+        var copy = t.Duplicate(a);
+        check(copy.Group == null && t.Children(copy).All(n => n.Group == null), "independent duplicate");
+        t.DeleteInstance(copy);
+        check(d.Phases.Count == 4, "remove instance");
+        var id = a.Id;
+        a.Name = "First";
+        d.Instances.Reverse();
+        check(a.Id == id && x.Target == id, "rename and order retain ids");
+        var plan = t.Preview(a.Id);
+        check(plan.Draft.Phases.Count == 6 && d.Phases.Count == 4, "union preview cancellable");
+        t.Join(b, Guid.NewGuid(), true);
+        check(t.Peers(a).Count() == 1, "move does not merge");
+        t.Join(b, group, true);
+        check(z.Link == other.Link && other.Link.HasValue, "initial matching");
+        var fresh = Structure.Empty("Conflict");
+        var tree = new Structure(fresh);
+        var left = fresh.Instances[0];
+        var right = new Instance { Name = "Right" };
+        fresh.Instances.Add(right);
+        var p = (Phase)tree.Add(left,"Same");
+        var q = (Phase)tree.Add(right,"Same");
+        p.Materials.Add(new(10, 4));
+        q.Materials.Add(new(10, 7));
+        tree.Join(left,group);
+        tree.Join(right,group);
+        check(p.Group == null && p.Link == q.Link, "mapping without content sync");
+        var conflict = tree.Preview(left.Id).Conflicts.Single();
+        var merged = tree.Preview(left.Id, new Dictionary<Guid,Guid>{{ conflict.Options[0].Id, q.Id }});
+        check(merged.Conflicts.Count == 0 && merged.Draft.Phases.All(i => i.Materials.Single().Quantity == 7), "chosen value never added");
+        check(tree.Preview(left.Id).Conflicts.Count == 1 && p.Materials.Single().Quantity == 4, "preview isolated");
+        var duplicate = fresh.Duplicate("New");
+        check(Structure.Equivalent(fresh, duplicate), "semantic equality independent of IDs");
+        duplicate.Instances[0].Name += "!";
+        check(!Structure.Equivalent(fresh, duplicate), "instance name is significant");
+        var presets = new PresetStore(root);
+        var projects = new ProjectStore(root, 1);
+        var saved = presets.Save(d).Saved!;
+        var project = projects.Create(saved.Id, "One");
+        var second = projects.Create(saved.Id, "Two");
+        check(project.Definition.Instances.All(i => i.Group == group), "group round trip");
+        check(Balance.Calculate(project, null, false).Total().Single(m => m.Key.Item == 1).Total == 30, "independent aggregate");
+        var key = new PhaseKey(a.Id, x.Id);
+        project.SetProgress(key, true);
+        project = projects.Save(project);
+        check(project.Done.Single().Key == key && second.Done.Count == 0, "progress not shared");
+        check(projects.Duplicate(project).Done.Count == 0, "copy without progress");
+        var edit = project.Draft();
+        edit.Phases.Single(i => i.Id == x.Id).Materials[0] = new(1, 13);
+        project = projects.Edit(project, edit, project.Name);
+        var update = presets.Load(saved.Id);
+        update.Phases.Single(i => i.Id == x.Id).Materials[0] = new(1, 11);
+        presets.Save(update);
+        var path = projects.Preview(project,2).Conflicts.Single().Path;
+        project = projects.Upgrade(project,2,choices:new Dictionary<string,Choice>{{path,Choice.Local}});
+        check(project.Runs().Single(r => r.Key == key).Definition.Materials[0].Quantity == 13,"schema 2 conflict");
+        var standalone = projects.Start(fresh,"Standalone");
+        check(standalone.Standalone && standalone.Basis == null,"unlinked");
+        check(projects.Reset(standalone).Definition.Instances[0].Group == group,"reset preserves group");
+        var live = Workspace.Prepare(root);
+        check(!new ProjectStore(live,1).Ids.Any() && Directory.GetFiles(Path.Combine(root,"backups"),"*.json",SearchOption.AllDirectories).Length >= 4,"verified isolation");
+        check(Workspace.Prepare(root) == live && Directory.GetDirectories(Path.Combine(root,"backups")).Length == 1, "one time backup");
+        var goal = new Requirement { Name="Mount", Target=new(GoalKind.Mount,1) };
+        var obs = new Observations(1);
+        obs.Refresh([new Query(GoalKind.Mount,1)], r => new Reading(1,r,DateTimeOffset.UtcNow,"test",Unlocked:true));
+        for (int level=0;level<=5;level++)
+        {
+            var def = Structure.Empty("Goals");
+            var inst = def.Instances[0];
+            var phase = (Phase)new Structure(def).Add(inst,"Phase");
+            var step = new Step { Name="Step" };
+            phase.Steps.Add(step);
+            Node[] levels = [def,inst,phase,step,goal];
+            if (level < 5) levels[level].Automatic = true;
+            phase.Goals.Add(goal with { Step = step.Id });
+            var item = projects.Start(def,"Test");
+            check(item.Evaluate(obs) == (level < 5),"automation level " + level);
+            goal.Automatic = false;
+        }
+    }
+}

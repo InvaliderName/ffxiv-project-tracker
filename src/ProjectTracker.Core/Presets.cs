@@ -15,6 +15,9 @@ public sealed record Material(uint Item, int Quantity, Quality Quality = Quality
 
 public abstract record Node
 {
+    public bool Automatic { get; set; }
+    public Guid? Group { get; set; }
+    public Guid? Link { get; set; }
     public Guid Id { get; init; } = Guid.NewGuid();
     public string Name { get; set; } = "";
     public string Description { get; set; } = "";
@@ -60,6 +63,7 @@ public sealed record Preset : Node
     {
         var copy = Copies.Of(this);
         var ids = Instances.Cast<Node>().Concat(Roles).Concat(Phases.SelectMany(p => p.Steps)).ToDictionary(x => x.Id, _ => Guid.NewGuid());
+        Structure.RenumberGroups(copy);
         return copy with
         {
             Id = Guid.NewGuid(), Name = name, Version = 0, Created = default, Modified = default,
@@ -137,14 +141,15 @@ public static class Validation
             }
         }
 
-        if (draft.Schema != 1 || draft.Version < 0) errors.Add("Ungültige Schema- oder Inhaltsversion.");
+        if (draft.Schema is not (1 or 2) || draft.Version < 0) errors.Add("Ungültige Schema- oder Inhaltsversion.");
+        if (draft.Schema == 2) errors.AddRange(Structure.Validate(draft));
         CheckNode(draft, "Preset");
         if (draft.Phases.Count == 0) errors.Add("Mindestens eine Phase erforderlich.");
         foreach (var role in draft.Roles) CheckNode(role, $"Rolle {role.Name}");
         foreach (var i in draft.Instances) CheckNode(i, $"Instanz {i.Name}");
         foreach (var p in draft.Phases)
         {
-            var path = $"Phase {p.Name}";
+            var path = $"Instanz {draft.Instances.Find(i => i.Id == p.Target)?.Name} / Phase {p.Name}";
             CheckNode(p, path);
             if (p.Target is Guid t && (p.Once || !draft.Instances.Any(i => i.Id == t)))
                 errors.Add($"{path}: ungültige Instanzreferenz {t}.");
@@ -164,7 +169,7 @@ public static class Validation
             }
             foreach (var row in PhaseDistribution.Calculate(p).Items)
                 if (row.Excess > 0 || !p.Materials.Any(m => m.Key == row.Key))
-                    errors.Add($"{path}, Item {row.Key.Item} ({row.Key.Quality}): Bedarf {row.Total}, verteilt {row.Assigned}, Überschuss {row.Excess}.");
+                    errors.Add($"{path}, Item {row.Key.Item} ({row.Key.Quality}): Bedarf {row.Total}, verteilt {row.Assigned}, Überschuss {row.Excess}. Steps: {string.Join(", ", row.Steps.Select(s => s.Name))}");
         }
         return errors;
     }

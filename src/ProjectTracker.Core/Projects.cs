@@ -17,6 +17,7 @@ public sealed record Progress(PhaseKey Key, bool Closed, HashSet<Guid> Steps);
 
 public sealed partial record Project
 {
+    public bool Standalone { get; init; }
     public Guid Id { get; init; } = Guid.NewGuid();
     public required ulong Character { get; init; }
     public required string Name { get; set; }
@@ -31,6 +32,13 @@ public sealed partial record Project
 
     public IEnumerable<PhaseRun> Runs()
     {
+        if (Definition.Schema == 2)
+        {
+            foreach (var i in Definition.Instances.Where(i => Selected.Contains(i.Id)))
+                foreach (var p in Definition.Phases.Where(p => p.Target == i.Id))
+                    yield return new(new(i.Id, p.Id), p);
+            yield break;
+        }
         foreach (var phase in Definition.Phases)
         {
             if (phase.Once) yield return new(new(null, phase.Id), phase);

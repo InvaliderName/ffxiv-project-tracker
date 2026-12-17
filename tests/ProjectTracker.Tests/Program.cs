@@ -107,6 +107,7 @@ try
     Check(session.Data == null, "logout clears view");
     ProjectTests.Run(root.FullName, Check);
     GoalTests.Run(Path.Combine(root.FullName, "goals"), Check);
+    StructureTests.Run(Path.Combine(root.FullName, "v3"), Check);
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

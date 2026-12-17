@@ -114,7 +114,7 @@ public sealed class PresetStore(string root, Func<uint, bool>? knownItem = null)
             Version = checked(draft.Version + 1), Created = history.FirstOrDefault()?.Created ?? now, Modified = now
         };
         history.Add(saved);
-        Storage.Write(path, history, items => ValidateHistory(saved.Id, items));
+        Storage.Write(path, history, items => ValidateHistory(saved.Id, items), draft.Schema == 2 && history.Count > 1 ? "edit" : null);
         return new(saved, []);
     }
 
@@ -156,6 +156,34 @@ public sealed class ProjectStore
         var definition = presets.Load(preset);
         var selection = selected?.ToList() ?? definition.Instances.Select(i => i.Id).DefaultIfEmpty(Guid.Empty).ToList();
         return Commit(new Project { Character = character, Name = name, Definition = definition, Selected = selection });
+    }
+
+    public Project Start(Preset draft, string name, Preset? source = null, InventoryOptions? inventory = null)
+    {
+        var now = DateTimeOffset.UtcNow;
+        if (source != null && (source.Id != draft.Id || source.Version != draft.Version))
+            throw new InvalidOperationException("Preset mismatch");
+        var definition = Copies.Of(draft) with { Version = source?.Version ?? 1, Created = source?.Created ?? now, Modified = now };
+        return Commit(new Project { Character = character, Name = name, Definition = definition,
+            Selected = definition.Instances.Select(i => i.Id).ToList(), Standalone = source == null,
+            Basis = source == null ? null : Copies.Of(source), Inventory = Copies.Of(inventory ?? new()) });
+    }
+
+    public Project Duplicate(Project input)
+    {
+        var p = Latest(input);
+        return Commit(p with { Id = Guid.NewGuid(), Name = p.Name + " (copy)", Revision = 0,
+            Created = DateTimeOffset.UtcNow, Done = [], Rules = [], Status = ProjectStatus.Active });
+    }
+
+    public void Delete(Project input)
+    {
+        var p = Latest(input);
+        var file = FileFor(p.Id);
+        var dest = Path.Combine(directory, "deleted", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dest);
+        if (File.Exists(file + ".bak")) File.Move(file + ".bak", Path.Combine(dest, "previous.bak"));
+        File.Move(file, Path.Combine(dest, Path.GetFileName(file)));
     }
 
     private Project Commit(Project project, string? backup = null)
@@ -208,6 +236,7 @@ public sealed class ProjectStore
         IReadOnlyDictionary<string, Choice>? choices = null)
     {
         var project = Latest(input);
+        if (project.Standalone) throw new InvalidOperationException("No preset");
         return Migration.Plan(project, presets.Load(project.Definition.Id, version), selected, choices);
     }
 
@@ -216,6 +245,7 @@ public sealed class ProjectStore
     {
         var project = Latest(input);
         project.Editable();
+        if (project.Standalone) throw new InvalidOperationException("No preset");
         var plan = Migration.Plan(project, presets.Load(project.Definition.Id, version), selected, choices);
         if (plan.Conflicts.Count != 0) throw new InvalidOperationException("Konflikte zuerst lösen.");
         return Commit(plan.Result, "migration");

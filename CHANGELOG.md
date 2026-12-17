@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P3-A1 Instanzmodell und Synchronisierung – Schema 2 ordnet jede Phase genau einer Instanz über Target zu.
+
 ## 0.2.6.0 – 2026-12-16 (Phase-2.6-Test)
 
 - Phase 2.6 ergänzt Mount-Freischaltungen und Joblevel mit getrennten Zustandsdaten, technischen Such- und Testfunktionen und automatischen Abschlüssen für Active.

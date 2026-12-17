@@ -64,6 +64,9 @@ internal sealed class Merge(IReadOnlyDictionary<string, Choice>? choices)
 
     private T Text<T>(string p, T a, T l, T r) where T : Node
     {
+        r.Group = Pick(p + "/Group", a.Group, l.Group, r.Group);
+        r.Link = Pick(p + "/Mapping", a.Link, l.Link, r.Link);
+        r.Automatic = Pick(p + "/Automatic", a.Automatic, l.Automatic, r.Automatic);
         r.Name = Pick(p + "/Name", a.Name, l.Name, r.Name);
         r.Description = Pick(p + "/Beschreibung", a.Description, l.Description, r.Description);
         return r;

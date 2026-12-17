@@ -113,11 +113,19 @@ public sealed partial record Project
         if (mode != Rule.Automatic) Rules.Add(new(key, node, mode));
     }
 
+    public Node? AutomationSource(PhaseKey key, Requirement goal)
+    {
+        var phase = Definition.Phases.Single(x => x.Id == key.Phase);
+        Node?[] chain = [Definition, Definition.Instances.Find(i => i.Id == key.Instance), phase,
+            phase.Steps.Find(s => s.Id == goal.Step), goal];
+        return chain.FirstOrDefault(x => x?.Automatic == true);
+    }
+
     private bool Ready(PhaseKey key, Requirement goal, Observations? values) => Mode(key, goal.Id) switch
     {
         Rule.Confirmed => true,
         Rule.Hold => false,
-        _ => values?.Get(this, goal) is { Current: true } observation &&
+        _ => (Definition.Schema == 1 || AutomationSource(key, goal) != null) && values?.Get(this, goal) is { Current: true } observation &&
              observation.Compare(goal.Target.Minimum) == Verdict.Met
     };
 

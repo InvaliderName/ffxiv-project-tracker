@@ -45,6 +45,8 @@ public record Migration(Project Result, List<Difference> Changes)
         Compare(before.Roles, next.Roles, "Rolle", (_, _) => { });
         void Describe(Node a, Node b)
         {
+            if (a.Automatic != b.Automatic || a.Group != b.Group || a.Link != b.Link)
+                changes.Add(new(ChangeType.Structure, b.Id, $"{b.Name}: automation or grouping changed"));
             if (a.Name != b.Name || a.Description != b.Description)
                 changes.Add(new(ChangeType.Description, b.Id, $"Text geändert: {a.Name} → {b.Name}"));
         }
@@ -125,12 +127,12 @@ public record Migration(Project Result, List<Difference> Changes)
             });
         });
 
-        var selection = selected?.ToList() ?? old.Selected.ToList();
+        var selection = selected?.ToList() ?? (next.Schema == 2 ? next.Instances.Select(i => i.Id).ToList() : old.Selected.ToList());
         if (selection.Except(next.Instances.Select(i => i.Id).DefaultIfEmpty(Guid.Empty)).Any())
             throw new InvalidOperationException("Eine gewählte Instanz entfällt. Neue Auswahl ausdrücklich angeben.");
         if (!selection.SequenceEqual(old.Selected))
             changes.Add(new(ChangeType.Structure, next.Id, "Instanzauswahl geändert"));
-        var result = old with { Definition = Copies.Of(next), Selected = selection, Done = [], Rules = [], Basis = Copies.Of(basis), Bindings = Copies.Of(bindings) };
+        var result = old with { Definition = Copies.Of(next), Selected = selection, Done = [], Rules = [], Basis = old.Standalone ? null : Copies.Of(basis), Bindings = Copies.Of(bindings) };
         result.Validate(old.Character);
         foreach (var run in result.Runs())
         {
