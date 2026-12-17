@@ -138,3 +138,7 @@ Fall 24 bestätigt. Nach Aktivierung der FC-Truhe ist die zusätzliche Quelle im
 ## Teilverteilung im Entwurf
 
 Fall 12 bestätigt. Im ungespeicherten Entwurf zeigt der Editor für Onyx Any 100/120 und PartiallyAllocated in Gelb. 20 bleiben unverteilt. Die Projektdatei enthält weiterhin 120 und keinen Step. Bei 100/90 erscheint Overallocated in Rot. Der Speicherversuch meldet 10 Überschuss und lässt den Entwurf offen. Die Projektdatei bleibt bei Revision 2 mit Bedarf 120 ohne Step. Die Meldung nennt nur die Item-ID. Nach Korrektur auf 120 enthält Revision 3 einen Step mit 100 Onyx. Progress zeigt 12/20 direkt und 0/100 im Step. Die 12 vorhandenen Onyx zählen einmal.
+
+## Manueller Step-Abschluss
+
+Nach manuellem Abschluss des Steps zeigt Progress 100 Onyx als erledigt. Die Phase bleibt bei „1 / 1 Open“, weil 20 Onyx direkt zur Phase gehören. 12/20 ergeben rechnerisch 8 fehlende Onyx. Revision 6 bestätigt genau den abgeschlossenen Step und die offene Phase. Die Anzeige der Fehlmenge in Materials nach dem Abschluss ist noch zu prüfen.
