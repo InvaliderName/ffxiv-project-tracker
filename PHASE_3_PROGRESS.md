@@ -130,3 +130,7 @@ Fall 1 bestätigt. Das gespeicherte aktive Projekt hat eine benannte Instanz, ei
 ## Materialtabelle
 
 Materials zeigt für Onyx Any 120 Required, 10 Amount, 110 Missing und 8 %. Die Werte stimmen mit Progress überein. Sortierung und Filter bleiben offen. Nächster Schritt ist der Vergleich mit aktivierter FC-Truhe.
+
+## Projektspezifische Inventarquellen
+
+Fall 24 bestätigt. Nach Aktivierung der FC-Truhe ist die zusätzliche Quelle im Projekt gespeichert. Bei 120 Onyx Any steigt Amount von 10 auf 12, Missing fällt von 110 auf 108. Der Bestand deckt 10 % des Bedarfs. Kein Fortschritt wurde gebucht. Nächster Schritt ist die Zuordnung von 100 der 120 Onyx zu einem Step.

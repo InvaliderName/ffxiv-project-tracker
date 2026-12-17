@@ -2,7 +2,7 @@
 
 Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Projektbereich sichtbar. Lesender SHA-256-Vergleich aller 24 Dateien im bisherigen Projektordner und 8 Dateien im Vorlagenordner mit der Sicherung ergab 32 Übereinstimmungen. Die bisherige Itemauswahl ist gespeichert und der letzte Inventarstand stammt aus der Zeit vor dem Erststart. Diagnostics in 0.3.0.0 bestätigt Cached. Onyx stimmt mit dem gespeicherten Stand überein. 3 NQ und 7 HQ beim Retainer sowie 2 HQ in der FC-Truhe ergeben 12 insgesamt.
 
-**Fall 1 bestätigt, Fälle 17, 24 und 25 teilweise bestätigt, 28 Fälle offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
+**Fälle 1 und 24 bestätigt, Fälle 17 und 25 teilweise bestätigt, 28 Fälle offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
 
 | Szenarien | Ablauf | Soll |
 |---|---|---|
@@ -43,7 +43,7 @@ Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Pro
 - [ ] 21. Fensterwiederherstellung.
 - [ ] 22. Ein- und Ausklappverhalten.
 - [ ] 23. Appearance- und Icon-Einstellungen.
-- [ ] 24. Standardauswahl ohne FC-Truhe bestätigt. Umschalten noch offen.
+- [x] 24. Fall 24 bestätigt. Nach Aktivierung der FC-Truhe ist die zusätzliche Quelle im Projekt gespeichert. Bei 120 Onyx Any steigt Amount von 10 auf 12, Missing fällt von 110 auf 108. Der Bestand deckt 10 % des Bedarfs. Kein Fortschritt wurde gebucht.
 - [ ] 25. Nach Aktivierung von Allagan Tools wechselte Diagnostics laut Nutzer ohne manuelle Aktualisierung von Cached zu Current. Der Cache enthält einen neueren Abruf mit unverändert 3 NQ und 9 HQ Onyx, davon 2 HQ in der FC-Truhe. Current im Projekt bestätigt. Cached im Projekt und fehlende Daten noch offen.
 - [ ] 26. Save as Preset.
 - [ ] 27. Projekterstellung aus einem Preset.
