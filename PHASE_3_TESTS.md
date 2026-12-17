@@ -2,7 +2,7 @@
 
 Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Projektbereich sichtbar. Lesender SHA-256-Vergleich aller 24 Dateien im bisherigen Projektordner und 8 Dateien im Vorlagenordner mit der Sicherung ergab 32 Übereinstimmungen. Die bisherige Itemauswahl ist gespeichert und der letzte Inventarstand stammt aus der Zeit vor dem Erststart. Diagnostics in 0.3.0.0 bestätigt Cached. Onyx stimmt mit dem gespeicherten Stand überein. 3 NQ und 7 HQ beim Retainer sowie 2 HQ in der FC-Truhe ergeben 12 insgesamt.
 
-**Fälle 1, 12 und 24 bestätigt, Fälle 13, 17 und 25 teilweise bestätigt, 26 Fälle offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
+**Fälle 1, 2, 3, 12 und 24 bestätigt, Fälle 13, 17 und 25 teilweise bestätigt, 24 Fälle offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
 
 | Szenarien | Ablauf | Soll |
 |---|---|---|
@@ -21,8 +21,8 @@ Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Pro
 ## Einzelprotokoll
 
 - [x] 1. Erstellung eines einfachen Projekts ohne Preset. Fall 1 bestätigt. Das gespeicherte aktive Projekt hat eine benannte Instanz, eine offene Phase ohne Steps und keine Vorlagenbindung. Persönliche Quellen sind aktiv, die FC-Truhe ist ausgeschlossen. Progress zeigt Current und 10 von 120 Onyx Any (8 %).
-- [ ] 2. Erstellung eines Projekts mit mehreren unabhängigen Instanzen.
-- [ ] 3. Duplizierung einer Instanz.
+- [x] 2. Erstellung eines Projekts mit mehreren unabhängigen Instanzen.
+- [x] 3. Duplizierung einer Instanz. Revision 7 enthält zwei ausgewählte Instanzen mit eigenen Step-IDs. Im Original bleibt ein Step abgeschlossen, die umbenannte Kopie startet offen. Progress rechnet die 12 Onyx nur im Original an. Aus 20 und 120 Restbedarf ergeben sich 140 insgesamt und 128 fehlende Onyx. Der Vergleich mit Materials steht noch aus.
 - [ ] 4. Unterschiedliche Phasen und Steps innerhalb verschiedener Instanzen.
 - [ ] 5. Nachträgliche Gruppierung ohne Strukturangleichung.
 - [ ] 6. Synchronisiertes Hinzufügen einer Phase.

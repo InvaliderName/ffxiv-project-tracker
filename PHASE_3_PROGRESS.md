@@ -142,3 +142,7 @@ Fall 12 bestätigt. Im ungespeicherten Entwurf zeigt der Editor für Onyx Any 10
 ## Manueller Step-Abschluss
 
 Nach manuellem Abschluss des Steps zeigt Progress 100 Onyx als erledigt. Die Phase bleibt bei „1 / 1 Open“, weil 20 Onyx direkt zur Phase gehören. 12/20 ergeben rechnerisch 8 fehlende Onyx. Revision 6 bestätigt genau den abgeschlossenen Step und die offene Phase. Nach Step-Abschluss bestätigt der Nutzer in Materials für Onyx Any 20 Required, 12 Amount und 8 Missing.
+
+## Instanz dupliziert und umbenannt
+
+Revision 7 enthält zwei ausgewählte Instanzen mit eigenen Step-IDs. Im Original bleibt ein Step abgeschlossen, die umbenannte Kopie startet offen. Progress rechnet die 12 Onyx nur im Original an. Aus 20 und 120 Restbedarf ergeben sich 140 insgesamt und 128 fehlende Onyx. Der Vergleich mit Materials steht noch aus.

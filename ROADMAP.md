@@ -88,6 +88,7 @@
 - [x] Projektspezifische FC-Truhe mit gespeichertem Quellenwechsel und korrekter Fehlmenge geprüft
 - [x] Gelbe Teilverteilung im Editor und Trennung vom gespeicherten Stand geprüft
 - [x] Überverteilung abgelehnt, Korrektur gespeichert und einmalige Bestandsanrechnung in Progress geprüft
+- [x] Instanz dupliziert und getrennten Fortschritt im Spiel und in der Projektdatei bestätigt
 - [ ] Technische und visuelle Ingame-Abnahme
 - [ ] Zum Abschluss der technischen Abnahme die Sprache der gesamten Oberfläche festlegen. Zur Wahl stehen durchgehend Deutsch, durchgehend Englisch oder automatische Anpassung an die Spielsprache.
 
