@@ -2,7 +2,7 @@
 
 Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Projektbereich sichtbar. Lesender SHA-256-Vergleich aller 24 Dateien im bisherigen Projektordner und 8 Dateien im Vorlagenordner mit der Sicherung ergab 32 Übereinstimmungen. Die bisherige Itemauswahl ist gespeichert und der letzte Inventarstand stammt aus der Zeit vor dem Erststart. Diagnostics in 0.3.0.0 bestätigt Cached. Onyx stimmt mit dem gespeicherten Stand überein. 3 NQ und 7 HQ beim Retainer sowie 2 HQ in der FC-Truhe ergeben 12 insgesamt.
 
-**Fall 25 teilweise bestätigt, 31 Fälle offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
+**Fälle 1 und 25 teilweise bestätigt, 30 Fälle offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
 
 | Szenarien | Ablauf | Soll |
 |---|---|---|
@@ -20,7 +20,7 @@ Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Pro
 
 ## Einzelprotokoll
 
-- [ ] 1. Erstellung eines einfachen Projekts ohne Preset.
+- [ ] 1. Erstellung eines einfachen Projekts ohne Preset. Fall 1 teilweise bestätigt. Im freien Entwurf sind Projektname, umbenannte Instanz und neue Phase sichtbar. Speicherung und anschließende Projektansicht noch offen.
 - [ ] 2. Erstellung eines Projekts mit mehreren unabhängigen Instanzen.
 - [ ] 3. Duplizierung einer Instanz.
 - [ ] 4. Unterschiedliche Phasen und Steps innerhalb verschiedener Instanzen.

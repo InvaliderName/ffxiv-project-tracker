@@ -118,3 +118,7 @@ Diagnostics in 0.3.0.0 bestätigt Cached. Onyx stimmt mit dem gespeicherten Stan
 ## Wiederverbindung
 
 Nach Aktivierung von Allagan Tools wechselte Diagnostics laut Nutzer ohne manuelle Aktualisierung von Cached zu Current. Der Cache enthält einen neueren Abruf mit unverändert 3 NQ und 9 HQ Onyx, davon 2 HQ in der FC-Truhe. Nächster Schritt ist Fall 1 mit einem freien Projekt ohne Vorlage.
+
+## Freier Entwurf
+
+Fall 1 teilweise bestätigt. Im freien Entwurf sind Projektname, umbenannte Instanz und neue Phase sichtbar. Speicherung und anschließende Projektansicht noch offen. Nächster Schritt ist die Eingabe eines Phasenbedarfs und die Prüfung nach Save.
