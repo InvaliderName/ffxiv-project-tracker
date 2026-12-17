@@ -2,6 +2,8 @@
 
 ## Phase 3 · technische Testversion
 
+**Sprachmix (offen).** Der Editor kombiniert englische Schaltflächen und Statuswerte wie „Save“ und „Overallocated“ mit deutschen Fehlermeldungen. Eine einheitliche Regel für alle Fenster, Dialoge, Statusangaben, Tooltips und Meldungen steht aus. Bei automatischer Auswahl sind unterstützte Sprachen und Ersatzsprache zu klären. Selbst vergebene Namen und Freitexte bleiben unverändert.
+
 **Itemnamen in Validierungsfehlern (offen).** Im Project Editor erscheint bei Überverteilung „Item 27725 (Any)“. Projekt- und Preset-Editor sollen den gleichen Namen wie die Materialzeile anzeigen, hier „Onyx (Any)“. Die ID dient nur als Ersatz, falls der Name unbekannt ist. Im Preset-Editor noch zu prüfen.
 
 **Fensterfokus (offen).** Der Project Editor öffnet sich laut Ingame-Rückmeldung hinter dem Hauptfenster. Für alle Plugin-Fenster gilt künftig dieselbe Regel. Beim gezielten Öffnen oder erneuten Aufrufen soll das Fenster einmalig in den Vordergrund kommen und den Eingabefokus erhalten. Die übrigen Fenster sind noch zu prüfen.

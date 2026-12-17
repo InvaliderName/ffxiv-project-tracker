@@ -88,6 +88,7 @@
 - [x] Projektspezifische FC-Truhe mit gespeichertem Quellenwechsel und korrekter Fehlmenge geprüft
 - [x] Gelbe Teilverteilung im Editor und Trennung vom gespeicherten Stand geprüft
 - [ ] Technische und visuelle Ingame-Abnahme
+- [ ] Zum Abschluss der technischen Abnahme die Sprache der gesamten Oberfläche festlegen. Zur Wahl stehen durchgehend Deutsch, durchgehend Englisch oder automatische Anpassung an die Spielsprache.
 
 [Core-Redesign, UI und Editor](PHASE_3_PROGRESS.md) umfassen eigenständige Instanzen, Synchronisierungsgruppen, Strukturfusion, vererbbare Automatik, Diagnostik und Distribution. Die folgenden Punkte beschreiben die weitere Planung.
 
