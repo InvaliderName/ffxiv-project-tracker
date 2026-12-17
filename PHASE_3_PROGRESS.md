@@ -146,3 +146,7 @@ Nach manuellem Abschluss des Steps zeigt Progress 100 Onyx als erledigt. Die Pha
 ## Instanz dupliziert und umbenannt
 
 Revision 7 enthält zwei ausgewählte Instanzen mit eigenen Step-IDs. Im Original bleibt ein Step abgeschlossen, die umbenannte Kopie startet offen. Progress rechnet die 12 Onyx nur im Original an. Aus 20 und 120 Restbedarf ergeben sich 140 insgesamt und 128 fehlende Onyx. Der Nutzer bestätigt in Materials für beide Instanzen zusammen 140 Required, 12 Amount und 128 Missing.
+
+## Unabhängige Bearbeitung im Entwurf
+
+Fall 4 teilweise bestätigt. Im Entwurf bleibt das Original gelb bei 100/120. Nur die Kopie zeigt mit zwei Steps zu 100 und 50 Onyx grün 150/150 (FullyAllocated). Vor dem Speichern enthält Revision 7 weiterhin zweimal 120 mit je einem Step. Prüfung nach dem Speichern steht aus.
