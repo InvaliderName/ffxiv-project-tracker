@@ -86,6 +86,7 @@
 - [x] Freies Projekt ohne Vorlage erstellt und gespeicherten Stand mit Progress abgeglichen
 - [x] Bedarf, Bestand und Fehlmenge in Materials mit Progress abgeglichen
 - [x] Projektspezifische FC-Truhe mit gespeichertem Quellenwechsel und korrekter Fehlmenge geprüft
+- [x] Gelbe Teilverteilung im Editor und Trennung vom gespeicherten Stand geprüft
 - [ ] Technische und visuelle Ingame-Abnahme
 
 [Core-Redesign, UI und Editor](PHASE_3_PROGRESS.md) umfassen eigenständige Instanzen, Synchronisierungsgruppen, Strukturfusion, vererbbare Automatik, Diagnostik und Distribution. Die folgenden Punkte beschreiben die weitere Planung.

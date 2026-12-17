@@ -134,3 +134,7 @@ Materials zeigt für Onyx Any 120 Required, 10 Amount, 110 Missing und 8 %. Die 
 ## Projektspezifische Inventarquellen
 
 Fall 24 bestätigt. Nach Aktivierung der FC-Truhe ist die zusätzliche Quelle im Projekt gespeichert. Bei 120 Onyx Any steigt Amount von 10 auf 12, Missing fällt von 110 auf 108. Der Bestand deckt 10 % des Bedarfs. Kein Fortschritt wurde gebucht. Nächster Schritt ist die Zuordnung von 100 der 120 Onyx zu einem Step.
+
+## Teilverteilung im Entwurf
+
+Fall 12 teilweise bestätigt. Im ungespeicherten Entwurf zeigt der Editor für Onyx Any 100/120 und PartiallyAllocated in Gelb. 20 bleiben unverteilt. Die Projektdatei enthält weiterhin 120 und keinen Step. Die Prüfung der Überverteilung und der Aufteilung nach dem Speichern steht aus. Nächster Schritt ist der Speicherversuch mit Phasenbedarf 90 bei Step-Zuordnung 100.
