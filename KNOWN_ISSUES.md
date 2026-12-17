@@ -1,6 +1,6 @@
 # Prüfstand und bekannte Einschränkungen
 
-## Phase 2.6 – technische Testversion, Ingame-Abnahme läuft
+## Phase 2.6 – technisch abgenommen, Einzelprüfungen offen
 
 - [Abschlussbericht und Testmatrix](PHASE_2_6_ABSCHLUSS.md) – 9 Fälle bestätigt, 7 teilweise bestätigt, 4 offen. Beide Konfliktentscheidungen samt Sicherungen sind geprüft.
 - Vorrangig offen sind die gemischte Phase, eine manuelle Zielkorrektur, das Wiederöffnen eines automatischen Steps (9–11) und die Übernahme unabhängig ergänzter lokaler und vorlagenseitiger Steps (19).

@@ -2,7 +2,7 @@
 
 **16.12.2026 · Project Tracker 0.2.6.0 · Technische Testversion**
 
-**Empfehlung zur Abnahme der geprüften Kernfunktionen.** Die Testversion ist veröffentlicht. Beide CI-Läufe waren erfolgreich. Für die bereits geprüften Abläufe ist kein blockierender Fehler bekannt. Die formale Abnahme und die Freigabe für Phase 3 stehen aus.
+**Empfehlung zur Abnahme der geprüften Kernfunktionen.** Die Testversion ist veröffentlicht. Beide CI-Läufe waren erfolgreich. Für die bereits geprüften Abläufe ist kein blockierender Fehler bekannt. Am 17.12.2026 hat der Auftraggeber Phase 2.6 technisch abgenommen und Phase 3 freigegeben.
 
 ## Ergebnis am 16.12.2026
 

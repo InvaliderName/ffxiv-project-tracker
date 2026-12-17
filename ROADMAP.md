@@ -51,7 +51,7 @@
 - [x] [Datenquellen, Lizenzen, Machbarkeit, Risiken und Editorfolgen](PHASE_2_5_RECHERCHE.md) untersucht
 - [x] Kernschritt mit Mounts und Jobleveln beschlossen. Native Inventarerfassung zurückgestellt.
 
-## Phase 2.6 – implementiert, praktische Abnahme offen
+## Phase 2.6 – technisch abgenommen am 17.12.2026
 
 - [x] Typisierte Zustandsziele, gemischte Steps, historische Abschlüsse und persistente Ausnahmen
 - [x] Mount- und Jobabfragen über Dalamud, keine XP-Erfassung
@@ -74,9 +74,11 @@
 - [x] Lokale Umbenennung, zusätzlichen Step und Mengenänderung mit zweitem Projekt und gemeinsamer Vorlage verglichen
 - [x] Mengenkonflikt im Spiel mit „Vorlage wählen“ und „Lokal behalten“ gelöst, lokalen Step und beide Migrationssicherungen geprüft
 - [x] [Abschlussbericht mit Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) erstellt. 9 Fälle bestätigt, 7 teilweise bestätigt und 4 offen.
-- [ ] Offene praktische Prüfungen nachholen und formale Abnahme dokumentieren
+- [x] Technische Abnahme erteilt. Offene Einzelprüfungen bleiben dokumentiert
 
-## Beschlossene Reihenfolge, noch nicht implementiert
+## Phase 3 – in Bearbeitung
+
+[Core-Redesign, UI und Editor](PHASE_3_PROGRESS.md) umfassen eigenständige Instanzen, Synchronisierungsgruppen, Strukturfusion, vererbbare Automatik, Diagnostik und Distribution. Die folgenden Punkte beschreiben die weitere Planung.
 
 3. Benutzeroberfläche und vollständiger Preset-Editor einschließlich Suche, Validierung und visueller Verteilung. Einzelne Projekte unabhängig bearbeiten und umbenennen können. Instanzen im Preset benennen und ihre Namen beim Erstellen oder Bearbeiten eines Projekts individuell anpassen können. Die Oberfläche soll das Bearbeiten eines Projekts, das Ändern der Vorlage und das Anlegen eines weiteren Projekts klar unterscheiden.
 4. Clipboard-Import mit Vorschau sowie Import und Export von Presets.

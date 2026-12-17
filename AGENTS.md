@@ -29,3 +29,42 @@ Vor jedem Auftrag README.md, CHANGELOG.md, ROADMAP.md, ARCHITECTURE.md, KNOWN_IS
 - Presets charakterübergreifend, Projekte und Fortschritt charakterbezogen speichern. Niemals Bestände fremder Charaktere anrechnen.
 - Für alle Teilansichten dieselbe projektweite Bestandszuteilung verwenden. Keine Fortschrittsbuchung aus Inventaränderungen.
 - Reset und strukturelle Übernahme nur nach expliziter Entscheidung und erfolgreicher Sicherung. Tests ausschließlich in isolierten temporären Verzeichnissen durchführen.
+
+## Incremental Documentation and Development Checkpoints
+
+Entwicklungsphasen, die aus mehreren Arbeitspaketen oder klar voneinander abgrenzbaren Implementierungsabschnitten bestehen, müssen inkrementell dokumentiert werden.
+
+Ein Arbeitspaket gilt erst dann als abgeschlossen, wenn:
+
+1. Die vorgesehenen Änderungen implementiert wurden.
+2. Die für das Arbeitspaket relevanten Tests durchgeführt wurden.
+3. Die Ergebnisse und gegebenenfalls bestehenden Einschränkungen dokumentiert wurden.
+4. Sämtliche betroffenen Repository-Dokumentationen aktualisiert wurden.
+5. Der aktuelle Entwicklungsstand durch nachvollziehbare Git-Commits gesichert wurde.
+6. Der gesicherte Entwicklungsstand in das Remote-Repository übertragen wurde.
+
+Die Dokumentation darf nicht gesammelt auf das Ende einer Entwicklungsphase verschoben werden.
+
+Vor Beginn des nächsten Arbeitspakets muss ein nachvollziehbarer Entwicklungscheckpoint vorliegen.
+
+Bei umfangreichen Arbeitspaketen sind zusätzliche Zwischencheckpoints nach wesentlichen technischen Meilensteinen vorzusehen.
+
+Die Dokumentation muss jederzeit ausreichend aussagekräftig sein, damit eine neue Entwicklungs- oder Agent-Session ohne Zugriff auf den vorherigen Gesprächsverlauf die Arbeit selbstständig am korrekten Punkt fortsetzen kann.
+
+Dabei müssen folgende Zustände eindeutig voneinander unterschieden werden:
+
+- Geplant.
+- In Bearbeitung.
+- Implementiert.
+- Automatisiert getestet.
+- Manuell getestet.
+- Durch den Auftraggeber abgenommen.
+
+Nicht durchgeführte Tests dürfen nicht als erfolgreich durchgeführt dokumentiert werden.
+
+Bekannte Fehler, Einschränkungen, offene Entscheidungen und Abweichungen vom Entwicklungsauftrag sind zeitnah zu dokumentieren.
+
+Die kontinuierliche Dokumentation ist Bestandteil der Definition of Done eines Arbeitspakets und keine optionale Abschlussaufgabe.
+
+Ein Entwicklungscheckpoint stellt nicht automatisch eine öffentliche Plugin-Version oder eine abgeschlossene Phasenabnahme dar.
+
