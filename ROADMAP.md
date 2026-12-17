@@ -83,6 +83,7 @@
 - [x] Erststart und Sicherung der alten Projekt- und Vorlagendateien geprüft
 - [x] Cached-Anzeige und Qualitätsmengen nach Update in Diagnostics abgeglichen
 - [x] Automatische Wiederverbindung in Diagnostics mit unveränderten Qualitätsmengen geprüft
+- [x] Freies Projekt ohne Vorlage erstellt und gespeicherten Stand mit Progress abgeglichen
 - [ ] Technische und visuelle Ingame-Abnahme
 
 [Core-Redesign, UI und Editor](PHASE_3_PROGRESS.md) umfassen eigenständige Instanzen, Synchronisierungsgruppen, Strukturfusion, vererbbare Automatik, Diagnostik und Distribution. Die folgenden Punkte beschreiben die weitere Planung.
