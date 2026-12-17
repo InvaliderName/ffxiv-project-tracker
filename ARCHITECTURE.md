@@ -4,6 +4,10 @@
 
 Schema 2 ordnet jede Phase genau einer Instanz über Target zu. Die Liste speichert die Reihenfolge je Eigentümer. Schema 1 bleibt für die bisherigen Regressionstests lesbar. Group steuert direkte Synchronisierung, Link die Zuordnung von Kindern. Structure erstellt isolierte Fusionsvorschauen. Bei überlappenden Gruppen ist vor der Fusion eine ausdrückliche Trennung erforderlich. Automatik gilt von der ersten aktivierten Ebene bis zum Ziel. Standalone trennt freie Projektdefinitionen von Vorlagen. Workspace.Prepare sichert und prüft die bisherigen Testdaten vor der Verwendung eines separaten Unterordners tracker-v3. Originale bleiben zusätzlich erhalten.
 
+### P3-A Core und Regression
+
+Unabhängige Instanzen, Gruppen, Fusionsvorschau und vererbbare Zielauswertung sind im Core umgesetzt. Mehrdeutige Zuordnungen erfordern eindeutige Namen. Die Vorschau arbeitet auf einer Kopie der aktuellen Definition samt Version. Die Übernahme erfolgt über den gesicherten Edit-Pfad.
+
 ## Maßgeblicher Stand ab 0.2.6.0
 
 Phase 2.5 ist abgenommen. Die folgenden Entscheidungen ersetzen abweichende frühere Vorschläge. Allagan Tools bleibt optionaler Standard. Native Inventare, Providerwechsel und EXP-Erfassung entfallen. Kein Statistikprofil. Verbrauch und manuelle Aufgaben bleiben erhalten. Mindestbestand, Erwerb und Abschlusszähler bleiben geplant.

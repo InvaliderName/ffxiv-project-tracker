@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P3-A Core und Regression – Unabhängige Instanzen, Gruppen, Fusionsvorschau und vererbbare Zielauswertung sind im Core umgesetzt.
+
 - P3-A1 Instanzmodell und Synchronisierung – Schema 2 ordnet jede Phase genau einer Instanz über Target zu.
 
 ## 0.2.6.0 – 2026-12-16 (Phase-2.6-Test)

@@ -4,8 +4,8 @@ Ziel ist 0.3.0.0 mit unabhängigen Instanzen und regulärer Oberfläche. [Verbin
 
 | Paket | Umfang | Stand |
 |---|---|---|
-| A | Instanzen, Gruppen, Fusion, Vererbung, Bedarf, Speicherung und Migration | In Bearbeitung |
-| B | Navigation, Ordner, Fenster, Settings | Geplant |
+| A | Instanzen, Gruppen, Fusion, Vererbung, Bedarf, Speicherung und Migration | Implementiert und lokal geprüft |
+| B | Navigation, Ordner, Fenster, Settings | In Bearbeitung |
 | C | Progress, Materials, Icons, Filter und Bestandsstatus | Geplant |
 | D | Gemeinsamer Editor, Verwaltung, Auswahl, Validierung und Abgleich | Geplant |
 | E | Diagnostics, Regression, Dokumentation, Distribution und Abnahmematrix | Geplant |
@@ -25,3 +25,11 @@ Schema 2 ordnet jede Phase genau einer Instanz über Target zu. Die Liste speich
 184 Bestandsprüfungen vor dem Umbau und 216 lokale Prüfungen danach bestanden. Plugin kompiliert. Keine Ingame-Prüfung.
 
 Nächster Schritt: Grenzfälle der Fusion und Validierung testen und Paket A abschließen.
+
+## P3-A Core und Regression
+
+Unabhängige Instanzen, Gruppen, Fusionsvorschau und vererbbare Zielauswertung sind im Core umgesetzt. Mehrdeutige Zuordnungen erfordern eindeutige Namen. Die Vorschau arbeitet auf einer Kopie der aktuellen Definition samt Version. Die Übernahme erfolgt über den gesicherten Edit-Pfad.
+
+220 lokale Prüfungen bestanden. Roslyn mit .NET 10 und Dalamud 15.0.4.3. Keine Ingame-Prüfung.
+
+Nächster Schritt: B · Navigation und Fenster aufbauen.

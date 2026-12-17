@@ -4,6 +4,8 @@ Eigenständiges Dalamud-Plugin für FFXIV. Version 0.2.6.0 verbindet Mount- und 
 
 Der [Entwicklungsstand von Phase 3](PHASE_3_PROGRESS.md) wird getrennt von der letzten veröffentlichten Version dokumentiert.
 
+**Paket A** Unabhängige Instanzen, Gruppen, Fusionsvorschau und vererbbare Zielauswertung sind im Core umgesetzt.
+
 ## Installation
 
 Voraussetzungen sind XIVLauncher mit Dalamud API 15 und optional Allagan Tools (Referenz 1.15.1.1). Für die erste Bestandsabfrage muss Allagan Tools aktiv sein.

@@ -93,6 +93,22 @@ internal static class StructureTests
         var live = Workspace.Prepare(root);
         check(!new ProjectStore(live,1).Ids.Any() && Directory.GetFiles(Path.Combine(root,"backups"),"*.json",SearchOption.AllDirectories).Length >= 4,"verified isolation");
         check(Workspace.Prepare(root) == live && Directory.GetDirectories(Path.Combine(root,"backups")).Length == 1, "one time backup");
+        var identical = new Structure(merged.Draft).Preview(left.Id);
+        check(identical.Conflicts.Count == 0, "identical definitions merge");
+        var repeated = fresh.Duplicate("Ambiguous");
+        var tree2 = new Structure(repeated);
+        tree2.Join(repeated.Instances[0],null);
+        tree2.Add(repeated.Instances[0],"Same");
+        tree2.Join(repeated.Instances[0],group);
+        try { tree2.Preview(repeated.Instances[0].Id); throw new Exception("silent ambiguity"); }
+        catch (InvalidOperationException) { check(true, "ambiguous merge refused"); }
+        var invalid = standalone.Draft();
+        var ph = invalid.Phases[0];
+        ph.Steps.Add(new Step { Name="Over", Materials=[new(10,8)] });
+        check(Validation.Errors(invalid).Count > 0 && projects.Load(standalone.Id).Definition.Phases[0].Steps.Count == 0,"invalid fusion draft isolated");
+        var unlinked = projects.Load(standalone.Id);
+        var mergedProject = projects.Edit(unlinked, new Structure(unlinked.Draft()).Preview(left.Id, new Dictionary<Guid,Guid>{{ conflict.Options[0].Id, q.Id }}).Draft, unlinked.Name);
+        check(mergedProject.Standalone && mergedProject.Basis == null && Directory.EnumerateFiles(root,"*.edit.*.bak", SearchOption.AllDirectories).Any(), "standalone fusion backup");
         var goal = new Requirement { Name="Mount", Target=new(GoalKind.Mount,1) };
         var obs = new Observations(1);
         obs.Refresh([new Query(GoalKind.Mount,1)], r => new Reading(1,r,DateTimeOffset.UtcNow,"test",Unlocked:true));
