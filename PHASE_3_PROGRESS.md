@@ -8,7 +8,7 @@ Ziel ist 0.3.0.0 mit unabhängigen Instanzen und regulärer Oberfläche. [Verbin
 | B | Navigation, Ordner, Fenster, Settings | Implementiert und lokal geprüft |
 | C | Progress, Materials, Icons, Filter und Bestandsstatus | Implementiert und lokal geprüft |
 | D | Gemeinsamer Editor, Verwaltung, Auswahl, Validierung und Abgleich | Implementiert und lokal geprüft |
-| E | Diagnostics, Regression, Dokumentation, Distribution und Abnahmematrix | In Bearbeitung |
+| E | Diagnostics, Regression, Dokumentation, Distribution und Abnahmematrix | Build geprüft, Veröffentlichung blockiert |
 
 ## Checkpoint P3-00 · Vorbereitung
 
@@ -81,3 +81,11 @@ Merge Structures bevorzugt bestehende Zuordnungen vor der Namenssuche. Zwei bere
 245 lokale Prüfungen, darunter zwei Regressionen zur Umbenennung. ZIP und Manifest erfolgreich geprüft. Lokale ZIP-Prüfsumme 97E31B2DEEE483A2A58A11C99E8BE6E6FDFBCE101E426184DAA44AB553F364E3. Keine Ingame-Prüfung.
 
 Nächster Schritt: Windows-Build und Veröffentlichung von 0.3.0.0 prüfen.
+
+## P3-E3 · geprüfter Build, Release offen
+
+Der [Windows-Build 50131416215](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50131416215) zu [9235183](https://github.com/InvaliderName/ffxiv-project-tracker/commit/923518389623578823cf26b97f87b6be02d9d2ff) meldete Dalamud 15.0.4.3, 245 bestandene Prüfungen, 0 Warnungen, 0 Fehler und ein gültiges Paket 0.3.0.0. Das [CI-Artefakt](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50131416215/artifacts/17150613968) enthält latest.zip und repo.json. SHA-256 der inneren latest.zip laut Paketprüfung ist `33159A166C3E8DF8193DC374E0AEC4A7C6F68ADFCBB803BD81A2A0215F4FA869`.
+
+**Release offen.** Die automatische Freigabeprüfung hat die Veröffentlichung über den vorgesehenen Kanal blockiert. Der manuelle Workflow auf main ist unverändert. Die öffentliche Bereitstellung, der SHA-256-Abgleich beider Downloads und das Update in Dalamud stehen aus. Nach ausdrücklicher Veröffentlichungsfreigabe den Release-Workflow für 0.3.0.0 ausführen und die Nachweise ergänzen.
+
+[Bericht](PHASE_3_ABSCHLUSS.md) und [32 offene Ingame-Szenarien](PHASE_3_TESTS.md). Keine Abnahme von Phase 3. Keine Freigabe für Phase 4.

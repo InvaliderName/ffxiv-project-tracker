@@ -1,5 +1,9 @@
 # Architektur und Entscheidungen
 
+## Phase 3 · maßgeblich für 0.3.0.0
+
+Die folgenden Entscheidungen ersetzen widersprechende Regeln der früheren Entwicklungsstände. Der aktive Datenpfad ist tracker-v3 im bestehenden Konfigurationsverzeichnis. Die alte Konfiguration und der IPC-Cache bleiben außerhalb dieses Unterordners.
+
 ### P3-A1 Instanzmodell und Synchronisierung
 
 Schema 2 ordnet jede Phase genau einer Instanz über Target zu. Die Liste speichert die Reihenfolge je Eigentümer. Schema 1 bleibt für die bisherigen Regressionstests lesbar. Group steuert direkte Synchronisierung, Link die Zuordnung von Kindern. Structure erstellt isolierte Fusionsvorschauen. Bei überlappenden Gruppen ist vor der Fusion eine ausdrückliche Trennung erforderlich. Automatik gilt von der ersten aktivierten Ebene bis zum Ziel. Standalone trennt freie Projektdefinitionen von Vorlagen. Workspace.Prepare sichert und prüft die bisherigen Testdaten vor der Verwendung eines separaten Unterordners tracker-v3. Originale bleiben zusätzlich erhalten.
@@ -32,7 +36,7 @@ Ein konsistenter Diagnosebericht mit Positivliste für technische Felder unterst
 
 Merge Structures bevorzugt bestehende Zuordnungen vor der Namenssuche. Zwei bereits gekoppelte Phasen mit später unterschiedlichen Namen behalten ihre IDs und ihre Zuordnung. Abweichende Anforderungen werden zur Auswahl vorgelegt.
 
-## Maßgeblicher Stand ab 0.2.6.0
+## Historischer Stand 0.2.6.0
 
 Phase 2.5 ist abgenommen. Die folgenden Entscheidungen ersetzen abweichende frühere Vorschläge. Allagan Tools bleibt optionaler Standard. Native Inventare, Providerwechsel und EXP-Erfassung entfallen. Kein Statistikprofil. Verbrauch und manuelle Aufgaben bleiben erhalten. Mindestbestand, Erwerb und Abschlusszähler bleiben geplant.
 
