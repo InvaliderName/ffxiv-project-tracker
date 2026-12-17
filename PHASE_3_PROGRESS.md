@@ -150,3 +150,7 @@ Revision 7 enthält zwei ausgewählte Instanzen mit eigenen Step-IDs. Im Origina
 ## Unabhängige Bearbeitung im Entwurf
 
 Fall 4 bestätigt. Im Entwurf bleibt das Original gelb bei 100/120. Nur die Kopie zeigt mit zwei Steps zu 100 und 50 Onyx grün 150/150 (FullyAllocated). Vor dem Speichern enthält Revision 7 weiterhin zweimal 120 mit je einem Step. Progress und Revision 8 bestätigen nach dem Speichern im Original 120 mit einem abgeschlossenen Step zu 100 und in der Kopie 150 mit zwei offenen Steps zu 100 und 50.
+
+## Nachträgliche Gruppierung
+
+Revision 9 bestätigt eine gemeinsame Gruppe für beide Instanzen. Bestehende Phasen und Steps bleiben ungruppiert. Die Bedarfe von 120 und 150 Onyx bleiben erhalten. Nur der Step im Original ist abgeschlossen.
