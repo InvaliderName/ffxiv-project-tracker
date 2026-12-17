@@ -10,6 +10,8 @@ Der [Entwicklungsstand von Phase 3](PHASE_3_PROGRESS.md) wird getrennt von der l
 
 **Paket C** Progress und Materials nutzen eine gemeinsame Zuteilung.
 
+**Paket D** Leere Projekte, Projekte aus Vorlagen, Save as Preset, lokale Entwürfe und Versionsvergleich sind verfügbar.
+
 ## Installation
 
 Voraussetzungen sind XIVLauncher mit Dalamud API 15 und optional Allagan Tools (Referenz 1.15.1.1). Für die erste Bestandsabfrage muss Allagan Tools aktiv sein.

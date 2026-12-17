@@ -20,6 +20,10 @@ Progress und Materials nutzen eine gemeinsame Zuteilung. Direkter Rest erhält z
 
 Projekt und Preset verwenden denselben Hierarchiebaum mit einem isolierten Entwurf. Die Suchauswahl speichert Item-IDs und Mengen. Filter mit Stern werden an den äußeren Grenzen verankert. Einstellungen, Gruppen und Fusion betreffen den Entwurf bis zum Speichern. Rechtsklick öffnet Verwaltungsaktionen. Die Positionsänderung nutzt Pfeilaktionen im Kontextmenü, um Gruppenzuordnungen kontrolliert zu verschieben.
 
+### P3-D Editor und Verwaltung
+
+Leere Projekte, Projekte aus Vorlagen, Save as Preset, lokale Entwürfe und Versionsvergleich sind verfügbar. Die Gruppeneinstellungen nutzen eine eigene Kopie bis Apply to draft. Ziehen am Doppelpunktgriff sortiert Geschwister, alternativ dient das Zeilenmenü. Die letzte Speicherung prüft alle Mengen und übernimmt Quellen und Definition zusammen. Bei einer fehlenden Vorlage bleibt die Projektkopie lesbar.
+
 ## Maßgeblicher Stand ab 0.2.6.0
 
 Phase 2.5 ist abgenommen. Die folgenden Entscheidungen ersetzen abweichende frühere Vorschläge. Allagan Tools bleibt optionaler Standard. Native Inventare, Providerwechsel und EXP-Erfassung entfallen. Kein Statistikprofil. Verbrauch und manuelle Aufgaben bleiben erhalten. Mindestbestand, Erwerb und Abschlusszähler bleiben geplant.

@@ -46,7 +46,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
         if (!ImGui.BeginTabBar(id)) return;
         try { draw(); } finally { ImGui.EndTabBar(); }
     }
-    private void Ask(string title, string? initial, Action<string> accept)
+    private void Ask(string title, string? initial, Action<string> accept,bool allowEmpty=false)
     {
         var input = initial ?? "";
         var previous = dialog;
@@ -54,7 +54,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
         {
             ImGui.TextWrapped(title);
             bool enter = initial != null && ImGui.InputText("##input",ref input,180,ImGuiInputTextFlags.EnterReturnsTrue);
-            if ((Btn(initial == null ? "Confirm" : "Save") || enter) && (initial == null || !string.IsNullOrWhiteSpace(input)))
+            if ((Btn(initial == null ? "Confirm" : "Save") || enter) && (initial == null || allowEmpty || !string.IsNullOrWhiteSpace(input)))
             {
                 accept(input.Trim());
                 if(dialog!=null) dialog = previous;
@@ -119,6 +119,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             return;
         }
         if (!initialized) Load();
+        if (!Open && !settings.Remember && selected!=Guid.Empty) layout.Expanded.Remove(selected);
         if (Open) Window("Project Tracker###ProjectTracker",ref Open, () =>
             Tabs("main", () =>
             {

@@ -109,6 +109,18 @@ internal static class StructureTests
         var unlinked = projects.Load(standalone.Id);
         var mergedProject = projects.Edit(unlinked, new Structure(unlinked.Draft()).Preview(left.Id, new Dictionary<Guid,Guid>{{ conflict.Options[0].Id, q.Id }}).Draft, unlinked.Name);
         check(mergedProject.Standalone && mergedProject.Basis == null && Directory.EnumerateFiles(root,"*.edit.*.bak", SearchOption.AllDirectories).Any(), "standalone fusion backup");
+        var standaloneDraft = mergedProject.Draft();
+        standaloneDraft.Instances[0].Name="Local";
+        var changed = projects.Edit(mergedProject,standaloneDraft,"New",inventory:new InventoryOptions { Sources=[Source.Company] });
+        check(changed.Inventory.Sources.SetEquals([Source.Company]) && changed.Standalone, "edit sources atomically");
+        var reusable = changed.Definition.Duplicate("Reusable");
+        var created = presets.Save(reusable).Saved!;
+        var linked = projects.Start(created,"Renamed",created);
+        check(!linked.Standalone && Structure.Equivalent(linked.Definition,changed.Definition), "save as template");
+        presets.Delete(created.Id,created.Version);
+        check(projects.Load(linked.Id).Name=="Renamed","deleted source still readable");
+        projects.Delete(linked);
+        check(!projects.Ids.Contains(linked.Id),"project removal");
         var goal = new Requirement { Name="Mount", Target=new(GoalKind.Mount,1) };
         var obs = new Observations(1);
         obs.Refresh([new Query(GoalKind.Mount,1)], r => new Reading(1,r,DateTimeOffset.UtcNow,"test",Unlocked:true));

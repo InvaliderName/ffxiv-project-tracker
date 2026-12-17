@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P3-D Editor und Verwaltung – Leere Projekte, Projekte aus Vorlagen, Save as Preset, lokale Entwürfe und Versionsvergleich sind verfügbar.
+
 - P3-D1 Gemeinsamer Editor – Projekt und Preset verwenden denselben Hierarchiebaum mit einem isolierten Entwurf.
 
 - P3-C Projektansichten und Materialfilter – Progress und Materials nutzen eine gemeinsame Zuteilung.

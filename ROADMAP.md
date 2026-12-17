@@ -80,6 +80,8 @@
 
 [Core-Redesign, UI und Editor](PHASE_3_PROGRESS.md) umfassen eigenständige Instanzen, Synchronisierungsgruppen, Strukturfusion, vererbbare Automatik, Diagnostik und Distribution. Die folgenden Punkte beschreiben die weitere Planung.
 
+- [x] Paket D · Editor und Verwaltung · 235 lokale Prüfungen
+
 - [x] Paket C · Projektansichten und Materialfilter · 228 lokale Prüfungen
 
 - [x] Paket B · Navigation und Fenster · 224 lokale Prüfungen

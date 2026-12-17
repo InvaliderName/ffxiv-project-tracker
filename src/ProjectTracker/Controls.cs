@@ -5,6 +5,7 @@ namespace ProjectTracker;
 
 internal sealed partial class Tracker
 {
+    private (Guid Owner,Guid Node)? dragging;
     private void Automation(Node node, Node? parent)
     {
         var d=editor!.Data;
@@ -48,13 +49,32 @@ internal sealed partial class Tracker
             }
             else tree.Move(parent,n,offset);
         }
+        Btn("::","Drag to another row in this section");
+        if(ImGui.IsItemActive() && ImGui.IsMouseDragging(ImGuiMouseButton.Left)) dragging=(parent.Id,n.Id);
+        if(dragging is {} from && from.Owner==parent.Id && from.Node!=n.Id &&
+            ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem) && ImGui.IsMouseReleased(ImGuiMouseButton.Left))
+        {
+            var order=(parent is Preset ? d.Instances.Cast<Node>() : tree.Children(parent)).Select(x=>x.Id).ToList();
+            int origin=order.IndexOf(from.Node), dest=order.IndexOf(n.Id);
+            if(origin>=0 && dest>=0) deferred=()=>
+            {
+                if(parent is Preset)
+                {
+                    var item=d.Instances[origin];
+                    d.Instances.RemoveAt(origin);
+                    d.Instances.Insert(dest,item);
+                }
+                else tree.Move(parent,tree.Children(parent).ElementAt(origin),dest-origin);
+            };
+        }
+        Same();
         if(Btn("...","Edit, move, duplicate or delete")) ImGui.OpenPopup("node");
         if(ImGui.BeginPopup("node"))
         {
             try
             {
                 if(ImGui.MenuItem("Rename")) Ask("Name",n.Name,name=>n.Name=name);
-                if(ImGui.MenuItem("Description")) Ask("Description",n.Description,description=>n.Description=description);
+                if(ImGui.MenuItem("Description")) Ask("Description",n.Description,description=>n.Description=description,true);
                 if(n is Step step && ImGui.MenuItem(step.Manual?"Remove manual task":"Require manual task")) step.Manual=!step.Manual;
                 if(ImGui.MenuItem("Move up")) deferred=()=>Move(-1);
                 if(ImGui.MenuItem("Move down")) deferred=()=>Move(1);
@@ -217,6 +237,7 @@ internal sealed partial class Tracker
             }
             if((Btn($"Add selected ({chosen.Count})") || ImGui.IsKeyPressed(ImGuiKey.Enter)) && chosen.Count>0 && chosen.Values.All(q=>q>0))
             {
+                if(!perStep && chosen.Any(x=>(long)(Structure.Lines(node).Find(m=>m.Key==x.Key)?.Quantity??0)+x.Value>int.MaxValue)) throw new InvalidOperationException("Quantity too large");
                 foreach(var (key,count) in chosen)
                 {
                     var target=perStep ? tree.Add(phase,ItemName(key.Item)) : node;

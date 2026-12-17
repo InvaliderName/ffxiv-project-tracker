@@ -118,7 +118,7 @@ internal sealed partial class Tracker
             ImGui.SetNextItemWidth(Math.Max(110,ImGui.GetContentRegionAvail().X-310));
             ImGui.InputText("##title",ref e.Name,140); Same();
             if(Btn("Save")) { SaveDraft(e); return; }
-            Same(); if(Btn("Cancel")) { editor=null; return; }
+            Same(); if(Btn("Cancel") || dialog==null && ImGui.IsKeyPressed(ImGuiKey.Escape)) { editor=null; return; }
             Same(); if(Btn(e.Template?"Preset Settings":"Project Settings")) SettingsDialog(e);
             Same(); if(Btn("+ Instance")) Ask("New instance","",name=>e.Data.Instances.Add(new(){Name=name}));
             var desc=e.Data.Description;
@@ -129,6 +129,7 @@ internal sealed partial class Tracker
             deferred=null;
             Hierarchy(e.Data,null,null,true);
             deferred?.Invoke(); deferred=null;
+            if(!ImGui.IsMouseDown(ImGuiMouseButton.Left)) dragging=null;
         },980);
         if(!show) { editor=null; dialog=null; }
     }
@@ -170,8 +171,9 @@ internal sealed partial class Tracker
     private void SettingsDialog(Draft e)
     {
         caption=e.Template?"Preset settings":"Project settings";
-        var before=System.Text.Json.JsonSerializer.Serialize(e.Data);
-        var sources=e.Inventory.Sources.ToHashSet();
+        var original=e;
+        e=new Draft(System.Text.Json.JsonSerializer.Deserialize<Preset>(System.Text.Json.JsonSerializer.Serialize(e.Data))!,e.Name,e.Template,e.Project,e.Source) { Inventory=e.Inventory with { Sources=e.Inventory.Sources.ToHashSet() } };
+
         dialog=()=>
         {
             if(!e.Template)
@@ -220,8 +222,8 @@ internal sealed partial class Tracker
                 }
                 finally{ImGui.PopID();}
             }
-            if(Btn("Apply to draft")) dialog=null;
-            Same(); if(Cancel()) { e.Data=System.Text.Json.JsonSerializer.Deserialize<Preset>(before)!;e.Inventory=e.Inventory with {Sources=sources};dialog=null; }
+            if(Btn("Apply to draft")) {original.Data=e.Data; original.Inventory=e.Inventory; dialog=null;}
+            Same(); if(Cancel()) dialog=null;
         };
     }
     private void FusionDialog(Draft e,Guid member)

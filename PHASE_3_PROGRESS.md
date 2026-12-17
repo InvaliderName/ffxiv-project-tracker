@@ -7,8 +7,8 @@ Ziel ist 0.3.0.0 mit unabhängigen Instanzen und regulärer Oberfläche. [Verbin
 | A | Instanzen, Gruppen, Fusion, Vererbung, Bedarf, Speicherung und Migration | Implementiert und lokal geprüft |
 | B | Navigation, Ordner, Fenster, Settings | Implementiert und lokal geprüft |
 | C | Progress, Materials, Icons, Filter und Bestandsstatus | Implementiert und lokal geprüft |
-| D | Gemeinsamer Editor, Verwaltung, Auswahl, Validierung und Abgleich | In Bearbeitung |
-| E | Diagnostics, Regression, Dokumentation, Distribution und Abnahmematrix | Geplant |
+| D | Gemeinsamer Editor, Verwaltung, Auswahl, Validierung und Abgleich | Implementiert und lokal geprüft |
+| E | Diagnostics, Regression, Dokumentation, Distribution und Abnahmematrix | In Bearbeitung |
 
 ## Checkpoint P3-00 · Vorbereitung
 
@@ -57,3 +57,11 @@ Projekt und Preset verwenden denselben Hierarchiebaum mit einem isolierten Entwu
 231 lokale Prüfungen inklusive Wildcards bestanden. Keine Ingame-Prüfung.
 
 Nächster Schritt: Editor auf Randfälle bei Speichern, Abbruch, Dialogen und Gruppen prüfen.
+
+## P3-D Editor und Verwaltung
+
+Leere Projekte, Projekte aus Vorlagen, Save as Preset, lokale Entwürfe und Versionsvergleich sind verfügbar. Die Gruppeneinstellungen nutzen eine eigene Kopie bis Apply to draft. Ziehen am Doppelpunktgriff sortiert Geschwister, alternativ dient das Zeilenmenü. Die letzte Speicherung prüft alle Mengen und übernimmt Quellen und Definition zusammen. Bei einer fehlenden Vorlage bleibt die Projektkopie lesbar.
+
+235 lokale Prüfungen bestanden. Roslyn mit .NET 10 und Dalamud 15.0.4.3. Keine Ingame-Prüfung.
+
+Nächster Schritt: E · Diagnostik, Gesamtprüfung, Release und Abnahmematrix.
