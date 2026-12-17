@@ -1,0 +1,53 @@
+using Dalamud.Bindings.ImGui;
+namespace ProjectTracker;
+
+internal sealed partial class Tracker
+{
+    private string? report;
+    private string lookup="";
+    private uint[] results=[];
+    partial void ClearReport() { report=null; lookup=""; results=[]; }
+
+    partial void Report()
+    {
+        if (ImGui.Button("Refresh") || report==null)
+            report=Core.Report.Create(typeof(Plugin).Assembly.GetName().Version!.ToString(),session,
+                Connected,projects.Values,goals.Values,presets.Count,loadWarning,goals.Warning.Length>0);
+        Same();
+        if(ImGui.Button("Copy to Clipboard")) ImGui.SetClipboardText(report);
+        Same();
+        if(ImGui.Button("Export file"))
+        {
+            var path=Path.Combine(root,"diagnostics.txt");
+            File.WriteAllText(path,report);
+            notice="Exported "+path;
+        }
+        if(ImGui.CollapsingHeader("Inventory lookup"))
+        {
+            if(Btn("Refresh inventory")) Request=true;
+            Same(); Text(session.Status);
+            if(ImGui.InputTextWithHint("##lookup","Item or ID",ref lookup,120))
+                results=Names.Where(x=>x.Key.ToString()==lookup || Core.Search.Match(x.Value,lookup)).Take(12).Select(x=>x.Key).ToArray();
+            foreach(var id in results)
+                if(Btn(ItemName(id)+"##"+id)) {settings.SelectedItem=id;save();results=[];}
+            if(settings.SelectedItem!=0)
+            {
+                Text(ItemName(settings.SelectedItem));
+                if(session.Data is {} inv)
+                {
+                    var stock=inv.Rows.Where(x=>x.Item==settings.SelectedItem).ToList();
+                    Text($"Total {stock.Sum(x=>x.Nq+x.Hq)} · NQ {stock.Sum(x=>x.Nq)} · HQ {stock.Sum(x=>x.Hq)}");
+                    int i=0;
+                    foreach(var place in inv.Places)
+                    {
+                        var rows=stock.Where(x=>x.Place==place);
+                        Text($"{++i} · {place.Source} · NQ {rows.Sum(x=>x.Nq)} · HQ {rows.Sum(x=>x.Hq)}");
+                    }
+                }
+                else Text("Unknown");
+            }
+        }
+        ImGui.BeginChild("report",new System.Numerics.Vector2(0,0),true,ImGuiWindowFlags.HorizontalScrollbar);
+        try { ImGui.TextUnformatted(report); } finally { ImGui.EndChild(); }
+    }
+}

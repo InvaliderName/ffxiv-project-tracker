@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P3-E1 Diagnose und Paketprüfung – Ein konsistenter Diagnosebericht mit Positivliste für technische Felder unterstützt Anzeige, Zwischenablage und Dateiexport.
+
 - P3-D Editor und Verwaltung – Leere Projekte, Projekte aus Vorlagen, Save as Preset, lokale Entwürfe und Versionsvergleich sind verfügbar.
 
 - P3-D1 Gemeinsamer Editor – Projekt und Preset verwenden denselben Hierarchiebaum mit einem isolierten Entwurf.

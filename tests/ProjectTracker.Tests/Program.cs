@@ -118,10 +118,12 @@ try
     layout.Windows=[id,id,Guid.NewGuid()];
     layout.InFolder[id]=folder.Id;
     layout.Expanded[id]=new(){{id,false}};
+    layout.Geometry["PTnav"]=new(3,5,300,600);
     layout.Save(root.FullName,1);
     var restored = Layout.Load(root.FullName,1);
     Check(restored.Restore([id],true).Single()==id && !restored.Restore([id],false).Any(),"window restore");
     Check(!restored.Expanded[id][id] && Layout.Load(root.FullName,2).Folders.Count==0,"character layout");
+    Check(restored.Geometry["PTnav"].Height==600,"window geometry");
     restored.Remove(folder);
     Check(restored.InFolder.Count==0 && restored.Windows.Count==3,"folder removal");
     Filters filters=new();
@@ -140,6 +142,14 @@ try
     Check(Search.Match("Book of Ice","book OF *") && Search.Match("Iron Ingot","* Ingot"),"prefix and suffix");
     Check(Search.Match("Lump of Soft Wood","Lump of * Wood") && Search.Match("Royal Kukuru","*kukuru*"),"wildcard");
     Check(!Search.Match("Book of Ice","*Book") && Search.Match("Iron","RO"),"partial text");
+    session.Switch(1);
+    var privateProject=new ProjectStore(Path.Combine(root.FullName,"v3"),1);
+    var sample=privateProject.Load(privateProject.Ids.First());
+    sample.Name="PRIVATE-NAME";
+    var before=System.Text.Json.JsonSerializer.Serialize(sample);
+    var report=Report.Create("0.3",session,false,[sample],new Observations(1),0,false,false);
+    Check(!report.Contains(sample.Name) && !report.Contains(sample.Id.ToString()) && report.Contains("Project 1"),"diagnostics privacy");
+    Check(before==System.Text.Json.JsonSerializer.Serialize(sample),"diagnostics read only");
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

@@ -58,7 +58,7 @@ internal sealed partial class Tracker
             var start = settings.Gradient ? Tint(tone,.18f) : col;
             draw.AddRectFilledMultiColor(pos,end,start,col,col,start);
         }
-        var suffix = closed == true ? "Done" : amount == null ? $"? / {total}" :
+        var suffix = closed == true ? $"Done · {total}" : amount == null ? $"? / {total}" :
             $"{amount} / {total}  {(closed == false && amount == total ? "Open" : $"{Math.Min(1,ratio ?? 0)*100:0}%")}";
         var size = ImGui.CalcTextSize(suffix);
         var offset = new Vector2(5,(h-size.Y)*.5f);
@@ -178,6 +178,7 @@ internal sealed partial class Tracker
                     Same();
                 }
             }
+            if (n is Step { Manual:true }) { Text("Manual"); Same(); }
             if (n.Group.HasValue) { ImGui.TextColored(Gold,"[=]"); Tip("Linked "+n.GetType().Name+" group"); Same(); }
             if (edit) EditNode(tree,n,parent);
             if (edit && n is Phase ph)
@@ -266,7 +267,7 @@ internal sealed partial class Tracker
         var mode=p.Mode(key,g.Id);
         var status=mode==Rule.Automatic && p.AutomationSource(key,g)==null ? "Manual" : mode.ToString();
         var label=$"{g.Name} · {o.Status} · {o.Compare(g.Target.Minimum)} · {status}";
-        if(g.Target.Minimum is decimal target) Bar(label,(long?)o.Value?.Number,(long)target);
+        if(g.Target.Minimum is decimal target) Bar(label,o.Value?.Access==false?0:(long?)o.Value?.Number,(long)target);
         else ImGui.TextColored(o.Value==null?Gray:o.Value.Unlocked==true?Green:Red,label);
         Tip("Right-click to override. The actual reading remains unchanged.");
         if(p.Status!=ProjectStatus.Archived && ImGui.BeginPopupContextItem("rule"+g.Id))

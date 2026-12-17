@@ -33,7 +33,7 @@ public sealed class Structure(Preset draft)
     {
         Dictionary<Guid, Guid> map = [];
         Guid? Fresh(Guid? id) => id is Guid key ? map.TryGetValue(key, out var value) ? value : map[key] = Guid.NewGuid() : null;
-        foreach (var n in new Structure(d).Nodes)
+        foreach (var n in new Structure(d).Nodes.Concat(d.Phases.SelectMany(x=>x.Goals)))
         {
             n.Group = Fresh(n.Group);
             n.Link = Fresh(n.Link);
@@ -172,7 +172,7 @@ public sealed class Structure(Preset draft)
         var matches = peers.Select(peer =>
         {
             var found = old == null ? null : Goals(peer).SingleOrDefault(g => g.Id == old.Id || old.Link != null && g.Link == old.Link);
-            if (old != null && found == null && old.Link == null)
+            if (old != null && found == null)
             {
                 var candidates = Goals(peer).Where(g => g.Target == old.Target).ToArray();
                 if (candidates.Length > 1) throw new InvalidOperationException("Ambiguous target");
@@ -210,6 +210,11 @@ public sealed class Structure(Preset draft)
                 foreach (var m in Lines(dest))
                     if (!phase.Materials.Any(x => x.Key == m.Key)) phase.Materials.Add(m);
         }
+        if (target is Step)
+            foreach (var peer in Peers(target).Cast<Step>())
+                foreach (var item in peer.Materials)
+                    foreach (var owner in Peers(Owner(peer)).Cast<Phase>())
+                        if (!owner.Materials.Any(x=>x.Key==item.Key)) owner.Materials.Add(item);
         if (recursive)
             foreach (var child in Children(source).ToArray()) Add(target, child.Name, child);
     }

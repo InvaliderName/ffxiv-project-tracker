@@ -1,8 +1,10 @@
 namespace ProjectTracker.Core;
 
+public record Bounds(float X,float Y,float Width,float Height);
 public record Folder(Guid Id,string Name);
 public sealed class Layout
 {
+    public Dictionary<string,Bounds> Geometry { get; set; } = [];
     public List<Folder> Folders { get; set; } = [];
     public Dictionary<Guid,Guid> InFolder { get; set; } = [];
     public List<Guid> Windows { get; set; } = [];

@@ -144,7 +144,7 @@ public static class Validation
         if (draft.Schema is not (1 or 2) || draft.Version < 0) errors.Add("Ungültige Schema- oder Inhaltsversion.");
         if (draft.Schema == 2) errors.AddRange(Structure.Validate(draft));
         CheckNode(draft, "Preset");
-        if (draft.Phases.Count == 0) errors.Add("Mindestens eine Phase erforderlich.");
+        if (draft.Schema == 1 && draft.Phases.Count == 0) errors.Add("Mindestens eine Phase erforderlich.");
         foreach (var role in draft.Roles) CheckNode(role, $"Rolle {role.Name}");
         foreach (var i in draft.Instances) CheckNode(i, $"Instanz {i.Name}");
         foreach (var p in draft.Phases)

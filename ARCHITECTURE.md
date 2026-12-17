@@ -24,6 +24,10 @@ Projekt und Preset verwenden denselben Hierarchiebaum mit einem isolierten Entwu
 
 Leere Projekte, Projekte aus Vorlagen, Save as Preset, lokale Entwürfe und Versionsvergleich sind verfügbar. Die Gruppeneinstellungen nutzen eine eigene Kopie bis Apply to draft. Ziehen am Doppelpunktgriff sortiert Geschwister, alternativ dient das Zeilenmenü. Die letzte Speicherung prüft alle Mengen und übernimmt Quellen und Definition zusammen. Bei einer fehlenden Vorlage bleibt die Projektkopie lesbar.
 
+### P3-E1 Diagnose und Paketprüfung
+
+Ein konsistenter Diagnosebericht mit Positivliste für technische Felder unterstützt Anzeige, Zwischenablage und Dateiexport. Geometrie separater Fenster liegt zusätzlich im Layout. Auch ein leerer Entwurf mit einer Instanz ist speicherbar. Die Testdaten bleiben als inaktive Originale und geprüfte Kopien erhalten.
+
 ## Maßgeblicher Stand ab 0.2.6.0
 
 Phase 2.5 ist abgenommen. Die folgenden Entscheidungen ersetzen abweichende frühere Vorschläge. Allagan Tools bleibt optionaler Standard. Native Inventare, Providerwechsel und EXP-Erfassung entfallen. Kein Statistikprofil. Verbrauch und manuelle Aufgaben bleiben erhalten. Mindestbestand, Erwerb und Abschlusszähler bleiben geplant.

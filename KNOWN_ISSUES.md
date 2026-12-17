@@ -1,6 +1,8 @@
 # Prüfstand und bekannte Einschränkungen
 
-## Phase 3 in Entwicklung
+## Phase 3 · technische Testversion
+
+Alle [32 Ingame-Szenarien](PHASE_3_TESTS.md) sind offen. Insbesondere Fensterskalierung, Drag & Drop, Icon-Zuordnung, lange Namen, Fokus, Kombinationsfälle der Gruppen und die tatsächliche Sicherung beim Update prüfen. Der Built-in-Bereich bleibt absichtlich leer. Dialoge für komplexe Fusionskonflikte können technische Daten enthalten.
 
 Die Gruppenfusion verweigert mehrdeutige Namen oder überlappende untergeordnete Fremdgruppen. Vor der Fusion Namen präzisieren oder Gruppen lösen. Die neue Oberfläche und die Umstellung des Datenverzeichnisses sind noch nicht im Spiel geprüft.
 

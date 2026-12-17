@@ -96,7 +96,7 @@ public sealed partial record Project
         if (Selected.Count == 0 || Selected.Distinct().Count() != Selected.Count || Selected.Except(allowed).Any())
             throw new InvalidDataException("Ungültige Instanzauswahl.");
         var runs = Runs().ToDictionary(x => x.Key, x => x.Definition);
-        if (runs.Count == 0 || Done.DistinctBy(x => x.Key).Count() != Done.Count)
+        if ((Definition.Schema == 1 && runs.Count == 0) || Done.DistinctBy(x => x.Key).Count() != Done.Count)
             throw new InvalidDataException("Keine passende Phase oder doppelter Fortschritt.");
         if (Basis != null && (Basis.Id != Definition.Id || Basis.Version != Definition.Version || Validation.Errors(Basis).Count != 0))
             throw new InvalidDataException("Ungültige Vorlagenbasis.");

@@ -246,7 +246,7 @@ internal sealed partial class Tracker
                     var phase=n is Step s ? tree.Owner(s) : n as Phase;
                     var parent=e.Data.Instances.Find(i=>i.Id==phase?.Target);
                     ImGui.TextWrapped(item.Summary);
-                    if(Btn($"Use {parent?.Name} ({++index})"))
+                    if(Btn($"Use {parent?.Name} / {phase?.Name} ({++index})"))
                     {
                         choices[conflict.Options[0].Id]=item.Id;
                         plan=tree.Preview(member,choices);
@@ -277,6 +277,7 @@ internal sealed partial class Tracker
                 var label=conflict.Path;
                 foreach(var n in new Structure(p.Definition).Nodes.Concat(new Structure(current).Nodes))
                     label=label.Replace(n.Id.ToString(),n.Name);
+                foreach(var m in p.Definition.Phases.Concat(current.Phases).SelectMany(ph=>ph.Materials)) label=label.Replace(m.Key.ToString(),ItemName(m.Item)+" · "+m.Quality);
                 ImGui.TextWrapped(label);
                 foreach(var option in Enum.GetValues<Choice>())
                 {

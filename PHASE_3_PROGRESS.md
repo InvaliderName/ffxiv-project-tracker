@@ -65,3 +65,11 @@ Leere Projekte, Projekte aus Vorlagen, Save as Preset, lokale Entwürfe und Vers
 235 lokale Prüfungen bestanden. Roslyn mit .NET 10 und Dalamud 15.0.4.3. Keine Ingame-Prüfung.
 
 Nächster Schritt: E · Diagnostik, Gesamtprüfung, Release und Abnahmematrix.
+
+## P3-E1 Diagnose und Paketprüfung
+
+Ein konsistenter Diagnosebericht mit Positivliste für technische Felder unterstützt Anzeige, Zwischenablage und Dateiexport. Geometrie separater Fenster liegt zusätzlich im Layout. Auch ein leerer Entwurf mit einer Instanz ist speicherbar. Die Testdaten bleiben als inaktive Originale und geprüfte Kopien erhalten.
+
+243 lokale Prüfungen bestanden. Paket 0.3.0.0 und Manifest lokal validiert. Lokale ZIP-Prüfsumme 93983FCFC1228512FB3DD947304923B9127EEA783C995557059382C87F0D6055. Das Release verwendet den separaten CI-Build. Keine Ingame-Prüfung.
+
+Nächster Schritt: GitHub-Build prüfen, Release verifizieren und Abschlussbericht sichern.

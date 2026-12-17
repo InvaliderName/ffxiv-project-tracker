@@ -19,6 +19,8 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     private Layout layout = null!, catalog = null!;
     private readonly HashSet<Guid> detached = [];
     private Guid selected, template, focus;
+    private bool selectProjects,geometryChanged,loadWarning;
+    private readonly HashSet<string> shownWindows = [];
     private bool navigator, initialized, dirty;
     private string notice = "";
     private Action? dialog;
@@ -36,9 +38,11 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
         if (hint.Length > 0) Tip(hint);
         return hit;
     }
-    private static void Tab(string label, Action draw)
+    private void Tab(string label, Action draw)
     {
-        if (!ImGui.BeginTabItem(label)) return;
+        bool activate = label=="Projects" && selectProjects;
+        if(activate) selectProjects=false;
+        if (!ImGui.BeginTabItem(label,activate ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None)) return;
         try { draw(); } finally { ImGui.EndTabItem(); }
     }
     private static void Tabs(string id, Action draw)
@@ -75,7 +79,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             focus = id;
             dirty = true;
         }
-        else { selected = id; Open = true; }
+        else { selected = id; Open = true; selectProjects=true; }
         if (!settings.Remember) layout.Expanded.Remove(id);
     }
 
@@ -88,7 +92,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     {
         projects.Clear(); presets.Clear(); detached.Clear();
         selected = template = focus = default;
-        dialog = null;
+        dialog = null; shownWindows.Clear(); geometryChanged=false;
         initialized = dirty = navigator = false;
         notice = "";
         ClearSession();
@@ -101,10 +105,11 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
         library = new(root,id => Names.ContainsKey(id));
         layout = Layout.Load(root,session.Character);
         catalog = Layout.Load(root,0);
+        loadWarning=false;
         foreach (var id in store.Ids)
-            try { projects[id] = store.Load(id); } catch (Exception e) { notice = e.Message; }
+            try { projects[id] = store.Load(id); } catch (Exception e) { loadWarning=true; notice = e.Message; }
         foreach (var id in library.Ids)
-            try { presets[id] = library.Load(id); } catch (Exception e) { notice = e.Message; }
+            try { presets[id] = library.Load(id); } catch (Exception e) { loadWarning=true; notice = e.Message; }
         navigator = settings.Separate;
         detached.UnionWith(layout.Restore(projects.Keys,settings.Separate && settings.Always && settings.Restore));
         if (!settings.Remember) layout.Expanded.Clear();
@@ -162,10 +167,17 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             Window(caption+"###PTdialog", ref show, dialog,530);
             if (!show) dialog = null;
         }
+        if(geometryChanged && !ImGui.IsMouseDown(ImGuiMouseButton.Left)) { dirty=true; geometryChanged=false; }
         if (dirty)
         {
             layout.Windows = settings.Separate && settings.Always && settings.Restore ? detached.ToList() : [];
-            layout.Save(root,session.Character);
+            var transient=layout.Expanded;
+            try
+            {
+                layout.Expanded=settings.Remember ? transient.Where(k=>k.Key!=Guid.Empty).ToDictionary() : [];
+                layout.Save(root,session.Character);
+            }
+            finally { layout.Expanded=transient; }
             catalog.Save(root,0);
             dirty = false;
         }
@@ -173,11 +185,26 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
 
     private void Window(string title,ref bool show,Action body,float width=830)
     {
-        ImGui.SetNextWindowSize(new Vector2(width,540),ImGuiCond.FirstUseEver);
+        var key = title.Split("###").Last();
+        bool remember = initialized && (key=="PTnav" || key.StartsWith("PT") && key.Length==34);
+        if(remember && shownWindows.Add(key) && layout.Geometry.TryGetValue(key,out var box))
+        {
+            ImGui.SetNextWindowPos(new Vector2(box.X,box.Y));
+            ImGui.SetNextWindowSize(new Vector2(box.Width,box.Height));
+        }
+        else ImGui.SetNextWindowSize(new Vector2(width,540),ImGuiCond.FirstUseEver);
         var visible = ImGui.Begin(title,ref show);
         try
         {
+            if(!show) shownWindows.Remove(key);
             if (!visible) return;
+            if(remember)
+            {
+                var pos=ImGui.GetWindowPos();
+                var size=ImGui.GetWindowSize();
+                var bounds=new Bounds(pos.X,pos.Y,size.X,size.Y);
+                if(layout.Geometry.GetValueOrDefault(key)!=bounds) { layout.Geometry[key]=bounds; geometryChanged=true; }
+            }
             if (notice.Length > 0)
             {
                 if (Btn("Dismiss")) notice = "";

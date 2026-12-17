@@ -1,0 +1,52 @@
+# Ingame-Abnahme 0.3.0.0
+
+**Alle 32 Szenarien sind offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
+
+| Szenarien | Ablauf | Soll |
+|---|---|---|
+| 1–4 | Freies Projekt anlegen, Instanz mit 120 Einheiten und Step für 100 anlegen, abschließen, duplizieren, umbenennen und nur Kopie ändern | Kopie startet offen. Original bleibt erhalten. Ohne Vorlage fehlt die Referenz. |
+| 5–10 | Zwei unterschiedliche Instanzen gruppieren. Phase und darin Step ergänzen, sortieren, Gruppe wechseln, dann lösen | Bestehende Inhalte bleiben. Neue Kinder sind jeweils gekoppelt. Nach dem Lösen sind Änderungen der gelösten Ebene lokal. |
+| 11 | Strukturen mit je eigener Phase und gleicher Phase mit unterschiedlichen Mengen fusionieren. Erst abbrechen, dann Wert wählen und speichern | Abbruch ändert nichts. Vereinigung ohne Addition, kompatibler Fortschritt und Sicherung vorhanden. |
+| 12–13 | Bedarf von 120 auf 90 reduzieren, ungültigen Entwurf speichern, anschließend auf 120 korrigieren | 10 zu viel, roter Hinweis, Fehler gesammelt, nach Korrektur 20 direkt und 100 im Step. |
+| 14–16 | Auto oben aktivieren, bekanntes Mount und Jobziel in neuen Step setzen. Material und manuelle Aufgabe ergänzen. Ziel offen halten, freigeben, wieder öffnen | Vererbung sichtbar. Nur aktuelle unterstützte Ziele schließen automatisch. Verbrauch bleibt manuell. |
+| 17 | Materials nach Missing sortieren. Name mit Amount > 0 und Missing > 0 kombinieren, Filter zurücksetzen | Teilbestände und Fehlmengen stimmen. Unbekannt zählt nicht als null. |
+| 18–23 | Ordner anlegen, Einträge bewegen, Ordner löschen. Navigation wechseln, zwei Projekte abkoppeln, Fokus, Schließen und Wiederherstellung testen. Baum, Balken, Icons ändern | Ein Fenster je Projekt. Platzierung und optionale Zustände bleiben erhalten. Lange Namen und Tooltips auch bei kleiner Breite prüfen. |
+| 24–25 | Quellen umschalten, FC-Truhe einbeziehen, Allagan Tools deaktivieren und aktivieren | Current und Cached unterscheidbar. Ohne Cache nur in einer unbenutzten Umgebung testen. Keine Produktivdateien löschen. |
+| 26–29 | Als Vorlage speichern, neues Projekt erzeugen. Menge lokal und in Vorlage verschieden ändern. Unabhängige Steps ergänzen. Vergleich abbrechen und mit beiden Entscheidungen an zwei Kopien testen | Referenz gelb bei Differenz. Beide Steps bleiben. Nur gewählte Menge gilt. Sicherung vorhanden. |
+| 30–31 | Reset abbrechen, bestätigen und neu laden. Spiel bei Gelegenheit neu starten | Definition, Gruppierung und Quellen erhalten. Fortschritt und Ausnahmen zurückgesetzt. Aktuelle Ziele können erneut schließen. |
+| 32 | Bericht aktualisieren, kopieren und exportieren | Identischer Inhalt, keine Klarnamen oder persönlichen IDs, keine Fortschrittsänderung. |
+
+## Einzelprotokoll
+
+- [ ] 1. Erstellung eines einfachen Projekts ohne Preset.
+- [ ] 2. Erstellung eines Projekts mit mehreren unabhängigen Instanzen.
+- [ ] 3. Duplizierung einer Instanz.
+- [ ] 4. Unterschiedliche Phasen und Steps innerhalb verschiedener Instanzen.
+- [ ] 5. Nachträgliche Gruppierung ohne Strukturangleichung.
+- [ ] 6. Synchronisiertes Hinzufügen einer Phase.
+- [ ] 7. Automatische Gruppierung neu erstellter Phasen.
+- [ ] 8. Synchronisiertes Hinzufügen eines Steps.
+- [ ] 9. Verschieben zwischen Synchronisierungsgruppen.
+- [ ] 10. Aufheben einer Gruppierung.
+- [ ] 11. Optionale Strukturfusion.
+- [ ] 12. Materialzuordnung und Live-Validierung.
+- [ ] 13. Ungültiger Entwurf und Fehleranzeige beim Speichern.
+- [ ] 14. Automatische Fortschrittserfassung und Vererbung.
+- [ ] 15. Manuelle Requirements innerhalb automatisierter Strukturen.
+- [ ] 16. Manuelle Overrides.
+- [ ] 17. Materials-Tabelle einschließlich Sortierung und Filter.
+- [ ] 18. Wechsel zwischen integrierter und separater Navigation.
+- [ ] 19. Ordnerverwaltung.
+- [ ] 20. Temporäre und permanente Projektfenster.
+- [ ] 21. Fensterwiederherstellung.
+- [ ] 22. Ein- und Ausklappverhalten.
+- [ ] 23. Appearance- und Icon-Einstellungen.
+- [ ] 24. Inventarquellenauswahl.
+- [ ] 25. Current, Cached und fehlende Inventardaten.
+- [ ] 26. Save as Preset.
+- [ ] 27. Projekterstellung aus einem Preset.
+- [ ] 28. Gelbe Preset-Referenz bei struktureller Abweichung.
+- [ ] 29. Preset-Synchronisierung und Konfliktauflösung.
+- [ ] 30. Reset Project.
+- [ ] 31. Persistenz nach Neustart.
+- [ ] 32. Diagnostics-Anzeige, Clipboard und Dateiexport.
