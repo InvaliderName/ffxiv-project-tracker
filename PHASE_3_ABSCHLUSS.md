@@ -30,7 +30,7 @@ Alle Zahlen bezeichnen Prüfungen der Konsolen-Suite. Ein erfolgreicher Build be
 
 Unter `/xlplugins` die vorhandene Installation aktualisieren. [Bestehendes Dalamud-Manifest](https://github.com/InvaliderName/ffxiv-project-tracker/releases/latest/download/repo.json). [Bedienung und Erstinstallation](README.md).
 
-Das erste Laden sichert die bisherigen Verzeichnisse projects und presets unter backups/pre-v3-… und prüft die Kopien mit SHA-256. Die alte Ablage bleibt zusätzlich erhalten. Ein neuer Unterordner tracker-v3 im selben Pluginverzeichnis trennt den aktiven Bestand von den Testdaten. Die Testprojekte werden nicht übernommen. Die alte Konfiguration und der Inventarcache bleiben am bisherigen Ort. Die tatsächliche Umstellung beim Nutzer steht aus.
+Das erste Laden sichert die bisherigen Verzeichnisse projects und presets unter backups/pre-v3-… und prüft die Kopien mit SHA-256. Die alte Ablage bleibt zusätzlich erhalten. Ein neuer Unterordner tracker-v3 im selben Pluginverzeichnis trennt den aktiven Bestand von den Testdaten. Die Testprojekte werden nicht übernommen. Die alte Konfiguration und der Inventarcache bleiben am bisherigen Ort. Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Projektbereich sichtbar. Lesender SHA-256-Vergleich aller 24 Dateien im bisherigen Projektordner und 8 Dateien im Vorlagenordner mit der Sicherung ergab 32 Übereinstimmungen. Die bisherige Itemauswahl ist gespeichert und der letzte Inventarstand stammt aus der Zeit vor dem Erststart. Die Anzeige unter Diagnostics ist noch offen.
 
 ## Qualität und Grenzen
 
@@ -49,7 +49,7 @@ Der einmalige Push-Auslöser wurde nach der Veröffentlichung entfernt. Weitere 
 
 ## Offene Prüfungen
 
-[Alle 32 Szenarien](PHASE_3_TESTS.md) sind offen. Zuerst Sicherung, Itemauswahl und Cached-Bestand kontrollieren. Danach mit einem freien Projekt und zwei unterschiedlich benannten Instanzen prüfen, ob der direkte Rest und die Steps zusammen genau den Phasenbedarf ergeben. Anschließend Gruppen, Abbruch, Konflikte und Speicherung testen. Zuletzt Fenster, Skalierung, Drag & Drop, Icon-Zuordnungen und Diagnostics prüfen.
+[Alle 32 Szenarien](PHASE_3_TESTS.md) sind offen. Als Nächstes den Cached-Bestand in Diagnostics kontrollieren. Danach mit einem freien Projekt und zwei unterschiedlich benannten Instanzen prüfen, ob der direkte Rest und die Steps zusammen genau den Phasenbedarf ergeben. Anschließend Gruppen, Abbruch, Konflikte und Speicherung testen. Zuletzt Fenster, Skalierung, Drag & Drop, Icon-Zuordnungen und Diagnostics prüfen.
 
 Bei nicht eindeutigen Namen oder überlappenden Fremdgruppen kann die Fusion eine Klärung verlangen. Komplexe Konflikte zeigen teilweise technische Werte. Eine Änderung der Anzeige ist erst nach der visuellen Prüfung zu bewerten. Der Bereich Built-in bleibt leer. Die [ausstehenden Prüfungen früherer Phasen](KNOWN_ISSUES.md) bleiben bestehen. Phase 4 wurde nicht begonnen.
 

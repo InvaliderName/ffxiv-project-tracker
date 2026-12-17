@@ -106,3 +106,7 @@ Der [Windows-Build 50131416215](https://github.com/InvaliderName/ffxiv-project-t
 Der einmalige Push-Auslöser wurde nach der Veröffentlichung entfernt. Weitere Veröffentlichungen erfordern eine neue Freigabe.
 
 Nächster Schritt ist die technische und visuelle Ingame-Abnahme anhand der [32 offenen Szenarien](PHASE_3_TESTS.md). Keine lokale Installation ausgeführt. Phase 4 bleibt gesperrt.
+
+## Erststart und Sicherung
+
+Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Projektbereich sichtbar. Lesender SHA-256-Vergleich aller 24 Dateien im bisherigen Projektordner und 8 Dateien im Vorlagenordner mit der Sicherung ergab 32 Übereinstimmungen. Die bisherige Itemauswahl ist gespeichert und der letzte Inventarstand stammt aus der Zeit vor dem Erststart. Die Anzeige unter Diagnostics ist noch offen. Nächster Schritt ist der Abgleich der Anzeige mit dem Cache vor Wiederverbindung.
