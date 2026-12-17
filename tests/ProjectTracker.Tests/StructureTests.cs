@@ -142,6 +142,10 @@ internal static class StructureTests
         check(owned.Group==null && owned.Link!=null && otherPhase.Link==owned.Link,"map same names only");
         var local=projects.Edit(both=projects.Save(both),independent with {Version=1,Created=both.Definition.Created,Modified=both.Definition.Modified},both.Name);
         check(local.State(new(parent.Id,owned.Id)).Closed,"group change retains progress");
+        owned.Name="Renamed after mapping";
+        var union=own.Preview(parent.Id);
+        check(union.Draft.Phases.Count==2 && union.Conflicts.Count==1,"merge uses IDs after renamed mapping");
+        check(union.Draft.Phases.All(x=>x.Link==owned.Link),"merge retains established correspondence");
         var goal = new Requirement { Name="Mount", Target=new(GoalKind.Mount,1) };
         var obs = new Observations(1);
         obs.Refresh([new Query(GoalKind.Mount,1)], r => new Reading(1,r,DateTimeOffset.UtcNow,"test",Unlocked:true));

@@ -73,3 +73,11 @@ Ein konsistenter Diagnosebericht mit Positivliste für technische Felder unterst
 243 lokale Prüfungen bestanden. Paket 0.3.0.0 und Manifest lokal validiert. Lokale ZIP-Prüfsumme 93983FCFC1228512FB3DD947304923B9127EEA783C995557059382C87F0D6055. Das Release verwendet den separaten CI-Build. Keine Ingame-Prüfung.
 
 Nächster Schritt: GitHub-Build prüfen, Release verifizieren und Abschlussbericht sichern.
+
+## P3-E2 Stabile Zuordnung nach Umbenennung
+
+Merge Structures bevorzugt bestehende Zuordnungen vor der Namenssuche. Zwei bereits gekoppelte Phasen mit später unterschiedlichen Namen behalten ihre IDs und ihre Zuordnung. Abweichende Anforderungen werden zur Auswahl vorgelegt.
+
+245 lokale Prüfungen, darunter zwei Regressionen zur Umbenennung. ZIP und Manifest erfolgreich geprüft. Lokale ZIP-Prüfsumme 97E31B2DEEE483A2A58A11C99E8BE6E6FDFBCE101E426184DAA44AB553F364E3. Keine Ingame-Prüfung.
+
+Nächster Schritt: Windows-Build und Veröffentlichung von 0.3.0.0 prüfen.

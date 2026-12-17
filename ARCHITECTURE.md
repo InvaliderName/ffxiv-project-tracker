@@ -28,6 +28,10 @@ Leere Projekte, Projekte aus Vorlagen, Save as Preset, lokale Entwürfe und Vers
 
 Ein konsistenter Diagnosebericht mit Positivliste für technische Felder unterstützt Anzeige, Zwischenablage und Dateiexport. Geometrie separater Fenster liegt zusätzlich im Layout. Auch ein leerer Entwurf mit einer Instanz ist speicherbar. Die Testdaten bleiben als inaktive Originale und geprüfte Kopien erhalten.
 
+### P3-E2 Stabile Zuordnung nach Umbenennung
+
+Merge Structures bevorzugt bestehende Zuordnungen vor der Namenssuche. Zwei bereits gekoppelte Phasen mit später unterschiedlichen Namen behalten ihre IDs und ihre Zuordnung. Abweichende Anforderungen werden zur Auswahl vorgelegt.
+
 ## Maßgeblicher Stand ab 0.2.6.0
 
 Phase 2.5 ist abgenommen. Die folgenden Entscheidungen ersetzen abweichende frühere Vorschläge. Allagan Tools bleibt optionaler Standard. Native Inventare, Providerwechsel und EXP-Erfassung entfallen. Kein Statistikprofil. Verbrauch und manuelle Aufgaben bleiben erhalten. Mindestbestand, Erwerb und Abschlusszähler bleiben geplant.

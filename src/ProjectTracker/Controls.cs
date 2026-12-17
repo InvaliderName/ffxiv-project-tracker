@@ -76,6 +76,7 @@ internal sealed partial class Tracker
                 if(ImGui.MenuItem("Rename")) Ask("Name",n.Name,name=>n.Name=name);
                 if(ImGui.MenuItem("Description")) Ask("Description",n.Description,description=>n.Description=description,true);
                 if(n is Step step && ImGui.MenuItem(step.Manual?"Remove manual task":"Require manual task")) step.Manual=!step.Manual;
+                if(n is Step { Manual:true }) Tip("Completion needs a deliberate action.");
                 if(ImGui.MenuItem("Move up")) deferred=()=>Move(-1);
                 if(ImGui.MenuItem("Move down")) deferred=()=>Move(1);
                 if(ImGui.MenuItem("Duplicate")) deferred=()=>

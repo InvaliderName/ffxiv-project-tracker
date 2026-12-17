@@ -254,28 +254,40 @@ public sealed class Structure(Preset draft)
                 }
             }
             var children = items.SelectMany(tree.Children).ToArray();
-            foreach (var set in children.GroupBy(x => x.Name.Trim(), StringComparer.OrdinalIgnoreCase))
+            // Prefer a stable correspondence over names. A new child can join only
+            // if its name identifies one existing correspondence without ambiguity.
+            var known = children.Where(c=>c.Link.HasValue)
+                .ToLookup(c=>c.Name.Trim(),StringComparer.OrdinalIgnoreCase);
+            Guid? Correspondence(Node child)
+            {
+                if(child.Link.HasValue) return child.Link;
+                var links = known[child.Name.Trim()].Select(c=>c.Link).Distinct().ToArray();
+                if(links.Length>1) throw new InvalidOperationException("Ambiguous mapping: "+child.Name);
+                return links.SingleOrDefault();
+            }
+            foreach (var set in children.GroupBy(x => Correspondence(x)?.ToString("N") ?? "name:"+x.Name.Trim(), StringComparer.OrdinalIgnoreCase))
             {
                 var linked = new List<Node>();
-                var link = Guid.NewGuid();
+                var link = set.Select(c=>c.Link).FirstOrDefault(id=>id.HasValue) ?? Guid.NewGuid();
+                var label = set.First().Name;
                 foreach (var item in items)
                 {
                     var matches = tree.Children(item).Where(x => set.Any(y => y.Id == x.Id)).ToList();
-                    if (matches.Count > 1) throw new InvalidOperationException("Ambiguous name: " + set.Key);
+                    if (matches.Count > 1) throw new InvalidOperationException("Ambiguous name: " + label);
                     var child = matches.SingleOrDefault();
                     if (child == null)
                     {
-                        result.Changes.Add($"{path} / {item.Name}: + {set.Key}");
+                        result.Changes.Add($"{path} / {item.Name}: + {label}");
                         var old = item.Group;
                         item.Group = null;
-                        child = tree.Add(item, set.Key, set.First());
+                        child = tree.Add(item, label, set.First());
                         item.Group = old;
                     }
                     child.Link = link;
                     linked.Add(child);
                 }
-                result.Changes.Add($"{path} / {set.Key}: link {linked.Count}");
-                Combine(linked.ToArray(), path + "/" + set.Key);
+                result.Changes.Add($"{path} / {label}: link {linked.Count}");
+                Combine(linked.ToArray(), path + "/" + label);
             }
         }
         Combine(tree.Peers(root).ToArray(), root.Name);
