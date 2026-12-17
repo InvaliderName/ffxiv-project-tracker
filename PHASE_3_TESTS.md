@@ -36,7 +36,7 @@ Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Pro
 - [ ] 14. Automatische Fortschrittserfassung und Vererbung.
 - [ ] 15. Manuelle Requirements innerhalb automatisierter Strukturen.
 - [ ] 16. Manuelle Overrides.
-- [ ] 17. Materials zeigt für Onyx Any 120 Required, 10 Amount, 110 Missing und 8 %. Die Werte stimmen mit Progress überein. Sortierung und Filter bleiben offen.
+- [ ] 17. Materials zeigt für Onyx Any 120 Required, 10 Amount, 110 Missing und 8 %. Die Werte stimmen mit Progress überein. Nach Step-Abschluss bestätigt der Nutzer in Materials für Onyx Any 20 Required, 12 Amount und 8 Missing. Sortierung und Filter bleiben offen.
 - [ ] 18. Wechsel zwischen integrierter und separater Navigation.
 - [ ] 19. Ordnerverwaltung.
 - [ ] 20. Temporäre und permanente Projektfenster.

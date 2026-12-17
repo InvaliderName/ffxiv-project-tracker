@@ -141,4 +141,4 @@ Fall 12 bestätigt. Im ungespeicherten Entwurf zeigt der Editor für Onyx Any 10
 
 ## Manueller Step-Abschluss
 
-Nach manuellem Abschluss des Steps zeigt Progress 100 Onyx als erledigt. Die Phase bleibt bei „1 / 1 Open“, weil 20 Onyx direkt zur Phase gehören. 12/20 ergeben rechnerisch 8 fehlende Onyx. Revision 6 bestätigt genau den abgeschlossenen Step und die offene Phase. Die Anzeige der Fehlmenge in Materials nach dem Abschluss ist noch zu prüfen.
+Nach manuellem Abschluss des Steps zeigt Progress 100 Onyx als erledigt. Die Phase bleibt bei „1 / 1 Open“, weil 20 Onyx direkt zur Phase gehören. 12/20 ergeben rechnerisch 8 fehlende Onyx. Revision 6 bestätigt genau den abgeschlossenen Step und die offene Phase. Nach Step-Abschluss bestätigt der Nutzer in Materials für Onyx Any 20 Required, 12 Amount und 8 Missing.
