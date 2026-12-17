@@ -49,3 +49,11 @@ Progress und Materials nutzen eine gemeinsame Zuteilung. Direkter Rest erhält z
 228 lokale Prüfungen bestanden. Roslyn mit .NET 10 und Dalamud 15.0.4.3. Keine Ingame-Prüfung.
 
 Nächster Schritt: D · Entwurfseditor, Projektaktionen und Synchronisierung.
+
+## P3-D1 Gemeinsamer Editor
+
+Projekt und Preset verwenden denselben Hierarchiebaum mit einem isolierten Entwurf. Die Suchauswahl speichert Item-IDs und Mengen. Filter mit Stern werden an den äußeren Grenzen verankert. Einstellungen, Gruppen und Fusion betreffen den Entwurf bis zum Speichern. Rechtsklick öffnet Verwaltungsaktionen. Die Positionsänderung nutzt Pfeilaktionen im Kontextmenü, um Gruppenzuordnungen kontrolliert zu verschieben.
+
+231 lokale Prüfungen inklusive Wildcards bestanden. Keine Ingame-Prüfung.
+
+Nächster Schritt: Editor auf Randfälle bei Speichern, Abbruch, Dialogen und Gruppen prüfen.

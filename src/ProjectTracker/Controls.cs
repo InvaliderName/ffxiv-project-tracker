@@ -1,0 +1,269 @@
+using Dalamud.Bindings.ImGui;
+using ProjectTracker.Core;
+
+namespace ProjectTracker;
+
+internal sealed partial class Tracker
+{
+    private void Automation(Node node, Node? parent)
+    {
+        var d=editor!.Data;
+        var tree=new Structure(d);
+        Node? Above(Node n) => n switch
+        {
+            Step s=>tree.Owner(s),
+            Phase ph=>d.Instances.Single(i=>i.Id==ph.Target),
+            Instance=>d,
+            _=>null
+        };
+        Node? inherited=null;
+        for(var a=parent;a!=null;a=Above(a)) if(a.Automatic) inherited=a;
+        var value=inherited!=null || node.Automatic;
+        if(inherited!=null)
+        {
+            ImGui.TextColored(Green,"[Auto]");
+            Tip("Automatic completion inherited from "+inherited.Name);
+        }
+        else
+        {
+            if(ImGui.Checkbox(parent==null?"Automatic Completion":"Auto##"+node.Id,ref value))
+            {
+                if(node is Requirement g && parent!=null) tree.GoalChange(parent,g,g with { Automatic=value });
+                else node.Automatic=value;
+            }
+            Tip("Automatic completion · supported goals only. Consumption stays manual.");
+        }
+    }
+
+    partial void EditNode(Structure tree,Node n,Node parent)
+    {
+        var d=editor!.Data;
+        void Move(int offset)
+        {
+            if(n is Instance i)
+            {
+                int index=d.Instances.IndexOf(i);
+                if(index+offset<0 || index+offset>=d.Instances.Count) return;
+                d.Instances.RemoveAt(index); d.Instances.Insert(index+offset,i);
+            }
+            else tree.Move(parent,n,offset);
+        }
+        if(Btn("...","Edit, move, duplicate or delete")) ImGui.OpenPopup("node");
+        if(ImGui.BeginPopup("node"))
+        {
+            try
+            {
+                if(ImGui.MenuItem("Rename")) Ask("Name",n.Name,name=>n.Name=name);
+                if(ImGui.MenuItem("Description")) Ask("Description",n.Description,description=>n.Description=description);
+                if(n is Step step && ImGui.MenuItem(step.Manual?"Remove manual task":"Require manual task")) step.Manual=!step.Manual;
+                if(ImGui.MenuItem("Move up")) deferred=()=>Move(-1);
+                if(ImGui.MenuItem("Move down")) deferred=()=>Move(1);
+                if(ImGui.MenuItem("Duplicate")) deferred=()=>
+                {
+                    if(n is Instance inst) tree.Duplicate(inst);
+                    else tree.Add(parent,n.Name+" (copy)",n);
+                };
+                if(ImGui.MenuItem("Delete")) Ask("Remove "+n.Name+" and its mapped copies from the draft?",null,_=>
+                {
+                    if(n is Instance inst) tree.DeleteInstance(inst); else tree.Remove(parent,n);
+                });
+            }
+            finally { ImGui.EndPopup(); }
+        }
+        Same(); Automation(n,parent); Same();
+        if(n is not Step)
+        {
+            var label=n is Instance?"Phase":"Step";
+            if(Btn("+ "+label)) Ask("New "+label,"",name=>tree.Add(n,name));
+            Same();
+        }
+        if(n is not Instance)
+        {
+            if(Btn("+ Item")) ItemPicker(tree,n);
+            Same(); if(Btn("+ Goal")) GoalPicker(tree,n);
+            Same();
+        }
+    }
+
+    partial void EditLines(Structure tree,Node n,Phase phase,PhaseDistribution dist)
+    {
+        foreach(var m in Structure.Lines(n).ToArray())
+        {
+            var row=dist.Items.Single(r=>r.Key==m.Key);
+            ImGui.PushID(m.Key.ToString());
+            try
+            {
+                int qty=m.Quantity;
+                ImGui.SetNextItemWidth(108);
+                if(ImGui.InputInt("##quantity",ref qty)) tree.MaterialChange(n,m.Key,m with {Quantity=qty});
+                Same();
+                if(Btn("x","Remove from draft")) tree.MaterialChange(n,m.Key,null);
+                Same();
+                if(Btn("...","Quality, acquisition and notes")) EditMaterial(tree,n,m);
+                Same(); Icon(m.Item,settings.EditorIcons);
+                ImGui.TextColored(AllocationColor(row.Status),$"{ItemName(m.Item)} · {m.Quality} · {row.Assigned}/{row.Total}");
+                Tip($"Phase {row.Total} · Assigned {row.Assigned} · Free {row.Unassigned} · Excess {row.Excess}\n"+
+                    string.Join("\n",row.Steps.Select(x=>$"{x.Name} × {x.Quantity}")));
+            }
+            finally { ImGui.PopID(); }
+        }
+        foreach(var g in tree.Goals(n))
+        {
+            ImGui.PushID(g.Id.ToString());
+            try
+            {
+                Automation(g,n); Same();
+                if(Btn("Edit")) GoalPicker(tree,n,g);
+                Same(); if(Btn("x")) tree.GoalChange(n,g,null);
+                Same(); Icon(g.Target.Row,settings.EditorIcons,g.Target.Kind);
+                Text($"{g.Name} · {g.Target.Minimum?.ToString()??"Unlock"}");
+            }
+            finally { ImGui.PopID(); }
+        }
+    }
+
+    private static Quality QualityChoice(Quality value)
+    {
+        foreach(var q in Enum.GetValues<Quality>())
+        {
+            if(q!=Quality.Any) Same();
+            if(ImGui.RadioButton(q.ToString(),q==value)) value=q;
+        }
+        return value;
+    }
+    private void EditMaterial(Structure tree,Node n,Material m)
+    {
+        string notes=m.Notes??"", source=m.Acquisition??"";
+        var quality=m.Quality;
+        caption="Edit material";
+        dialog=()=>
+        {
+            Text(ItemName(m.Item));
+            quality=QualityChoice(quality);
+            ImGui.InputText("Acquisition",ref source,256);
+            ImGui.InputText("Notes",ref notes,512);
+            if(Btn("Save") || ImGui.IsKeyPressed(ImGuiKey.Enter))
+            {
+                var next=m with { Quality=quality,Acquisition=source,Notes=notes };
+                if(quality!=m.Quality && tree.Peers(n).Any(peer=>Structure.Lines(peer).Any(x=>x.Key==next.Key)))
+                    throw new InvalidOperationException("Quality already present");
+                tree.MaterialChange(n,m.Key,next);
+                dialog=null;
+            }
+            Same(); if(Cancel()) dialog=null;
+        };
+    }
+
+    private void ItemPicker(Structure tree,Node node)
+    {
+        var phase=node as Phase ?? tree.Owner((Step)node);
+        bool restricted=node is Step, perStep=false;
+        var quality=Quality.Any;
+        int quantity=1;
+        string search="";
+        Dictionary<MaterialKey,int> chosen=[];
+        List<(MaterialKey Key,string Name)> hits=[];
+        void Refresh()
+        {
+            IEnumerable<(MaterialKey Key,string Name)> options=restricted
+                ? phase.Materials.Select(m=>(m.Key,ItemName(m.Item)))
+                : Names.Select(x=>(new MaterialKey(x.Key,quality),x.Value));
+            hits=options.Where(x=>Search.Match(x.Name,search)||x.Key.Item.ToString()==search).OrderBy(x=>x.Name).ToList();
+        }
+        Refresh();
+        caption="Add materials";
+        dialog=()=>
+        {
+            if(node is Step)
+            {
+                if(ImGui.RadioButton("Phase items",restricted)) { restricted=true; Refresh(); }
+                Same(); if(ImGui.RadioButton("All items",!restricted)) { restricted=false; Refresh(); }
+            }
+            else ImGui.Checkbox("Create a step for each item",ref perStep);
+            if(!restricted)
+            {
+                var prior=quality;
+                quality=QualityChoice(quality);
+                if(prior!=quality) Refresh();
+            }
+            if(ImGui.InputTextWithHint("##find","Item name, * or ID",ref search,120)) Refresh();
+            ImGui.InputInt("Quantity",ref quantity);
+            Same(); if(Btn("Set all")) foreach(var key in chosen.Keys.ToArray()) chosen[key]=quantity;
+            ImGui.BeginChild("results",new System.Numerics.Vector2(0,200),true);
+            try
+            {
+                float height=ImGui.GetFrameHeightWithSpacing();
+                int start=Math.Clamp((int)(ImGui.GetScrollY()/height)-2,0,hits.Count);
+                int end=Math.Min(start+32,hits.Count);
+                if(start>0) ImGui.Dummy(new(1,start*height));
+                for(int i=start;i<end;i++)
+                {
+                    var (key,name)=hits[i];
+                    bool picked=chosen.ContainsKey(key);
+                    if(ImGui.Checkbox("##"+key,ref picked))
+                    {
+                        if(picked) chosen[key]=quantity; else chosen.Remove(key);
+                    }
+                    Same(); Icon(key.Item,settings.EditorIcons); Text($"{name} · {key.Quality}");
+                }
+                if(end<hits.Count) ImGui.Dummy(new(1,(hits.Count-end)*height));
+            }
+            finally { ImGui.EndChild(); }
+            foreach(var key in chosen.Keys.ToArray())
+            {
+                int count=chosen[key];
+                ImGui.SetNextItemWidth(115);
+                if(ImGui.InputInt($"{ItemName(key.Item)} · {key.Quality}##{key}",ref count)) chosen[key]=count;
+            }
+            if((Btn($"Add selected ({chosen.Count})") || ImGui.IsKeyPressed(ImGuiKey.Enter)) && chosen.Count>0 && chosen.Values.All(q=>q>0))
+            {
+                foreach(var (key,count) in chosen)
+                {
+                    var target=perStep ? tree.Add(phase,ItemName(key.Item)) : node;
+                    var prior=Structure.Lines(target).Find(m=>m.Key==key);
+                    var material=prior==null?new Material(key.Item,count,key.Quality):prior with { Quantity=checked(prior.Quantity+count) };
+                    tree.MaterialChange(target,key,material);
+                }
+                dialog=null;
+            }
+            Same(); if(Cancel()) dialog=null;
+        };
+    }
+
+    private void GoalPicker(Structure tree,Node node,Requirement? old=null)
+    {
+        var kind=old?.Target.Kind??GoalKind.Mount;
+        int level=(int)(old?.Target.Minimum??1);
+        string search="";
+        uint row=old?.Target.Row??0;
+        string name=old?.Name??"";
+        var all=goals.Catalog(kind).ToArray();
+        caption="Requirement";
+        dialog=()=>
+        {
+            foreach(var type in Enum.GetValues<GoalKind>())
+                if(ImGui.RadioButton(type.ToString(),type==kind) && kind!=type)
+                {
+                    kind=type; row=0; name=""; all=goals.Catalog(kind).ToArray();
+                }
+            if(kind==GoalKind.JobLevel) ImGui.InputInt("Level",ref level);
+            ImGui.InputTextWithHint("##goal","Search by name or ID",ref search,100);
+            ImGui.BeginChild("targets",new System.Numerics.Vector2(0,240),true);
+            try
+            {
+                foreach(var hit in all.Where(x=>Search.Match(x.Name,search)||x.Id.ToString()==search))
+                {
+                    Icon(hit.Id,settings.EditorIcons,kind);
+                    if(ImGui.Selectable(hit.Name+"##"+hit.Id,hit.Id==row)) { row=hit.Id;name=hit.Name; }
+                }
+            }
+            finally { ImGui.EndChild(); }
+            if((Btn("Save") || ImGui.IsKeyPressed(ImGuiKey.Enter)) && row>0 && (kind==GoalKind.Mount || level>0))
+            {
+                tree.GoalChange(node,old,new Requirement { Name=name, Target=new(kind,row,kind==GoalKind.JobLevel?level:null), Automatic=old?.Automatic??false });
+                dialog=null;
+            }
+            Same(); if(Cancel()) dialog=null;
+        };
+    }
+}

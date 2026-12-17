@@ -16,6 +16,10 @@ Projects, Presets, Settings und Diagnostics teilen die Fenstersteuerung. Ordner 
 
 Progress und Materials nutzen eine gemeinsame Zuteilung. Direkter Rest erhält zuerst Kredit, anschließend offene Steps in Anzeigereihenfolge. Überschuss erscheint einmal bei Any oder der passenden exklusiven Qualität. Unbekannte Bestände erfüllen keinen numerischen Filter. Die Ansicht nutzt langlebige Dalamud-Texturreferenzen für Item-, Mount- und Jobicons und fällt auf Text zurück. Farbverlauf, Größen und Icon-Zuordnungen sind im Spiel zu prüfen.
 
+### P3-D1 Gemeinsamer Editor
+
+Projekt und Preset verwenden denselben Hierarchiebaum mit einem isolierten Entwurf. Die Suchauswahl speichert Item-IDs und Mengen. Filter mit Stern werden an den äußeren Grenzen verankert. Einstellungen, Gruppen und Fusion betreffen den Entwurf bis zum Speichern. Rechtsklick öffnet Verwaltungsaktionen. Die Positionsänderung nutzt Pfeilaktionen im Kontextmenü, um Gruppenzuordnungen kontrolliert zu verschieben.
+
 ## Maßgeblicher Stand ab 0.2.6.0
 
 Phase 2.5 ist abgenommen. Die folgenden Entscheidungen ersetzen abweichende frühere Vorschläge. Allagan Tools bleibt optionaler Standard. Native Inventare, Providerwechsel und EXP-Erfassung entfallen. Kein Statistikprofil. Verbrauch und manuelle Aufgaben bleiben erhalten. Mindestbestand, Erwerb und Abschlusszähler bleiben geplant.

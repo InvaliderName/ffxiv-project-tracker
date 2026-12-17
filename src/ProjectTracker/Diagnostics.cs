@@ -57,7 +57,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             if ((Btn(initial == null ? "Confirm" : "Save") || enter) && (initial == null || !string.IsNullOrWhiteSpace(input)))
             {
                 accept(input.Trim());
-                dialog = previous;
+                if(dialog!=null) dialog = previous;
             }
             Same();
             if (Btn("Cancel") || ImGui.IsKeyPressed(ImGuiKey.Escape)) dialog = previous;
@@ -182,7 +182,9 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
                 if (Btn("Dismiss")) notice = "";
                 Same(); ImGui.TextWrapped(notice);
             }
-            body();
+            bool blocked = dialog != null && !title.EndsWith("###PTdialog",StringComparison.Ordinal);
+            ImGui.BeginDisabled(blocked);
+            try { body(); } finally { ImGui.EndDisabled(); }
         }
         catch (Exception ex) { notice = ex.Message; }
         finally { ImGui.End(); }

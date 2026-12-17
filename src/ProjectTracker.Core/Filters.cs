@@ -24,3 +24,23 @@ public sealed class Filters
         return Descending ? rows.OrderByDescending(Value) : rows.OrderBy(Value);
     }
 }
+
+public static class Search
+{
+    public static bool Match(string name,string pattern)
+    {
+        if (!pattern.Contains('*')) return name.Contains(pattern,StringComparison.OrdinalIgnoreCase);
+        int start=0;
+        var tokens=pattern.Split('*');
+        for (int i=0;i<tokens.Length;i++)
+        {
+            var token=tokens[i];
+            if (token.Length==0) continue;
+            if (i==tokens.Length-1) return name.Length-token.Length>=start && name.EndsWith(token,StringComparison.OrdinalIgnoreCase);
+            int found=name.IndexOf(token,start,StringComparison.OrdinalIgnoreCase);
+            if (found<0 || i==0 && found!=0) return false;
+            start=found+token.Length;
+        }
+        return true;
+    }
+}

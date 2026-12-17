@@ -51,6 +51,8 @@ internal sealed class GameGoals(string root, IPlayerState player, IUnlockState u
         return new(owner, q, now, "IPlayerState", Number: level, Access: access);
     }
 
+    public void Forget(Guid id) => tracked.Remove(id);
+
     public void Track(Project p)
     {
         if (p.Character != owner) return;

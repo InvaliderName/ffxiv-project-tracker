@@ -137,6 +137,9 @@ try
     var phase3 = new Phase { Id=id, Name="p", Materials=[new(1,10)], Steps=[new(){Name="s",Materials=[new(1,8)]}] };
     var portions=view.Portions(new(new(null,id),phase3),new(new(null,id),false,[])).ToList();
     Check(portions.Count==2 && portions.Sum(x=>x.Quantity)==10 && portions.Sum(x=>x.Credit)==4,"phase shares without reuse");
+    Check(Search.Match("Book of Ice","book OF *") && Search.Match("Iron Ingot","* Ingot"),"prefix and suffix");
+    Check(Search.Match("Lump of Soft Wood","Lump of * Wood") && Search.Match("Royal Kukuru","*kukuru*"),"wildcard");
+    Check(!Search.Match("Book of Ice","*Book") && Search.Match("Iron","RO"),"partial text");
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P3-D1 Gemeinsamer Editor – Projekt und Preset verwenden denselben Hierarchiebaum mit einem isolierten Entwurf.
+
 - P3-C Projektansichten und Materialfilter – Progress und Materials nutzen eine gemeinsame Zuteilung.
 
 - P3-B Navigation und Fenster – Projects, Presets, Settings und Diagnostics teilen die Fenstersteuerung.

@@ -226,10 +226,10 @@ public sealed class ProjectStore
         return Migration.Plan(current, draft, selected, localBindings: bindings ?? current.Bindings);
     }
 
-    public Project Edit(Project input, Preset draft, string name, List<Binding>? bindings = null, IEnumerable<Guid>? selected = null)
+    public Project Edit(Project input, Preset draft, string name, List<Binding>? bindings = null, IEnumerable<Guid>? selected = null, InventoryOptions? inventory = null)
     {
         var plan = PreviewEdit(input, draft, bindings, selected);
-        return Commit(plan.Result with { Name = name }, "edit");
+        return Commit(plan.Result with { Name = name, Inventory = Copies.Of(inventory ?? plan.Result.Inventory) }, "edit");
     }
 
     public Migration Preview(Project input, int version, IEnumerable<Guid>? selected = null,
