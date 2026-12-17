@@ -137,4 +137,4 @@ Fall 24 bestätigt. Nach Aktivierung der FC-Truhe ist die zusätzliche Quelle im
 
 ## Teilverteilung im Entwurf
 
-Fall 12 teilweise bestätigt. Im ungespeicherten Entwurf zeigt der Editor für Onyx Any 100/120 und PartiallyAllocated in Gelb. 20 bleiben unverteilt. Die Projektdatei enthält weiterhin 120 und keinen Step. Die Prüfung der Überverteilung und der Aufteilung nach dem Speichern steht aus. Nächster Schritt ist der Speicherversuch mit Phasenbedarf 90 bei Step-Zuordnung 100.
+Fall 12 teilweise bestätigt. Im ungespeicherten Entwurf zeigt der Editor für Onyx Any 100/120 und PartiallyAllocated in Gelb. 20 bleiben unverteilt. Die Projektdatei enthält weiterhin 120 und keinen Step. Bei 100/90 erscheint Overallocated in Rot. Der Speicherversuch meldet 10 Überschuss und lässt den Entwurf offen. Die Projektdatei bleibt bei Revision 2 mit Bedarf 120 ohne Step. Die Meldung nennt nur die Item-ID. Korrektur und erneutes Speichern stehen aus.

@@ -2,11 +2,13 @@
 
 ## Phase 3 · technische Testversion
 
+**Itemnamen in Validierungsfehlern (offen).** Im Project Editor erscheint bei Überverteilung „Item 27725 (Any)“. Projekt- und Preset-Editor sollen den gleichen Namen wie die Materialzeile anzeigen, hier „Onyx (Any)“. Die ID dient nur als Ersatz, falls der Name unbekannt ist. Im Preset-Editor noch zu prüfen.
+
 **Fensterfokus (offen).** Der Project Editor öffnet sich laut Ingame-Rückmeldung hinter dem Hauptfenster. Für alle Plugin-Fenster gilt künftig dieselbe Regel. Beim gezielten Öffnen oder erneuten Aufrufen soll das Fenster einmalig in den Vordergrund kommen und den Eingabefokus erhalten. Die übrigen Fenster sind noch zu prüfen.
 
 0.3.0.0 ist veröffentlicht. Beide Downloads sind geprüft. Erststart und Sicherung bestätigt. Cached in der Inventarsuche bestätigt. Bei aufgeklappter Inventarliste mit vielen leeren Quellen bleibt dem Bericht nur wenig Platz.
 
-[Fälle 1 und 24](PHASE_3_TESTS.md) sind bestätigt, 12, 17 und 25 teilweise bestätigt, 27 Fälle sind offen. Bei Phasen ohne Steps erscheint „0 / 0 Open“. Eine reine Statusanzeige wäre verständlicher. Im Editor stehen die Namen hinter unterschiedlich vielen Bedienelementen. Dadurch ist die Hierarchie beim Überfliegen schwerer zu erkennen. Insbesondere Fensterskalierung, Drag & Drop, Icon-Zuordnung, lange Namen, Fokus, Kombinationsfälle der Gruppen und den Projektindikator bei fehlendem Bestand prüfen. Die automatische Wiederverbindung in Diagnostics ist bestätigt. Der Built-in-Bereich bleibt absichtlich leer. Dialoge für komplexe Fusionskonflikte können technische Daten enthalten.
+[Fälle 1 und 24](PHASE_3_TESTS.md) sind bestätigt, 12, 13, 17 und 25 teilweise bestätigt, 26 Fälle sind offen. Bei Phasen ohne Steps erscheint „0 / 0 Open“. Eine reine Statusanzeige wäre verständlicher. Im Editor stehen die Namen hinter unterschiedlich vielen Bedienelementen. Dadurch ist die Hierarchie beim Überfliegen schwerer zu erkennen. Insbesondere Fensterskalierung, Drag & Drop, Icon-Zuordnung, lange Namen, Fokus, Kombinationsfälle der Gruppen und den Projektindikator bei fehlendem Bestand prüfen. Die automatische Wiederverbindung in Diagnostics ist bestätigt. Der Built-in-Bereich bleibt absichtlich leer. Dialoge für komplexe Fusionskonflikte können technische Daten enthalten.
 
 Die Gruppenfusion verweigert mehrdeutige Namen oder überlappende untergeordnete Fremdgruppen. Vor der Fusion Namen präzisieren oder Gruppen lösen. Die neue Oberfläche und die Umstellung des Datenverzeichnisses sind noch nicht im Spiel geprüft.
 
