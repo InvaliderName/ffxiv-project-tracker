@@ -89,3 +89,6 @@ Der [Windows-Build 50131416215](https://github.com/InvaliderName/ffxiv-project-t
 **Release offen.** Die automatische Freigabeprüfung hat die Veröffentlichung über den vorgesehenen Kanal blockiert. Der manuelle Workflow auf main ist unverändert. Die öffentliche Bereitstellung, der SHA-256-Abgleich beider Downloads und das Update in Dalamud stehen aus. Nach ausdrücklicher Veröffentlichungsfreigabe den Release-Workflow für 0.3.0.0 ausführen und die Nachweise ergänzen.
 
 [Bericht](PHASE_3_ABSCHLUSS.md) und [32 offene Ingame-Szenarien](PHASE_3_TESTS.md). Keine Abnahme von Phase 3. Keine Freigabe für Phase 4.
+## P3-E4 Release-Build
+
+Öffentliche Veröffentlichung am 17.12.2026 ausdrücklich freigegeben. Windows-Prüfung des Quellstands 9235183 erfolgreich. GitHub Actions baut den freigegebenen Release 0.3.0.0 über einen einmaligen, an Repository, Branch, Vorgänger und Committext gebundenen Auslöser. Nächster Schritt ist die Prüfung der öffentlichen Prüfsummen und die Rückkehr zur manuellen Auslösung. Alle Ingame-Fälle offen.

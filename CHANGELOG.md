@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0.0 – 2026-12-17 (Phase-3-Test)
+
 - P3-E2 Stabile Zuordnung nach Umbenennung – Merge Structures bevorzugt bestehende Zuordnungen vor der Namenssuche.
 
 - P3-E1 Diagnose und Paketprüfung – Ein konsistenter Diagnosebericht mit Positivliste für technische Felder unterstützt Anzeige, Zwischenablage und Dateiexport.
