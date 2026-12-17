@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P3-B Navigation und Fenster – Projects, Presets, Settings und Diagnostics teilen die Fenstersteuerung.
+
 - P3-A Core und Regression – Unabhängige Instanzen, Gruppen, Fusionsvorschau und vererbbare Zielauswertung sind im Core umgesetzt.
 
 - P3-A1 Instanzmodell und Synchronisierung – Schema 2 ordnet jede Phase genau einer Instanz über Target zu.

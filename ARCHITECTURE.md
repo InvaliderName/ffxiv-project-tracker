@@ -8,6 +8,10 @@ Schema 2 ordnet jede Phase genau einer Instanz über Target zu. Die Liste speich
 
 Unabhängige Instanzen, Gruppen, Fusionsvorschau und vererbbare Zielauswertung sind im Core umgesetzt. Mehrdeutige Zuordnungen erfordern eindeutige Namen. Die Vorschau arbeitet auf einer Kopie der aktuellen Definition samt Version. Die Übernahme erfolgt über den gesicherten Edit-Pfad.
 
+### P3-B Navigation und Fenster
+
+Projects, Presets, Settings und Diagnostics teilen die Fenstersteuerung. Ordner und gespeicherte Fensterlisten liegen pro Charakter in layout-ID.json, die Preset-Navigation in layout-0.json. ImGui speichert Position und Größe unter stabilen Fenstertiteln. Die Wiederherstellung setzt separate Navigation, permanenten Fenstermodus und explizite Zustimmung voraus. Die Ansicht und Editoraktionen folgen in C und D.
+
 ## Maßgeblicher Stand ab 0.2.6.0
 
 Phase 2.5 ist abgenommen. Die folgenden Entscheidungen ersetzen abweichende frühere Vorschläge. Allagan Tools bleibt optionaler Standard. Native Inventare, Providerwechsel und EXP-Erfassung entfallen. Kein Statistikprofil. Verbrauch und manuelle Aufgaben bleiben erhalten. Mindestbestand, Erwerb und Abschlusszähler bleiben geplant.

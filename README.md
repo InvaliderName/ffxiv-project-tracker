@@ -6,6 +6,8 @@ Der [Entwicklungsstand von Phase 3](PHASE_3_PROGRESS.md) wird getrennt von der l
 
 **Paket A** Unabhängige Instanzen, Gruppen, Fusionsvorschau und vererbbare Zielauswertung sind im Core umgesetzt.
 
+**Paket B** Projects, Presets, Settings und Diagnostics teilen die Fenstersteuerung.
+
 ## Installation
 
 Voraussetzungen sind XIVLauncher mit Dalamud API 15 und optional Allagan Tools (Referenz 1.15.1.1). Für die erste Bestandsabfrage muss Allagan Tools aktiv sein.

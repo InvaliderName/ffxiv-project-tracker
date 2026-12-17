@@ -9,6 +9,8 @@ namespace ProjectTracker;
 [Serializable]
 public sealed class Settings : IPluginConfiguration
 {
+    public bool Separate, Always, Restore, Remember;
+    public bool Gradient = true, Icons = true, ProjectIcons = true, MaterialIcons = true, EditorIcons = true, TipIcons = true;
     public int Version { get; set; } = 1;
     public uint SelectedItem { get; set; }
 }
@@ -25,12 +27,12 @@ public sealed class Plugin : IDalamudPlugin
     private readonly AllaganTools tools;
     private readonly InventorySession session;
     private readonly GameGoals goals;
-    private readonly Diagnostics ui;
+    private readonly Tracker ui;
     private long probeAt, refreshAt, retryAt;
     private bool registered;
 
     public Plugin(IDalamudPluginInterface pi, ICommandManager commands, IFramework framework,
-        IPlayerState player, IClientState client, IDataManager data, IPluginLog log, IUnlockState unlock)
+        IPlayerState player, IClientState client, IDataManager data, IPluginLog log, IUnlockState unlock, ITextureProvider textures)
     {
         this.pi = pi;
         this.commands = commands;
@@ -43,8 +45,9 @@ public sealed class Plugin : IDalamudPlugin
         Settings settings;
         try { settings = pi.GetPluginConfig() as Settings ?? new Settings(); }
         catch (Exception ex) { log.Warning(ex, "Einstellungen konnten nicht geladen werden."); settings = new(); }
-        goals = new(pi.GetPluginConfigDirectory(), player, unlock, data, log);
-        ui = new(session, data, settings, () => pi.SavePluginConfig(settings), pi.GetPluginConfigDirectory(), goals);
+        var root = Workspace.Prepare(pi.GetPluginConfigDirectory());
+        goals = new(root, player, unlock, data, log);
+        ui = new(session, data, settings, () => pi.SavePluginConfig(settings), root, goals, textures);
         goals.Saved += ui.Updated;
         try
         {
@@ -63,12 +66,12 @@ public sealed class Plugin : IDalamudPlugin
 
     private void Draw()
     {
-        if (!ui.Open) return;
+
         try { ui.Draw(); }
         catch (Exception ex)
         {
             log.Error(ex, "Diagnosefenster konnte nicht angezeigt werden.");
-            ui.Open = false;
+            ui.Open = false; ui.ClearProjects();
         }
     }
 

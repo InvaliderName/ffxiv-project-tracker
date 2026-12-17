@@ -80,6 +80,8 @@
 
 [Core-Redesign, UI und Editor](PHASE_3_PROGRESS.md) umfassen eigenständige Instanzen, Synchronisierungsgruppen, Strukturfusion, vererbbare Automatik, Diagnostik und Distribution. Die folgenden Punkte beschreiben die weitere Planung.
 
+- [x] Paket B · Navigation und Fenster · 224 lokale Prüfungen
+
 - [x] Paket A · Core und Regression · 220 lokale Prüfungen
 
 3. Benutzeroberfläche und vollständiger Preset-Editor einschließlich Suche, Validierung und visueller Verteilung. Einzelne Projekte unabhängig bearbeiten und umbenennen können. Instanzen im Preset benennen und ihre Namen beim Erstellen oder Bearbeiten eines Projekts individuell anpassen können. Die Oberfläche soll das Bearbeiten eines Projekts, das Ändern der Vorlage und das Anlegen eines weiteren Projekts klar unterscheiden.

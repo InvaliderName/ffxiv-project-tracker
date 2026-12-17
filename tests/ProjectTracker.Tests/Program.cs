@@ -108,6 +108,22 @@ try
     ProjectTests.Run(root.FullName, Check);
     GoalTests.Run(Path.Combine(root.FullName, "goals"), Check);
     StructureTests.Run(Path.Combine(root.FullName, "v3"), Check);
+    var layout = new Layout();
+    var folder = new Folder(Guid.NewGuid(),"One");
+    layout.Folders.Add(folder);
+    layout.Folders.Add(new(Guid.NewGuid(),"Two"));
+    layout.Move(folder,1);
+    Check(layout.Folders.Last()==folder,"folder order");
+    var id = Guid.NewGuid();
+    layout.Windows=[id,id,Guid.NewGuid()];
+    layout.InFolder[id]=folder.Id;
+    layout.Expanded[id]=new(){{id,false}};
+    layout.Save(root.FullName,1);
+    var restored = Layout.Load(root.FullName,1);
+    Check(restored.Restore([id],true).Single()==id && !restored.Restore([id],false).Any(),"window restore");
+    Check(!restored.Expanded[id][id] && Layout.Load(root.FullName,2).Folders.Count==0,"character layout");
+    restored.Remove(folder);
+    Check(restored.InFolder.Count==0 && restored.Windows.Count==3,"folder removal");
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

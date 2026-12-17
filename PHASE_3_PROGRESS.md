@@ -5,8 +5,8 @@ Ziel ist 0.3.0.0 mit unabhängigen Instanzen und regulärer Oberfläche. [Verbin
 | Paket | Umfang | Stand |
 |---|---|---|
 | A | Instanzen, Gruppen, Fusion, Vererbung, Bedarf, Speicherung und Migration | Implementiert und lokal geprüft |
-| B | Navigation, Ordner, Fenster, Settings | In Bearbeitung |
-| C | Progress, Materials, Icons, Filter und Bestandsstatus | Geplant |
+| B | Navigation, Ordner, Fenster, Settings | Implementiert und lokal geprüft |
+| C | Progress, Materials, Icons, Filter und Bestandsstatus | In Bearbeitung |
 | D | Gemeinsamer Editor, Verwaltung, Auswahl, Validierung und Abgleich | Geplant |
 | E | Diagnostics, Regression, Dokumentation, Distribution und Abnahmematrix | Geplant |
 
@@ -33,3 +33,11 @@ Unabhängige Instanzen, Gruppen, Fusionsvorschau und vererbbare Zielauswertung s
 220 lokale Prüfungen bestanden. Roslyn mit .NET 10 und Dalamud 15.0.4.3. Keine Ingame-Prüfung.
 
 Nächster Schritt: B · Navigation und Fenster aufbauen.
+
+## P3-B Navigation und Fenster
+
+Projects, Presets, Settings und Diagnostics teilen die Fenstersteuerung. Ordner und gespeicherte Fensterlisten liegen pro Charakter in layout-ID.json, die Preset-Navigation in layout-0.json. ImGui speichert Position und Größe unter stabilen Fenstertiteln. Die Wiederherstellung setzt separate Navigation, permanenten Fenstermodus und explizite Zustimmung voraus. Die Ansicht und Editoraktionen folgen in C und D.
+
+224 lokale Prüfungen bestanden. Roslyn mit .NET 10 und Dalamud 15.0.4.3. Keine Ingame-Prüfung.
+
+Nächster Schritt: C · Projektansichten und Materialfilter.
