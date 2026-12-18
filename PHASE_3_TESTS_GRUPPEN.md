@@ -30,3 +30,9 @@ Offene UI-Nachbesserung für die Vorschau. Instanz und Phase mit Namen anzeigen,
 Der neue Step wurde in der entkoppelten Phase der zweiten Instanz angelegt und erscheint nur dort. Die bereits gekoppelten Steps zeigen weiterhin in beiden Instanzen Gruppensymbole. Der Nutzer hat die Eingabe in der zweiten Instanz bestätigt. Die Prüfung nach dem Speichern bestätigt die Trennung.
 
 - [x] Die zweite Phase ist unabhängig. Der zusätzliche Step bleibt lokal, die bisherigen Step-Gruppen und der getrennte Fortschritt bleiben erhalten.
+
+## Fall 11 – Fusionsvorschau
+
+Die Vorschau zeigt Ergänzungen in beiden Richtungen und bietet die abweichenden Phasenbedarfe getrennt zur Auswahl an. Abbruch, Übernahme, Validierung und Sicherung sind noch offen.
+
+Offene UI-Nachbesserung. Die Auswahl zeigt rohes JSON, interne Item-IDs und technische Verknüpfungshinweise. Die Vorschau sollte die Unterschiede je Instanz mit Itemnamen, Qualität und Menge sowie die Richtung der Ergänzungen zeigen. Bei der Auswahl muss erkennbar sein, ob der Bedarf alle zusammengeführten Step-Zuordnungen abdeckt.
