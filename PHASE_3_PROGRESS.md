@@ -154,3 +154,7 @@ Fall 4 bestätigt. Im Entwurf bleibt das Original gelb bei 100/120. Nur die Kopi
 ## Nachträgliche Gruppierung
 
 Revision 9 bestätigt eine gemeinsame Gruppe für beide Instanzen. Bestehende Phasen und Steps bleiben ungruppiert. Die Bedarfe von 120 und 150 Onyx bleiben erhalten. Nur der Step im Original ist abgeschlossen.
+
+## Neue Phase in gruppierten Instanzen
+
+Fälle 6 und 7 im Entwurf geprüft. Beide Instanzen zeigen die neue Phase mit Gruppensymbol. Die bisherigen Phasen behalten ihre Verteilung von 100/120 und 150/150. Vor dem Speichern enthält Revision 9 weiterhin nur die zwei ungruppierten Phasen. Prüfung der gemeinsamen Phasengruppe nach dem Speichern steht aus.
