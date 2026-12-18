@@ -25,4 +25,6 @@ Offene UI-Nachbesserung für die Vorschau. Instanz und Phase mit Namen anzeigen,
 - [x] Die zuvor abgeschlossene Phase ist wieder offen. Alle bisherigen Step-Abschlüsse sind unverändert erhalten. Der neue Step ist in beiden Instanzen offen.
 - [x] Die lokale Änderungssicherung enthält den vorherigen Projektstand und stimmt bytegenau mit der regulären Sicherung überein. Eine Wiederherstellung wurde nicht ausgeführt.
 
-Fall 10 zur Aufhebung einer Gruppierung bleibt offen.
+## Fall 10 – Aufheben der Phasengruppierung im Entwurf
+
+Der neue Step wurde in der entkoppelten Phase der zweiten Instanz angelegt und erscheint nur dort. Die bereits gekoppelten Steps zeigen weiterhin in beiden Instanzen Gruppensymbole. Der Nutzer hat die Eingabe in der zweiten Instanz bestätigt. Die Prüfung nach dem Speichern steht aus.
