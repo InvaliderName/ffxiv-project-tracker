@@ -64,3 +64,9 @@ Beobachtung zur Reihenfolge. Jede Instanz zeigt ihre bisherige eigene Phase vor 
 ## Fall 11d – Speichervalidierung und Mehrfachfehler (Fall 13)
 
 Der Editor verweigert das Speichern und zeigt beide Überverteilungen gleichzeitig mit Instanz, Phase, Qualität, Mengen und beteiligten Steps an. Der zusammengeführte Entwurf bleibt offen. Der lokale Dateivergleich bestätigt einen bytegleichen Projektstand gegenüber dem Stand vor der Fusion. Die Anzeige des Itemnamens anstelle der ID bleibt als UI-Nachbesserung offen.
+
+## Fall 11e – Synchronisierte Korrektur im Entwurf
+
+Die Änderung des Phasenbedarfs in einer Instanz wurde laut Ingame-Test automatisch auf die gekoppelte Phase übertragen. Beide Verteilungen erscheinen vollständig und grün. Die gespeicherte Projektdatei blieb bis zum erneuten Speicherversuch bytegleich mit dem Ausgangsstand.
+
+Offener Anzeigefehler. Beide Fehlermeldungen des abgelehnten Speicherversuchs zeigen nach der Korrektur weiterhin den alten Bedarf und Überschuss. Bei Änderungen betroffene Hinweise aktualisieren oder entfernen. Weiterhin gültige Fehler müssen erkennbar bleiben. Die erneute Speicherung und Sicherung stehen noch aus.
