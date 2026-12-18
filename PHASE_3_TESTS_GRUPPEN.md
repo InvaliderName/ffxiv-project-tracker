@@ -13,3 +13,9 @@ Manuell im Spiel geprüft und mit dem gespeicherten Zustand abgeglichen. Der Abs
 Nach dem Wechsel einer Instanz in eine andere Gruppe erscheint eine neue Phase nur in der bearbeiteten Instanz. Ein neuer Step in den weiterhin gekoppelten Phasen erscheint in beiden Instanzen. Vor dem Speichern ist die bisherige Instanzgruppe in der Projektdatei erhalten.
 
 Offen bleiben die Kontrolle nach dem Speichern, der Fortschritt der zuvor abgeschlossenen Phase mit zusätzlichem Step und Fall 10 zur Aufhebung einer Gruppierung.
+
+## Fall 9 – Vorschau vor der Bestätigung
+
+Der Dialog bietet eine Sicherung an und kündigt die Wiederöffnung einer abgeschlossenen Phase ohne Verlust erledigter Steps an. Die Zuordnung zur betroffenen Phase wurde lokal geprüft. Sicherung und Ergebnis nach Bestätigung sind noch offen.
+
+Offene UI-Nachbesserung für die Vorschau. Instanz und Phase mit Namen anzeigen, technische Schlüssel und boolesche Werte durch verständliche Folgen ersetzen. Gleichnamige Ergänzungen je Instanz unterscheiden und Änderungen an Gruppen und Automatik getrennt benennen. Die derzeitige Sammelmeldung lässt die tatsächliche Änderung offen.
