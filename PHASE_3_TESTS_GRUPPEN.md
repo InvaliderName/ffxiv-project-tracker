@@ -33,7 +33,7 @@ Der neue Step wurde in der entkoppelten Phase der zweiten Instanz angelegt und e
 
 ## Fall 11 – Fusionsvorschau
 
-Die Vorschau zeigt Ergänzungen in beiden Richtungen und bietet die abweichenden Phasenbedarfe getrennt zur Auswahl an. Übernahme, Speichervalidierung und Sicherung der Fusion sind noch offen.
+Die Vorschau zeigt Ergänzungen in beiden Richtungen und bietet die abweichenden Phasenbedarfe getrennt zur Auswahl an. Speichern der gültigen Fusion und Sicherung sind noch offen.
 
 Offene UI-Nachbesserung. Die Auswahl zeigt rohes JSON, interne Item-IDs und technische Verknüpfungshinweise. Die Vorschau sollte die Unterschiede je Instanz mit Itemnamen, Qualität und Menge sowie die Richtung der Ergänzungen zeigen. Bei der Auswahl muss erkennbar sein, ob der Bedarf alle zusammengeführten Step-Zuordnungen abdeckt.
 
@@ -57,6 +57,10 @@ Offene UI-Nachbesserung. Die lange Liste aus Pfaden, Dropdowns und wiederholten 
 
 ## Fall 11c – Projektentwurf nach der Fusion
 
-Nach der zweiten Übernahme zeigt der Editor in beiden Instanzen die vereinigten Phasen und Steps. Beide betroffenen Phasen sind rot als überverteilt markiert. Der Entwurf bleibt bearbeitbar. Die gespeicherte Projektdatei blieb bis hierhin bytegleich. Die Prüfung beim Speichern steht aus.
+Nach der zweiten Übernahme zeigt der Editor in beiden Instanzen die vereinigten Phasen und Steps. Beide betroffenen Phasen sind rot als überverteilt markiert. Der Entwurf bleibt bearbeitbar. Die gespeicherte Projektdatei blieb bis hierhin bytegleich. Die Prüfung beim Speichern folgt in Fall 11d.
 
 Beobachtung zur Reihenfolge. Jede Instanz zeigt ihre bisherige eigene Phase vor der aus der anderen Instanz ergänzten Phase. Dadurch unterscheiden sich die letzten beiden Positionen trotz gleicher Inhalte.
+
+## Fall 11d – Speichervalidierung und Mehrfachfehler (Fall 13)
+
+Der Editor verweigert das Speichern und zeigt beide Überverteilungen gleichzeitig mit Instanz, Phase, Qualität, Mengen und beteiligten Steps an. Der zusammengeführte Entwurf bleibt offen. Der lokale Dateivergleich bestätigt einen bytegleichen Projektstand gegenüber dem Stand vor der Fusion. Die Anzeige des Itemnamens anstelle der ID bleibt als UI-Nachbesserung offen.
