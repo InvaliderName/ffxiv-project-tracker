@@ -51,6 +51,12 @@ Hohe Priorität für die Bedienbarkeit. Vor der Auswahl je Variante den Itemname
 
 ## Fall 11c – Gruppendialog nach der Vorschau
 
-Nach dem ersten „Apply to draft“ zeigt der Gruppendialog die zusammengeführten Einträge. Der Projekteditor zeigt noch die ursprünglichen Strukturen. Die Projektdatei blieb bytegleich. Die Übernahme in den Editor und die Speichervalidierung stehen noch aus.
+Nach dem ersten „Apply to draft“ zeigt der Gruppendialog die zusammengeführten Einträge. Der Projekteditor zeigt noch die ursprünglichen Strukturen. Die Projektdatei blieb bytegleich. Die Übernahme in den Editor ist im nächsten Abschnitt dokumentiert.
 
 Offene UI-Nachbesserung. Die lange Liste aus Pfaden, Dropdowns und wiederholten Fusionsbuttons nutzt nur einen kleinen Teil der Fensterbreite. Gruppen mit ihren Mitgliedern nach Ebene aufklappbar anzeigen, die Fusion je Gruppe einmal anbieten und die Aktionen beim Scrollen sichtbar halten. Die beiden gleichlautenden Schaltflächen nach ihrem Ziel unterscheiden, etwa „Fusion in Gruppeneinstellungen übernehmen“ und „Änderungen in Projektentwurf übernehmen“.
+
+## Fall 11c – Projektentwurf nach der Fusion
+
+Nach der zweiten Übernahme zeigt der Editor in beiden Instanzen die vereinigten Phasen und Steps. Beide betroffenen Phasen sind rot als überverteilt markiert. Der Entwurf bleibt bearbeitbar. Die gespeicherte Projektdatei blieb bis hierhin bytegleich. Die Prüfung beim Speichern steht aus.
+
+Beobachtung zur Reihenfolge. Jede Instanz zeigt ihre bisherige eigene Phase vor der aus der anderen Instanz ergänzten Phase. Dadurch unterscheiden sich die letzten beiden Positionen trotz gleicher Inhalte.
