@@ -48,3 +48,9 @@ Offene UI-Nachbesserung in Editor und Fortschrittsansicht. Auch Phasen in getren
 Die Auswahl des kleineren Phasenbedarfs führt zu zwei korrekten, gleichzeitig sichtbaren Fehlermeldungen, je einer pro Instanz. Die gespeicherte Projektdatei bleibt bytegleich. Die Prüfung der Vorschau belegt noch keine Speichersperre.
 
 Hohe Priorität für die Bedienbarkeit. Vor der Auswahl je Variante den Itemnamen, die Qualität, den Bedarf je Instanz, die Summe der Step-Mengen und den Überschuss direkt gegenüberstellen. Identische Fehler mit den betroffenen Instanzen zusammenfassen. Eine andere Variante soll ohne Neustart der Vorschau wählbar sein.
+
+## Fall 11c – Gruppendialog nach der Vorschau
+
+Nach dem ersten „Apply to draft“ zeigt der Gruppendialog die zusammengeführten Einträge. Der Projekteditor zeigt noch die ursprünglichen Strukturen. Die Projektdatei blieb bytegleich. Die Übernahme in den Editor und die Speichervalidierung stehen noch aus.
+
+Offene UI-Nachbesserung. Die lange Liste aus Pfaden, Dropdowns und wiederholten Fusionsbuttons nutzt nur einen kleinen Teil der Fensterbreite. Gruppen mit ihren Mitgliedern nach Ebene aufklappbar anzeigen, die Fusion je Gruppe einmal anbieten und die Aktionen beim Scrollen sichtbar halten. Die beiden gleichlautenden Schaltflächen nach ihrem Ziel unterscheiden, etwa „Fusion in Gruppeneinstellungen übernehmen“ und „Änderungen in Projektentwurf übernehmen“.
