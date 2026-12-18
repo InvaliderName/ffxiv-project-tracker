@@ -1,6 +1,6 @@
 # Phase 3 – Gruppensynchronisierung
 
-Ergänzung zu [Ingame-Abnahme](PHASE_3_TESTS.md) vom 18.12.2026. Dieser Nachtrag aktualisiert die dort noch offenen Prüfungen der Fälle 6–8.
+Ergänzung zu [Ingame-Abnahme](PHASE_3_TESTS.md) vom 18.12.2026. Dieser Nachtrag aktualisiert die dort noch offenen Prüfungen der Fälle 6–9.
 
 - [x] 6. Eine neu angelegte Phase erscheint in beiden gruppierten Instanzen.
 - [x] 7. Die neuen Phasen bilden nach dem Speichern eine gemeinsame Gruppe.
@@ -12,10 +12,17 @@ Manuell im Spiel geprüft und mit dem gespeicherten Zustand abgeglichen. Der Abs
 
 Nach dem Wechsel einer Instanz in eine andere Gruppe erscheint eine neue Phase nur in der bearbeiteten Instanz. Ein neuer Step in den weiterhin gekoppelten Phasen erscheint in beiden Instanzen. Vor dem Speichern ist die bisherige Instanzgruppe in der Projektdatei erhalten.
 
-Offen bleiben die Kontrolle nach dem Speichern, der Fortschritt der zuvor abgeschlossenen Phase mit zusätzlichem Step und Fall 10 zur Aufhebung einer Gruppierung.
 
 ## Fall 9 – Vorschau vor der Bestätigung
 
-Der Dialog bietet eine Sicherung an und kündigt die Wiederöffnung einer abgeschlossenen Phase ohne Verlust erledigter Steps an. Die Zuordnung zur betroffenen Phase wurde lokal geprüft. Sicherung und Ergebnis nach Bestätigung sind noch offen.
+Der Dialog bietet eine Sicherung an und kündigt die Wiederöffnung einer abgeschlossenen Phase ohne Verlust erledigter Steps an. Die Zuordnung zur betroffenen Phase wurde lokal geprüft.
 
 Offene UI-Nachbesserung für die Vorschau. Instanz und Phase mit Namen anzeigen, technische Schlüssel und boolesche Werte durch verständliche Folgen ersetzen. Gleichnamige Ergänzungen je Instanz unterscheiden und Änderungen an Gruppen und Automatik getrennt benennen. Die derzeitige Sammelmeldung lässt die tatsächliche Änderung offen.
+
+## Fall 9 – nach dem Speichern bestätigt
+
+- [x] Die Instanzen sind in getrennten Gruppen. Die gekoppelte Phase bleibt synchronisiert. Die zusätzliche Phase erscheint nur in der ersten Instanz, der neue Step in beiden.
+- [x] Die zuvor abgeschlossene Phase ist wieder offen. Alle bisherigen Step-Abschlüsse sind unverändert erhalten. Der neue Step ist in beiden Instanzen offen.
+- [x] Die lokale Änderungssicherung enthält den vorherigen Projektstand und stimmt bytegenau mit der regulären Sicherung überein. Eine Wiederherstellung wurde nicht ausgeführt.
+
+Fall 10 zur Aufhebung einer Gruppierung bleibt offen.
