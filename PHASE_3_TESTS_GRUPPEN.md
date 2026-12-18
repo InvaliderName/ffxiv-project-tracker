@@ -33,7 +33,7 @@ Der neue Step wurde in der entkoppelten Phase der zweiten Instanz angelegt und e
 
 ## Fall 11 – Fusionsvorschau
 
-Die Vorschau zeigt Ergänzungen in beiden Richtungen und bietet die abweichenden Phasenbedarfe getrennt zur Auswahl an. Übernahme, Validierung und Sicherung der Fusion sind noch offen.
+Die Vorschau zeigt Ergänzungen in beiden Richtungen und bietet die abweichenden Phasenbedarfe getrennt zur Auswahl an. Übernahme, Speichervalidierung und Sicherung der Fusion sind noch offen.
 
 Offene UI-Nachbesserung. Die Auswahl zeigt rohes JSON, interne Item-IDs und technische Verknüpfungshinweise. Die Vorschau sollte die Unterschiede je Instanz mit Itemnamen, Qualität und Menge sowie die Richtung der Ergänzungen zeigen. Bei der Auswahl muss erkennbar sein, ob der Bedarf alle zusammengeführten Step-Zuordnungen abdeckt.
 
@@ -42,3 +42,9 @@ Offene UI-Nachbesserung. Die Auswahl zeigt rohes JSON, interne Item-IDs und tech
 Nach Abbruch der Vorschau blieben die unterschiedlichen Strukturen im Editor erhalten. Der lokale Dateivergleich vor und nach dem Abbruch bestätigt einen bytegleichen Projektstand.
 
 Offene UI-Nachbesserung in Editor und Fortschrittsansicht. Auch Phasen in getrennten Gruppen mit jeweils nur einem Mitglied tragen dasselbe gelbe Gruppensymbol. Dadurch entsteht der Eindruck einer aktiven Kopplung. Einzelmitglieder sollten als „Keine weitere Phase verbunden“ erkennbar sein. Bei aktiver Kopplung sollte ein Tooltip die anderen Mitglieder mit Instanz und Phase benennen. Bei der Abnahme beide Zustände vergleichen.
+
+## Fall 11c – Überverteilung in der Vorschau
+
+Die Auswahl des kleineren Phasenbedarfs führt zu zwei korrekten, gleichzeitig sichtbaren Fehlermeldungen, je einer pro Instanz. Die gespeicherte Projektdatei bleibt bytegleich. Die Prüfung der Vorschau belegt noch keine Speichersperre.
+
+Hohe Priorität für die Bedienbarkeit. Vor der Auswahl je Variante den Itemnamen, die Qualität, den Bedarf je Instanz, die Summe der Step-Mengen und den Überschuss direkt gegenüberstellen. Identische Fehler mit den betroffenen Instanzen zusammenfassen. Eine andere Variante soll ohne Neustart der Vorschau wählbar sein.
