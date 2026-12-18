@@ -1,6 +1,6 @@
 # Phase 3 – Gruppensynchronisierung
 
-Ergänzung zu [Ingame-Abnahme](PHASE_3_TESTS.md) vom 18.12.2026. Dieser Nachtrag aktualisiert die dort noch offenen Prüfungen der Fälle 6–10.
+Ergänzung zu [Ingame-Abnahme](PHASE_3_TESTS.md) vom 18.12.2026. Dieser Nachtrag aktualisiert die dort noch offenen Prüfungen der Fälle 6–11.
 
 - [x] 6. Eine neu angelegte Phase erscheint in beiden gruppierten Instanzen.
 - [x] 7. Die neuen Phasen bilden nach dem Speichern eine gemeinsame Gruppe.
@@ -74,3 +74,11 @@ Offener Anzeigefehler. Beide Fehlermeldungen des abgelehnten Speicherversuchs ze
 ## Fall 11f – Bestätigung vor dem Speichern
 
 Beim erneuten Speicherversuch verschwinden die veralteten Fehlermeldungen. Die Vorschau zeigt Ergänzungen, eine Mengenänderung und Änderungen an Gruppierung oder Automatik. Sie kündigt keinen Verlust von Step-Abschlüssen an. Bis zur Bestätigung blieb der gespeicherte Stand bytegleich. Die Prüfung der Sicherung und der erhaltenen Abschlüsse nach der Übernahme steht noch aus.
+
+## Fall 11 – Ergebnis nach Bestätigung
+
+- [x] Die Fusion ist gespeichert. Beide Instanzen enthalten alle Phasen und Steps jeweils einmal. Entsprechende Phasen und Steps sind paarweise gruppiert. Die korrigierten Bedarfe wurden ohne Addition übernommen.
+- [x] Der Vergleich mit der Änderungssicherung bestätigt, dass dieselben Steps abgeschlossen bleiben. Die zweite Instanz hat keinen Fortschritt übernommen.
+- [x] Die Änderungssicherung stimmt bytegenau mit der Projektdatei vor der Fusion überein. Eine Wiederherstellung wurde nicht ausgeführt.
+
+Die unterschiedliche Reihenfolge der ergänzten Phasen bleibt auch nach dem Speichern sichtbar. Die Hinweise zur Bedienbarkeit bleiben offen.
