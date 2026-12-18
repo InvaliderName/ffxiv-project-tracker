@@ -1,6 +1,6 @@
 # Phase 3 – Gruppensynchronisierung
 
-Ergänzung zu [Ingame-Abnahme](PHASE_3_TESTS.md) vom 18.12.2026. Dieser Nachtrag aktualisiert die dort noch offenen Prüfungen der Fälle 6–9.
+Ergänzung zu [Ingame-Abnahme](PHASE_3_TESTS.md) vom 18.12.2026. Dieser Nachtrag aktualisiert die dort noch offenen Prüfungen der Fälle 6–10.
 
 - [x] 6. Eine neu angelegte Phase erscheint in beiden gruppierten Instanzen.
 - [x] 7. Die neuen Phasen bilden nach dem Speichern eine gemeinsame Gruppe.
@@ -25,6 +25,8 @@ Offene UI-Nachbesserung für die Vorschau. Instanz und Phase mit Namen anzeigen,
 - [x] Die zuvor abgeschlossene Phase ist wieder offen. Alle bisherigen Step-Abschlüsse sind unverändert erhalten. Der neue Step ist in beiden Instanzen offen.
 - [x] Die lokale Änderungssicherung enthält den vorherigen Projektstand und stimmt bytegenau mit der regulären Sicherung überein. Eine Wiederherstellung wurde nicht ausgeführt.
 
-## Fall 10 – Aufheben der Phasengruppierung im Entwurf
+## Fall 10 – Aufheben der Phasengruppierung
 
-Der neue Step wurde in der entkoppelten Phase der zweiten Instanz angelegt und erscheint nur dort. Die bereits gekoppelten Steps zeigen weiterhin in beiden Instanzen Gruppensymbole. Der Nutzer hat die Eingabe in der zweiten Instanz bestätigt. Die Prüfung nach dem Speichern steht aus.
+Der neue Step wurde in der entkoppelten Phase der zweiten Instanz angelegt und erscheint nur dort. Die bereits gekoppelten Steps zeigen weiterhin in beiden Instanzen Gruppensymbole. Der Nutzer hat die Eingabe in der zweiten Instanz bestätigt. Die Prüfung nach dem Speichern bestätigt die Trennung.
+
+- [x] Die zweite Phase ist unabhängig. Der zusätzliche Step bleibt lokal, die bisherigen Step-Gruppen und der getrennte Fortschritt bleiben erhalten.
