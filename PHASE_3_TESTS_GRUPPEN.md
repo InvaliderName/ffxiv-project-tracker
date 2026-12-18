@@ -8,4 +8,8 @@ Ergänzung zu [Ingame-Abnahme](PHASE_3_TESTS.md) vom 18.12.2026. Dieser Nachtrag
 
 Manuell im Spiel geprüft und mit dem gespeicherten Zustand abgeglichen. Der Abschluss des einzigen Steps einer materialfreien Phase schließt diese nur in der betreffenden Instanz ab. In der anderen Instanz bleiben Phase und Step offen.
 
-Gruppenwechsel und Aufhebung der Gruppierung stehen noch aus.
+## Fall 9 – Gruppenwechsel im Entwurf
+
+Nach dem Wechsel einer Instanz in eine andere Gruppe erscheint eine neue Phase nur in der bearbeiteten Instanz. Ein neuer Step in den weiterhin gekoppelten Phasen erscheint in beiden Instanzen. Vor dem Speichern ist die bisherige Instanzgruppe in der Projektdatei erhalten.
+
+Offen bleiben die Kontrolle nach dem Speichern, der Fortschritt der zuvor abgeschlossenen Phase mit zusätzlichem Step und Fall 10 zur Aufhebung einer Gruppierung.
