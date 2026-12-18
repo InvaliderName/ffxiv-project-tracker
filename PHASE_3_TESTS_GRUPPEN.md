@@ -92,3 +92,16 @@ Die bisherige Anzeige von Restbedarf, angerechnetem Bestand und Fehlmenge stimmt
 Die Übersicht soll den Gesamtbedarf, die abgedeckte Menge mit dem darin enthaltenen erledigten Anteil in Klammern und die Fehlmenge zeigen. Der Materialbalken bezieht sich auf den Gesamtbedarf. Beim Hover über den Wert ist der erledigte Anteil für das jeweilige Item und die Qualität nachvollziehbar nach Instanz, Phase und abgeschlossenem Step mit Einzelmengen aufzuschlüsseln. Direkt durch Phasenabschluss erledigten Rest separat ausweisen. Keine Doppelzählung von Phasen und Steps. Der angerechnete Inventarbestand steht getrennt davon. Die Beiträge müssen zusammen den Klammerwert ergeben.
 
 Gestaltungsvorschlag für die Abnahme: nach Instanz und Phase gruppieren, Beiträge einrücken und Mengen rechts ausrichten. Lange Pfade vermeiden. Gleichnamige Steps in verschiedenen Instanzen müssen ohne Vorwissen unterscheidbar sein.
+
+## Orientierung über den Instanznamen – Vorschlag für die weitere Konzeptarbeit
+
+Instanznamen sind in der Praxis voraussichtlich gut unterscheidbar. Gleichnamige Phasen und Steps in verschiedenen Instanzen sind dagegen normal und erwünscht. Daraus folgt keine Pflicht zu eindeutigen Anzeigenamen.
+
+Für Material-Tooltips, Gruppierungsverwaltung, Fehlermeldungen und Fusionsvorschauen soll die Instanz als primäre Orientierung dienen. Vorgeschlagen ist folgende Darstellung:
+
+- Den Instanznamen als fett gesetzte und farblich hervorgehobene Überschrift verwenden.
+- Phasen darunter einrücken und die zugehörigen Steps eine Ebene tiefer anzeigen.
+- Mengen rechtsbündig ausrichten. Bei Materialangaben Zwischensummen von Einzelbeiträgen unterscheiden.
+- Technische IDs und lange ausgeschriebene Hierarchiepfade in der regulären Ansicht vermeiden.
+
+Als Prüffall eignen sich zwei unterschiedlich benannte Instanzen mit identischen Phasen- und Step-Namen. Nutzer sollen in jeder der vier Ansichten direkt erkennen können, zu welcher Instanz ein Eintrag gehört. Die konkrete Gestaltung bleibt offen. Der Vorschlag ist noch nicht umgesetzt oder abgenommen.
