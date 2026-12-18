@@ -70,3 +70,7 @@ Der Editor verweigert das Speichern und zeigt beide Überverteilungen gleichzeit
 Die Änderung des Phasenbedarfs in einer Instanz wurde laut Ingame-Test automatisch auf die gekoppelte Phase übertragen. Beide Verteilungen erscheinen vollständig und grün. Die gespeicherte Projektdatei blieb bis zum erneuten Speicherversuch bytegleich mit dem Ausgangsstand.
 
 Offener Anzeigefehler. Beide Fehlermeldungen des abgelehnten Speicherversuchs zeigen nach der Korrektur weiterhin den alten Bedarf und Überschuss. Bei Änderungen betroffene Hinweise aktualisieren oder entfernen. Weiterhin gültige Fehler müssen erkennbar bleiben. Die erneute Speicherung und Sicherung stehen noch aus.
+
+## Fall 11f – Bestätigung vor dem Speichern
+
+Beim erneuten Speicherversuch verschwinden die veralteten Fehlermeldungen. Die Vorschau zeigt Ergänzungen, eine Mengenänderung und Änderungen an Gruppierung oder Automatik. Sie kündigt keinen Verlust von Step-Abschlüssen an. Bis zur Bestätigung blieb der gespeicherte Stand bytegleich. Die Prüfung der Sicherung und der erhaltenen Abschlüsse nach der Übernahme steht noch aus.
