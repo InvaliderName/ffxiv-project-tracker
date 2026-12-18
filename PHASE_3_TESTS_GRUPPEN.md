@@ -82,3 +82,13 @@ Beim erneuten Speicherversuch verschwinden die veralteten Fehlermeldungen. Die V
 - [x] Die Änderungssicherung stimmt bytegenau mit der Projektdatei vor der Fusion überein. Eine Wiederherstellung wurde nicht ausgeführt.
 
 Die unterschiedliche Reihenfolge der ergänzten Phasen bleibt auch nach dem Speichern sichtbar. Die Hinweise zur Bedienbarkeit bleiben offen.
+
+## Materialübersicht nach der Fusion
+
+Die bisherige Anzeige von Restbedarf, angerechnetem Bestand und Fehlmenge stimmt im Spiel mit der Berechnung überein.
+
+### Herkunft des erledigten Anteils – geplant, noch nicht implementiert
+
+Die Übersicht soll den Gesamtbedarf, die abgedeckte Menge mit dem darin enthaltenen erledigten Anteil in Klammern und die Fehlmenge zeigen. Der Materialbalken bezieht sich auf den Gesamtbedarf. Beim Hover über den Wert ist der erledigte Anteil für das jeweilige Item und die Qualität nachvollziehbar nach Instanz, Phase und abgeschlossenem Step mit Einzelmengen aufzuschlüsseln. Direkt durch Phasenabschluss erledigten Rest separat ausweisen. Keine Doppelzählung von Phasen und Steps. Der angerechnete Inventarbestand steht getrennt davon. Die Beiträge müssen zusammen den Klammerwert ergeben.
+
+Gestaltungsvorschlag für die Abnahme: nach Instanz und Phase gruppieren, Beiträge einrücken und Mengen rechts ausrichten. Lange Pfade vermeiden. Gleichnamige Steps in verschiedenen Instanzen müssen ohne Vorwissen unterscheidbar sein.
