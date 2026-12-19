@@ -184,3 +184,16 @@ Im separaten Projekt „Filtertest 17“ wurden fünf Materialien mit Qualität 
 Alle Fehlmengen stimmen. Amount > 0 blendete Onyx Knifefish aus, zusätzlich Missing > 0 auch Fire Crystal. Mit „onyx“ im Namensfilter blieben Raw Onyx und Onyx in absteigender Fehlmengenfolge. Alle drei aktiven Filter waren gelb markiert. „Reset filters“ entfernte die Markierungen und stellte alle fünf Zeilen in alphabetischer Reihenfolge wieder her.
 
 Das Testprojekt bleibt gespeichert. Für den Vergleich „unbekannt“ mit einem echten Nullbestand fehlte ein unbekannter Wert. Diesen Teil von Fall 17 zusammen mit Fall 25 in einer unbenutzten Umgebung ohne Cache prüfen. Pause vor Block 3 (Fall 18).
+
+## 19.12.2026 · Block 3 · Navigation, Fenster und Darstellung (18–23)
+
+Ingame mit 0.3.0.0 bei 2560 × 1440 geprüft. Fälle 18–21 und 23 bestätigt, Fall 22 teilweise bestätigt.
+
+- **Fall 18.** Horizontale Projektleiste durch separates vertikales Fenster ersetzt. Nach Schließen über Open navigation wieder verfügbar. Rückwechsel mit allen vier Projekten bestätigt.
+- **Fall 19.** Zwei Testordner angelegt, Filtertest 17 verschoben, Ordner umbenannt und per Down umsortiert. Beide Ordner entfernt. Das Projekt bleibt mit fünf Materialien erhalten. Langer Ordnername in schmaler Navigation abgeschnitten, siehe KNOWN_ISSUES.md.
+- **Fall 20.** Filtertest 17 und Materialtest gleichzeitig abgekoppelt. Erneute Auswahl holt das verdeckte Fenster nach vorn. Schließen lässt die Hauptansicht leer, erneute Auswahl öffnet das Projekt dort. Im permanenten Modus öffnet die Auswahl eigene Fenster ohne sichtbare Duplikate. Beide und die Navigation bleiben nach Schließen des Hauptfensters offen.
+- **Fall 21.** Mit Restore project windows on startup Project Tracker über Dalamud deaktiviert und reaktiviert. Beide Projekte und die Navigation erschienen automatisch an ihren vorherigen Positionen. Das verkleinerte Fenster blieb klein. Kein Neustart des Spiels.
+- **Fall 22.** Alle Äste geschlossen, erste Instanz einzeln geöffnet und Zustand nach erneuter Auswahl bestätigt. ++ öffnet wieder alle. − Steps klappt Herstellung und Sichtprüfung ein, Nachbearbeitung bleibt offen. Mit Remember blieb nach Plugin-Reload Produktion geschlossen und Produktion 2 offen. Für − Phases fehlte eine abgeschlossene Phase als Positivbeispiel.
+- **Fall 23.** Gradient und Solid verglichen. Materials ohne Icons bei weiterhin sichtbaren Progress-Icons. Globales Abschalten entfernt die Icons in beiden Projektfenstern. Onyx-Tooltip im schmalen Fenster lesbar (Allocated 100 · Available 12). Nach Rückstellung wieder fünf Materialicons.
+
+Beide Testordner entfernt, Projektfortschritt unangetastet. Separate Navigation, permanente Fenster, Wiederherstellung und Speicherung der Baumzustände wieder aus. Gradient und alle Iconoptionen wieder an. Filtertest 17 zeigt unter Materials wieder Current und für Onyx 100 / 12 / 88. Für Fall 22 bei Gelegenheit eine abgeschlossene und eine offene Phase gemeinsam mit „− Phases“ prüfen. Pause vor Block 4 bis zur Freigabe.
