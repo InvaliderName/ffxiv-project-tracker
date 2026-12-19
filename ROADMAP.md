@@ -110,3 +110,13 @@
 6. Erst jetzt Built-ins erstellen. Zodiac möglichst mit dem eigenen Editor anlegen, exportieren und integrieren. Fehlende generische Fähigkeiten zuerst untersuchen.
 
 Spätere Optionen ohne Implementierungsfreigabe umfassen wiederholbare Projekte, weitere Anforderungstypen, automatische Erkennung, Kosten, weitere Inventarquellen, projektübergreifende Planung und Synchronisierung.
+
+## Nächste Entwicklungsphase – Materialübersicht
+
+Geplant am 19.12.2026. Die aktuelle [Restbedarfsansicht](README.md) und die [Abnahme von Fall 17](PHASE_3_TESTS.md) bleiben bis zur Umsetzung unverändert.
+
+- **Name | Fortschritt | Fehlend** bilden die drei Spalten. Der Balken enthält die Mengen und den Prozentwert. Die separaten Spalten Required und Amount entfallen.
+- Das Menü im Spaltenkopf **Fortschritt** bietet für Gesamtbedarf, gedeckte Menge und Prozentwert jeweils Filter und auf- oder absteigende Sortierung. Die bisherigen Filter für Name und Fehlmenge bleiben erhalten. Unbekannte Bestände weiterhin als unbekannt behandeln.
+- **Beispiel Onyx** – Bei 300 Gesamtbedarf, 100 aus abgeschlossenen Schritten oder Phasen und 14 aus dem aktuellen Bestand zeigt der Balken **114 (100) / 300 · 38 %**. Es fehlen **186**. Die 100 sind in den 114 enthalten. Jede Menge gemäß [projektweiter Zuteilung](ARCHITECTURE.md) nur einmal anrechnen.
+- Beim Überfahren des Balkens erklärt der Tooltip den Klammerwert und schlüsselt die 100 nach Quelle und Menge auf. Im Beispiel stammen 100 aus dem Schritt „Herstellung“ in der Phase „Verarbeitung“ der Instanz „Produktion“. Den aktuellen Bestandsanteil von 14 separat ausweisen.
+- Die genaue Darstellung der Quellen bleibt offen. Instanznamen sind voraussichtlich gut unterscheidbar, Phasen- und Schrittnamen wiederholen sich eher. Bei der Gestaltung eine nach Instanz gruppierte Ansicht prüfen, die gleichnamige Einträge ohne lange Pfade unterscheidbar macht.
