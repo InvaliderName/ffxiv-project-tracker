@@ -2,7 +2,7 @@
 
 Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Projektbereich sichtbar. Lesender SHA-256-Vergleich aller 24 Dateien im bisherigen Projektordner und 8 Dateien im Vorlagenordner mit der Sicherung ergab 32 Übereinstimmungen. Die bisherige Itemauswahl ist gespeichert und der letzte Inventarstand stammt aus der Zeit vor dem Erststart. Diagnostics in 0.3.0.0 bestätigt Cached. Onyx stimmt mit dem gespeicherten Stand überein. 3 NQ und 7 HQ beim Retainer sowie 2 HQ in der FC-Truhe ergeben 12 insgesamt.
 
-**Fälle 1–5, 12, 14–16 und 24 bestätigt, Fälle 6, 7, 13, 17 und 25 teilweise bestätigt, 17 Fälle offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
+**Fälle 1–5, 12, 14–16, 18–21, 23 und 24 bestätigt, Fälle 6, 7, 13, 17, 22 und 25 teilweise bestätigt, 11 Fälle offen.** Mit Testdaten arbeiten. Vor dem Update ausgewähltes Item und Cache-Zeit notieren. Nach dem Update die Sicherung, unveränderte Konfiguration und den leeren Projektbereich prüfen. Zum Vergleich zwei unterschiedliche Instanznamen wählen.
 
 | Szenarien | Ablauf | Soll |
 |---|---|---|
@@ -37,12 +37,12 @@ Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Pro
 - [x] 15. Manuelle Aufgabe und Verbrauch blieben trotz erfülltem Mount-Ziel und Onyx 1/1 offen. Nach manueller Bestätigung wechselte die Phase von 1/3 auf 3/3.
 - [x] 16. Nach Freigabe des Steps blockierte das gesperrte Ziel weiterhin den Abschluss. „Use definition“ stellte die Automatik wieder her. Nach erneutem Öffnen blieb der Step auch nach „Refresh goals“ offen.
 - [ ] 17. Materials zeigt für Onyx Any 120 Required, 10 Amount, 110 Missing und 8 %. Die Werte stimmen mit Progress überein. Nach Step-Abschluss bestätigt der Nutzer in Materials für Onyx Any 20 Required, 12 Amount und 8 Missing. Auch nach der Duplizierung stimmt die Summe mit Progress überein. Am 19.12.2026 in „Filtertest 17“ mit Current bestätigt. Missing sortiert in beiden Richtungen korrekt. Amount > 0, Missing > 0 und Name enthält „onyx“ reduzieren die fünf Zeilen auf vier, drei und schließlich zwei. Reset filters stellt alle fünf wieder her. Offen bleibt nur die Abgrenzung unbekannter Bestände von null in einer Umgebung ohne Cache (Fall 25).
-- [ ] 18. Wechsel zwischen integrierter und separater Navigation.
-- [ ] 19. Ordnerverwaltung.
-- [ ] 20. Temporäre und permanente Projektfenster.
-- [ ] 21. Fensterwiederherstellung.
-- [ ] 22. Ein- und Ausklappverhalten.
-- [ ] 23. Appearance- und Icon-Einstellungen.
+- [x] 18. Wechsel zwischen integrierter und separater Navigation. Horizontale Projektleiste durch separates vertikales Fenster ersetzt. Nach Schließen über Open navigation wieder verfügbar. Rückwechsel mit allen vier Projekten bestätigt.
+- [x] 19. Ordnerverwaltung. Zwei Testordner angelegt, Filtertest 17 verschoben, Ordner umbenannt und per Down umsortiert. Beide Ordner entfernt. Das Projekt bleibt mit fünf Materialien erhalten. Langer Ordnername in schmaler Navigation abgeschnitten, siehe KNOWN_ISSUES.md.
+- [x] 20. Temporäre und permanente Projektfenster. Filtertest 17 und Materialtest gleichzeitig abgekoppelt. Erneute Auswahl holt das verdeckte Fenster nach vorn. Schließen lässt die Hauptansicht leer, erneute Auswahl öffnet das Projekt dort. Im permanenten Modus öffnet die Auswahl eigene Fenster ohne sichtbare Duplikate. Beide und die Navigation bleiben nach Schließen des Hauptfensters offen.
+- [x] 21. Fensterwiederherstellung. Mit Restore project windows on startup Project Tracker über Dalamud deaktiviert und reaktiviert. Beide Projekte und die Navigation erschienen automatisch an ihren vorherigen Positionen. Das verkleinerte Fenster blieb klein. Kein Neustart des Spiels.
+- [ ] 22. Ein- und Ausklappverhalten. Alle Äste geschlossen, erste Instanz einzeln geöffnet und Zustand nach erneuter Auswahl bestätigt. ++ öffnet wieder alle. − Steps klappt Herstellung und Sichtprüfung ein, Nachbearbeitung bleibt offen. Mit Remember blieb nach Plugin-Reload Produktion geschlossen und Produktion 2 offen. Für − Phases fehlte eine abgeschlossene Phase als Positivbeispiel.
+- [x] 23. Appearance- und Icon-Einstellungen. Gradient und Solid verglichen. Materials ohne Icons bei weiterhin sichtbaren Progress-Icons. Globales Abschalten entfernt die Icons in beiden Projektfenstern. Onyx-Tooltip im schmalen Fenster lesbar (Allocated 100 · Available 12). Nach Rückstellung wieder fünf Materialicons.
 - [x] 24. Fall 24 bestätigt. Nach Aktivierung der FC-Truhe ist die zusätzliche Quelle im Projekt gespeichert. Bei 120 Onyx Any steigt Amount von 10 auf 12, Missing fällt von 110 auf 108. Der Bestand deckt 10 % des Bedarfs. Kein Fortschritt wurde gebucht.
 - [ ] 25. Nach Aktivierung von Allagan Tools wechselte Diagnostics laut Nutzer ohne manuelle Aktualisierung von Cached zu Current. Der Cache enthält einen neueren Abruf mit unverändert 3 NQ und 9 HQ Onyx, davon 2 HQ in der FC-Truhe. Current im Projekt bestätigt. Cached im Projekt und fehlende Daten noch offen.
 - [ ] 26. Save as Preset.
