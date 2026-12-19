@@ -1,4 +1,4 @@
-# Phase 3 · Entwicklungsstand 18.12.2026
+# Phase 3 · Entwicklungsstand 19.12.2026
 
 Ziel ist 0.3.0.0 mit unabhängigen Instanzen und regulärer Oberfläche. [Verbindlicher Funktionsumfang](PHASE_3_SCOPE.md). Vor Fortsetzung AGENTS.md und die dort genannten Dateien lesen. Ausgangsstand 3f507da178cf347dec759ea6e93d8dea72165fcc.
 
@@ -168,3 +168,19 @@ Im Projekt „Computer-Use-Test“ wurde Automatic Completion vor dem Anlegen de
 „Hold open“ am Reaper-Ziel ließ den historischen Abschluss bestehen. Nach Wiederöffnen des Steps und „Release hold“ am Step verhinderte die Zielsperre den automatischen Abschluss. „Use definition“ am Ziel und Aktualisieren brachten das Projekt wieder auf 100 %. Nach erneutem manuellen Öffnen blieb der Step trotz „Refresh goals“ offen. Endstand 2/3 Steps, 0/1 Phasen, nur die Step-Sperre aktiv.
 
 Die drei Fälle sind für aktuelle unterstützte Ziele bestätigt. Veraltete oder nicht unterstützte Ziele wurden in diesem Durchlauf nicht geprüft. Pause vor der Fortsetzung von Fall 17 (Filter und Sortierung) bis zur Freigabe. Die Phasenabnahme steht aus.
+
+## 19.12.2026 · Block 2 · Materialfilter und Sortierung (Fall 17)
+
+Im separaten Projekt „Filtertest 17“ wurden fünf Materialien mit Qualität Any und Inventarstatus Current geprüft. Die Tabelle zeigt die beobachtete Reihenfolge bei aufsteigender Sortierung nach Missing. Ein zweiter Klick kehrte die Reihenfolge exakt um.
+
+| Material | Required | Amount | Missing |
+|---|---:|---:|---:|
+| Fire Crystal | 1 | 30028 | 0 |
+| Onyx Knifefish | 3 | 0 | 3 |
+| Onyx | 100 | 12 | 88 |
+| Raw Onyx | 50000 | 4 | 49996 |
+| Ice Crystal | 99999 | 30072 | 69927 |
+
+Alle Fehlmengen stimmen. Amount > 0 blendete Onyx Knifefish aus, zusätzlich Missing > 0 auch Fire Crystal. Mit „onyx“ im Namensfilter blieben Raw Onyx und Onyx in absteigender Fehlmengenfolge. Alle drei aktiven Filter waren gelb markiert. „Reset filters“ entfernte die Markierungen und stellte alle fünf Zeilen in alphabetischer Reihenfolge wieder her.
+
+Das Testprojekt bleibt gespeichert. Für den Vergleich „unbekannt“ mit einem echten Nullbestand fehlte ein unbekannter Wert. Diesen Teil von Fall 17 zusammen mit Fall 25 in einer unbenutzten Umgebung ohne Cache prüfen. Pause vor Block 3 (Fall 18).
