@@ -212,3 +212,9 @@ Beide Testordner entfernt, Projektfortschritt unangetastet. Separate Navigation,
 | Raw Onyx | 50000 | 4 | 49996 |
 
 Allagan Tools ist wieder aktiv. Der bekannte Nullbestand bei Onyx Knifefish blieb erhalten. Für die Abgrenzung zu unbekanntem Bestand fehlt eine unbenutzte Umgebung ohne Anbieter und ohne Cache (Fälle 17 und 25). Keine Cache-Dateien gelöscht. Pause vor Block 5 bis zur Freigabe.
+
+## 19.12.2026 · Block 5 · Vorlagen (26–29)
+
+„Filtertest 17“ als eigene Vorlage „Test 26“ gespeichert. „Test 29 A“ startete mit weißer Referenz und allen fünf Mengen (Raw Onyx 50000, Onyx Knifefish 3, Onyx 100, Fire Crystal 1, Ice Crystal 99999). Onyx lokal auf 120 erhöht, „Lokaler Schritt“ ergänzt und Projekt dupliziert. Gelbe Referenz schon vor der Vorlagenänderung sichtbar.
+
+Vorlage v2 auf 150 Onyx geändert und „Vorlagenschritt“ ergänzt. Vergleich v1 → v2 abgebrochen, erneut geöffnet und beide Entscheidungen getrennt mit Sicherung bestätigt. Im Original blieben 120 und der erledigte lokale Schritt erhalten (1/2), in der Kopie galten 150 (0/2). Beide Projekte enthalten beide Schritte. Für beide liegen eigene Migrationssicherungen vor. Die Konfliktauswahl nennt Onyx, die anschließende Änderungsvorschau zeigt wieder 27725.
