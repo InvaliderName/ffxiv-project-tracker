@@ -1,6 +1,6 @@
 # Ingame-Abnahme 0.3.0.0 · 19.12.2026 · Blöcke 5 und 6
 
-Nachtrag zur [Testmatrix](PHASE_3_TESTS.md). Stand einschließlich dieses Nachtrags 27 bestätigt, 5 teilweise geprüft, 0 ungeprüft.
+Nachtrag zur [Testmatrix](PHASE_3_TESTS.md). Stand einschließlich dieses Nachtrags 28 bestätigt, 4 teilweise geprüft, 0 ungeprüft.
 
 | Fall | Ergebnis | Beobachtung |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ Nachtrag zur [Testmatrix](PHASE_3_TESTS.md). Stand einschließlich dieses Nachtr
 | 8 | Bestätigt | In Revision 11 ist der erste neue Schritt auf beiden Seiten vorhanden. Revision 12 enthält auch den zweiten Schritt auf beiden Seiten. Die jeweiligen Paare haben getrennte IDs und gemeinsame Gruppen und Verknüpfungen. |
 | 9 | Bestätigt | In Revision 12 gehört die zweite Instanz einer anderen Gruppe an. Die neue Phase blieb in der ersten Instanz. Die gemeinsame Unterphase erhielt weiterhin beidseitig den neuen Schritt. |
 | 10 | Bestätigt | In Revision 13 hat die zweite Unterphase keine Gruppe mehr. Der zusätzliche Schritt blieb lokal. Die beiden früheren Schritte behielten ihre Gruppenzuordnungen. |
-| 11 | Teilweise | Revision 14 liegt als Sicherung vor. Revision 15 enthält beide zuvor einseitigen Phasen in beiden Instanzen, den gewählten Bedarf ohne Addition und identische gespeicherte Abschlüsse. Abbruch ohne Änderung noch separat prüfen. |
+| 11 | Bestätigt | Revision 14 liegt als Sicherung vor. Revision 15 enthält beide zuvor einseitigen Phasen in beiden Instanzen, den gewählten Bedarf ohne Addition und identische gespeicherte Abschlüsse. Ingame an einer Testkopie geprüft. Nach Abbruch schlug die erneut geöffnete Vorschau für die leere dritte Instanz dieselben vier Phasen vor. Nach Verwerfen des Entwurfs und erneutem Öffnen waren nur die ursprünglichen zwei Instanzen mit je vier Phasen vorhanden. |
 | 13 | Teilweise | Der Screenshot nach dem Speicherversuch zeigt beide Überverteilungen gleichzeitig. Nach der Korrektur blieben die alten Meldungen bis zum nächsten Speicherversuch sichtbar. Itemnamen in Projekt- und Vorlageneditor nach Korrektur der Anzeige nachprüfen. |
 | 17 und 25 | Teilweise | Unbekannten Bestand ohne Anbieter und ohne Cache von bekanntem Nullbestand unterscheiden. Nur in einer frischen Testumgebung prüfen. |
 | 22 | Bestätigt | Bei gemischtem Fortschritt klappte „− Phases“ nur die erledigte Phase ein. Offene Phasen blieben ausgeklappt. |
@@ -20,7 +20,9 @@ Nachtrag zur [Testmatrix](PHASE_3_TESTS.md). Stand einschließlich dieses Nachtr
 
 ## Nachweis und Restprüfungen
 
-Die Nachprüfung der Fälle 6–11 und 13 beruht auf den bisherigen Ingame-Aufnahmen und dem lesenden Vergleich der gespeicherten Revisionen. Es gab keinen neuen Spieldurchlauf. Das im Sammelablauf 5–10 zusätzlich genannte Umsortieren innerhalb der Struktur ist separat noch unbelegt. Die fünf teilweise bestätigten Fälle sind 11, 13, 17, 25 und 31. Die formale Abnahme steht aus.
+Die bisherigen Ingame-Aufnahmen und gespeicherten Revisionen belegen die Fälle 6–10, die Übernahme in Fall 11 und die Fehlermeldungen in Fall 13. Den Abbruch in Fall 11 und das Umsortieren aus dem Sammelablauf 5–10 haben wir zusätzlich im laufenden Spiel geprüft. Beim Verschieben des dritten Schritts an die erste Position wechselte die Reihenfolge in beiden gruppierten Phasen von 1–2–3 auf 3–1–2. Der Testentwurf wurde verworfen.
+
+Teilweise bestätigt bleiben 13, 17, 25 und 31. Die formale Abnahme steht aus.
 
 ## Anschlussprüfung
 
