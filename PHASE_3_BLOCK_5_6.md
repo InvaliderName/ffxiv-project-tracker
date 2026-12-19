@@ -27,3 +27,15 @@ Teilweise bestätigt bleiben 13, 17, 25 und 31. Die formale Abnahme steht aus.
 ## Anschlussprüfung
 
 Nach dem Spielneustart die beiden Varianten aus [Block 5](PHASE_3_PROGRESS.md) mit ihren unterschiedlichen Mengen und Schrittabschlüssen vergleichen. Die zurückgesetzte Materialkopie muss ohne Abschlüsse und mit unveränderten Gruppen und Quellen laden. Bei aktuellen erfüllten Zielen muss die Automatikkopie wieder vollständig abgeschlossen sein und ohne Ausnahme bleiben.
+
+## Ergänzende Prüfungen im separaten Prozess · 19.12.2026
+
+Alle 245 bestehenden Prüfungen bestanden. Zusätzlich wurden die folgenden Fälle mit ProjectTracker.Core in einem neuen .NET-Prozess geprüft. Die Projektdateien wurden nur gelesen. Für Inventardaten kam ein temporärer Testcache zum Einsatz.
+
+| Fall | Ergebnis |
+| --- | --- |
+| 13 | Bei zweimal 150 zugewiesenen Einheiten und je 120 Bedarf lieferte die Validierung zwei Meldungen mit Item-ID. Bei je 150 Bedarf lieferte die erneute Prüfung keine Fehler. Die vorherige Meldungsliste blieb bestehen. Die Anzeige im gemeinsamen Editor nach einer Korrektur der Software erneut prüfen. |
+| 17 und 25 | Ohne Anbieter und Cache blieben Menge und Fehlmenge aller fünf Positionen unbekannt. Nullfilter und kombinierter Positivfilter ergaben keine Treffer. Bei bekanntem Bestand nur eines projektfremden Items fand der Nullfilter alle fünf Positionen. Mit 12 von 100 ergab der kombinierte Filter einen Treffer mit 88 fehlenden Einheiten. Nach Trennung und erneutem Laden blieb der Bestand im Cache erhalten. Die Ingame-Anzeige ohne Cache bleibt separat offen. |
+| 31 | Acht Projekte über den regulären Projektleser geladen. Beide Vorlagenvarianten auf Version 2 mit 120 bzw. 150 Bedarf und einem bzw. keinem Schrittabschluss. Materialkopie ohne Abschlüsse, acht Phasen, zehn Gruppen, sechs Quellen, Bedarf 300. Automatikkopie mit zwei geschlossenen Phasen und ohne Ausnahme. Der vollständige Spielstart nach diesen Änderungen steht noch aus. |
+
+Die Zusatzprüfungen bestätigen die Kernlogik. Der Zähler für die vollständige Ingame-Abnahme bleibt unverändert.
