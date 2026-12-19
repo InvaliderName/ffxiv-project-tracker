@@ -2,6 +2,8 @@
 
 ## Phase 3 · technische Testversion
 
+**Lange Ordnernamen (19.12.2026).** Bei rund 290 Pixeln Breite schneidet die separate Projektnavigation den Testnamen „T19 Navigation und Materialvergleich mit besonders langem Ordnernamen“ ab. Im Test war kein Tooltip mit dem vollständigen Namen sichtbar. Ordnerverwaltung und Projekterhalt funktionieren.
+
 **Sprachmix (offen).** Der Editor kombiniert englische Schaltflächen und Statuswerte wie „Save“ und „Overallocated“ mit deutschen Fehlermeldungen. Eine einheitliche Regel für alle Fenster, Dialoge, Statusangaben, Tooltips und Meldungen steht aus. Bei automatischer Auswahl sind unterstützte Sprachen und Ersatzsprache zu klären. Selbst vergebene Namen und Freitexte bleiben unverändert.
 
 **Itemnamen in Validierungsfehlern (offen).** Im Project Editor erscheint bei Überverteilung „Item 27725 (Any)“. Projekt- und Preset-Editor sollen den gleichen Namen wie die Materialzeile anzeigen, hier „Onyx (Any)“. Die ID dient nur als Ersatz, falls der Name unbekannt ist. Im Preset-Editor noch zu prüfen.
@@ -10,7 +12,7 @@
 
 0.3.0.0 ist veröffentlicht. Beide Downloads sind geprüft. Erststart und Sicherung bestätigt. Cached in der Inventarsuche bestätigt. Bei aufgeklappter Inventarliste mit vielen leeren Quellen bleibt dem Bericht nur wenig Platz.
 
-[Fälle 1–5, 12, 14–16 und 24](PHASE_3_TESTS.md) sind bestätigt, 6, 7, 13, 17 und 25 teilweise bestätigt, 17 Fälle sind offen.
+[Fälle 1–5, 12, 14–16, 18–21, 23 und 24](PHASE_3_TESTS.md) sind bestätigt, 6, 7, 13, 17, 22 und 25 teilweise bestätigt, 11 Fälle sind offen.
 
 Das Level-Feld nahm eingefügten Text („reaper“) an. Vor dem Speichern auf 100 korrigiert. Ob sich ungültige Werte speichern lassen, bleibt ungeprüft.
 
