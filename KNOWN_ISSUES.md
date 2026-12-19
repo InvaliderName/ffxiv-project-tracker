@@ -12,13 +12,17 @@
 
 0.3.0.0 ist veröffentlicht. Beide Downloads sind geprüft. Erststart und Sicherung bestätigt. Cached in der Inventarsuche bestätigt. Bei aufgeklappter Inventarliste mit vielen leeren Quellen bleibt dem Bericht nur wenig Platz.
 
-[Fälle 1–5, 12, 14–16, 18–21, 23 und 24](PHASE_3_TESTS.md) sind bestätigt, 6, 7, 13, 17, 22 und 25 teilweise bestätigt, 11 Fälle sind offen.
+[Stand 20.12.2026](PHASE_3_TESTS.md) · 29 bestätigt, 3 teilweise geprüft. [Nachweise](PHASE_3_BLOCK_5_6.md) einschließlich vollständigem Neustart.
+
+**Veraltete Fehler (13).** Nach Korrektur auf 150/150 blieben beide Meldungen bis zum erneuten Speicherversuch sichtbar. Nach Änderungen nur noch zutreffende Fehler anzeigen. Beide Editoren nachprüfen.
+
+**Unbekannter Bestand (17 und 25).** Die Kernlogik unterscheidet unbekannt und null. Anzeige und Filter im Spiel in einer frischen Umgebung ohne Allagan Tools und ohne Cache nachprüfen.
 
 Das Level-Feld nahm eingefügten Text („reaper“) an. Vor dem Speichern auf 100 korrigiert. Ob sich ungültige Werte speichern lassen, bleibt ungeprüft.
 
- Bei Phasen ohne Steps erscheint „0 / 0 Open“. Eine reine Statusanzeige wäre verständlicher. Im Editor stehen die Namen hinter unterschiedlich vielen Bedienelementen. Dadurch ist die Hierarchie beim Überfliegen schwerer zu erkennen. Insbesondere Fensterskalierung, Drag & Drop, Icon-Zuordnung, lange Namen, Fokus, Kombinationsfälle der Gruppen und den Projektindikator bei fehlendem Bestand prüfen. Die automatische Wiederverbindung in Diagnostics ist bestätigt. Der Built-in-Bereich bleibt absichtlich leer. Dialoge für komplexe Fusionskonflikte können technische Daten enthalten.
+Bei Phasen ohne Steps erscheint „0 / 0 Open“. Eine reine Statusanzeige wäre verständlicher. Im Editor stehen die Namen hinter unterschiedlich vielen Bedienelementen. Dadurch ist die Hierarchie beim Überfliegen schwerer zu erkennen. Der Fensterfokus bleibt als ergänzende Prüfung offen. Die automatische Wiederverbindung in Diagnostics ist bestätigt. Der Built-in-Bereich bleibt absichtlich leer. Dialoge für komplexe Fusionskonflikte können technische Daten enthalten.
 
-Die Gruppenfusion verweigert mehrdeutige Namen oder überlappende untergeordnete Fremdgruppen. Vor der Fusion Namen präzisieren oder Gruppen lösen. Die neue Oberfläche und die Umstellung des Datenverzeichnisses sind noch nicht im Spiel geprüft.
+Die Gruppenfusion verweigert mehrdeutige Namen oder überlappende untergeordnete Fremdgruppen. Vor der Fusion Namen präzisieren oder Gruppen lösen. Die Vorschau zeigt teils JSON, interne Schlüssel oder Item-IDs. Bei Gruppensymbolen ist das Gegenstück unklar. In der Vorschau die betroffenen Instanzen, Konfliktwerte und entstehenden Verbindungen benennen.
 
 ## Phase 2.6 – technisch abgenommen, Einzelprüfungen offen
 
