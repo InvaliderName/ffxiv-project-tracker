@@ -78,7 +78,7 @@
 - [x] [Abschlussbericht mit Ingame-Testmatrix](PHASE_2_6_ABSCHLUSS.md) erstellt. 9 Fälle bestätigt, 7 teilweise bestätigt und 4 offen.
 - [x] Technische Abnahme erteilt. Offene Einzelprüfungen bleiben dokumentiert
 
-## Phase 3 – 0.3.0.0 veröffentlicht, Ingame-Abnahme offen
+## Phase 3 – Testlauf 0.3.0.0 abgeschlossen, formale Abnahme offen
 
 - [x] [Diagnostik, 245 lokale und CI-Prüfungen sowie Abnahmematrix](PHASE_3_ABSCHLUSS.md)
 - [x] Paket E · [Veröffentlichung und Prüfung beider Downloads](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50132266819)
@@ -93,8 +93,10 @@
 - [x] Instanz dupliziert und getrennten Fortschritt im Spiel und in der Projektdatei bestätigt
 - [x] Unterschiedliche Phasenbedarfe und Steps in zwei Instanzen bei erhaltenem Fortschritt gespeichert und geprüft
 - [x] Instanzen nachträglich gruppiert und Erhalt der individuellen Strukturen und des Fortschritts geprüft
-- [ ] Technische und visuelle Ingame-Abnahme
-- [ ] Zum Abschluss der technischen Abnahme die Sprache der gesamten Oberfläche festlegen. Zur Wahl stehen durchgehend Deutsch, durchgehend Englisch oder automatische Anpassung an die Spielsprache.
+- [x] [Ingame-Testlauf bis zum Neustart am 20.12.2026](PHASE_3_BLOCK_5_6.md) · 29 von 32 Fällen bestätigt
+- [ ] Fall 13 nach UI-Korrektur und Fälle 17 und 25 in frischer Umgebung nachprüfen
+- [ ] Technische und visuelle Abnahme durch den Auftraggeber
+- [ ] Bei der UI-Konzeption die Sprache der gesamten Oberfläche festlegen. Zur Wahl stehen durchgehend Deutsch, durchgehend Englisch oder automatische Anpassung an die Spielsprache.
 
 [Core-Redesign, UI und Editor](PHASE_3_PROGRESS.md) umfassen eigenständige Instanzen, Synchronisierungsgruppen, Strukturfusion, vererbbare Automatik, Diagnostik und Distribution. Die folgenden Punkte beschreiben die weitere Planung.
 
