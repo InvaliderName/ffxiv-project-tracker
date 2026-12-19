@@ -43,7 +43,9 @@
 - [x] Reset abgebrochen und bestätigt, Migrations- und Reset-Sicherungen lokal auf Inhalt und Prüfsumme geprüft
 - [x] Entfernen eines Steps von v6 auf v8 im Spiel geprüft und Fortschritt sowie Step-IDs mit der Migrationssicherung abgeglichen
 - [x] Vorlage dupliziert und Original gelöscht. Bestehendes Projekt mit Fortschritt und Materialberechnung im Spiel weiterverwendet.
-- [ ] Bei Gelegenheit Projektansicht ohne Anbieter mit und ohne Cache sowie Projektdaten nach vollständigem Spielneustart prüfen
+- [x] Projektansicht mit Cache bei Ausfall und Rückkehr von Allagan Tools geprüft (Block 4)
+- [ ] Projektansicht ohne Anbieter und ohne Cache in einer unbenutzten Umgebung prüfen
+- [ ] Projektdaten nach vollständigem Spielneustart prüfen
 - [x] Formale Abnahme der Kernfunktionalität und durchgeführten Funktionstests am 16.12.2026
 
 ## Phase 2.5 – Recherche am 16.12.2026 formal abgenommen
