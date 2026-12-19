@@ -1,6 +1,6 @@
 # Abschlussbericht Phase 3 · Project Tracker 0.3.0.0
 
-Stand 17.12.2026. **Testversion veröffentlicht. Die visuelle und technische Ingame-Abnahme durch den Auftraggeber ist offen.** Die Testfreigabe für Phase 3 umfasst keine Folgephase.
+Stand 20.12.2026 · **Der Testlauf ist abgeschlossen. 29 von 32 Ingame-Fällen sind bestätigt, drei teilweise geprüft.** Die formale Abnahme durch den Auftraggeber bleibt offen. Der nächste Schritt ist die Konzeption der Oberfläche. Phase 4 wurde nicht begonnen.
 
 ## Ergebnis
 
@@ -14,7 +14,7 @@ Die alte Testansicht wurde durch einen gemeinsamen Arbeitsbereich für Projekte 
 | D | Gemeinsamer Editor, Auswahl, Gruppenverwaltung, Save as Preset, Vergleich und Synchronisierung | 235 Prüfungen kumuliert. Suche, unabhängige Kopien, Speicherung, Löschen geprüft |
 | E | Diagnose, Layout, Regression, Paket, Release und Abnahmematrix | 245 Prüfungen kumuliert. Diagnosedaten, Geometrie, leere Projekte, unabhängige Instanzen und umbenannte Zuordnungen geprüft |
 
-Alle Zahlen bezeichnen Prüfungen der Konsolen-Suite. Ein erfolgreicher Build belegt keine visuelle Prüfung. Es wurden weder der Spielclient bedient noch die installierte Version oder produktive Nutzerdaten für die Tests verändert.
+Alle Zahlen bezeichnen Prüfungen der Konsolen-Suite. Ein erfolgreicher Build belegt keine visuelle Prüfung. Die Konsolen-Suite lief getrennt vom Spiel. Die folgenden Ingame-Ergebnisse stammen aus der veröffentlichten Testversion.
 
 ## Architektur und bewusste Entscheidungen
 
@@ -47,11 +47,33 @@ Der [Windows-Build 50131416215](https://github.com/InvaliderName/ffxiv-project-t
 
 Der einmalige Push-Auslöser wurde nach der Veröffentlichung entfernt. Weitere Veröffentlichungen erfordern eine neue Freigabe.
 
-## Offene Prüfungen
+## Ingame-Ergebnisse vom 17. bis 20.12.2026
 
-Fall 1 bestätigt. Das gespeicherte aktive Projekt hat eine benannte Instanz, eine offene Phase ohne Steps und keine Vorlagenbindung. Persönliche Quellen sind aktiv, die FC-Truhe ist ausgeschlossen. Progress zeigt Current und 10 von 120 Onyx Any (8 %). Materials zeigt für Onyx Any 120 Required, 10 Amount, 110 Missing und 8 %. Die Werte stimmen mit Progress überein. Auch nach der Duplizierung stimmt die Summe mit Progress überein. Sortierung und Filter bleiben offen. Fall 24 bestätigt. Nach Aktivierung der FC-Truhe ist die zusätzliche Quelle im Projekt gespeichert. Bei 120 Onyx Any steigt Amount von 10 auf 12, Missing fällt von 110 auf 108. Der Bestand deckt 10 % des Bedarfs. Kein Fortschritt wurde gebucht. Fall 12 bestätigt. Im ungespeicherten Entwurf zeigt der Editor für Onyx Any 100/120 und PartiallyAllocated in Gelb. 20 bleiben unverteilt. Die Projektdatei enthält weiterhin 120 und keinen Step. Bei 100/90 erscheint Overallocated in Rot. Der Speicherversuch meldet 10 Überschuss und lässt den Entwurf offen. Die Projektdatei bleibt bei Revision 2 mit Bedarf 120 ohne Step. Die Meldung nennt nur die Item-ID. Nach Korrektur auf 120 enthält Revision 3 einen Step mit 100 Onyx. Progress zeigt 12/20 direkt und 0/100 im Step. Die 12 vorhandenen Onyx zählen einmal. [Fall 25](PHASE_3_TESTS.md) ist teilweise bestätigt. Nach Aktivierung von Allagan Tools wechselte Diagnostics laut Nutzer ohne manuelle Aktualisierung von Cached zu Current. Der Cache enthält einen neueren Abruf mit unverändert 3 NQ und 9 HQ Onyx, davon 2 HQ in der FC-Truhe. Revision 7 enthält zwei ausgewählte Instanzen mit eigenen Step-IDs. Im Original bleibt ein Step abgeschlossen, die umbenannte Kopie startet offen. Progress rechnet die 12 Onyx nur im Original an. Aus 20 und 120 Restbedarf ergeben sich 140 insgesamt und 128 fehlende Onyx. Der Nutzer bestätigt in Materials für beide Instanzen zusammen 140 Required, 12 Amount und 128 Missing. Fall 4 bestätigt. Im Entwurf bleibt das Original gelb bei 100/120. Nur die Kopie zeigt mit zwei Steps zu 100 und 50 Onyx grün 150/150 (FullyAllocated). Vor dem Speichern enthält Revision 7 weiterhin zweimal 120 mit je einem Step. Progress und Revision 8 bestätigen nach dem Speichern im Original 120 mit einem abgeschlossenen Step zu 100 und in der Kopie 150 mit zwei offenen Steps zu 100 und 50. Revision 9 bestätigt eine gemeinsame Gruppe für beide Instanzen. Bestehende Phasen und Steps bleiben ungruppiert. Die Bedarfe von 120 und 150 Onyx bleiben erhalten. Nur der Step im Original ist abgeschlossen. Fälle 6 und 7 im Entwurf geprüft. Beide Instanzen zeigen die neue Phase mit Gruppensymbol. Die bisherigen Phasen behalten ihre Verteilung von 100/120 und 150/150. Vor dem Speichern enthält Revision 9 weiterhin nur die zwei ungruppierten Phasen. Prüfung der gemeinsamen Phasengruppe nach dem Speichern steht aus. Anschließend neue Steps in der Gruppe, Abbruch, Konflikte und Speicherung testen. Zuletzt Fenster, Skalierung, Drag & Drop, Icon-Zuordnungen und Diagnostics prüfen.
+[Einzelprotokoll aller 32 Fälle](PHASE_3_TESTS.md) · [Blöcke 5 und 6 mit Nachprüfungen](PHASE_3_BLOCK_5_6.md) · [Entwicklungs- und Testverlauf](PHASE_3_PROGRESS.md)
 
-Bei nicht eindeutigen Namen oder überlappenden Fremdgruppen kann die Fusion eine Klärung verlangen. Komplexe Konflikte zeigen teilweise technische Werte. Eine Änderung der Anzeige ist erst nach der visuellen Prüfung zu bewerten. Der Bereich Built-in bleibt leer. Die [ausstehenden Prüfungen früherer Phasen](KNOWN_ISSUES.md) bleiben bestehen. Phase 4 wurde nicht begonnen.
+| Bereich | Ergebnis im Spiel |
+|---|---|
+| Instanzen und Gruppen | Kopien starteten ohne übernommenen Fortschritt. Neue Phasen und Schritte erschienen in beiden gruppierten Instanzen. Nach dem Trennen blieben neue Schritte lokal. Der Abbruch einer Fusion ließ die gespeicherte Struktur unverändert. |
+| Material und Quellen | Die FC-Truhe erhöhte den angerechneten Bestand von 10 auf 12 Onyx, ohne einen Abschluss zu buchen. Beim Wechsel von aktuellen zu zwischengespeicherten Daten und zurück blieben alle fünf geprüften Mengen und Fehlmengen stabil. |
+| Vorlagen | Beide Entscheidungen beim Abgleich mit Version 2 blieben nach dem Neustart erhalten. Eine Variante behielt 120 Onyx und einen von zwei erledigten Schritten, die andere 150 Onyx und zwei offene Schritte. |
+| Reset und Neustart | Alle acht Projekte luden ohne Warnung. Die Materialkopie behielt zehn Gruppen und sechs Quellen bei null Abschlüssen. Die Automatikkopie erfüllte beide Phasen wieder ohne Ausnahme. |
+| Diagnose | Die 86 Zeilen aus der Zwischenablage stimmten nach Vereinheitlichung der Zeilenenden mit dem Dateiexport überein. Die Projektdateien blieben beim Export unverändert. |
+
+### Drei teilweise geprüfte Fälle
+
+- **13 · Validierung.** Der Editor blockierte das Speichern bei Überverteilung und zeigte beide Fehler an. Nach der Korrektur blieben die Meldungen bis zum nächsten Speicherversuch stehen. Nach der UI-Korrektur in Projekt und Vorlage prüfen, ob „Onyx (Any)“ erscheint und jeder behobene Fehler sofort verschwindet, während andere Fehler sichtbar bleiben.
+- **17 und 25 · Unbekannter Bestand.** Im separaten Prozess blieben Bestand und Fehlmenge ohne Daten unbekannt. Der Nullfilter unterschied diesen Zustand von einem bekannten Nullbestand. In einer frischen Spielumgebung ohne Anbieter und ohne Cache noch Anzeige, Projektindikator und Filter prüfen. Den bestehenden Cache erhalten.
+
+## Übergabe an die Konzeption
+
+Die folgenden Punkte sind Arbeitsgrundlage für den Entwurf. Die veröffentlichte Version bleibt unverändert.
+
+1. **Materialübersicht.** Heute zeigt die Tabelle beim Onyx-Beispiel 200 Restbedarf, 14 Bestand und 186 fehlend. Für die Projektansicht sind 300 Gesamtbedarf und **114 (100) / 300 · 38 %** vorgesehen. Die 100 aus erledigten Schritten sind in den 114 enthalten. Der Tooltip soll die 100 der Herstellung in der Instanz Produktion zuordnen und die 14 aus dem Bestand separat zeigen. Wie sich wiederkehrende Phasen- und Schrittnamen knapp unterscheiden lassen, bleibt offen. [Spalten und Filter](ROADMAP.md#nächste-entwicklungsphase--materialübersicht)
+2. **Gruppen und Konflikte.** Vor der Übernahme anzeigen, welche Elemente neu entstehen und welche zusammengehören. Im Test verbindet die Fusion Verpackung mit Verpackung und Versand mit Versand über beide Instanzen hinweg. Für Onyx die Wahl zwischen 120 und 150 samt Auswirkung auf die Verteilung erklären. JSON, interne Schlüssel und technische Gruppenangaben aus der Nutzeransicht heraushalten.
+3. **Fenster und Lesbarkeit.** Alle gezielt geöffneten Fenster einmalig nach vorne holen. Lange Namen zugänglich machen, die Hierarchie lesbar ausrichten und leere Phasen verständlich kennzeichnen. Der Fokus ist eine ergänzende Prüfung außerhalb der 32 Fälle.
+4. **Sprache.** Einheitlich Deutsch, Englisch oder Anpassung an die Spielsprache festlegen. Bei automatischer Auswahl die Ersatzsprache klären. Selbst vergebene Namen bleiben erhalten.
+
+[Weitere Einschränkungen und frühere Restprüfungen](KNOWN_ISSUES.md) bleiben dokumentiert. Der Bereich für integrierte Vorlagen ist weiterhin leer.
 
 ## Gesicherte Arbeitsschritte
 
