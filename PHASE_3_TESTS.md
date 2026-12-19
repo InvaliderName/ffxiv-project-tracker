@@ -36,7 +36,7 @@ Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Pro
 - [x] 14. Am 18.12.2026 ingame bestätigt. Projektweite Automatik wurde bis zu den neuen Zielen vererbt. Company Chocobo und Reaper 100/100 schlossen den Step automatisch ab.
 - [x] 15. Manuelle Aufgabe und Verbrauch blieben trotz erfülltem Mount-Ziel und Onyx 1/1 offen. Nach manueller Bestätigung wechselte die Phase von 1/3 auf 3/3.
 - [x] 16. Nach Freigabe des Steps blockierte das gesperrte Ziel weiterhin den Abschluss. „Use definition“ stellte die Automatik wieder her. Nach erneutem Öffnen blieb der Step auch nach „Refresh goals“ offen.
-- [ ] 17. Materials zeigt für Onyx Any 120 Required, 10 Amount, 110 Missing und 8 %. Die Werte stimmen mit Progress überein. Nach Step-Abschluss bestätigt der Nutzer in Materials für Onyx Any 20 Required, 12 Amount und 8 Missing. Auch nach der Duplizierung stimmt die Summe mit Progress überein. Sortierung und Filter bleiben offen.
+- [ ] 17. Materials zeigt für Onyx Any 120 Required, 10 Amount, 110 Missing und 8 %. Die Werte stimmen mit Progress überein. Nach Step-Abschluss bestätigt der Nutzer in Materials für Onyx Any 20 Required, 12 Amount und 8 Missing. Auch nach der Duplizierung stimmt die Summe mit Progress überein. Am 19.12.2026 in „Filtertest 17“ mit Current bestätigt. Missing sortiert in beiden Richtungen korrekt. Amount > 0, Missing > 0 und Name enthält „onyx“ reduzieren die fünf Zeilen auf vier, drei und schließlich zwei. Reset filters stellt alle fünf wieder her. Offen bleibt nur die Abgrenzung unbekannter Bestände von null in einer Umgebung ohne Cache (Fall 25).
 - [ ] 18. Wechsel zwischen integrierter und separater Navigation.
 - [ ] 19. Ordnerverwaltung.
 - [ ] 20. Temporäre und permanente Projektfenster.
