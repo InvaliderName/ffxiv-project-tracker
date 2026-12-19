@@ -197,3 +197,18 @@ Ingame mit 0.3.0.0 bei 2560 × 1440 geprüft. Fälle 18–21 und 23 bestätigt, 
 - **Fall 23.** Gradient und Solid verglichen. Materials ohne Icons bei weiterhin sichtbaren Progress-Icons. Globales Abschalten entfernt die Icons in beiden Projektfenstern. Onyx-Tooltip im schmalen Fenster lesbar (Allocated 100 · Available 12). Nach Rückstellung wieder fünf Materialicons.
 
 Beide Testordner entfernt, Projektfortschritt unangetastet. Separate Navigation, permanente Fenster, Wiederherstellung und Speicherung der Baumzustände wieder aus. Gradient und alle Iconoptionen wieder an. Filtertest 17 zeigt unter Materials wieder Current und für Onyx 100 / 12 / 88. Für Fall 22 bei Gelegenheit eine abgeschlossene und eine offene Phase gemeinsam mit „− Phases“ prüfen. Pause vor Block 4 bis zur Freigabe.
+
+## 19.12.2026 · Block 4 · Inventarquellen und Cache (24–25)
+
+- **Fall 24, bereits bestätigt.** Die FC-Truhe erhöhte den Onyx-Bestand von 10 auf 12. Der Test wurde nicht wiederholt.
+- **Fall 25, teilweise bestätigt.** In „Filtertest 17“ blieb Materials geöffnet. Beim Deaktivieren von Allagan Tools 1.15.1.1 wechselte die Projektanzeige von Current (grün) auf Cached (gelb). Nach dem Einschalten blieb Cached kurz sichtbar, dann erschien ohne manuellen Abruf wieder Current.
+
+| Material | Bedarf | Bestand in allen drei Zuständen | Fehlmenge |
+|---|---:|---:|---:|
+| Fire Crystal | 1 | 30028 | 0 |
+| Ice Crystal | 99999 | 30072 | 69927 |
+| Onyx | 100 | 12 | 88 |
+| Onyx Knifefish | 3 | 0 | 3 |
+| Raw Onyx | 50000 | 4 | 49996 |
+
+Allagan Tools ist wieder aktiv. Der bekannte Nullbestand bei Onyx Knifefish blieb erhalten. Für die Abgrenzung zu unbekanntem Bestand fehlt eine unbenutzte Umgebung ohne Anbieter und ohne Cache (Fälle 17 und 25). Keine Cache-Dateien gelöscht. Pause vor Block 5 bis zur Freigabe.
