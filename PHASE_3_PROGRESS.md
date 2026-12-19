@@ -1,4 +1,4 @@
-# Phase 3 · Entwicklungsstand 17.12.2026
+# Phase 3 · Entwicklungsstand 18.12.2026
 
 Ziel ist 0.3.0.0 mit unabhängigen Instanzen und regulärer Oberfläche. [Verbindlicher Funktionsumfang](PHASE_3_SCOPE.md). Vor Fortsetzung AGENTS.md und die dort genannten Dateien lesen. Ausgangsstand 3f507da178cf347dec759ea6e93d8dea72165fcc.
 
@@ -158,3 +158,13 @@ Revision 9 bestätigt eine gemeinsame Gruppe für beide Instanzen. Bestehende Ph
 ## Neue Phase in gruppierten Instanzen
 
 Fälle 6 und 7 im Entwurf geprüft. Beide Instanzen zeigen die neue Phase mit Gruppensymbol. Die bisherigen Phasen behalten ihre Verteilung von 100/120 und 150/150. Vor dem Speichern enthält Revision 9 weiterhin nur die zwei ungruppierten Phasen. Prüfung der gemeinsamen Phasengruppe nach dem Speichern steht aus.
+
+## 18.12.2026 · Ingame-Tests 14–16 mit Computer Use
+
+Im Projekt „Computer-Use-Test“ wurde Automatic Completion vor dem Anlegen der Phase „Automatik 14-16“ aktiviert. Die Anzeige [Auto] reichte bis zu den Zielen. „Job und Mount“ schloss mit Company Chocobo und Reaper 100/100 automatisch ab. Im bestehenden Automatiktest waren nach Aktualisierung beide Phasen abgeschlossen.
+
+„Handarbeit“ mit manueller Aufgabe und „Verbrauch“ mit einem Onyx blieben trotz erfülltem Mount-Ziel und Onyx 1/1 offen. Nach manuellem Abhaken beider Steps stieg die Phase von 1/3 auf 3/3. Im Spiel wurde kein Material verbraucht.
+
+„Hold open“ am Reaper-Ziel ließ den historischen Abschluss bestehen. Nach Wiederöffnen des Steps und „Release hold“ am Step verhinderte die Zielsperre den automatischen Abschluss. „Use definition“ am Ziel und Aktualisieren brachten das Projekt wieder auf 100 %. Nach erneutem manuellen Öffnen blieb der Step trotz „Refresh goals“ offen. Endstand 2/3 Steps, 0/1 Phasen, nur die Step-Sperre aktiv.
+
+Die drei Fälle sind für aktuelle unterstützte Ziele bestätigt. Veraltete oder nicht unterstützte Ziele wurden in diesem Durchlauf nicht geprüft. Pause vor der Fortsetzung von Fall 17 (Filter und Sortierung) bis zur Freigabe. Die Phasenabnahme steht aus.
