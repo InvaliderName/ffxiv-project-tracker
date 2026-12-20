@@ -15,6 +15,17 @@ public sealed class Structure(Preset draft)
     };
     public Phase Owner(Step s) => draft.Phases.Single(p => p.Steps.Any(x => x.Id == s.Id));
     public IEnumerable<Node> Peers(Node n) => Nodes.Where(x => x.Id == n.Id || n.Group != null && x.Group == n.Group && n.GetType() == x.GetType());
+    // The node group owns the text. Parent-child links only control structure.
+    public void EditText(Node node, string? name = null, string? description = null)
+    {
+        IEnumerable<Node> targets = node is Instance ? [node] : Peers(node);
+        foreach (var target in targets)
+        {
+            if (name != null) target.Name = name;
+            if (description != null) target.Description = description;
+        }
+    }
+
     public static IEnumerable<string> Validate(Preset d)
     {
         var tree = new Structure(d);

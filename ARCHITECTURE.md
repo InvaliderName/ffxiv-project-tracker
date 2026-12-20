@@ -181,3 +181,7 @@ Settings erbt die öffentliche View-Eigenschaft aus AppearanceSettings. Fehlt da
 ## Darstellung 0.3.1.1
 
 Visuals.cs bündelt native ImGui-Zeichenoperationen für Kopf, Status, Beschriftung und Fortschritt. Presentation.MeterSpace trennt verfügbare Breite für Namen, Balken und Wert unabhängig vom Fortschrittsmodell. Theme kapselt die skalierten Abstände.
+
+## 3.2 · Struktur
+
+Structure.EditText nutzt Peers der eigenen Ebene. Group ist die Mitgliedschaft, Link ordnet Geschwister über Eltern hinweg zu. Die Namenssuche dient nur der initialen Zuordnung. Fortschritt bleibt an stabilen Schlüsseln.

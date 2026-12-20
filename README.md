@@ -69,3 +69,7 @@ Projekteinstellungen zeigen Inventar und drei einklappbare Matrizen. + Gruppe er
 Bei deutschem Client erscheint die Bedienoberfläche auf Deutsch, sonst auf Englisch. Eigene Bezeichnungen bleiben erhalten. Spieldaten folgen der verfügbaren Spielsprache. Suchmuster wie *onyx* ignorieren die Großschreibung. Über Diagnose bleiben Bericht, Kopieren und Dateiexport verfügbar.
 
 [Entwicklungsbericht 0.3.1.x](PHASE_3_1_ABSCHLUSS.md) · [Ingame-Testplan](PHASE_3_1_TESTPLAN.md) · [Teststatus](PHASE_3_1_TESTSTATUS.md)
+
+## Entwicklung 3.2
+
+Im Editor ändert „Umbenennen“ bzw. „Beschreibung“ das gewählte Feld für die gesamte zugehörige Phasen- oder Stepgruppe. Instanznamen und -beschreibungen bleiben individuell. Das bloße Gruppieren gleicht vorhandene Inhalte nicht an.

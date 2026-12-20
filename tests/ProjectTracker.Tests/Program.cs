@@ -107,6 +107,7 @@ try
     Check(session.Data == null, "logout clears view");
     ProjectTests.Run(root.FullName, Check);
     GoalTests.Run(Path.Combine(root.FullName, "goals"), Check);
+    SyncTests.Run(Path.Combine(root.FullName,"sync"), Check);
     StructureTests.Run(Path.Combine(root.FullName, "v3"), Check);
     var layout = new Layout();
     var folder = new Folder(Guid.NewGuid(),"One");

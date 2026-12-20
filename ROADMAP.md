@@ -132,3 +132,7 @@ Geplant am 19.12.2026. Die aktuelle [Restbedarfsansicht](README.md) und die [Abn
 - Die genaue Darstellung der Quellen bleibt offen. Instanznamen sind voraussichtlich gut unterscheidbar, Phasen- und Schrittnamen wiederholen sich eher. Bei der Gestaltung eine nach Instanz gruppierte Ansicht prüfen, die gleichnamige Einträge ohne lange Pfade unterscheidbar macht.
 
 Phase 3.1 · UI-Korrektur 0.3.1.1 veröffentlicht und über den öffentlichen Kanal verifiziert. Ingame-Abnahme offen.
+
+## Phase 3.2 · In Bearbeitung
+
+[Arbeitsstand](PHASE_3_2_PROGRESS.md). Gruppentexte, individuelle Anforderungen, Matrix und Regressionstests. Zurückgestellt bleiben Custom Tasks, Umbau manueller Aufgaben, Teilfortschritt und Verbrauch, neue Ziele einschließlich Dungeons und Quests, Compact Tracker, Materialherkunft, projektweite Reservierung über Projektgrenzen, Import/Export, eingebaute Vorlagen und Phase 4.

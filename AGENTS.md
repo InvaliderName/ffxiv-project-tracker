@@ -77,3 +77,7 @@ MGDB und [finaler HTML-Entwurf](docs/design/Project-Tracker-Design.html) sind di
 Vor dem Test einen eigenständig ausführbaren Testplan im Repository ablegen. Pro ID Funktion, Ziel, Voraussetzungen, Testdaten, Ausgangszustand, Schritte, Soll, Abhängigkeiten, Wiederherstellung, Ist, Status, Abweichungen und Hinweise festhalten. Gemeinsame Angaben dürfen referenziert werden. Durchführung durch Auftraggeber, gemeinsam oder mit freigegebenem Computer Use ermöglichen. Nur freigegebene Testdaten, keine Gameplay-Automatisierung.
 
 Nach jedem Fall Ist-Datenstand, Ergebnis (Bestanden, Fehlgeschlagen, Teilweise geprüft, Nicht begonnen oder Blockiert), funktionale Fehler und UX-Mängel getrennt, Restschritte und nächste ID fortlaufend dokumentieren, committen und pushen. Fehler mit Reproduktion belegen. Prüfung und Korrektur trennen. Nach jedem Block Ergebnisse und offene Punkte berichten und auf Freigabe warten.
+
+## Veröffentlichung und Abnahme
+
+Nach erfolgreichem Build, Tests und Paketprüfung die ausdrückliche Freigabe der Testveröffentlichung einholen. Danach über den bestehenden Kanal veröffentlichen und erst dann den regulären Updateweg im Spiel testen. Die Veröffentlichung einer Testversion ist keine Phasenabnahme. Erst die ausdrückliche technische und ergonomische Abnahme durch den Auftraggeber schließt die Phase ab.

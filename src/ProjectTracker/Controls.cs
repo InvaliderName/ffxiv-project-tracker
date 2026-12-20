@@ -84,8 +84,8 @@ internal sealed partial class Tracker
         {
             try
             {
-                if(ImGui.MenuItem(Word("Rename"))) Ask("Name",n.Name,name=>n.Name=name);
-                if(ImGui.MenuItem(Word("Description"))) Ask(Word("Description"),n.Description,description=>n.Description=description,true);
+                if(ImGui.MenuItem(Word("Rename"))) Ask("Name",n.Name,name=>tree.EditText(n,name));
+                if(ImGui.MenuItem(Word("Description"))) Ask(Word("Description"),n.Description,description=>tree.EditText(n,description:description),true);
                 if(n is Step step && ImGui.MenuItem(step.Manual?Word("Remove manual task"):Word("Require manual task"))) step.Manual=!step.Manual;
                 if(n is Step { Manual:true }) Tip(Word("Completion needs a deliberate action."));
                 if(ImGui.MenuItem(Word("Move up"))) deferred=()=>Move(-1);
