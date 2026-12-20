@@ -75,3 +75,5 @@ Bei deutschem Client erscheint die Bedienoberfläche auf Deutsch, sonst auf Engl
 Im Editor ändert „Umbenennen“ bzw. „Beschreibung“ das gewählte Feld für die gesamte zugehörige Phasen- oder Stepgruppe. Instanznamen und -beschreibungen bleiben individuell. Das bloße Gruppieren gleicht vorhandene Inhalte nicht an.
 
 [=] Gemeinsam und [•] Individuell im Material- und Zielpicker wählen oder direkt an einer Zeile umschalten. Vor der Übernahme abweichende Werte prüfen. Individuelle Ausnahmen bleiben bei der Bestätigung erhalten. Der Phasenbedarf bleibt nach dem Entfernen einer Zuweisung bestehen.
+
+Über den Matrizen gemeinsam nach Struktur oder Gruppe sortieren. Die zweite Zeile zeigt die Herkunft. G-Nummern gelten pro Ebene. Gruppen über die Überschrift verwalten. Löschen löst alle Mitgliedschaften dieser Gruppe.

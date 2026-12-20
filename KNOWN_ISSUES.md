@@ -131,3 +131,7 @@ Gegenüber dem Webentwurf sind Tabellen separat scrollbar, Gruppen ab 49 seitenw
 ## A2 · Individuelle Anforderungen und B1 · Matrixmodell
 
 Ingame-Sichtprüfung und Update ausstehend. Die vorherige Version liest strikt und kann Dateien mit neu gesetzter Individual-Markierung nicht öffnen. Vor einem Downgrade gesicherte kompatible Daten verwenden. Kein Zugriff auf produktive Daten.
+
+## B2 · Gruppenmatrix
+
+Bei mehr als 48 Gruppen pro Ebene bleiben zusätzliche Seiten mit horizontaler Bildlaufleiste. Bei sehr kleinen Höhen kann auch das Einstellungsfenster scrollen. Lange Namen sind gekürzt, der vollständige Pfad steht im Tooltip. Im Spiel Schriftzeichen, Skalierung und Gruppenklicks prüfen.

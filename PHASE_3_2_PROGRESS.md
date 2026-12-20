@@ -1,5 +1,5 @@
 undefined
 
-## A2 · Individuelle Anforderungen und B1 · Matrixmodell
+## B2 · Gruppenmatrix
 
-A1 bd0fc3c mit grünem Windows-Lauf 50685066894. Individuelle Anforderungen, Anzeigen, Entkopplung, Fusions- und Vorlagenpfade umgesetzt. B1 liefert die unabhängige Ansichtssortierung, Größenberechnung und synthetische Struktur für B2. Lokal 336/336 einschließlich 10 × 8 × 7 Steps, 56 Stepgruppen, isolierter Speicherung und Fortschritt. Als Nächstes B2 Matrixfenster und C Regression.
+A2/B1 d8d7b8c mit grünem Windows-Lauf 50685807469. Alle Matrizen im freigegebenen Aufbau, 337/337 lokal. Temporäre ImGui-Prüfung mit MatrixTests.Large, 650/1050/1450 × 850, programmatische Scrollposition der Stepmatrix jeweils X 700 und Y 410 erreicht. Bei 1050 px blieben in der Bildprüfung Name und Gruppenköpfe sichtbar. Keine Ingame-Prüfung. Nächster Schritt C mit Kompatibilität, Integration und CI.

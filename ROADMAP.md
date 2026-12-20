@@ -138,3 +138,5 @@ Phase 3.1 · UI-Korrektur 0.3.1.1 veröffentlicht und über den öffentlichen Ka
 [Arbeitsstand](PHASE_3_2_PROGRESS.md). Gruppentexte, individuelle Anforderungen, Matrix und Regressionstests. Zurückgestellt bleiben Custom Tasks, Umbau manueller Aufgaben, Teilfortschritt und Verbrauch, neue Ziele einschließlich Dungeons und Quests, Compact Tracker, Materialherkunft, projektweite Reservierung über Projektgrenzen, Import/Export, eingebaute Vorlagen und Phase 4.
 
 A2 · Individuelle Anforderungen und B1 · Matrixmodell · Implementiert, lokal geprüft. Ingame offen.
+
+B2 · Gruppenmatrix · Implementiert, lokal geprüft. Ingame offen.

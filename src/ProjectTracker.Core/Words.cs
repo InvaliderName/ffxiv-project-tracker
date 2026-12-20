@@ -323,6 +323,9 @@ public static class Words
         ["Optional information"]=("Optional information","Zusätzliche Informationen (optional)"),
         ["Personal notes"]=("Personal notes","Persönliche Hinweise"),
         ["Market Board, vendor, crafting"]=("Market Board, vendor, crafting","Marktbrett, Händler, Herstellung"),
+        ["Structure order"]=("Structure order","Struktur"),
+        ["Synchronization group"]=("Synchronization group","Synchronisierungsgruppe"),
+        ["Individual requirements stay with their owners."]=("Individual requirements stay with their owners.","Individuelle Anforderungen bleiben bei ihren jeweiligen Elementen."),
     };
     public static string Get(string key,bool german)=>Labels.TryGetValue(key,out var pair)?(german?pair.De:pair.En):key;
     public static string Error(string text,bool german)

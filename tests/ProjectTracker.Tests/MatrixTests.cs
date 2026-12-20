@@ -28,7 +28,8 @@ internal static class MatrixTests
         var d=Large();
         var tree=new Structure(d);
         var original=System.Text.Json.JsonSerializer.Serialize(d);
-        var steps=new MatrixModel();
+        Dictionary<Guid,int> order=[];
+        var steps=new MatrixModel(order);
         var rows=steps.Rows<Step>(d,false);
         var phases=new MatrixModel();
         check(new MatrixModel().Rows<Instance>(d,false).Length==10 && phases.Rows<Phase>(d,false).Length==80 &&
@@ -44,6 +45,8 @@ internal static class MatrixTests
         check(steps.Rows<Step>(d,true).TakeLast(10).All(x=>x.Element.Group==null),"ungrouped rows last");
         var fresh=steps.Add();
         check(steps.Label(fresh)=="G56" && steps.Rows<Step>(d,false).Length==560,"append empty column");
+        tree.Join(rows[0].Element,fresh,true);
+        check(MatrixModel.Labels(d,order)[fresh]=="G56","new membership in first row preserves appended column");
         foreach(var key in steps.Groups.ToArray()) steps.Delete(tree,rows,key);
         check(steps.Groups.Count==0 && rows.All(x=>x.Element.Group==null) && steps.Label(steps.Add())=="G1","remove all groups and restart");
         check(MatrixModel.Heights([80,800,900],680,60).SequenceEqual([80f,300f,300f]),"redistribute short table space");

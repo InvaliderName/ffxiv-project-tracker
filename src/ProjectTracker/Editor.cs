@@ -28,6 +28,7 @@ internal sealed partial class Tracker
     partial void ClearSession()
     {
         editor=null; deferred=null; selection.Clear(); filters.Clear(); comparison.Clear();
+        groupOrder.Clear();
         ClearReport();
     }
     partial void ClearReport();
@@ -208,39 +209,57 @@ internal sealed partial class Tracker
         var original=e;
         e=new Draft(System.Text.Json.JsonSerializer.Deserialize<Preset>(System.Text.Json.JsonSerializer.Serialize(e.Data))!,e.Name,e.Template,e.Project,e.Source) { Inventory=e.Inventory with { Sources=e.Inventory.Sources.ToHashSet() } };
 
-        List<Guid> instances=[],phases=[],steps=[];
+        MatrixModel instances=new(groupOrder),phases=new(groupOrder),steps=new(groupOrder);
+        bool[] expanded=[true,true,true];
+        bool byGroup=false;
         matrixPages.Clear();
         dialog=()=>
         {
             if(!e.Template && ImGui.CollapsingHeader(Word("General · Inventory sources"),ImGuiTreeNodeFlags.DefaultOpen))
             {
 
+                bool first=true;
                 foreach(var source in Enum.GetValues<Source>())
                 {
                     bool use=e.Inventory.Sources.Contains(source);
                     string name=source switch { Source.Company=>Word("FC Chest"),Source.Bags=>Word("Character Inventory"),Source.Premium=>Word("Premium Saddlebags"),_=>Word(source.ToString()) };
+                    if(!first) Flow(LabelWidth(name)/Unit+3);
+                    first=false;
                     if(ImGui.Checkbox(name,ref use)) { if(use)e.Inventory.Sources.Add(source);else e.Inventory.Sources.Remove(source); }
                 }
             }
-            Matrix<Instance>(e,instances,Word("Instance groups"));
-            Matrix<Phase>(e,phases,Word("Phase groups"));
-            Matrix<Step>(e,steps,Word("Step groups"));
+            if(ImGui.RadioButton(Word("Structure order"),!byGroup)) byGroup=false;
+            Same(); if(ImGui.RadioButton(Word("Synchronization group"),byGroup)) byGroup=true;
+            var a=instances.Rows<Instance>(e.Data,byGroup);
+            var b=phases.Rows<Phase>(e.Data,byGroup);
+            var c=steps.Rows<Step>(e.Data,byGroup);
+            var room=ImGui.GetContentRegionAvail();
+            var line=ImGui.GetFrameHeightWithSpacing();
+            float[] requested=[MatrixHeight(a,instances.Groups.Count,room.X),
+                MatrixHeight(b,phases.Groups.Count,room.X), MatrixHeight(c,steps.Groups.Count,room.X)];
+            for(int i=0;i<3;i++) if(!expanded[i]) requested[i]=0;
+            float fixedSpace=(4+expanded.Count(x=>x))*line+3*ImGui.GetStyle().ItemSpacing.Y;
+            var heights=MatrixModel.Heights(requested,room.Y-fixedSpace,line*3.5f);
+            Matrix<Instance>(e,instances,a,Word("Instance groups"),heights[0],expanded,0);
+            Matrix<Phase>(e,phases,b,Word("Phase groups"),heights[1],expanded,1);
+            Matrix<Step>(e,steps,c,Word("Step groups"),heights[2],expanded,2);
             if(Primary(Word("Apply to draft"))) {original.Data=e.Data; original.Inventory=e.Inventory; dialog=null;}
             Same(); if(Cancel()) dialog=null;
         };
     }
-    private void FusionDialog(Draft e,Guid member)
+    private void FusionDialog(Draft e,Guid member,string groupName)
     {
         var previous=dialog;
         Dictionary<Guid,Guid> choices=[];
         var tree=new Structure(e.Data);
         var plan=tree.Preview(member);
         var priorTitle=caption;
-        caption=Word("Merge preview");
+        caption=Word("Merge preview")+" · "+groupName;
         void Back(){ dialog=previous;caption=priorTitle; }
         Dictionary<Guid,Fusion> options=[];
         dialog=()=>
         {
+            ImGui.TextWrapped(Word("Individual requirements stay with their owners."));
             Text(Word("Open decisions")+" · "+plan.Conflicts.Count);
             var members=tree.Peers(tree.Nodes.First(x=>x.Id==member)).Select(x=>PathFor(e.Data,x));
             ImGui.TextWrapped(string.Join(" ↔ ",members));

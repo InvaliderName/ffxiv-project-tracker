@@ -6,20 +6,19 @@ namespace ProjectTracker;
 internal sealed partial class Tracker
 {
     // Empty groups exist only for the lifetime of the draft dialog.
-    private void Matrix<T>(Draft draft, List<Guid> groups,string title) where T:Node
+    private void Matrix<T>(Draft draft, MatrixModel model, MatrixRow[] rows,string title,float height, bool[] expanded,int index) where T:Node
     {
         var tree=new Structure(draft.Data);
-        var entries=tree.Nodes.OfType<T>().ToArray();
-        foreach(var entry in entries)
-            if(entry.Group is Guid group && !groups.Contains(group)) groups.Add(group);
+        var groups=model.Groups;
         ImGui.PushID(typeof(T).Name);
         try
         {
-            if(!ImGui.CollapsingHeader($"{title}  ·  {entries.Length}###section",ImGuiTreeNodeFlags.DefaultOpen))return;
+            expanded[index]=ImGui.CollapsingHeader($"{title}  ·  {rows.Length}###section",ImGuiTreeNodeFlags.DefaultOpen);
+            if(!expanded[index]) return;
             bool created=Primary(Word("+ Group"));
-            if(created) groups.Add(Guid.NewGuid());
-            Same(); ImGui.TextColored(Gray,$"{entries.Count(x=>x.Group==null)} "+Word("independent"));
-            if(entries.Length==0)return;
+            if(created) model.Add();
+            Same(); ImGui.TextColored(Gray,$"{rows.Count(x=>x.Element.Group==null)} "+Word("independent"));
+            if(rows.Length==0 || height<=0)return;
             int page=matrixPages.GetValueOrDefault(typeof(T));
             const int batch=48;
             if(created)page=(groups.Count-1)/batch;
@@ -32,17 +31,16 @@ internal sealed partial class Tracker
                 matrixPages[typeof(T)]=page;
             }
             var columns=groups.Skip(page*batch).Take(batch).ToArray();
-            float col=Unit*3.6f;
+            float col=MatrixModel.ColumnWidth(Unit);
             float w=ImGui.GetContentRegionAvail().X;
-            float label=Math.Max(Math.Min(18*Unit,w*.46f),w-col*columns.Length-Space*4);
+            float label=MatrixModel.NameWidth(w,Unit);
             var flags=ImGuiTableFlags.RowBg|ImGuiTableFlags.ScrollX|ImGuiTableFlags.ScrollY|
-                      ImGuiTableFlags.SizingFixedFit|ImGuiTableFlags.BordersInnerV;
-            var height=Math.Min(19*Unit,(entries.Length+1.6f)*ImGui.GetFrameHeightWithSpacing()+Unit);
-            if(!ImGui.BeginTable("members"+columns.Length,columns.Length+1,flags,new System.Numerics.Vector2(0,height)))return;
+                      ImGuiTableFlags.SizingFixedFit|ImGuiTableFlags.BordersInnerV|ImGuiTableFlags.NoSavedSettings|ImGuiTableFlags.NoKeepColumnsVisible;
+            if(!ImGui.BeginTable("members"+columns.Length,columns.Length+1,flags,new System.Numerics.Vector2(0,height),label+col*columns.Length+2*ImGui.GetStyle().CellPadding.X*(columns.Length+1)))return;
             try
             {
                 ImGui.TableSetupColumn("Name",ImGuiTableColumnFlags.WidthFixed,label);
-                foreach(var id in columns) ImGui.TableSetupColumn("G"+(1+groups.IndexOf(id)),ImGuiTableColumnFlags.WidthFixed,col-Space*2);
+                foreach(var id in columns) ImGui.TableSetupColumn(model.Label(id),ImGuiTableColumnFlags.WidthFixed,col);
                 ImGui.TableSetupScrollFreeze(1,1);
                 ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
                 ImGui.TableSetColumnIndex(0); Text("Name");
@@ -50,51 +48,65 @@ internal sealed partial class Tracker
                 foreach(var id in columns)
                 {
                     ImGui.TableSetColumnIndex(++j);
-                    string name="G"+(1+groups.IndexOf(id));
-                    var members=entries.Where(x=>x.Group==id).ToArray();
+                    string name=model.Label(id);
+                    ImGui.SetCursorPosX(ImGui.GetCursorPosX()+Math.Max(0,(col-ButtonWidth(name))/2));
                     ImGui.PushID(id.ToString());
-                    if(Btn(name,Word("Manage group"))||ImGui.IsItemClicked(ImGuiMouseButton.Right)) ImGui.OpenPopup("manage");
-                    if(created && id==groups[^1]) ImGui.SetScrollHereX(1);
-                    if(ImGui.BeginPopup("manage"))
+                    try
                     {
-                        try
+                        if(Btn(name,Word("Manage group"))||ImGui.IsItemClicked(ImGuiMouseButton.Right)) ImGui.OpenPopup("manage");
+                        if(created && id==groups[^1]) ImGui.SetScrollHereX(1);
+                        if(ImGui.BeginPopup("manage"))
                         {
-                            Text(name+" · "+members.Length);
-                            foreach(var m in members) Text(PathFor(draft.Data,m));
-                            if(members.Length>1 && ImGui.MenuItem(Word("Merge structures"))) FusionDialog(draft,members[0].Id);
-                            if(ImGui.MenuItem(Word("Delete group")))
-                                Ask(name+Word(" · Remove all memberships? Elements are kept."),null,_=>{
-                                    foreach(var m in members) tree.Join(m,null);
-                                    groups.Remove(id);
-                                });
+                            try
+                            {
+                                var members=rows.Where(x=>x.Element.Group==id).ToArray();
+                                Text(name+" · "+members.Length);
+                                foreach(var m in members) ImGui.TextWrapped(m.Path);
+                                if(members.Length>1 && ImGui.MenuItem(Word("Merge structures"))) FusionDialog(draft,members[0].Element.Id,name);
+                                if(ImGui.MenuItem(Word("Delete group")))
+                                    Ask(name+Word(" · Remove all memberships? Elements are kept."),null,_=>{
+                                        model.Delete(tree,rows,id);
+                                    });
+                            }
+                            finally { ImGui.EndPopup(); }
                         }
-                        finally { ImGui.EndPopup(); }
                     }
-                    ImGui.PopID();
+                    finally { ImGui.PopID(); }
                 }
-                Guid? last=null;
-                foreach(var n in entries)
+                foreach(var row in rows)
                 {
-                    Node? parent=n switch { Step st=>tree.Owner(st),Phase ph=>draft.Data.Instances.Find(x=>x.Id==ph.Target),_=>null };
-                    if(parent!=null && last!=parent.Id)
+                    var n=row.Element;
+                    bool sub=row.Parent.Length!=0;
+                    float line=sub?Unit*2.15f:ImGui.GetFrameHeight();
+                    ImGui.TableNextRow();
+                    ImGui.TableSetColumnIndex(0);
+                    if(!ImGui.IsRectVisible(new System.Numerics.Vector2(label,line)))
                     {
-                        ImGui.TableNextRow(); ImGui.TableSetColumnIndex(0);
-                        ImGui.TableSetBgColor(ImGuiTableBgTarget.RowBg0,ImGui.GetColorU32(Raised));
-                        var owner=PathFor(draft.Data,parent);
-                        ImGui.TextColored(Violet,owner); Tip(owner); last=parent.Id;
+                        ImGui.Dummy(new(label,line));
+                        continue;
                     }
-                    ImGui.TableNextRow(); ImGui.TableSetColumnIndex(0);
-                    var path=PathFor(draft.Data,n);
-                    Text(n.Name+(n.Group==null?Word("  ·  independent"):"")); Tip(path);
+                    var path=row.Path;
+                    {
+                        var at=ImGui.GetCursorScreenPos();
+                        var membership=n.Group is Guid assigned?model.Label(assigned):"–";
+                        float badge=LabelWidth(membership);
+                        Caption(at,label-badge-Gap,sub?Unit:line,n.Name,System.Numerics.Vector4.One);
+                        Caption(at+new System.Numerics.Vector2(label-badge,0),badge+1,sub?Unit:line,membership,n.Group.HasValue?Violet:Gray);
+                        if(sub) Caption(at+new System.Numerics.Vector2(0,Unit*1.14f),label,Unit,row.Parent,Gray);
+                        ImGui.Dummy(new(label,line));
+                        Tip(path+" · "+(n.Group is Guid key?model.Label(key):Word("independent")));
+                    }
                     j=0;
                     foreach(var id in columns)
                     {
                         if(!ImGui.TableSetColumnIndex(++j)) continue;
-                        var name="G"+(groups.IndexOf(id)+1);
+                        var name=model.Label(id);
+                        ImGui.SetCursorPosX(ImGui.GetCursorPosX()+(col-ImGui.GetFrameHeight())/2);
+                        ImGui.SetCursorPosY(ImGui.GetCursorPosY()+(line-ImGui.GetFrameHeight())/2);
                         if(ImGui.RadioButton($"##{n.Id}{id}",n.Group==id))
                         {
                             if(n.Group==null||n.Group==id) tree.Join(n,n.Group==null?id:null);
-                            else Ask(path+" · G"+(groups.IndexOf(n.Group.Value)+1)+" → "+name+"? "+Word("The current membership will end."),null,_=>tree.Join(n,id,true));
+                            else Ask(path+" · "+model.Label(n.Group.Value)+" → "+name+"? "+Word("The current membership will end."),null,_=>tree.Join(n,id,true));
                         }
                         Tip(path+" · "+name);
                     }
@@ -104,6 +116,16 @@ internal sealed partial class Tracker
         }
         finally { ImGui.PopID(); }
     }
+    private static float MatrixHeight(MatrixRow[] rows,int columns,float width)
+    {
+        if(rows.Length==0) return 0;
+        var style=ImGui.GetStyle();
+        float row=rows[0].Parent.Length==0?ImGui.GetFrameHeight():Unit*2.15f;
+        float content=MatrixModel.NameWidth(width,Unit)+Math.Min(48,columns)*(MatrixModel.ColumnWidth(Unit)+2*style.CellPadding.X);
+        return (row+2*style.CellPadding.Y)*rows.Length+ImGui.GetFrameHeight()+2*style.CellPadding.Y+
+            (content+2*style.CellPadding.X>width?style.ScrollbarSize:0)+2;
+    }
+    private readonly Dictionary<Guid,int> groupOrder=[];
     private readonly Dictionary<Type,int> matrixPages=[];
     private static string PathFor(Preset d,Node node)
     {

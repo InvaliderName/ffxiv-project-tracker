@@ -162,6 +162,7 @@ internal sealed partial class Tracker
     private void Hierarchy(Preset d,Project? p,Balance? balance,bool edit=false)
     {
         var tree = new Structure(d);
+        var labels=MatrixModel.Labels(d,groupOrder);
         Guid owner = edit ? Guid.Empty : p?.Id ?? d.Id;
         var state = p == null && !edit ? catalog : layout;
         if (!state.Expanded.TryGetValue(owner,out var expanded)) state.Expanded[owner]=expanded=[];
@@ -216,7 +217,7 @@ internal sealed partial class Tracker
                 }
             }
             if (n is Step { Manual:true }) { Text(Word("Manual")); Same(); }
-            if (n.Group.HasValue && tree.Peers(n).Skip(1).Any()) { ImGui.TextColored(Gold,"[=]"); if(ImGui.IsItemHovered()) Tip(Word("Linked with")+" · "+string.Join(", ",tree.Peers(n).Where(x=>x!=n).Select(x=>PathFor(d,x)))); Same(); }
+            if (n.Group.HasValue && tree.Peers(n).Skip(1).Any()) { ImGui.TextColored(Gold,labels[n.Group.Value]); if(ImGui.IsItemHovered()) Tip(labels[n.Group.Value]+" · "+Word("Linked with")+" · "+string.Join(", ",tree.Peers(n).Where(x=>x!=n).Select(x=>PathFor(d,x)))); Same(); }
             var accent=n is Instance?Hex(0xe4d8ff):n is Phase?Hex(0xeeeefb):Hex(0xdcdfea);
             float scale=n is Instance?1.13f:n is Phase?1.04f:1;
             var at=ImGui.GetCursorScreenPos();

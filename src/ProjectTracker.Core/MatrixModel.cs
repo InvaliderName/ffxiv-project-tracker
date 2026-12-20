@@ -8,13 +8,21 @@ public record MatrixRow(Node Element, string Parent)
 // Dialog-local column order. No display number is persisted into a project.
 public sealed class MatrixModel
 {
+    // One session-wide creation order. Independent matrices still number only their own columns.
+    private readonly Dictionary<Guid,int> order;
+    public MatrixModel(Dictionary<Guid,int>? order = null) => this.order=order??[];
+    private void Register(Guid id)
+    {
+        if(order.TryAdd(id,order.Count) || groups.Count==0 || order[groups[^1]]<order[id]) groups.Add(id);
+        else groups.Insert(groups.FindIndex(x=>order[x]>order[id]),id);
+    }
     private readonly List<Guid> groups = [];
     public IReadOnlyList<Guid> Groups => groups;
     public string Label(Guid id) => "G" + (groups.IndexOf(id) + 1);
     public Guid Add()
     {
         Guid id = Guid.NewGuid();
-        groups.Add(id);
+        Register(id);
         return id;
     }
     public void Delete(Structure tree, IEnumerable<MatrixRow> rows, Guid id)
@@ -27,7 +35,7 @@ public sealed class MatrixModel
     {
         var rows = StructureRows<T>(data).ToArray();
         foreach (var row in rows)
-            if (row.Element.Group is Guid id && !groups.Contains(id)) groups.Add(id);
+            if (row.Element.Group is Guid id && !groups.Contains(id)) Register(id);
         if (!byGroup) return rows;
         var order = groups.Select((id,i)=>(id,i)).ToDictionary(x=>x.id,x=>x.i);
         return rows.OrderBy(r=>r.Element.Group is Guid id ? order[id] : int.MaxValue).ToArray();
@@ -44,6 +52,21 @@ public sealed class MatrixModel
                 else foreach (var s in p.Steps) yield return new(s,i.Name+" › "+p.Name);
             }
         }
+    }
+
+    public static Dictionary<Guid,string> Labels(Preset data, Dictionary<Guid,int>? order=null)
+    {
+        Dictionary<Guid,string> result=[];
+        void Append<T>() where T:Node
+        {
+            var model=new MatrixModel(order);
+            model.Rows<T>(data,false);
+            foreach(var id in model.Groups) result[id]=model.Label(id);
+        }
+        Append<Instance>();
+        Append<Phase>();
+        Append<Step>();
+        return result;
     }
 
     public static float NameWidth(float available,float unit) => Math.Min(30*unit,available*.55f);
