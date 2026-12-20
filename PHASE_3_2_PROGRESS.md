@@ -19,3 +19,7 @@ A2/B1 d8d7b8c mit grünem Windows-Lauf 50685807469. Alle Matrizen im freigegeben
 ## C1 · Integration 0.3.2.0
 
 B2 06b803e grün im Windows-Lauf 50686282314. 353 lokale Prüfungen bestanden, lokales Prüf-Paket validiert. Der Dreierfall mit fehlender erster Phase bietet nur echte Quellen an. Weiter mit Windows-Lauf und Testfreigabe.
+
+## C2 · Prüfdokumentation
+
+c9500ad · CI 50691254836, 353/353, Build 0 Warnungen und 0 Fehler, Manifest und ZIP gültig. Testplan und Status mit 20 Fällen sowie vorläufiger Bericht liegen vor. Nächster Schritt ist die Freigabe zur Testveröffentlichung.
