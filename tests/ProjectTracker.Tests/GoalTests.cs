@@ -236,6 +236,7 @@ internal static class GoalTests
         check(preview.Conflicts.Count == 3, "amount, delete vs edit, bound role removal");
         reject(() => projects.Upgrade(p, 3), "unresolved blocked");
         check(projects.Load(p.Id).Definition.Version == 2, "conflict preserves file");
+        check(preview.Conflicts.Single(c=>c.Path.EndsWith("/Menge")).Fields is {Base:int,Local:int,Incoming:int},"three-way view has typed quantities");
         var choices = preview.Conflicts.ToDictionary(c => c.Path, c => c.Path.EndsWith("/Menge") ? Choice.Incoming : Choice.Local);
         p = projects.Upgrade(p, 3, choices: choices);
         check(p.Bindings.Count == 1 && p.State(key).Steps.Contains(step.Id) &&

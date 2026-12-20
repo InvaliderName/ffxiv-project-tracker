@@ -21,3 +21,9 @@ Nächster Schritt beim Checkpoint: C Material und Navigation.
 Zweispaltige Materialansicht mit Suche, vier Sortierkriterien, Richtung, Zahlenfiltern und Reset sowie Hervorhebung der Navigation umgesetzt. 260/260 lokal, Plugin kompiliert. Sortierung und Mengenfilter nutzen weiterhin Balance.Amount einschließlich Überschuss, der Balken nutzt die Anrechnung. Ingame offen.
 
 Nächster Schritt beim Checkpoint: D Gruppen und Vergleich.
+
+## P31-D Gruppenmatrix und Konfliktvorschau
+
+Vier klappbare Bereiche, Fusionsfolgen aus Preview, Typwerte im Dreifachvergleich und laufende Validierung umgesetzt. 265/265 lokal, Plugin kompiliert. Native Tabellen mit eigenem Scrollen, Konfliktkarten nacheinander. Übersetzung aller Beschriftungen folgt in E.
+
+Nächster Schritt beim Checkpoint: Sprache, Fokus und Spieldaten.

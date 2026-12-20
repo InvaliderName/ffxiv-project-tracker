@@ -163,6 +163,19 @@ try
     Check(Presentation.Stock(stock with {Completed=140,Nq=0},false).Ratio==1,"completed material");
     foreach(int column in Enumerable.Range(0,4))
         Check(new Filters{Column=column}.Apply(view,x=>x.ToString()).Count()==2,"sort available "+column);
+    var draft31=Structure.Empty("Test");
+    var tree31=new Structure(draft31);
+    var ph31=(Phase)tree31.Add(draft31.Instances[0],"Verarbeitung");
+    ph31.Materials.Add(new(27725,120));
+    ph31.Steps.Add(new(){Name="Herstellung",Materials=[new(27725,150)]});
+    var warning31=Presentation.Issue(Validation.Errors(draft31).Single(),_=>"Onyx",false);
+    Check(warning31.Contains("Onyx (Any)") && !warning31.Contains("27725") && warning31.Contains("excess 30"),"friendly Onyx issue");
+    Check(Presentation.DistributionNote(PhaseDistribution.Calculate(ph31).Items.Single(),"Onyx",true).Contains("30 Onyx"),"fusion consequence");
+    ph31.Materials[0]=new(27725,150);
+    Check(Validation.Errors(draft31).Count==0,"fixed allocation clears immediately");
+    var group31=Guid.NewGuid();
+    tree31.Join(ph31,group31);tree31.Join(ph31,null);
+    Check(ph31.Group==null && ph31.Steps[0].Group==null && ph31.Materials[0].Quantity==150,"matrix toggles membership only");
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

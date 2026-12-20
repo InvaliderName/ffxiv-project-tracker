@@ -61,3 +61,5 @@ Lizenz AGPL-3.0-only. Der Quellstand gehört zum jeweiligen Release-Tag. Keine �
 Unter Einstellungen → Darstellung schaltet die globale Wahl Hybrid (Standard), Hierarchie oder Abschnitte sofort zwischen Instanzdetail, Baum und Karten um. Sie gilt auch für Entwürfe. Im schmalen Hybridfenster öffnet die Auswahl oben die Instanzliste.
 
 In 3.1 zeigt Materialien angerechnete Menge / Restbedarf (Fehlmenge). Ein Fragezeichen kennzeichnet fehlende Daten. Der Tooltip nennt auch Überschuss. Suche, Sortierfeld und Richtung stehen über der Tabelle. Filter enthält alle drei numerischen Bedingungen. Zurücksetzen löscht Suche und Bedingungen.
+
+Projekteinstellungen zeigen Inventar und drei einklappbare Matrizen. + Gruppe erzeugt eine Spalte. Punkt anklicken zum Zuordnen oder Lösen, Gruppenwechsel bestätigen. Gruppenüberschrift per Klick oder Rechtsklick öffnen. Nur zugeordnete Gruppen überleben das Schließen. Fusion zuerst in den Einstellungsentwurf, danach in den Editor übernehmen. Erst Speichern schreibt den geprüften Stand. Für den Vorlagenvergleich die verknüpfte Vorlage anklicken.

@@ -3,7 +3,12 @@ using System.Text.Json;
 namespace ProjectTracker.Core;
 
 public enum Choice { Local, Incoming }
-public record Conflict(string Path, string Local, string Incoming);
+public record Conflict(string Path, string Local, string Incoming)
+{
+    // Transient view data only. Keep the existing serialised comparison and choice keys.
+    [System.Text.Json.Serialization.JsonIgnore]
+    public (object? Base,object? Local,object? Incoming)? Fields { get; init; }
+}
 
 // Properties merge independently. The typed target is atomic: a new object must never
 // inherit the threshold or role of a competing local edit.
@@ -22,7 +27,7 @@ internal sealed class Merge(IReadOnlyDictionary<string, Choice>? choices)
         }
         if (choices != null && choices.TryGetValue(path, out var answer) && Enum.IsDefined(answer))
             return answer == Choice.Local ? local : incoming;
-        Conflicts.Add(new(path, Show(local), Show(incoming)));
+        Conflicts.Add(new(path, Show(local), Show(incoming)){Fields=(original,local,incoming)});
         return local;
     }
 

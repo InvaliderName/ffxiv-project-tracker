@@ -124,7 +124,8 @@ internal sealed partial class Tracker
             var desc=e.Data.Description;
             if(ImGui.InputText("Description",ref desc,1024)) e.Data.Description=desc;
             Automation(e.Data,null);
-            foreach(var error in e.Errors) ImGui.TextWrapped(error);
+            e.Errors=Issues(e);
+            foreach(var error in e.Errors) Warning(error);
             ImGui.Separator();
             deferred=null;
             Hierarchy(e.Data,null,null,true);
@@ -134,11 +135,21 @@ internal sealed partial class Tracker
         if(!show) { editor=null; dialog=null; }
     }
 
+    private void Warning(string error)
+    {
+        ImGui.PushStyleColor(ImGuiCol.Text,Red);
+        try { ImGui.TextWrapped(error); } finally { ImGui.PopStyleColor(); }
+    }
+    private List<string> Issues(Draft e)
+    {
+        var issues=Validation.Errors(e.Data,id=>Names.ContainsKey(id)).Select(x=>Presentation.Issue(x,ItemName,german)).ToList();
+        if(string.IsNullOrWhiteSpace(e.Name)) issues.Add(L("Name required","Name fehlt"));
+        return issues;
+    }
     private void SaveDraft(Draft e)
     {
         if(e.Template || e.Project?.Standalone==true || e.Project==null && e.Source==null) e.Data.Name=e.Name;
-        e.Errors=Validation.Errors(e.Data,id=>Names.ContainsKey(id));
-        if(string.IsNullOrWhiteSpace(e.Name)) e.Errors.Add("Name required");
+        e.Errors=Issues(e);
         if(e.Errors.Count>0) return;
         if(e.Template) SavePreset(e.Data);
         else if(e.Project is {} p)
@@ -155,7 +166,7 @@ internal sealed partial class Tracker
             }
             if(migration.Changes.Any(x=>x.Type==ChangeType.Structure || x.Type==ChangeType.Materials))
             {
-                Ask(string.Join("\n",migration.Changes.Select(x=>x.Message))+"\nSave with backup?",null,_=>Commit());
+                Ask(string.Join("\n",Differences(latest,migration))+L("\nSave with backup?","\nMit Sicherung speichern?"),null,_=>Commit());
                 return;
             }
             Commit();
@@ -174,11 +185,13 @@ internal sealed partial class Tracker
         var original=e;
         e=new Draft(System.Text.Json.JsonSerializer.Deserialize<Preset>(System.Text.Json.JsonSerializer.Serialize(e.Data))!,e.Name,e.Template,e.Project,e.Source) { Inventory=e.Inventory with { Sources=e.Inventory.Sources.ToHashSet() } };
 
+        List<Guid> instances=[],phases=[],steps=[];
+        matrixPages.Clear();
         dialog=()=>
         {
-            if(!e.Template)
+            if(!e.Template && ImGui.CollapsingHeader(L("General · Inventory sources","Allgemein · Inventarquellen"),ImGuiTreeNodeFlags.DefaultOpen))
             {
-                Text("Inventory sources");
+
                 foreach(var source in Enum.GetValues<Source>())
                 {
                     bool use=e.Inventory.Sources.Contains(source);
@@ -186,43 +199,10 @@ internal sealed partial class Tracker
                     if(ImGui.Checkbox(name,ref use)) { if(use)e.Inventory.Sources.Add(source);else e.Inventory.Sources.Remove(source); }
                 }
             }
-            ImGui.Separator();
-            Text("Synchronization groups");
-            var tree=new Structure(e.Data);
-            foreach(var node in tree.Nodes.ToArray())
-            {
-                ImGui.PushID(node.Id.ToString());
-                try
-                {
-                    var groups=tree.Nodes.Where(x=>x.GetType()==node.GetType() && x.Group.HasValue).Select(x=>x.Group!.Value).Distinct().ToList();
-                    string Label(Guid id)=>node.GetType().Name+" group "+(groups.IndexOf(id)+1);
-                    var phase=node as Phase ?? (node is Step st ? tree.Owner(st) : null);
-                    var instance=e.Data.Instances.Find(x=>x.Id==phase?.Target);
-                    Text(string.Join(" / ",new[]{instance?.Name,node is Step ? phase?.Name:null,node.Name}.OfType<string>()));
-                    ImGui.SetNextItemWidth(210);
-                    if(ImGui.BeginCombo("##group",node.Group is Guid id?Label(id):"Independent"))
-                    {
-                        try
-                        {
-                            void Join(Guid target)
-                            {
-                                if(node.Group!=null && node.Group!=target) Ask($"Move {node.Name} to {Label(target)}?",null,_=>tree.Join(node,target,true));
-                                else tree.Join(node,target);
-                            }
-                            if(ImGui.Selectable("Independent")) tree.Join(node,null);
-                            if(ImGui.Selectable("+ New group")) Join(Guid.NewGuid());
-                            foreach(var gid in groups) if(ImGui.Selectable(Label(gid))) Join(gid);
-                        }
-                        finally { ImGui.EndCombo(); }
-                    }
-                    if(node.Group!=null && tree.Peers(node).Count()>1)
-                    {
-                        Same(); if(Btn("Merge Structures")) FusionDialog(e,node.Id);
-                    }
-                }
-                finally{ImGui.PopID();}
-            }
-            if(Btn("Apply to draft")) {original.Data=e.Data; original.Inventory=e.Inventory; dialog=null;}
+            Matrix<Instance>(e,instances,L("Instance groups","Instanzgruppen"));
+            Matrix<Phase>(e,phases,L("Phase groups","Phasengruppen"));
+            Matrix<Step>(e,steps,L("Step groups","Schrittgruppen"));
+            if(Primary("Apply to draft")) {original.Data=e.Data; original.Inventory=e.Inventory; dialog=null;}
             Same(); if(Cancel()) dialog=null;
         };
     }
@@ -232,33 +212,50 @@ internal sealed partial class Tracker
         Dictionary<Guid,Guid> choices=[];
         var tree=new Structure(e.Data);
         var plan=tree.Preview(member);
+        var priorTitle=caption;
+        caption=L("Merge preview","Fusionsvorschau");
+        void Back(){ dialog=previous;caption=priorTitle; }
+        Dictionary<Guid,Fusion> options=[];
         dialog=()=>
         {
-            Text("Merge preview");
-            foreach(var msg in plan.Changes) ImGui.TextWrapped(msg);
+            Text(L("Open decisions","Offene Entscheidungen")+" · "+plan.Conflicts.Count);
+            var members=tree.Peers(tree.Nodes.First(x=>x.Id==member)).Select(x=>PathFor(e.Data,x));
+            ImGui.TextWrapped(string.Join(" ↔ ",members));
+            foreach(var msg in plan.Changes)
+            {
+                var idx=msg.LastIndexOf(": link ",StringComparison.Ordinal);
+                if(idx>=0) ImGui.TextWrapped(L("Link · ","Verknüpfen · ")+msg[..idx]+" × "+msg[(idx+7)..]);
+                else ImGui.TextWrapped(L("Add · ","Ergänzen · ")+msg);
+            }
             if(plan.Conflicts.FirstOrDefault() is {} conflict)
             {
-                Text("Choose contents for "+conflict.Path);
-                int index=0;
+                ImGui.TextColored(Gold,conflict.Path);
                 foreach(var item in conflict.Options)
                 {
-                    var n=tree.Nodes.FirstOrDefault(x=>x.Id==item.Id);
-                    var phase=n is Step s ? tree.Owner(s) : n as Phase;
-                    var parent=e.Data.Instances.Find(i=>i.Id==phase?.Target);
-                    ImGui.TextWrapped(item.Summary);
-                    if(Btn($"Use {parent?.Name} / {phase?.Name} ({++index})"))
+                    var n=tree.Nodes.Single(x=>x.Id==item.Id);
+                    var key=conflict.Options[0].Id;
+                    if(!options.TryGetValue(item.Id,out var candidate))
+                        options[item.Id]=candidate=tree.Preview(member,new Dictionary<Guid,Guid>(choices){[key]=item.Id});
+                    bool choose=false;
+                    Card(PathFor(e.Data,n),()=>
                     {
-                        choices[conflict.Options[0].Id]=item.Id;
-                        plan=tree.Preview(member,choices);
-                    }
+                        ImGui.TextWrapped(Summary(n));
+                        foreach(var g in tree.Goals(n)) ImGui.TextWrapped(Summary(g));
+                        var ph=candidate.Draft.Phases.FirstOrDefault(x=>x.Id==n.Id||x.Steps.Any(y=>y.Id==n.Id));
+                        if(ph!=null)foreach(var row in PhaseDistribution.Calculate(ph).Items)
+                            ImGui.TextColored(AllocationColor(row.Status),Presentation.DistributionNote(row,ItemName(row.Key.Item),german));
+                        foreach(var issue in Validation.Errors(candidate.Draft)) Warning(Presentation.Issue(issue,ItemName,german));
+                        choose=Primary(L("Use this version","Diese Variante verwenden")+"##"+item.Id);
+                    });
+                    if(choose){ choices[key]=item.Id; plan=candidate; options.Clear(); return; }
                 }
             }
             else
             {
-                foreach(var error in Validation.Errors(plan.Draft)) ImGui.TextWrapped(error);
-                if(Btn("Apply to draft")) { e.Data=plan.Draft; dialog=previous; }
+                foreach(var error in Validation.Errors(plan.Draft)) Warning(Presentation.Issue(error,ItemName,german));
+                if(Primary("Apply to draft")) { e.Data=plan.Draft; Back(); }
             }
-            if(Cancel()) dialog=previous;
+            if(Cancel()) Back();
         };
     }
 
@@ -274,23 +271,31 @@ internal sealed partial class Tracker
             Text($"{p.Name} · v{p.Definition.Version} to v{current.Version}");
             if(plan.Conflicts.FirstOrDefault() is {} conflict)
             {
-                var label=conflict.Path;
-                foreach(var n in new Structure(p.Definition).Nodes.Concat(new Structure(current).Nodes))
-                    label=label.Replace(n.Id.ToString(),n.Name);
-                foreach(var m in p.Definition.Phases.Concat(current.Phases).SelectMany(ph=>ph.Materials)) label=label.Replace(m.Key.ToString(),ItemName(m.Item)+" · "+m.Quality);
-                ImGui.TextWrapped(label);
+                ImGui.TextColored(Gold,L("Open decisions","Offene Entscheidungen")+" · "+plan.Conflicts.Count);
+                var basis=p.Basis??p.Definition;
+                ImGui.TextWrapped(ConflictTitle(conflict.Path,p.Definition,current,basis));
+                if(conflict.Fields is {} values)
+                    ImGui.TextWrapped(L("Base · ","Basis · ")+ValueText(values.Base,basis));
                 foreach(var option in Enum.GetValues<Choice>())
                 {
-                    ImGui.TextWrapped(option==Choice.Local ? conflict.Local : conflict.Incoming);
-                    if(Btn(option==Choice.Local?"Keep local":"Use preset"))
+                    bool local=option==Choice.Local,choose=false;
+                    Card(local?L("Local project","Lokales Projekt"):L("Incoming preset","Neue Vorlage"),()=>
                     {
-                        answers[conflict.Path]=option; plan=Preview(); return;
-                    }
+                        if(conflict.Fields is {} f)
+                            ImGui.TextWrapped(local?ValueText(f.Local,p.Definition):ValueText(f.Incoming,current));
+                        else
+                        {
+                            ImGui.TextWrapped(local?L("Keep the full local structure","Gesamte lokale Struktur behalten"):L("Discard local structural changes","Lokale Strukturänderungen verwerfen"));
+                            foreach(var issue in Validation.Errors(plan.Result.Definition)) Warning(Presentation.Issue(issue,ItemName,german));
+                        }
+                        choose=Primary(local?"Keep local":"Use preset");
+                    });
+                    if(choose){answers[conflict.Path]=option;plan=Preview();return;}
                 }
             }
             else
             {
-                foreach(var change in plan.Changes) ImGui.TextWrapped(change.Message);
+                foreach(var change in Differences(p,plan)) ImGui.TextWrapped(change);
                 if(plan.Changes.Count==0) Text("No structural changes to apply.");
                 if(p.Status!=ProjectStatus.Archived && (newer || plan.Changes.Count>0) &&
                     Btn(newer?"Apply update with backup":"Replace local definition with preset"))

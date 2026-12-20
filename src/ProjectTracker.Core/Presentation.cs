@@ -12,4 +12,50 @@ public static class Presentation
         if(d.Credited==null) return ($"?/{d.Remaining}","(?)",null);
         return ($"{d.Credited}/{d.Remaining}",$"({d.Missing})",d.Remaining==0?1:Math.Clamp((double)d.Credited.Value/d.Remaining,0,1));
     }
+    public static string QualityName(Quality q,bool de) => q switch
+    {
+        Quality.HqOnly=>"HQ",Quality.NqOnly=>"NQ",_=>Local(de,"Any","Beliebig")
+    };
+
+    public static string Issue(string message,Func<uint,string> name,bool de)
+    {
+        // Only translate the validator's generated suffix. User-supplied names are opaque.
+        string T(string en,string german)=>Local(de,en,german);
+        var match=System.Text.RegularExpressions.Regex.Match(message,
+            @", Item (\d+) \((\w+)\)(, Menge -?\d+)?: (.+)$");
+        if(match.Success && uint.TryParse(match.Groups[1].Value,out var id))
+        {
+            var reason=match.Groups[4].Value;
+            if(!de) reason=reason.Replace("Bedarf ","Required ").Replace(", verteilt ",", assigned ").Replace(", Überschuss ",", excess ")
+                .Replace("unbekannte Item-ID.","Unknown item.").Replace("ungültige Qualität.","Invalid quality.")
+                .Replace("Menge muss positiv sein.","Quantity must be positive.").Replace("doppelte Materialzeile.","Duplicate material.");
+            if(de && reason.Contains(". Steps: "))reason=reason.Replace(". Steps: ",". Schritte: ");
+            var quality=Enum.TryParse<Quality>(match.Groups[2].Value,out var q)?QualityName(q,de):"?";
+            var prefix=message[..match.Index];
+            return PathLabel(prefix,de)+" · "+name(id)+" ("+quality+")"+match.Groups[3].Value.Replace("Menge",T("quantity","Menge"))+" · "+reason;
+        }
+        if(message.Contains("ID fehlt oder ist doppelt")||message.Contains("ungültige Instanzreferenz"))
+            return message.Split(':')[0]+T(" · Check duplicate entries and ownership."," · Doppelte Einträge und Zuordnung prüfen.");
+        if(message.EndsWith(": Name fehlt."))return PathLabel(message[..^13],de)+T(" · Enter a name."," · Name fehlt.");
+        if(message.EndsWith("Typ, Wert oder Verknüpfung ungültig."))return PathLabel(message[..message.LastIndexOf(':')],de)+T(" · Invalid target or link."," · Ziel oder Zuordnung ungültig.");
+        return message switch
+        {
+            "Add an instance."=>T(message,"Instanz hinzufügen."),
+            "Invalid synchronization group"=>T(message,"Ungültige Synchronisierungsgruppe."),
+            "Ungültige Schema- oder Inhaltsversion."=>T("Unsupported version.",message),
+            "Mindestens eine Phase erforderlich."=>T("Add a phase.",message),
+            _=>message
+        };
+    }
+
+    private static string PathLabel(string path,bool de) =>
+        de?path.Replace(", Step ",", Schritt "):path.StartsWith("Instanz ")? "Instance "+path[8..]:path;
+
+    public static string DistributionNote(Distribution line,string item,bool de)
+    {
+        var summary=$"{item} · {line.Assigned}/{line.Total}";
+        if(line.Excess>0)return summary+Local(de,$" · {line.Excess} {item} overallocated",$" · {line.Excess} {item} zu viel verteilt");
+        if(line.Unassigned>0)return summary+Local(de,$" · {line.Unassigned} unassigned",$" · {line.Unassigned} frei");
+        return summary+Local(de," · Fully assigned"," · Vollständig verteilt");
+    }
 }
