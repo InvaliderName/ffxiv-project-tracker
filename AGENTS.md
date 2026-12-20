@@ -68,3 +68,12 @@ Die kontinuierliche Dokumentation ist Bestandteil der Definition of Done eines A
 
 Ein Entwicklungscheckpoint stellt nicht automatisch eine öffentliche Plugin-Version oder eine abgeschlossene Phasenabnahme dar.
 
+## Verbindliche UI- und UX-Regeln ab 3.1
+
+MGDB und [finaler HTML-Entwurf](docs/design/Project-Tracker-Design.html) sind die visuelle Referenz. Größere UI-Änderungen vorab prototypisch darstellen und vom Auftraggeber freigeben lassen. Designwerte zentral pflegen, Komponenten in allen Fenstern und allen drei Layouts wiederverwenden. Bei Erweiterungen immer Projekt, Editor und sämtliche Layouts berücksichtigen. Keine Funktion aus gestalterischen Gründen streichen. Neue Texte zentral lokalisieren. Verständliche Namen statt IDs, JSON und technischer Werte verwenden. Spielschreibweise und Nutzereingaben erhalten, Suchnormalisierung isolieren.
+
+## Manueller Prüfstandard für jede Phase
+
+Vor dem Test einen eigenständig ausführbaren Testplan im Repository ablegen. Pro ID Funktion, Ziel, Voraussetzungen, Testdaten, Ausgangszustand, Schritte, Soll, Abhängigkeiten, Wiederherstellung, Ist, Status, Abweichungen und Hinweise festhalten. Gemeinsame Angaben dürfen referenziert werden. Durchführung durch Auftraggeber, gemeinsam oder mit freigegebenem Computer Use ermöglichen. Nur freigegebene Testdaten, keine Gameplay-Automatisierung.
+
+Nach jedem Fall Ist-Datenstand, Ergebnis (Bestanden, Fehlgeschlagen, Teilweise geprüft, Nicht begonnen oder Blockiert), funktionale Fehler und UX-Mängel getrennt, Restschritte und nächste ID fortlaufend dokumentieren, committen und pushen. Fehler mit Reproduktion belegen. Prüfung und Korrektur trennen. Nach jedem Block Ergebnisse und offene Punkte berichten und auf Freigabe warten.

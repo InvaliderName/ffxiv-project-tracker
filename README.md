@@ -53,3 +53,7 @@ Der Workflow baut bei Push und Pull Request. Nach ausdrücklicher Freigabe auf m
 [Recherche Phase 2.5](PHASE_2_5_RECHERCHE.md) · [Abschlussbericht Phase 2](PHASE_2_ABSCHLUSS.md) · [Abschlussbericht Phase 1](PHASE_1_ABSCHLUSS.md) · [Architektur](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Testmatrix und Grenzen](KNOWN_ISSUES.md) · [Änderungen](CHANGELOG.md) · [Entwicklungsregeln](AGENTS.md)
 
 Lizenz AGPL-3.0-only. Der Quellstand gehört zum jeweiligen Release-Tag. Keine Übernahme von Influx-Code.
+
+## Entwicklung 3.1
+
+[Verbindlicher Entwurf](docs/design/Project-Tracker-Design.html) · [Entwicklungsstand](PHASE_3_1_PROGRESS.md). Die HTML-Datei lässt sich offline öffnen. Das Plugin zeichnet nativ über ImGui. Veröffentlichung und Ingame-Abnahme stehen aus.

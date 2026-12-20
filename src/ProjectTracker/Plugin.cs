@@ -47,6 +47,7 @@ public sealed class Plugin : IDalamudPlugin
         catch (Exception ex) { log.Warning(ex, "Einstellungen konnten nicht geladen werden."); settings = new(); }
         var root = Workspace.Prepare(pi.GetPluginConfigDirectory());
         goals = new(root, player, unlock, data, log);
+        Tracker.SetLanguage(data.Language.ToString());
         ui = new(session, data, settings, () => pi.SavePluginConfig(settings), root, goals, textures);
         goals.Saved += ui.Updated;
         try

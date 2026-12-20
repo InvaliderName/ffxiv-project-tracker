@@ -165,3 +165,7 @@ Materialverbrauch, Mindestbestand, Beobachtung, manuelle Aufgaben und Inhaltszä
 - Verbrauch und gemeinsame HQ-/NQ-Zuteilung erhalten. Zusätzliche Ziele über stabile IDs und typisierte Werte ergänzen. Aktuelle Beobachtungen von dauerhaften Projektabschlüssen trennen.
 - Bei gemischten Phasen alle Pflichtziele in die Abschlussprüfung aufnehmen. Manuelle Ausnahmen, Bindungen und lokale Abweichungen eigenständig speichern. Schema 1 vor jeder Konvertierung prüfen und sichern.
 - Abdeckung und Herkunft je Datenquelle neben Current, Cached und unbekannt erfassen. Keine Bestände konkurrierender Anbieter addieren. Native Erfassung unabhängig vom Editor bewerten.
+
+## 3.1 · Native Darstellung
+
+docs/design/Project-Tracker-Design.html ist eine reine Referenz. Theme kapselt ImGui-Farben und Größen im Draw-Aufruf per IDisposable. Presentation enthält UI-nahe, ohne Spiel testbare Entscheidungen. Keine neue Datenmigration.

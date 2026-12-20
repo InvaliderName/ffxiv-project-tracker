@@ -10,7 +10,6 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
 {
     public bool Open, Request, Connected;
     public string Error = "";
-    private static readonly Vector4 Gold = new(1,.8f,.3f,1), Green = new(.38f,.9f,.61f,1), Red = new(1,.44f,.42f,1), Gray = new(.7f,.73f,.78f,1);
     private ITextureProvider Textures => textures;
     private readonly Dictionary<Guid,Project> projects = [];
     private readonly Dictionary<Guid,Preset> presets = [];
@@ -34,7 +33,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     private static void Same() => ImGui.SameLine();
     private static bool Btn(string label, string hint = "")
     {
-        bool hit = ImGui.SmallButton(label);
+        bool hit = ImGui.Button(label);
         if (hint.Length > 0) Tip(hint);
         return hit;
     }
@@ -58,7 +57,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
         {
             ImGui.TextWrapped(title);
             bool enter = initial != null && ImGui.InputText("##input",ref input,180,ImGuiInputTextFlags.EnterReturnsTrue);
-            if ((Btn(initial == null ? "Confirm" : "Save") || enter) && (initial == null || allowEmpty || !string.IsNullOrWhiteSpace(input)))
+            if ((Primary(initial == null ? "Confirm" : "Save") || enter) && (initial == null || allowEmpty || !string.IsNullOrWhiteSpace(input)))
             {
                 accept(input.Trim());
                 if(dialog!=null) dialog = previous;
@@ -117,6 +116,16 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     }
 
     public void Draw()
+    {
+        if(Open || navigator || detached.Count>0 || editor!=null || dialog!=null)
+        {
+            using var theme = new Theme();
+            DrawWorkspace();
+        }
+        else DrawWorkspace();
+    }
+
+    private void DrawWorkspace()
     {
         if (session.Character == 0)
         {

@@ -115,7 +115,11 @@
 
 Spätere Optionen ohne Implementierungsfreigabe umfassen wiederholbare Projekte, weitere Anforderungstypen, automatische Erkennung, Kosten, weitere Inventarquellen, projektübergreifende Planung und Synchronisierung.
 
-## Nächste Entwicklungsphase – Materialübersicht
+## Phase 3.1 – in Arbeit
+
+Phase 3 technisch abgenommen. Verbindlich ist der [Arbeitsstand](PHASE_3_1_PROGRESS.md). In 3.1 bleibt der Restbedarf maßgeblich. Zurückgestellt bleiben Compact Tracker, Herkunftsnachweise, neue Berechnungsmodelle, Anforderungen, Datenprovider und Inventarschnittstellen, zusätzliche Automatik, neue Synchronisierungsfunktionen, Import/Export, integrierte Presets und Phase 4.
+
+## Später – Materialübersicht
 
 Geplant am 19.12.2026. Die aktuelle [Restbedarfsansicht](README.md) und die [Abnahme von Fall 17](PHASE_3_TESTS.md) bleiben bis zur Umsetzung unverändert.
 

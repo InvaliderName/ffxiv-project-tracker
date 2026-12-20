@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P31-A Designsystem und Referenz · Theme, gemeinsame Buttons und Sprachfallback implementiert.
+
 ## 0.3.0.0 – 2026-12-17 (Phase-3-Test)
 
 - P3-E2 Stabile Zuordnung nach Umbenennung – Merge Structures bevorzugt bestehende Zuordnungen vor der Namenssuche.

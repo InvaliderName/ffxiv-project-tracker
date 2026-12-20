@@ -150,6 +150,8 @@ try
     var report=Report.Create("0.3",session,false,[sample],new Observations(1),0,false,false);
     Check(!report.Contains(sample.Name) && !report.Contains(sample.Id.ToString()) && report.Contains("Project 1"),"diagnostics privacy");
     Check(before==System.Text.Json.JsonSerializer.Serialize(sample),"diagnostics read only");
+    Check(Presentation.German("German") && !Presentation.German("English") && !Presentation.German("Japanese"),"UI client fallback");
+    Check(Presentation.Local(true,"Open","Öffnen")=="Öffnen" && Presentation.Local(false,"Open","Öffnen")=="Open","UI language");
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

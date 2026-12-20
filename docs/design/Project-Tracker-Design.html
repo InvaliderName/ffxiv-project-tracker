@@ -1,0 +1,546 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Tracker · Entwurfsvergleich 3.1</title>
+<style>
+*{box-sizing:border-box} :root{font:13px Inter,"Segoe UI",system-ui,sans-serif;color:#edf0f7;color-scheme:dark;--mut:#a6aec1;--vio:#c5afff;--line:#2e2d40;--bg:#141923;--g:#65dab0;--y:#f5c46e;--r:#ff8796}
+body{margin:0;background:radial-gradient(ellipse at 74% 0%,#30234752,transparent 52%),#0b0e14;min-height:100vh}
+button,select,input,textarea{font:inherit;color:inherit;min-width:0;background:#0d111b;border:1px solid #343446;border-radius:7px;padding:6px 9px}
+button,select{cursor:pointer}button{background:#242237;border-color:#414052;color:#ded4f8;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:550;white-space:nowrap;line-height:18px}
+button:hover,select:hover{background:#332b49;border-color:#796399;color:white}button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:2px solid #b7a0ef;outline-offset:1px}svg{width:16px;height:16px;flex:none;vertical-align:middle}
+.flex,nav,.row,.tools,.end,.segment,header,footer,label{display:flex;align-items:center;gap:8px;min-width:0}.wrap,footer,.tools{flex-wrap:wrap}.grow{flex:1;min-width:0}.end{justify-content:flex-end;flex-wrap:wrap}.mut,small{color:var(--mut)}small{font-size:11.5px}
+.lab{margin:auto;max-width:1220px;padding:18px 20px;gap:14px;justify-content:center;flex-wrap:wrap}.lab select{font-size:12px;padding:7px}.segment{background:#10141e;border:1px solid var(--line);padding:3px;border-radius:10px;gap:2px}.segment button,.ghost,nav button,.flat{background:transparent;border:1px solid transparent;color:var(--mut);padding:5px 9px}.segment button.on,.on{background:#362c50;color:#efe7ff;border-color:#66528c}.segment button:hover,.ghost:hover,.flat:hover{background:#332b49;color:white}
+.lab strong{font-size:11px;text-transform:uppercase;letter-spacing:1.55px;color:#bba5eb}.primary{background:#714bc0;border-color:#9271d6;color:#fff}.primary:hover{background:#845bd8}
+#frame{margin:auto;max-width:calc(100% - 24px);width:1050px;container-type:inline-size}
+main{border:1px solid #403a54;background:#10141e;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #0005}
+nav{padding:0 17px;border-bottom:1px solid #34303e;gap:22px;background:#141822;flex-wrap:wrap}nav button{position:relative;font-size:13px;font-weight:600;padding:13px 1px;color:#9da4b6;border:0;border-radius:0}nav button.active{color:#e4d8ff}nav button.active:after{content:"";position:absolute;height:3px;border-radius:3px;bottom:-1px;left:0;right:0;background:#b59aef;box-shadow:0 0 16px #a282d855}nav button:hover{background:transparent;color:#fff}
+.brand{font-size:16px;font-weight:700;letter-spacing:-.4px;margin-right:auto;display:flex;align-items:center;gap:8px}.brand svg{color:#c4a4ff;width:23px;height:23px}.brand span{color:#b6a3ed;margin-left:-4px}
+.projects{padding:9px 15px;flex-wrap:wrap;gap:5px}.projects button,.tools button{font-size:12px;padding:4px 8px;max-width:100%}.clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:left}
+.hero{margin:0 14px;position:relative;border:1px solid #403858;background:linear-gradient(110deg,#231f38,#191a2d 70%);border-radius:11px;overflow:hidden;padding:15px 18px}.sky{position:absolute;height:100%;width:48%;right:0;top:0;pointer-events:none}.hero>div{position:relative}.hero h1{font-size:22px;letter-spacing:-.65px;margin:0;font-weight:680;overflow-wrap:anywhere}.hero .tools{margin-left:auto;justify-content:flex-end}.hero button{background-color:#242237ed}.hero button.primary{background:#714bc0}.hero button:hover{background:#493960}
+.badge,.tag{font-size:11px;display:inline-flex;align-items:center;gap:5px;background:#63dbaa15;color:var(--g);border-radius:5px;padding:3px 7px;font-weight:600}.tag{color:#babcd1;background:#ffffff0b;padding:2px 6px;white-space:nowrap}.dot{width:6px;height:6px;border-radius:50%;background:currentColor}.hero p{margin:4px 0 10px;color:#c1bed6;font-size:12px;max-width:72%}.hero .meter{max-width:450px;width:62%}.hero .meter b{font-size:13px}.hero .track{height:7px}
+.sub{margin:0 15px;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.sub nav{background:none;border:none;padding:0;gap:17px}.sub .tools{margin-left:auto;gap:2px}.sub button.ghost{padding:4px 6px}
+#tree{padding:10px 14px 14px;max-height:max(355px,calc(100vh - 350px));overflow:auto;scrollbar-color:#49415f #121620;scrollbar-width:thin}
+.row{min-height:31px;gap:7px;padding:2px 10px;border-bottom:1px solid #ffffff08;position:relative;font-variant-numeric:tabular-nums}
+.row:hover{background:#27263b!important}.row .flat{padding:2px;border-radius:5px}.row .title{flex:1;font-size:13px;color:#e3e5f1}.row .title[data-act]{cursor:pointer}.row .title:hover{color:white}
+.instance{background:#28233c;border-radius:7px;min-height:37px}.instance .title{font-size:14px;font-weight:680;color:#e4d8ff}.phase{background:#1b2130;min-height:34px}.phase .title{font-weight:630}.step .title{font-weight:550}.item .title,.goal .title{color:#c2cadd;font-size:12.5px}
+.row input[type=checkbox],input[type=checkbox]{accent-color:#9273db;width:15px;height:15px;flex:none;margin:0;cursor:pointer}
+.meter{display:flex;align-items:center;gap:10px;width:clamp(150px,27cqw,285px);font-size:12px;color:var(--tone);font-variant-numeric:tabular-nums;flex:none}.track{flex:1;background:#ffffff13;border-radius:3px;height:5px;overflow:hidden}.track i{display:block;height:100%;background:var(--tone);border-radius:3px}.meter b{font-weight:580;text-align:right;min-width:84px}.vio{color:var(--vio)}.red{color:var(--r)!important}.green{color:var(--g)}.yellow{color:var(--y)}
+.A>.branch+.branch{margin-top:7px}.A .children{margin-left:16px;border-left:1px solid #38374d;padding-left:4px}.A .children>.branch>.row:before,.A .children>.item:before,.A .children>.goal:before{content:"";position:absolute;left:-5px;width:10px;height:1px;background:#41415b}
+.B{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}.B>.branch{background:#171b28;border:1px solid #39334c;border-radius:12px;overflow:hidden}.B .instance{border-radius:0;min-height:46px}.B .instance+.children{padding:10px;display:grid;gap:10px}.B .children .branch:has(>.phase){border:1px solid #303448;border-radius:9px;overflow:hidden;background:#10151f}.B .phase{min-height:40px}.B .step{margin:4px 0 0;border-top:1px solid #313044;background:#ffffff04}.B .item,.B .goal{padding-left:22px;min-height:35px}.B .meter{width:120px;gap:5px}.B .row{gap:5px;padding-right:8px}.B .row:has(.qty){flex-wrap:wrap}.B .row:has(.qty) .meter{order:8;width:100%}
+.C{display:grid;grid-template-columns:minmax(168px,24%) minmax(0,1fr);gap:12px;align-items:start}.rail{display:grid;gap:6px;position:sticky;top:0;background:#10141e;z-index:1}.rail button{display:grid;width:100%;gap:8px;text-align:left;justify-content:stretch;padding:12px;background:#171c29;border:1px solid var(--line);white-space:normal;overflow-wrap:anywhere}.rail button.on{background:#302747;border-color:#a589e4}.rail button:hover{border-color:#796399}.rail .meter{width:100%}.rail small,.eyebrow{font-size:10px;font-weight:650;letter-spacing:1.35px;text-transform:uppercase;color:#bba7dc}
+.C .phase{border-left:3px solid #9074cf;border-radius:5px;margin-top:8px}.C .step{background:#181d29}.C .item,.C .goal{padding-left:31px}.C .meter{width:clamp(135px,21cqw,240px)}
+.icon{width:22px;height:22px;flex:none;border:1px solid #ffffff35;border-radius:5px}.item,.goal{padding-left:15px}.qty{width:72px;padding:3px 4px;font-weight:600}.row .actions{gap:2px}.actions button{height:25px;padding:3px 5px;font-size:12px}.drag{cursor:grab;color:#9093ac}.dragging{opacity:.45}.drop{box-shadow:inset 0 2px var(--vio)}
+footer{padding:8px 16px;background:#141923;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut)}footer .flex{gap:5px}.note{margin:12px auto 20px;color:#979aae;text-align:center;font-size:12px;line-height:1.6}
+dialog{background:var(--bg);color:#edf0f7;border:1px solid #514365;padding:18px;border-radius:13px;box-shadow:0 18px 80px #0009;width:min(470px,94vw);max-height:88vh;overflow:auto}dialog::backdrop{background:#060812ac}h2{font-size:17px;margin:0;overflow-wrap:anywhere}dialog header{margin-bottom:14px}dialog label{margin:9px 0;overflow-wrap:anywhere}dialog .end{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}dialog p{line-height:1.5;color:#c7c6db}dialog input:not([type=checkbox]),textarea,dialog select{width:100%}dialog select{max-width:100%}.menu{display:grid;gap:4px}.menu button{justify-content:flex-start}.panel{padding:18px;line-height:1.6;overflow-wrap:anywhere}.panel h2{margin-bottom:12px}.panel label{margin:9px 0}.scroll{overflow:auto;max-height:33vh}.error{color:var(--r);padding:6px 0;font-size:12px}#msg{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#352951;padding:10px 16px;border-radius:8px;z-index:6;box-shadow:0 4px 30px #0008}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px;border-bottom:1px solid var(--line)}td .meter{width:100%;min-width:100px}
+@container(max-width:850px){.B{grid-template-columns:1fr}.B .meter{width:30%}.sub{gap:4px}.sub .tools{margin-left:0}.hero .tools{margin-left:0}.hero p{max-width:none}.hero .meter{width:100%}.hero h1{font-size:19px}.hero .tools{width:100%;justify-content:flex-start}nav{gap:13px}.C{grid-template-columns:165px minmax(0,1fr)}.actions .txt{display:none}}
+@container(max-width:680px){.brand{width:100%;padding-top:10px}nav{gap:5px 14px}nav button{padding:9px 0;font-size:12px}.C{display:block}.rail{display:flex;overflow:auto;padding-bottom:6px}.rail button{min-width:147px;display:block;padding:7px}.rail .meter{margin-top:6px}.rail small{display:none}.row{gap:4px;padding-inline:5px}.row .meter,.B .meter,.C .meter{width:100px;gap:3px}.meter b{min-width:74px;font-size:11px}.row:has(.qty){flex-wrap:wrap}.row:has(.qty) .meter{order:8;width:100%}.hero{padding:10px}.hero,.sub{margin-inline:8px}#tree{padding:8px}.A .children{margin-left:8px}.sky{opacity:.55}.row .tag{font-size:10px;padding:2px}.lab{gap:4px}.actions .txt{display:none}.projects{padding:7px}.sub .tools{padding-bottom:5px}.row .actions{gap:0}.hero .grow{flex-basis:100%}}
+@container(max-width:480px){.row .meter{width:78px}.row .meter .track{display:none}.row .meter b{min-width:0;flex:1}.row .tag{display:none}.row .actions button{padding:2px}.hero .tools{gap:3px}.row .title{font-size:12px}.row .actions .auto{display:none}nav button svg{display:none}.row .drag{display:none}.qty{width:57px}.row:has(.qty) .meter .track{display:block}}
+@media(max-width:650px){.lab{padding:8px;gap:5px}.lab strong{display:none}.segment button{font-size:12px;padding:4px 6px}.lab select{padding:5px}.lab .segment{gap:0}#frame{max-width:calc(100% - 8px)}}
+
+/* Phase 3.1 · Lokale Designstudie */
+#tree.C .rail{max-height:max(330px,calc(100vh - 385px));overflow:auto;scrollbar-width:thin}
+.rail button{min-width:0}.rail .meter{min-width:0}.rail strong{text-align:left}
+@container(max-width:680px){#tree.C .rail button{min-width:150px}}
+.hero .preset{margin-left:6px;padding:3px 7px;font-size:11.5px;background:#302939;color:#ffda90;border-color:#775c42}
+.hero .synced{color:var(--g);border-color:#386056}
+dialog{background:#141923;max-height:92vh;padding:20px;scrollbar-width:thin}
+dialog.sheet{padding:0;max-width:calc(100vw - 20px);width:min(var(--sheet,1050px),calc(100vw - 20px));overflow:hidden;container-type:inline-size}
+dialog.sheet[open]{display:flex;flex-direction:column}
+dialog.sheet::backdrop{background:#05070dbf}
+.sheet header,.sheet footer{flex:none;padding:15px 20px;background:#191c2b;gap:12px;margin:0}
+.sheet header{border-bottom:1px solid #34303e}.sheet h2{font-size:19px;letter-spacing:-.4px;margin-top:3px}.sheet h3{margin:0;font-size:14px}.sheet footer{font-size:12px}.sheet footer button,.sheet header button{font-size:13px}
+.sheet section.body{overflow:auto;padding:17px 20px;scrollbar-width:thin;line-height:1.5}
+.sheet p{margin:6px 0 12px}.sheet .eyebrow{font-size:10px}.sheet button{white-space:normal}.sheet footer button{max-width:100%}
+.sheet .boxIcon{display:grid;place-items:center;background:#32294a;border:1px solid #544473;border-radius:10px;color:#c6aeff;width:39px;height:39px;flex:none}.boxIcon svg{width:21px;height:21px}
+.card31,.compare,.change{background:#10141e;border:1px solid #343346;border-radius:10px;overflow:hidden}
+.card31{padding:12px}
+.sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px}.sources label{margin:3px 0}.sheet details summary{cursor:pointer;font-weight:600;color:#dfd3fb}.sheet details[open] summary{margin-bottom:8px}.sheet details{margin-bottom:16px}
+.sheet .legend{font-size:12px;margin:3px 0 12px}.sheet .legend b{color:#cbbaff}
+
+.radio:before,.choice:before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;border:1.5px solid #726f89;flex:none}.radio:hover:before,.choice:hover:before{border-color:#ceb4ff}.radio[aria-pressed=true]:before,.choice[aria-pressed=true]:before{background:#c9aeff;border-color:#b69af4;box-shadow:inset 0 0 0 3px #312648}
+.sheet .menu button{padding:10px}.sheet .menu button:not(:hover){background:#202232}
+.change{margin:8px 0}.change>div{padding:9px 12px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:12px;overflow-wrap:anywhere}.change>div:last-child{border:0}.change .kind{flex:0 0 93px;font-weight:600;font-size:12px}.change small{display:block}.compare{padding:14px;margin:12px 0}.compare .flex{overflow-wrap:anywhere}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.choice{padding:12px;text-align:left;justify-content:flex-start;align-items:flex-start;gap:9px;background:#1a1e2c}.choice:before{margin-top:3px}.choice strong,.choice small{display:block;overflow-wrap:anywhere}.choice strong{margin:4px 0;color:#f6f4ff;font-size:15px}.choice small{font-weight:400}.choice[aria-pressed=true]{border-color:#b59aef;background:#302747}.effect{margin-top:9px;padding:9px 12px;border-radius:6px;background:#ffffff06;font-size:12px}.effect.red{background:#ff879610}.effect.green{background:#65dab00c}.effect.yellow{background:#f5c46e10}
+#tree.materials31{padding-top:14px}.mathead,.matrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:15px;padding:9px 12px;align-items:center;font-variant-numeric:tabular-nums}.mathead{color:var(--mut);font-size:12px;background:#232338;border-radius:8px 8px 0 0;margin-top:10px}.matrow{background:#141923;border-bottom:1px solid #292b3d;min-height:46px}.matrow:hover{background:#201f32}.matrow .name{overflow-wrap:anywhere}.matvalue{display:grid;grid-template-columns:minmax(106px,auto) minmax(62px,1fr);gap:10px;align-items:center}.digits{white-space:nowrap;font-weight:600}.digits span{margin-left:5px}.bar31{height:21px;border-radius:5px;position:relative;background:#282c3a;overflow:hidden;text-align:center;line-height:21px;font-size:12px;color:#fff}.bar31 i{display:block;position:absolute;inset:0 auto 0 0;background:var(--tone);opacity:.43}.bar31 b{position:relative;text-shadow:0 1px 3px #000,0 0 3px #000}.matfilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.matfilters input{width:76px}.matfilters select{flex:1}.matfilters label{margin-top:4px}.sort31{font-size:12px}.seg31{width:max-content;max-width:100%;flex-wrap:wrap}.wide31{width:100%}.sheet .wrap>*{max-width:100%}
+@container(max-width:740px){.matfilters{grid-template-columns:1fr}.sources{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet header,.sheet footer,.sheet section.body{padding:12px}.matvalue{display:flex;flex-direction:column;align-items:stretch;gap:4px}.matrow,.mathead{padding:8px;gap:7px}.matvalue .digits{font-size:12px}.mathead{font-size:11px}.matrow .flex{flex-wrap:wrap}.matrow .name{flex:1;min-width:85px}.choice{padding:9px}}
+@container(max-width:490px){.choices,.sources{grid-template-columns:1fr}.sheet .boxIcon{display:none}.change>div{display:block}.sheet h2{font-size:16px}.sheet footer .grow{flex-basis:100%}.hero .preset{margin-left:0}.digits{white-space:normal}.mathead small{display:none}}
+.sheet .mfoot,.sheet footer,.sheet .effect,.sheet .choice>div,.sheet .card31{overflow-wrap:anywhere;min-width:0}
+.sheet .scroller{overscroll-behavior:contain}.sheet .body{min-height:0}.sheet footer button,.sheet .choice{white-space:normal}.sheet footer button span{white-space:normal}
+.sheet .choice{width:100%}.sheet .choice[aria-pressed=true]:hover{border-color:#d6c7ff}
+#tree .row .title{min-width:0}.hero .tools .primary{color:white}
+@container(max-width:680px){.hero .preset{margin-left:0}.matrow .name{font-size:12px}.mathead small{display:none}.sheet footer .grow{flex-basis:100%}}
+
+/* Gruppenverwaltung: eine vertikale Scrollfläche, je Ebene ein horizontaler Versatz. */
+.sheet .body:has(.groupgrid){padding-block:0;scroll-padding-top:96px;overflow-anchor:none}
+.groupgrid{display:flex;flex-direction:column;gap:10px;padding-block:12px}
+.groupgrid .legend{margin:0 2px;color:var(--mut);font-size:12px}
+.groupgrid .unit{border:1px solid #343346;border-radius:10px;background:#10141e;min-width:0;isolation:isolate}
+.groupgrid .unitHead{position:sticky;top:0;z-index:5;background:#191d2b;border-radius:9px 9px 0 0;box-shadow:0 1px #343346}
+.groupgrid .unit.collapsed .unitHead{border-radius:9px;box-shadow:none}
+.groupgrid .unit.collapsed :is(.xhead,.xrows,.sources){display:none}
+.groupgrid .heading{display:flex;align-items:center;padding-right:10px;background:#222038;border-radius:inherit}
+.groupgrid .toggle31{min-height:42px;padding:7px 12px;gap:9px;color:#e4d8ff;flex:1;justify-content:flex-start;background:none;border:0;text-align:left}
+.groupgrid .toggle31:hover{background:#332b49}.toggle31 small{margin-left:auto;font-weight:400;text-align:right}
+.toggle31[aria-expanded=true] .chev31{transform:rotate(90deg)}
+.groupgrid .sources{padding:9px 14px;gap:4px 18px}
+.groupgrid .create31{padding:3px 8px;font-size:12px;color:#dacbff;background:#392d55;border:1px solid #625080}
+.groupgrid .create31:hover{background:#514174;border-color:#a589e4}
+.groupgrid .xhead,.groupgrid .xrows{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#77649d #121620}
+.groupgrid .xrows{scrollbar-width:none}.xrows::-webkit-scrollbar{display:none}
+.groupgrid .matrix31{--col:56px;--label:min(360px,44cqw);--cols: minmax(var(--label),1fr) repeat(var(--count),var(--col))}
+.groupgrid .matrix31[data-empty]{--cols:minmax(0,1fr)}
+.groupgrid .gridrow{display:grid;grid-template-columns:var(--cols);min-width:calc(var(--label) + var(--count) * var(--col));align-items:stretch;border-top:1px solid #292b3d;font-size:12.5px}
+.groupgrid .name31{position:sticky;left:0;z-index:1;display:flex;align-items:center;gap:7px;min-width:0;background:#141923;padding:6px 12px;box-shadow:1px 0 #343346}
+.groupgrid .name31 .clip{flex:1}.groupgrid .name31 small{font-size:11px;color:#a6aec1}
+.groupgrid .xhead .name31{background:#191d2b;font-size:12px;color:#a6aec1;font-weight:600}
+.groupgrid .xhead button{font-size:12px;gap:2px;color:#cbbbfb;border-radius:5px;padding:4px 0;min-height:34px}
+.groupgrid .xhead button svg{width:12px}.groupgrid .xhead .clip{flex:0 1 auto}
+.groupgrid .gridrow>*+*{border-left:1px solid #ffffff08}
+.groupgrid .radio{display:flex;align-items:center;justify-content:center;height:auto;min-height:32px;padding:0;border:0;border-left:1px solid #ffffff08;border-radius:0;background:none}
+.groupgrid .radio[aria-pressed=true]{background:#342950}.groupgrid .xrows .gridrow:hover,.groupgrid .xrows .gridrow:hover .name31{background:#242237}
+.groupgrid .radio:hover{background:#433460}.groupgrid button:focus-visible{outline-offset:-2px}
+.groupgrid .context31{position:sticky;left:0;display:flex;align-items:center;gap:6px;background:#232338;color:#d0bff8;font-size:12px;font-weight:600;padding:6px 12px;min-width:0}
+.groupgrid .context31 svg{width:14px;height:14px;color:#a78fd6}
+.context31 .owner31{max-width:48%;color:#bbb8d5;font-weight:500}.context31 .clip{display:block}
+.groupgrid .empty31{padding:10px 12px;color:var(--mut)}
+@container(max-width:620px){
+ .groupgrid .matrix31{--col:46px;--label:clamp(128px,45cqw,248px)}
+ .groupgrid .toggle31{padding:6px 8px;gap:5px}.toggle31 small{font-size:11px}
+ .groupgrid .create31 span,.groupgrid .toggle31>.level31{display:none}
+ .groupgrid .name31{padding:5px 8px;gap:4px}.groupgrid .create31{padding:3px 6px}
+ .groupgrid .xhead button svg{display:none}.groupgrid .name31 small{font-size:10px}
+ .groupgrid .sources{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;padding:8px}
+}
+@container(max-width:390px){.groupgrid .sources{grid-template-columns:1fr}.groupgrid .toggle31 small{display:none}}
+
+.groupgrid .xhead button{flex-wrap:wrap;align-content:center;line-height:15px;row-gap:1px;min-width:0}
+.groupgrid .xhead button .clip{flex:0 0 100%;width:100%;display:block;font-size:10px;font-weight:400;padding-inline:3px}
+.groupgrid .heading .create31{flex:none}
+.groupgrid .xrows .gridrow{scroll-margin-block:96px 4px}
+
+.groupgrid .context31{width:100%}
+.groupgrid .matrix31 .xrows{scroll-padding-left:var(--label)}
+@container(max-width:620px){.groupgrid .matrix31{--label:clamp(125px,43cqw,248px)}}
+</style>
+<body><header class="lab" id="lab"></header><div id="frame"><main id="app"></main><div class="note" id="note"></div></div><dialog id="dlg"></dialog><div id="msg" hidden></div>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),clone=structuredClone
+const paths={logo:'M12 1 3 8l9 15 9-15z M3 8h18M12 1 8 8l4 15 4-15z',box:'M12 2 2 7v10l10 5 10-5V7z M2 7l10 5 10-5M12 12v10M7 5l10 5',copy:'M8 8h13v13H8z M16 5V2H3v14h2',folder:'M2 5h8l2 3h10v12H2z',gear:'M3 6h8m4 0h6M3 18h3m4 0h11M11 3h4v6h-4zM6 15h4v6H6z',pulse:'M2 12h5l3-9 4 18 3-9h5',edit:'m4 15 12-12 5 5L9 20l-6 1z M13 6l5 5',pop:'M13 3h8v8M21 3 10 14M9 5H3v16h16v-6',plus:'M5 12h14M12 5v14',down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',open:'m7 7 5-5 5 5M7 17l5 5 5-5',shut:'m7 3 5 5 5-5M7 21l5-5 5 5',refresh:'M20 10a8 8 0 1 0-1 7M20 4v6h-6',list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',link:'M9 15l6-6m-5-2 2-2a5 5 0 0 1 7 7l-2 2m-3 3-2 2a5 5 0 0 1-7-7l2-2',more:'M5 12h.2M12 12h.2M19 12h.2',x:'M6 6l12 12M6 18 18 6',layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',flag:'M5 22V3h8l2 3h6v10h-8l-2-3H5',step:'M4 3v12h15m-4-4 4 4-4 4',drag:'M9 5h.1M15 5h.1M9 12h.1M15 12h.1M9 19h.1M15 19h.1',save:'M4 12l5 5L20 6'}
+const ic=k=>k?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(['drag','more'].includes(k)?3.5:1.8)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>':''
+const btn=(a,t='',i='',c='ghost',tip=t,id='')=>'<button type="button" class="'+c+'" data-act="'+a+'" data-id="'+id+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'">'+ic(i)+(t?'<span class="clip">'+esc(t)+'</span>':'')+'</button>'
+const sky='<svg class="sky" viewBox="0 0 500 126" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="sky"><stop stop-color="#221f36" stop-opacity="0"/><stop offset="1" stop-color="#57418a"/></linearGradient><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".46" stop-color="white"/></linearGradient><mask id="f"><rect width="500" height="126" fill="url(#fade)"/></mask></defs><g mask="url(#f)"><rect width="500" height="126" fill="url(#sky)"/><circle cx="329" cy="68" r="44" fill="#c1a8ff18"/><circle cx="329" cy="68" r="34" fill="#ddc8ff90"/>'+Array.from({length:48},(_,i)=>'<circle cx="'+i*37%500+'" cy="'+i*53%117+'" r="'+(i%4?0.7:1.3)+'" fill="#f3eaffaa"/>').join('')+'<path fill="#594a86" d="M0 104 90 60 124 78 165 49 189 65 218 46 299 98 363 70 385 83 430 44 456 72 500 34V126H0Z"/><path fill="#382f5d" d="M0 120 90 89 117 100 180 81 260 111 323 97 356 103 405 78 420 83 500 59V126H0Z"/><path fill="#211e3d" d="M220 126 345 111 375 97 383 97V67l4-16 4 16v14h9V54l6-24 6 24v18h5V44l5-25 5 25v38h9V59l4-16 4 16v32l56-15v50Z"/><g fill="#e1c0fc"><path d="M405 55h2v8h-2zm16-9h2v8h-2zm0 17h2v6h-2zm-15 17h2v6h-2zm33-18h2v7h-2z"/></g><g transform="translate(222 22) rotate(-8)" fill="#1b1933"><path d="M0 32q19-39 76-10Q48 45 0 32M8 28-5 12l18 6M16 37h46L46 46H28z"/><path stroke="#211934" d="m18 28 9 14m28-18-9 19M32 27v14"/><path stroke="#bea2ed" fill="none" d="M14 25q20-13 48-4"/></g></g></svg>'
+let uid=0
+const node=(k,n,kids=[],o={})=>({id:++uid,k,n,kids,...o}),mat=(i,q,v=0,quality='Alle')=>node('item',catalog[i][0],[],{i,q,v,quality}),goal=(i,lv=0,ok=false)=>node('goal',catalog[i][0],[],{i,lv,ok}),step=(n,kids,done=false,o={})=>node('step',n,kids,{done,...o}),phase=(n,kids,done=false,o={})=>node('phase',n,kids,{done,...o})
+const catalog=[['Onyx','#bba2ed',27725],['Feuerkristall','#ff9260',8],['Eiskristall','#68d9ff',9],['Dunkelstahlbarren','#91a3bd',5062],['Astralbirkenbauholz','#e2ac71',5362],['Hochwertiges ätherisch behandeltes Wolframstahlblech','#9ae4bd',7201],['Wings of Resolve','#9fead7',346],['Schneller Chocobo','#f5bd65',1],['Dunkelritter','#ba99fb',32],['Maschinist','#68dcef',31],['Schnitter','#ea7f98',39]]
+function icon(i){let c=catalog[i][1];return '<svg class="icon" viewBox="0 0 24 24" style="background:'+c+'25" aria-hidden="true"><g fill="'+c+'" stroke="#ffffff55" stroke-width=".6">'+(i>=8?'<path d="M4 3l8 3 8-3v11l-8 8-8-8z"/><path fill="#292438" d="M6 7l6 3 6-3-6 11z"/>':i>=6?'<path d="M3 19Q3 3 22 3l-5 6-6 1 5 1-4 4-5 1-3 6z"/>':i>=3?'<path d="m2 14 12-9 6 1 2 5-12 9-7-1z"/><path fill="#10142677" d="m8 14 12-8 2 5-12 9z"/><path fill="white" opacity=".5" d="M2 14l12-9 6 1-12 8z"/>':'<path d="m3 9 5-6 9 1 4 6-10 12z"/><path fill="'+(i?'#33265588':'#1c1832')+'" d="M3 9l8 13 10-12-6-2-7 1z"/><path fill="#fff6" d="M8 3v6l7-1 2-4zM8 9l3 13 4-14z"/><path fill="white" d="M5 6l1-4 1 4 4 1-4 1-1 4-1-4-4-1z"/>')+'</g></svg>'}
+function sample(j){
+let a=j===0,b=j===1
+return node('instance',['Luftschiff · Dämmerfalke','Luftschiff · Morgenstern','Versorgung & Fluglizenz'][j]||'Expedition · Staffel '+(j+1),j===2?[
+phase('Besatzung',[goal(8,100,true),goal(9,100,false)],false,{auto:true}),phase('Reittiere für die Erkundung',[goal(6,0,true)],true,{auto:true}),phase('Vorräte für den ersten Erkundungsflug',[mat(4,40,16),mat(5,35,0,'HQ')])]:
+[phase('Rumpf & Antrieb',[mat(0,150),mat(3,60,a?38:0,'HQ'),step('Grundgerüst',[mat(0,100)],a),step('Antrieb montieren',[mat(0,50,a?14:0),mat(3,40,a?18:0,'HQ')])],false,{group:'Rumpfbau'}),
+phase('Energieversorgung',[mat(1,80,a?80:b?55:0),mat(2,120,a?120:b?24:0)],a),
+phase('Qualitätskontrolle & Freigabe für den ersten Langstreckenflug',[step('Sichtprüfung',[],a,{manual:true}),step('Funktionsprüfung aller Instrumente',[],false,{manual:true})])],{group:'Flotte'})}
+const sourceNames=['Charakterinventar','Satteltasche','Premium-Satteltasche','Gehilfen','FG-Truhe','Kristalle']
+let root=node('project','Projekt Himmelswerft',[sample(0),sample(1),sample(2)],{desc:'Zwei Luftschiffe für die Erkundung der Wolkeninseln.',sources:sourceNames.slice(),status:'Aktiv'}),saved=clone(root),initial=clone(root),layout='A',edit=false,page=0,tab=0,focus=root.kids[0].id,fold=new Set(),size=3,width=1050,icons=true,fromPreset=false,folder='',popped=false,mode=0,sort=0,reverse=false,filter='',timer
+const all=(n=root)=>[n,...n.kids.flatMap(all)],get=id=>all().find(n=>n.id==id),parent=n=>all().find(p=>p.kids.includes(n)),kids=(n,k)=>n.kids.filter(t=>t.k===k),phases=()=>all().filter(t=>t.k==='phase'),steps=n=>kids(n,'step'),isAuto=n=>!!n&&(n.auto||isAuto(parent(n))),same=(a,b)=>a.i===b.i&&a.quality===b.quality,assigned=(ph,m)=>steps(ph).flatMap(s=>kids(s,'item')).filter(x=>same(m,x)).reduce((q,x)=>q+x.q,0)
+function init(){fold=new Set(phases().filter((p,i)=>i===2||i===5||i>8).map(p=>p.id));all().filter(n=>n.k==='step'&&n.done).forEach(n=>fold.add(n.id))}
+setup31(root);saved=clone(root);initial=clone(root);init()
+function meter(v,q,closed,txt='',tip='',tone=''){
+let pc=q?Math.min(100,Math.round(v/q*100)):0;if(closed===true)pc=100
+let col=tone||(closed||pc===100&&closed!==false?'g':pc?'y':'r')
+return '<div class="meter" style="--tone:var(--'+col+')" title="'+esc(tip||txt||pc+' %')+'"><div class="track"><i style="width:'+pc+'%"></i></div><b>'+esc(txt||(closed?'Erledigt':!q?'Offen':v+' / '+q+(v===q&&closed===false?' · Offen':' · '+pc+' %')))+'</b></div>'}
+function progress(n){let ar=n===root?phases():n.k==='instance'?kids(n,'phase'):steps(n),v=ar.filter(t=>t.done).length
+return n.k==='step'?meter(+n.done,1,n.done,n.done?'Erledigt':'Offen'):meter(v,ar.length,n.done,'',v+' von '+ar.length+(n.k==='phase'?' Schritten':' Phasen')+' erledigt')}
+function act(n,a,t,i,tip,c='flat'){return btn(a,t,i,c,tip,n.id)}
+function allocation(ph,m){let q=kids(ph,'item').find(x=>same(x,m))?.q||0,v=assigned(ph,m)
+return meter(v,q,null,v+' / '+q+' verteilt',m.n+' · '+(v>q?v-q+' zu viel':q-v+' frei')+' · '+steps(ph).flatMap(s=>kids(s,'item').filter(x=>same(x,m)).map(x=>s.n+' '+x.q)).join(', '),v>q?'r':v===q?'g':v?'y':'vio')}
+function requirements(n){
+let ph=n.k==='phase'?n:parent(n)
+return n.kids.filter(t=>['item','goal'].includes(t.k)).map(m=>{
+let item=m.k==='item',q=item?m.q-(n===ph?assigned(ph,m):0):0,done=n.done||ph.done
+if(item&&!edit&&q<=0)return ''
+let ok=m.rule==='yes'||m.rule!=='hold'&&m.ok
+return '<div class="row '+m.k+'" data-node="'+m.id+'">'+(icons?icon(m.i):'')+'<span class="title clip" title="'+esc([m.n,m.source,m.notes].filter(Boolean).join(' · '))+'">'+esc(m.n)+'</span>'+(edit&&item?'<input type="number" min="1" max="9999999" class="qty" data-q="'+m.id+'" aria-label="Menge '+esc(m.n)+'" value="'+m.q+'">':'')+'<span class="tag">'+(item?m.quality:m.lv?'Stufe '+m.lv:'Reittier')+'</span>'+
+(item?(edit?'<span data-dist="'+m.id+'">'+allocation(ph,m)+'</span>':!done&&(m.unknown||!root.sources.length)?meter(0,q,null,'? / '+q,'Bestand unbekannt','mut'):meter(done?q:Math.min(q,m.v),q,done||undefined,done?'Erledigt · '+q:'',m.n+' · '+q+' zugeteilt')):'<span class="'+(ok?'green':'red')+'">'+(edit?m.lv?'Jobstufe':'Freischaltung':m.rule==='hold'?'Offengehalten':ok?'Erfüllt':'Offen')+'</span>')+
+(edit?act(m,'line','','edit','Bearbeiten')+act(m,'del','','x','Entfernen'):item?'':act(m,'rule','','more','Abschluss festlegen'))+'</div>'}).join('')}
+function branch(n,i=0){
+let open=!fold.has(n.id),inst=n.k==='instance',ph=n.k==='phase',l=inst?'Instanz':ph?'Phase':'Schritt',auto=isAuto(n)
+let actions=edit?'<div class="actions flex">'+act(n,'auto',auto?'Auto':'','pulse',auto?'Automatik aktiv':'Automatik einschalten','flat auto '+(auto?'green':''))+act(n,'add','','plus',inst?'Phase hinzufügen':ph?'Schritt, Material oder Ziel hinzufügen':'Material oder Ziel hinzufügen')+act(n,'menu','','more','Bearbeiten, sortieren, duplizieren oder löschen')+'</div>':progress(n)
+let row='<div class="row '+n.k+'" data-node="'+n.id+'" '+(edit?'draggable="true"':'')+'>'+(edit?'<span class="drag" title="Zum Sortieren ziehen">'+ic('drag')+'</span>':'')+act(n,'fold','',open?'down':'right',open?'Einklappen':'Aufklappen')+(!edit&&!inst?'<input type="checkbox" aria-label="'+esc(n.n)+' abschließen" data-check="'+n.id+'" '+(n.done?'checked':'')+'>':'')+(inst?'<span class="vio">'+ic('layers')+'</span>':ph?'<span class="vio">'+ic('flag')+'</span>':'<span class="mut">'+ic('step')+'</span>')+
+'<span tabindex="0" role="button" aria-expanded="'+open+'" class="title clip" data-act="'+(edit?'rename':'fold')+'" data-id="'+n.id+'" title="'+esc(l+' · '+n.n+(n.desc?' · '+n.desc:''))+'">'+esc(n.n)+'</span>'+(n.group?act(n,'links','','link','Gruppe '+n.group,'flat vio'):'')+(n.manual?'<span class="tag">Manuell</span>':'')+(!edit&&auto?'<small class="green">Auto</small>':'')+actions+'</div>'
+return '<section class="branch">'+row+(open?'<div class="children">'+(inst?'':requirements(n))+n.kids.filter(t=>['phase','step'].includes(t.k)).map(branch).join('')+(edit&&!n.kids.length?act(n,'add','Hinzufügen','plus','Inhalt hinzufügen'):'')+'</div>':'')+'</section>'}
+function rail(){return '<aside class="rail">'+root.kids.map((n,i)=>'<button data-act="focus" data-id="'+n.id+'" class="'+(focus===n.id?'on':'')+'"><small>Instanz '+(i+1)+'</small><strong>'+esc(n.n)+'</strong>'+progress(n)+'</button>').join('')+'</aside>'}
+function options(list,v){return list.map((t,i)=>'<option '+(v===t?'selected':'')+'>'+esc(t)+'</option>').join('')}
+function toast(s){clearTimeout(timer);$('msg').textContent=s;$('msg').hidden=false;timer=setTimeout(()=>$('msg').hidden=true,2600)}
+function err(){return phases().flatMap(p=>kids(p,'item').filter(m=>assigned(p,m)>m.q).map(m=>parent(p).n+' › '+p.n+' · '+m.n+' · '+(assigned(p,m)-m.q)+' zu viel verteilt'))}
+function render(reset=false){
+let pos=reset?0:$('tree')?.scrollTop||0
+if(!root.kids.some(n=>n.id===focus))focus=root.kids[0]?.id
+$('lab').innerHTML='<strong>Entwurf 3.1</strong>'+layouts()+'<div class="segment">'+btn('view','Projekt','list',!edit?'on':'')+btn('editor','Editor','edit',edit?'on':'')+'</div><select id="width" aria-label="Fensterbreite">'+[440,680,850,1050,1320,0].map(v=>'<option value="'+v+'" '+(width===v?'selected':'')+'>'+(v?v+' px':'Volle Breite')+'</option>').join('')+'</select><select id="size" aria-label="Projektgröße">'+options(['3 Instanzen','8 Instanzen','20 Instanzen'],size+' Instanzen')+'</select>'+btn('reset','','refresh','ghost','Beispiel zurücksetzen')
+$('frame').style.width=width?width+'px':'100%'
+$('note').textContent=({B:'Baumansicht · Pfeile öffnen einzelne Ebenen.',C:'Abschnitte · Über 850 px stehen zwei Instanzen nebeneinander.',A:'Hybrid · Wähle eine Instanz für die Detailansicht.'})[layout]+' '+(edit?'Namen anklicken zum Bearbeiten. Zeilen zum Sortieren ziehen.':'')+' Änderungen bleiben nur bis zum Neuladen.'
+let nav='<nav><div class="brand">'+ic('logo')+'Project<span>Tracker</span></div>'+['Projekte','Vorlagen','Einstellungen','Diagnose'].map((t,i)=>btn('page',t,['layers','copy','gear','pulse'][i],page===i?'active':'',t,i)).join('')+'</nav>'
+let projects='<div class="projects flex">'+btn('new','Projekt','plus')+btn('folder','Ordner','folder')+(folder?btn('folder',folder,'folder'):'')+btn('project',saved.n,'','on',saved.n)+btn('projectMenu','','more','flat','Projekt verwalten')+'</div>'
+let hero='<section class="hero">'+sky+'<div class="flex wrap"><div class="grow"><div class="flex wrap"><h1>'+esc(root.n)+'</h1><span class="badge"><i class="dot"></i>'+(edit?fromPreset?'Vorlagenentwurf':'Entwurf':root.status)+'</span>'+(root.linked&&!fromPreset?btn('sync31',root.synced?'Flottenbau · v2':'Flottenbau · v2 verfügbar','link',root.synced?'preset synced':'preset','Mit Vorlage vergleichen'):'')+'</div></div><div class="tools">'+(edit?btn('settings','','gear','','Projekteinstellungen')+btn('instance','Instanz','plus','')+btn('cancel','Abbrechen','','')+btn('save','Speichern','save','primary'):btn('pop',popped?'Einbetten':'Abtrennen','pop','')+btn('settings','Einstellungen','gear','','Projekteinstellungen')+btn('editor','Bearbeiten','edit','primary'))+'</div></div><div><p>'+esc(root.desc||'')+'</p>'+(edit?'<div class="flex wrap">'+btn('meta','Name & Beschreibung','edit','flat')+btn('global','Automatischer Abschluss '+(root.auto?'an':'aus'),'pulse',root.auto?'on':'flat')+'</div><div class="error" id="errors">'+err().map(esc).join('<br>')+'</div>':'<div class="flex"><small>Phasen</small>'+progress(root)+'</div>')+'</div></section>'
+let tools='<div class="sub flex"><nav>'+(edit?'<span class="eyebrow" style="padding:12px 0">Struktur bearbeiten</span>':btn('progress','Fortschritt','list',tab?'':'active')+btn('materials','Materialien','box',tab?'active':''))+'</nav>'+(!tab||edit?'<div class="tools">'+btn('expand','','open','ghost','Alle ausklappen')+btn('collapse','','shut','ghost','Alle einklappen')+(edit?'':btn('steps','− Schritte','','ghost','Erledigte Schritte einklappen')+btn('phases','− Phasen','','ghost','Erledigte Phasen einklappen')+btn('refresh','','refresh','ghost','Ziele aktualisieren'))+'</div>':'')+'</div>'
+let tree=tab&&!edit?materials():layout==='A'?rail()+(get(focus)?branch(get(focus)):''):root.kids.map(branch).join('')
+let foot='<footer><span class="flex green"><i class="dot"></i> Bestand aktuell</span><span class="grow"></span>'+root.kids.length+' Instanzen　·　'+phases().length+' Phasen　·　'+all().filter(n=>n.k==='step').length+' Schritte</footer>'
+$('app').innerHTML=(popped&&!page?'':nav)+(page?other():(popped?'':projects)+hero+tools+'<div id="tree" class="'+(tab&&!edit?'materials31':({A:'C',B:'A',C:'B'})[layout])+'">'+tree+'</div>'+foot)
+if($('tree'))$('tree').scrollTop=pos
+}
+
+const layoutNames=['A – Hybrid','B – Hierarchie','C – Abschnitte']
+function layouts(){return '<div class="segment seg31">'+layoutNames.map(t=>btn('layout',t,'',layout===t[0]?'on':'',t,t[0])).join('')+'</div>'}
+let numeric=[[0,0],[0,0],[0,0]],filterOpen=false
+const sortNames=['Materialname','Restbedarf','Bestand','Fehlmenge','Fortschritt'],ops=['Alle','= 0','> 0','= X','< X','> X']
+function matches(x,[op,num]){return !op||x!=null&&[true,x===0,x>0,x===num,x<num,x>num][op]}
+function materials(){
+let map={}
+for(let p of phases())if(!p.done)for(let m of kids(p,'item')){
+let id=m.i+m.quality,r=map[id]??={m,q:0,v:0}
+r.q+=m.q;r.v+=Math.min(m.v,Math.max(0,m.q-assigned(p,m)))
+for(let s of steps(p))for(let x of kids(s,'item'))if(same(x,m)){if(s.done)r.q-=x.q;else r.v+=Math.min(x.q,x.v)}
+}
+let rows=Object.values(map).filter(r=>r.q>0&&r.m.n.toLowerCase().includes(filter.toLowerCase())).map(({m,q,v})=>{
+if(m.unknown||!root.sources.length)v=null
+return [m.n,q,v,v==null?null:Math.max(0,q-v),v==null?null:Math.min(100,v/q*100),m]
+}).filter(r=>numeric.every((f,i)=>matches(r[i+1],f))).sort((a,b)=>a[sort]==null?+(b[sort]!=null):b[sort]==null?-1:(reverse?-1:1)*(sort?a[sort]-b[sort]:a[0].localeCompare(b[0],'de')))
+let count=numeric.filter(f=>f[0]).length
+return `<div class="flex wrap sort31"><input class="grow" id="filter" style="min-width:115px" placeholder="Material suchen" aria-label="Material suchen" value="${esc(filter)}"><label>Sortieren nach <select id="sort31">${options(sortNames,sortNames[sort])}</select></label>${btn('reverse',reverse?'↓':'↑','','',reverse?'Absteigend':'Aufsteigend')+btn('filters','Filter'+(count?' · '+count:''),'gear',filterOpen||count?'on':'')+btn('clear','Zurücksetzen')}</div>`+
+(filterOpen?`<div class="matfilters card31">${numeric.map(([op,x],i)=>`<div><small>${sortNames[i+1]}</small><label><select data-op="${i}" aria-label="${sortNames[i+1]}">${options(ops,ops[op])}</select>${op>=3?`<input type="number" min="0" aria-label="Wert ${sortNames[i+1]}" value="${x}" data-num="${i}">`:''}</label></div>`).join('')}</div>`:'')+
+`<div class="mathead"><b>Material</b><div><b>Fortschritt</b> <small> · Bestand / Restbedarf (fehlt)</small></div></div>`+
+(rows.map(([name,q,v,d,pc,m])=>`<div class="matrow"><div class="flex">${icons?icon(m.i):''}<span class="name">${esc(name)}</span>${m.quality==='Alle'?'':`<span class="tag">${m.quality}</span>`}</div><div class="matvalue" title="${v==null?'Bestand und Fehlmenge unbekannt':v+' angerechnet · '+q+' Restbedarf · '+d+' fehlen'}"><div class="digits">${v??'?'}/${q} <span class="${d==null?'mut':d?'red':'green'}">(${d??'?'})</span></div><div class="bar31"><i style="width:${pc??0}%;--tone:var(--${pc===100?'g':pc?'y':'r'})"></i><b>${pc==null?'Unbekannt':Math.round(pc)+' %'}</b></div></div></div>`).join('')||'<p class="mut">Keine passenden Materialien.</p>')
+}
+function other(){return '<div class="panel">'+[null,'<div class="segment">'+btn('custom','Eigene','',''+(!mode?'on':''))+btn('built','Integriert','',mode?'on':'')+'</div><p>'+(mode?'Keine integrierten Vorlagen.':btn('preset','Vorlage','plus','')+btn('usepreset',template.n,'layers','')+btn('presetMenu','','more','ghost','Vorlage verwalten'))+'</p>','<h2>Darstellung</h2><p>Standardlayout für Projekt und Editor</p>'+layouts()+'<p class="mut">A – Hybrid ist die Voreinstellung. Die Auswahl gilt für diese Sitzung.</p><label><input id="icons" type="checkbox" '+(icons?'checked':'')+'> Material- und Zielsymbole</label>'+btn('navwin','Separate Navigation öffnen','pop',''),'<h2>Diagnose · Beispieldaten</h2><p>Project Tracker 0.3.0.0 · API 15</p><p>Diese Vorschau läuft lokal. Es werden keine Spiel- oder Inventardaten abgefragt.</p>'][page]+'</div>'}
+const dlg=$('dlg')
+let submit
+function modal(title,html,fn,ok='Übernehmen'){
+activeSheet='';dlg.className=''
+submit=fn;dlg.innerHTML='<header><h2 class="grow">'+esc(title)+'</h2>'+btn('close','','x','flat','Schließen')+'</header><form>'+html+'<div id="warning" class="error"></div>'+(fn?'<div class="end">'+btn('close','Abbrechen')+'<button class="primary">'+ok+'</button></div>':'')+'</form>'
+if(!dlg.open)dlg.showModal()
+dlg.querySelector('form').onsubmit=e=>{e.preventDefault();if(fn&&fn()!==false){dlg.close();render()}}}
+function ask(t,v,fn){modal(t,'<input required maxlength="140" id="name" value="'+esc(v)+'">',()=>{let s=$('name').value.trim();if(!s)return false;fn(s)});$('name').select()}
+function menu(t,list,n){modal(t,'<div class="menu">'+list.filter(Boolean).map(([a,l,i])=>btn(a,l,i,a==='del'?'red':'ghost',l,n?.id)).join('')+'</div>')}
+function duplicate(n){let d=clone(n);all(d).forEach(x=>{x.id=++uid;x.done=false;delete x.rule});return d}
+function move(n,by,target){let p=parent(n),ar=kids(p,n.k),b=target||ar[ar.indexOf(n)+by];if(!b)return toast('Reihenfolge unverändert')
+let j=p.kids.indexOf(b);p.kids.splice(p.kids.indexOf(n),1);p.kids.splice(j,0,n)}
+
+const levels=['instance','phase','step'],titles=['Instanzen','Phasen','Schritte'],singular=['Instanz','Phase','Schritt']
+let draft,back31=null,scroll31={},activeSheet=''
+function sheet(key,kicker,title,ico,body,foot,back,max=780){
+activeSheet=key;back31=back;dlg.className='sheet'
+dlg.style.setProperty('--sheet',Math.min(max,width||innerWidth-24)+'px')
+dlg.innerHTML=`<header><div class="boxIcon">${ic(ico)}</div><div class="grow"><div class="eyebrow">${esc(kicker)}</div><h2>${esc(title)}</h2></div>${btn('back31','','x','flat','Schließen')}</header><section class="body">${body}</section><footer>${foot}</footer>`
+if(!dlg.open)dlg.showModal()
+dlg.querySelector('.body').scrollTop=0
+}
+function hideSheet(){dlg.close();dlg.className='';activeSheet='';back31=null}
+function backAction(){let cb=back31;hideSheet();cb?.()}
+dlg.addEventListener('cancel',e=>{if(activeSheet){e.preventDefault();backAction()}})
+const buttons=(ok,label,note='',disabled=false,secondary='Abbrechen')=>`<div class="grow">${esc(note)}</div>${btn('back31',secondary)}<button class="primary" data-act="${ok}" ${disabled?'disabled':''}>${esc(label)}</button>`
+function setup31(r){
+let [a,b,c]=r.kids
+r.groups=[['Flotte','Logistik','Erkundung'],['Rumpfbau','Energie','Prüfung'],['Grundgerüst','Montage','Sichtprüfung']]
+c.group='Logistik'
+for(let x of [a,b]){
+x.kids[1].group='Energie';x.kids[2].group='Prüfung'
+steps(x.kids[0])[0].group='Grundgerüst';steps(x.kids[0])[1].group='Montage';steps(x.kids[2])[0].group='Sichtprüfung'
+}
+let ph=a.kids[0];ph.kids[0].q=120;ph.kids[0].v=14;ph.kids.pop()
+a.kids.push(phase('Verpackung',[]));b.kids.push(phase('Versand',[]))
+b.kids[2].kids.push(step('Endabnahme',[],false,{manual:true}))
+c.kids[2].kids[1].unknown=true
+r.linked=true
+}
+function settings(){
+draft=clone(root);draft.groups??=levels.map(k=>[...new Set(all(draft).filter(n=>n.k===k&&n.group).map(n=>n.group))]);scroll31={};expanded31.fill(true);matrixView()
+}
+let expanded31=[true,true,true,true]
+function memory(){
+if(activeSheet!=='matrix')return
+scroll31.y=dlg.querySelector('.body').scrollTop
+dlg.querySelectorAll('.xrows').forEach((el,i)=>{if(expanded31[i+1])scroll31[i]=el.scrollLeft})
+}
+function unitHead(idx,label,count,content=''){
+let chevron='<span class="chev31">'+ic('right')+'</span>'
+let icon31='<span class="level31 vio">'+ic(['gear','layers','flag','step'][idx])+'</span>'
+return `<div class="unitHead"><div class="heading"><button type="button" class="toggle31" data-act="toggle31" data-id="${idx}" aria-controls="unit${idx}" aria-expanded="${expanded31[idx]}">${chevron}${icon31}<strong>${label}</strong><small>${count}</small></button>${idx?btn('create31','Gruppe','plus','create31','Neue Gruppe · '+titles[idx-1],idx-1):''}</div>${content}</div>`
+}
+function general31(){
+if(fromPreset)return ''
+return `<div class="unit ${expanded31[0]?'':'collapsed'}">${unitHead(0,'Allgemein · Inventarquellen',draft.sources.length+' von '+sourceNames.length+' aktiv')}<div id="unit0" class="sources">${sourceNames.map((s,i)=>`<label><input data-src31="${i}" type="checkbox" ${draft.sources.includes(s)?'checked':''}>${s}</label>`).join('')}</div></div>`
+}
+function matrix31(k,i,nodes,parents){
+let gs=draft.groups[i],ctx=null,html='',free=nodes.filter(n=>!n.group).length
+let top=`<div class="xhead"><div class="gridrow"><div class="name31">${singular[i]}${!gs.length?' · Noch keine Gruppe':''}</div>${gs.map((g,j)=>`<button type="button" class="flat" data-act="group31" data-id="${i}-${j}" title="${esc(g)} · Verwalten" aria-label="Gruppe ${j+1} · ${esc(g)} verwalten"><b>G${j+1}</b>${ic('down')}<small class="clip">${esc(g)}</small></button>`).join('')}</div></div>`
+for(let n of nodes){
+let p=parents.get(n),grand=parents.get(p)
+let path=[i===2?grand.n:'',i?p.n:'',n.n].filter(Boolean).join(' › ')
+if(i&&p!==ctx){
+ctx=p
+html+=`<div class="context31" title="${esc(i===2?grand.n+' › '+p.n:p.n)}">${ic('layers')}${i===2?`<span class="clip owner31">${esc(grand.n)}</span>${ic('right')}`:''}<span class="clip">${esc(p.n)}</span></div>`
+}
+html+=`<div class="gridrow"><div class="name31" title="${esc(path+' · '+(n.group||'Unabhängig'))}"><span class="clip">${esc(n.n)}</span>${n.group?'':'<small>frei</small>'}</div>${gs.map((g,j)=>`<button type="button" class="radio" data-act="assign31" data-id="${i}-${j}-${n.id}" title="${esc(path+' · '+g)}" aria-label="${esc(path+' · '+g)}" aria-pressed="${n.group===g}"></button>`).join('')}</div>`
+}
+let count=`${nodes.length} Einträge · ${free} frei · ${gs.length} ${gs.length===1?'Gruppe':'Gruppen'}`
+return `<div class="unit matrix31 ${expanded31[i+1]?'':'collapsed'}" style="--count:${gs.length}" ${gs.length?'':'data-empty'}>${unitHead(i+1,['Instanzgruppen','Phasengruppen','Schrittgruppen'][i],count,top)}<div class="xrows" id="unit${i+1}">${html||'<div class="empty31">Keine Einträge auf dieser Ebene.</div>'}</div></div>`
+}
+function matrixView(){
+let entries=all(draft),parents=new Map()
+for(let n of entries)for(let child of n.kids)parents.set(child,n)
+let body=`<div class="groupgrid">${general31()}<p class="legend">Punkt anklicken zum Zuordnen oder Lösen. <b>+</b> erstellt eine Gruppe. Klick oder Rechtsklick auf den Spaltenkopf öffnet die Verwaltung.</p>${levels.map((k,i)=>matrix31(k,i,entries.filter(n=>n.k===k),parents)).join('')}</div>`
+sheet('matrix',draft.n,fromPreset?'Vorlageneinstellungen':'Projekteinstellungen','gear',body,buttons('apply31',edit?'In Entwurf übernehmen':'Übernehmen','Änderungen bleiben bis zur Übernahme in der Vorschau.'),null,1480)
+dlg.querySelectorAll('.matrix31').forEach((unit,i)=>{
+let head=unit.querySelector('.xhead'),rows=unit.querySelector('.xrows')
+function sync(a,b){if(Math.abs(a.scrollLeft-b.scrollLeft)>.5)b.scrollLeft=a.scrollLeft}
+head.onscroll=()=>sync(head,rows)
+rows.onscroll=()=>sync(rows,head)
+if(expanded31[i+1])head.scrollLeft=rows.scrollLeft=scroll31[i]||0
+})
+dlg.querySelector('.body').scrollTop=scroll31.y||0
+}
+function toggleUnit31(i){
+let area=dlg.querySelector('.body'),unit=dlg.querySelector('#unit'+i).closest('.unit'),toggle=unit.querySelector('.toggle31')
+expanded31[i]=!expanded31[i]
+toggle.setAttribute('aria-expanded',String(expanded31[i]))
+unit.classList.toggle('collapsed',!expanded31[i])
+if(i&&expanded31[i])unit.querySelector('.xhead').scrollLeft=unit.querySelector('.xrows').scrollLeft=scroll31[i-1]||0
+if(unit.getBoundingClientRect().top<area.getBoundingClientRect().top)area.scrollTop+=unit.getBoundingClientRect().top-area.getBoundingClientRect().top
+}
+function members(i,g){return all(draft).filter(n=>n.k===levels[i]&&n.group===g)}
+function path31(r,n){let p=all(r).find(t=>t.kids.includes(n));return p&&p!==r?path31(r,p)+' › '+n.n:n.n}
+let selectedGroup,confirm31
+function groupMenu(i,j){
+selectedGroup=[i,j];let g=draft.groups[i][j],a=members(i,g)
+sheet('group',titles[i]+' · Gruppe '+(j+1),g,'link',`<p>${a.length} zugeordnet</p><div class="card31">${a.map(n=>esc(path31(draft,n))).join('<br>')||'Noch keine Mitglieder'}</div><p></p><div class="menu"><button data-act="merge31" ${a.length<2?'disabled':''}>${ic('layers')} Strukturen zusammenführen</button>${btn('delete31','Gruppe löschen','x','red')}</div>`,'<div class="grow">'+(a.length<2?'Für die Fusion werden zwei Mitglieder benötigt.':'')+'</div>'+btn('back31','Zurück'),matrixView,520)
+}
+function confirmSheet(title,msg,ok,fn,back=matrixView){
+confirm31=fn;sheet('confirm','Gruppenverwaltung',title,'link',msg,buttons('confirm31',ok),back,510)
+}
+function dispatch31(a,id){
+let [i,j,u]=String(id||0).split('-').map(Number)
+if(activeSheet==='matrix')memory()
+switch(a){
+case 'back31':return backAction()
+case 'apply31':root=draft;if(!edit&&err().length){edit=true;tab=0;let ph=phases().find(p=>kids(p,'item').some(m=>assigned(p,m)>m.q));focus=parent(ph).id;fold.delete(focus);fold.delete(ph.id)}if(!edit)saved=clone(root);hideSheet();render();return toast(edit?'Entwurf aktualisiert':'Projekteinstellungen übernommen')
+case 'group31':return groupMenu(i,j)
+case 'toggle31':return toggleUnit31(i)
+case 'create31':{
+let gs=draft.groups[i],k=gs.length+1;while(gs.includes('Gruppe '+k))k++
+gs.push('Gruppe '+k);expanded31[i+1]=true;scroll31[i]=gs.length*60;matrixView();let head=dlg.querySelectorAll('.xhead')[i];head.scrollLeft=head.scrollWidth;dlg.querySelectorAll('.xrows')[i].scrollLeft=head.scrollLeft;return}
+case 'assign31':{let n=all(draft).find(t=>t.id===u),g=draft.groups[i][j]
+if(n.group&&n.group!==g)return confirmSheet('Gruppe wechseln?',`<p>${esc(path31(draft,n))}</p><div class="card31">${esc(n.group)} → <b class="vio">${esc(g)}</b></div><p>Die bisherige Zuordnung wird gelöst. Die Struktur bleibt erhalten.</p>`,'Wechseln',()=>{n.group=g;matrixView()})
+n.group=n.group===g?'':g;return matrixView()}
+case 'delete31':{let [k,l]=selectedGroup,g=draft.groups[k][l]
+return confirmSheet('„'+g+'“ löschen?',`<p>${members(k,g).length} Einträge werden unabhängig. Alle Inhalte und Fortschritte bleiben erhalten.</p>`,'Gruppe löschen',()=>{members(k,g).forEach(n=>n.group='');draft.groups[k].splice(l,1);matrixView()},()=>groupMenu(k,l))}
+case 'confirm31':return confirm31()
+case 'merge31':return mergeStart()
+case 'pick31':{let [idx,choice]=id.split('-').map(Number);plan.conflicts[idx].pick=choice;return refreshPlan()}
+case 'commit31':return commitPlan()
+case 'sync31':return presetStart()
+}
+}
+
+let plan
+function change31(type,name,desc,tone='vio'){return `<div><span class="kind ${tone}">${esc(type)}</span><div>${esc(name)}<small>${esc(desc)}</small></div></div>`}
+function mergeStart(){
+let [i,j]=selectedGroup,g=draft.groups[i][j],r=clone(draft),nodes=all(r).filter(n=>n.k===levels[i]&&n.group===g)
+plan={r,merge:true,title:g,changes:[],conflicts:[],names:nodes.map(n=>path31(r,n)),back:()=>groupMenu(i,j)}
+function join(list){
+let first=list[0],lev=levels.indexOf(first.k)
+let group=list.find(x=>x.group)?.group
+if(!group){group=first.n;let b=2;while(r.groups[lev].includes(group))group=first.n+' '+b++;r.groups[lev].push(group)}
+list.forEach(x=>x.group=group)
+if(lev>i)plan.changes.push(change31('Verknüpfen',first.n,list.map(x=>path31(r,x)).join(' ↔ ')))
+let mats=list.map(x=>kids(x,'item'))
+let sign=m=>m.map(x=>x.n+' · '+x.quality+' × '+x.q).sort().join(', ')
+if(new Set(mats.map(sign)).size>1){
+let diff=mats.flat().find(m=>new Set(mats.map(ar=>ar.find(t=>same(t,m))?.q)).size>1)
+let differs=x=>new Set(mats.map(ar=>ar.find(t=>same(t,x))?.q)).size>1
+let c={title:first.n+' · Materialbedarf',pick:-1,options:mats.map((ar,k)=>({name:path31(r,list[k]),value:ar.filter(differs).map(m=>m.q+' '+m.n+(m.quality==='Alle'?'':' '+m.quality)).join(', ')||'Keine abweichende Position'})),apply:k=>list.forEach(n=>{
+let old=kids(n,'item');n.kids=[...mats[k].map(x=>{let local=old.find(y=>same(x,y));return {...x,id:local?.id||++uid,v:local?.v||0}}),...n.kids.filter(t=>t.k!=='item')]
+})}
+if(lev===1&&diff)c.material={m:diff,ph:first,values:mats.map(ar=>ar.find(x=>same(x,diff))?.q||0)}
+plan.conflicts.push(c)}
+if(lev===2)return
+let kind=levels[lev+1],names=new Set(list.flatMap(n=>kids(n,kind).map(x=>x.n)))
+for(let name of names){
+let matches=list.map(n=>kids(n,kind).filter(x=>x.n===name))
+if(matches.some(a=>a.length>1)||new Set(matches.flat().map(n=>n.group).filter(Boolean)).size>1){plan.block='Mehrdeutige Zuordnung für „'+name+'“. Bitte Namen oder Gruppen zuerst prüfen.';continue}
+let src=matches.flat()[0],next=matches.map((a,k)=>{if(a.length)return a[0]
+let d=duplicate(src);all(d).forEach(n=>{if(n.k==='item')n.v=0});list[k].kids.push(d)
+plan.changes.push(change31('Ergänzen',name,'Neu in '+path31(r,list[k])+' · aus '+path31(r,src),'green'));return d})
+join(next)}
+}
+join(nodes);showPlan()
+}
+function presetStart(){
+if(root.synced)return sheet('info','Flottenbau','Version 2 übernommen','link','<p>Für dieses Beispiel ist keine neuere Vorlage vorhanden.</p>',btn('back31','Schließen'),null,460)
+let r=clone(root),[a,b,c]=initial.kids.map(x=>r.kids.find(t=>t.id===x.id))
+plan={r,merge:false,title:'Flottenbau · Version 1 → 2',changes:[],conflicts:[],names:[r.n],back:null}
+if(!r.linked||!a||!b||!c){plan.block='Der Vorlagenvergleich ist für das Beispielprojekt Himmelswerft verfügbar. Beispiel zurücksetzen, um den Vergleich zu testen.';return showPlan()}
+let ph=kids(a,'phase').find(x=>x.id===initial.kids[0].kids[0].id),on=ph&&kids(ph,'item').find(m=>m.i===0)
+function field(obj,key,label,base,remote,unit='',material=null){
+if(!obj)return
+let local=obj[key],fmt=v=>String(v)+unit
+if(local!==base&&local!==remote&&remote!==base)plan.conflicts.push({title:label,base:fmt(base),material,pick:-1,options:[{name:'Projekt behalten',value:fmt(local)},{name:'Vorlage übernehmen',value:fmt(remote)}],apply:k=>obj[key]=[local,remote][k]})
+else if(local===base&&local!==remote){plan.changes.push(change31('Geändert',label,fmt(base)+' → '+fmt(remote)));obj[key]=remote}
+else if(local!==base&&remote===base)plan.changes.push(change31('Lokal',label,fmt(base)+' → '+fmt(local)+' · bleibt erhalten','yellow'))
+}
+field(on,'q','Dämmerfalke · Onyx',100,150,' Onyx',on?{m:on,ph,values:[on.q,150]}:null)
+field(r,'desc','Projektbeschreibung','Erkundung der Wolkeninseln.','Die Flotte für den ersten Erkundungsflug ausrüsten.')
+field(a,'n','Erste Instanz','Luftschiff · Prototyp','Luftschiff · Prototyp')
+let fuel=kids(b,'phase').find(x=>x.n==='Energieversorgung')
+field(fuel,'n','Morgenstern · Phasenname','Energieversorgung','Energie & Treibstoff')
+field(fuel&&kids(fuel,'item').find(m=>m.i===1),'q','Morgenstern · Feuerkristall',80,100,' Feuerkristalle')
+let remove=kids(b,'phase').find(x=>x.n==='Versand')
+if(remove){let del=()=>b.kids=b.kids.filter(x=>x!==remove)
+if(remove.kids.length||remove.done||remove.desc)plan.conflicts.push({title:'Morgenstern · Versand',base:'Leere Phase',pick:-1,options:[{name:'Projekt behalten',value:'Phase behalten'},{name:'Vorlage übernehmen',value:'Phase entfernen'}],apply:k=>{if(k)del()}})
+else{plan.changes.push(change31('Entfernt','Versand',b.n+' · leere Phase entfällt','red'));del()}}
+if(!kids(c,'phase').some(x=>x.n==='Routenplanung')){c.kids.push(phase('Routenplanung',[step('Flugroute festlegen',[],false,{manual:true})]));plan.changes.push(change31('Neu','Routenplanung',c.n+' · Schritt „Flugroute festlegen“','green'))}
+showPlan()
+}
+function effect31(c,i){
+if(!c.material)return ''
+let {ph,m,values}=c.material,q=values[i],v=assigned(ph,m)
+return `<div class="effect ${v>q?'red':v===q?'green':'yellow'}">${v>q?(v-q)+' '+esc(m.n)+' zu viel verteilt':v===q?'Vollständig verteilt':(q-v)+' '+esc(m.n)+' frei'}</div>`
+}
+function conflict31(c,i){
+let m=c.material
+return `<div class="compare"><h3>${esc(c.title)}</h3>${c.base?'<small>Gemeinsame Ausgangsversion · '+esc(c.base)+'</small>':''}${m?`<p>${steps(m.ph).flatMap(s=>kids(s,'item').filter(x=>same(x,m.m)).map(x=>esc(s.n)+' '+x.q)).join(' + ')||'Keine Zuweisung'} = <b>${assigned(m.ph,m.m)} ${esc(m.m.n)}</b> auf Schritte verteilt</p>`:''}<div class="choices">${c.options.map((o,j)=>`<button data-act="pick31" data-id="${i}-${j}" class="choice" aria-pressed="${j===c.pick}"><div><small>${esc(o.name)}</small><strong>${esc(o.value)}</strong>${effect31(c,j)}</div></button>`).join('')}</div><div class="effect ${c.pick<0?'yellow':''}">${c.pick<0?'Entscheidung ausstehend':esc((plan.merge?'Für alle beteiligten Einträge gilt die Auswahl „':'Gewählt „')+c.options[c.pick].value+'“')}${c.pick>=0&&m&&assigned(m.ph,m.m)>m.values[c.pick]?' · Vor dem Speichern im Editor korrigieren.':''}</div></div>`
+}
+function showPlan(){
+let {merge,title,names,changes,conflicts,block,back}=plan,left=conflicts.filter(c=>c.pick<0).length
+sheet('plan',title,merge?'Strukturen zusammenführen':'Mit Vorlage synchronisieren',merge?'link':'copy',
+`<div class="flex wrap">${names.map(n=>'<span style="overflow-wrap:anywhere">'+esc(n)+'</span>').join('<span class="vio">↔</span>')}</div><p>${merge?'Ergänzungen und Verknüpfungen gelten für diese Gruppe. Mengen werden nicht addiert.':'Die Vorschau vergleicht dein Projekt mit der bisherigen und der neuen Vorlage.'}</p>`+
+(block?`<div class="effect red">${esc(block)}</div>`:'')+conflicts.map(conflict31).join('')+
+`<h3>Änderungen · ${changes.length}</h3><div class="change">${changes.join('')||change31('Unverändert','Keine weiteren Strukturänderungen','')}</div>`,
+buttons('commit31',merge?'In Entwurf übernehmen':'Auswahl übernehmen',left?left+' offene Entscheidungen':merge?'Die Prüfung erfolgt beim Speichern im Editor.':'Nur im lokalen Beispielprojekt.',!!left||!!block),back,820)
+}
+function refreshPlan(){let el=dlg.querySelector('.body'),y=el.scrollTop;showPlan();dlg.querySelector('.body').scrollTop=y}
+function commitPlan(){
+if(plan.block||plan.conflicts.some(c=>c.pick<0))return
+for(let c of plan.conflicts)c.apply(c.pick)
+if(plan.merge)for(let p of all(plan.r).filter(t=>t.k==='phase'))for(let m of kids(p,'item')){let free=Math.max(0,m.q-assigned(p,m)),rest=Math.max(0,m.v-free);m.v=Math.min(m.v,free);for(let st of steps(p).filter(t=>!t.done))for(let x of kids(st,'item').filter(t=>same(t,m))){let add=Math.min(rest,Math.max(0,x.q-x.v));x.v+=add;rest-=add}}
+if(plan.merge){draft=plan.r;matrixView();let m=document.createElement('div');m.className='effect green';m.textContent='Fusion im Entwurf. Zum Bestätigen unten übernehmen.';dlg.querySelector('section.body').prepend(m);dlg.querySelector('section.body').scrollTop=0;return}
+root=plan.r;root.synced=true;if(!edit&&err().length){edit=true;tab=0}if(!edit)saved=clone(root);hideSheet();render();toast('Vorlage Version 2 im Beispiel übernommen')
+}
+function pick(n){
+let ph=n.k==='phase'?n:parent(n),pool=kids(ph,'item'),chosen={},scope=n!==ph&&pool.length
+modal('Material hinzufügen','<input id="query" placeholder="Name, * oder ID"><label>Auswahl<select id="scope">'+options(n===ph?['Alle Materialien']:['Phasenmaterial','Alle Materialien'],scope?'Phasenmaterial':'Alle Materialien')+'</select></label><div class="flex"><select id="quality">'+options(['Alle','NQ','HQ'])+'</select><input id="amt" type="number" value="1" min="1">'+btn('setall','Alle setzen','','')+'</div><div id="results" class="scroll"></div>'+(n===ph?'<label><input id="each" type="checkbox"> Pro Material einen Schritt anlegen</label>':'')+'<small id="count"></small>',()=>{
+let picked=Object.values(chosen);if(!picked.length||picked.some(x=>x.q<1||!Number.isInteger(x.q))){$('warning').textContent='Material und positive ganze Mengen wählen.';return false}
+for(let x of picked){let m=kids(ph,'item').find(y=>same(y,x));if(!m){m=clone(x);m.id=++uid;ph.kids.push(m)}else if(n===ph)m.q+=x.q
+if(n!==ph){let y=kids(n,'item').find(y=>same(y,x));if(y)y.q+=x.q;else n.kids.push(x)}
+else if($('each').checked)ph.kids.push(step(x.n,[x]))}
+fold.delete(n.id)},'Auswahl hinzufügen')
+function draw(){
+let parts=$('query').value.toLowerCase().split('*'),list=$('scope').value==='Phasenmaterial'?pool:catalog.slice(0,6).map((a,i)=>mat(i,1,0,$('quality').value))
+$('quality').disabled=$('scope').value==='Phasenmaterial'
+$('results').innerHTML=list.filter(m=>parts.every(s=>(m.n+' '+catalog[m.i][2]).toLowerCase().includes(s))).map(m=>{let key=m.i+m.quality;return '<label><input type="checkbox" data-key="'+key+'" data-i="'+m.i+'" data-qual="'+m.quality+'" '+(chosen[key]?'checked':'')+'>'+icon(m.i)+'<span class="grow">'+m.n+' · '+m.quality+'</span>'+(chosen[key]?'<input style="width:76px" type="number" min="1" data-amount="'+key+'" value="'+chosen[key].q+'">':'')+'</label>'}).join('')||'<p>Keine Treffer im Beispielkatalog.</p>'
+$('count').textContent=Object.keys(chosen).length+' ausgewählt'}
+$('results').onchange=e=>{let d=e.target.dataset;if(d.key){if(e.target.checked)chosen[d.key]=mat(+d.i,+$('amt').value,0,d.qual);else delete chosen[d.key];draw()}}
+$('results').oninput=e=>{if(e.target.dataset.amount)chosen[e.target.dataset.amount].q=+e.target.value}
+$('query').oninput=$('scope').onchange=$('quality').onchange=draw
+dlg.querySelector('[data-act=setall]').onclick=e=>{e.stopPropagation();Object.values(chosen).forEach(x=>x.q=+$('amt').value);draw()};draw()}
+function goalForm(n,m){
+modal('Anforderung','<label>Typ<select id="kind">'+options(['Reittier','Jobstufe'],m?.lv?'Jobstufe':'Reittier')+'</select></label><input id="search" placeholder="Name oder ID"><label>Ziel<select id="target"></select></label><input type="number" id="level" min="1" max="100" value="'+(m?.lv||100)+'">',()=>{
+if(!$('target').value)return false;let y=goal(+$('target').value,$('level').hidden?0:+$('level').value);if(m)Object.assign(m,y,{id:m.id});else n.kids.push(y);fold.delete(n.id)})
+function draw(){let job=$('kind').selectedIndex===1;$('level').hidden=!job;$('target').innerHTML=catalog.map(([t,c,id],i)=>i>=6&&(i>=8)===job&&(t+' '+id).toLowerCase().includes($('search').value.toLowerCase())?'<option value="'+i+'" '+(i===m?.i?'selected':'')+'>'+t+'</option>':'').join('')}
+$('search').oninput=$('kind').onchange=draw;draw()}
+function lineForm(m){if(m.k==='goal')return goalForm(parent(m),m)
+modal(m.n,'Qualität<select id="qual">'+options(['Alle','NQ','HQ'],m.quality)+'</select><p>Beschaffung</p><input id="src" value="'+esc(m.source)+'"><p>Notizen</p><textarea id="notes">'+esc(m.notes)+'</textarea>',()=>{
+let p=parent(m),ph=p.k==='phase'?p:parent(p),q=$('qual').value
+if(q!==m.quality){
+if(kids(p,'item').some(x=>x.i===m.i&&x.quality===q)){$('warning').textContent='Qualität bereits vorhanden.';return false}
+if(p===ph)steps(ph).flatMap(s=>kids(s,'item')).filter(x=>same(x,m)).forEach(x=>x.quality=q)
+else if(!kids(ph,'item').some(x=>x.i===m.i&&x.quality===q))ph.kids.push(mat(m.i,m.q,0,q))
+}Object.assign(m,{quality:q,source:$('src').value,notes:$('notes').value})})}
+function begin(){if(!edit)root=clone(saved);edit=true;page=0;tab=0}
+function action(a,n,id){
+if(a?.endsWith('31'))return dispatch31(a,id)
+
+if(dlg.open)hideSheet()
+let p=n&&parent(n),reset=false
+switch(a){
+case 'layout':layout=id;reset=true;break
+case 'page':page=+id;reset=true;break
+case 'view':if(edit){root=clone(saved);edit=false;fromPreset=false}page=tab=0;break
+case 'editor':begin();break
+case 'project':return action('view')
+case 'progress':tab=0;break
+case 'materials':tab=1;break
+case 'pop':popped=!popped;break
+case 'focus':focus=n.id;fold.delete(n.id);reset=true;break
+case 'fold':if(fold.has(n.id))fold.delete(n.id);else fold.add(n.id);break
+case 'collapse':all().forEach(x=>fold.add(x.id));break
+case 'expand':fold.clear();break
+case 'steps':case 'phases':all().filter(x=>x.k+'s'===a&&x.done).forEach(x=>fold.add(x.id));break
+case 'refresh':return toast('Beispielziele sind aktuell')
+case 'reset':numeric=[[0,0],[0,0],[0,0]];sort=0;reverse=filterOpen=false;root=clone(initial);saved=clone(root);edit=fromPreset=popped=false;size=3;folder=filter='';page=mode=tab=0;focus=root.kids[0].id;init();reset=true;break
+case 'cancel':return action('view')
+case 'save':if(err().length)return toast('Bitte zuerst die Verteilung korrigieren.')
+if(fromPreset){template=clone(root);root=clone(saved);page=1;mode=0}else saved=clone(root)
+edit=fromPreset=false;toast('In dieser Sitzung gespeichert');break
+case 'meta':return modal('Projektdaten','Name<input required id="name" value="'+esc(root.n)+'"><p>Beschreibung</p><textarea id="desc">'+esc(root.desc)+'</textarea>',()=>{root.n=$('name').value;root.desc=$('desc').value})
+case 'global':root.auto=!root.auto;break
+case 'instance':return ask('Neue Instanz','',s=>{let x=node('instance',s);root.kids.push(x);focus=x.id})
+case 'menu':return menu(n.n,[['rename','Umbenennen','edit'],['desc','Beschreibung'],['auto',isAuto(n)?'Automatik verwalten':'Automatik einschalten','pulse'],n.k==='step'&&['manual',n.manual?'Manuelle Aufgabe entfernen':'Manuelle Aufgabe verlangen'],['up','Nach oben'],['down','Nach unten'],['dup','Duplizieren','copy'],['del','Löschen','x']],n)
+case 'auto':if(isAuto(p))return toast('Automatik wird von einer höheren Ebene übernommen');n.auto=!n.auto;break
+case 'manual':n.manual=!n.manual;break
+case 'add':if(n.k==='instance')return action('child',n)
+return menu('Hinzufügen · '+n.n,[n.k==='phase'&&['child','Schritt','step'],['pick','Material','box'],['goal','Ziel','flag']],n)
+case 'child':return ask(n.k==='instance'?'Neue Phase':'Neuer Schritt','',s=>{n.kids.push(n.k==='instance'?phase(s,[]):step(s,[]));fold.delete(n.id)})
+case 'rename':return ask('Umbenennen',n.n,s=>n.n=s)
+case 'desc':return modal('Beschreibung','<textarea id="desc">'+esc(n.desc)+'</textarea>',()=>n.desc=$('desc').value)
+case 'up':case 'down':move(n,a==='up'?-1:1);break
+case 'dup':{let x=duplicate(n);x.n+=' (Kopie)';p.kids.splice(p.kids.indexOf(n)+1,0,x);if(x.k==='instance')focus=x.id;break}
+case 'del':return modal('„'+n.n+'“ entfernen?','<p>Aus dem lokalen Entwurf entfernen'+(n.k==='item'&&p.k==='phase'?' einschließlich der Zuweisungen in Schritten':'')+'?</p>',()=>{p.kids=p.kids.filter(t=>t!==n);if(n.k==='item'&&p.k==='phase')steps(p).forEach(s=>s.kids=s.kids.filter(t=>t.k!=='item'||!same(t,n)))},'Entfernen')
+case 'pick':return pick(n)
+case 'line':return lineForm(n)
+case 'goal':return goalForm(n)
+case 'rule':return menu(n.n,[['yes','Manuell bestätigen'],['hold','Offen halten'],['release','Vorgabe verwenden']],n)
+case 'yes':case 'hold':case 'release':n.rule=a;saved=clone(root);break
+case 'links':return modal('Gruppe · '+n.group,'<p>'+all().filter(x=>x.k===n.k&&x.group===n.group).map(x=>esc((parent(x)===root?'':parent(x).n+' › ')+x.n)).join('<br>')+'</p>'+btn('settings','Einstellungen','gear',''))
+case 'settings':return settings()
+case 'sort':reverse=sort===+id&&!reverse;sort=+id;break
+case 'reverse':reverse=!reverse;break
+case 'filters':filterOpen=!filterOpen;break
+case 'clear':numeric=[[0,0],[0,0],[0,0]];sort=0;reverse=false;filter='';break
+case 'folder':return ask('Ordnername',folder,s=>folder=s)
+case 'navwin':return menu('Projektnavigation',[['new','Projekt','plus'],['folder','Ordner','folder'],['project',saved.n,'layers']])
+case 'new':return menu('Projekt erstellen',[['empty','Leeres Projekt','plus'],['usepreset',template.n,'copy']])
+case 'empty':case 'preset':begin();fromPreset=a==='preset';root=node('project',fromPreset?'Neue Vorlage':'Neues Projekt',[],{sources:sourceNames.slice(),status:'Aktiv'});break
+case 'custom':mode=0;break
+case 'built':mode=1;break
+case 'usepreset':case 'editpreset':case 'savepreset':begin();fromPreset=a!=='usepreset';if(a!=='savepreset')root=duplicate(template);else root=duplicate(root);if(!root.sources)root.sources=sourceNames.slice();break
+case 'presetMenu':return menu('Vorlage',[['usepreset','Projekt erstellen'],['editpreset','Bearbeiten'],['demo','Umbenennen'],['demo','Duplizieren'],['demo','Löschen']])
+case 'projectMenu':return menu('Projekt verwalten',[['editor','Bearbeiten','edit'],['projectName','Umbenennen'],['settings','Projekteinstellungen','gear'],['demo','In Ordner verschieben'],['demo','Projekt zurücksetzen'],['demo','Projekt duplizieren'],['savepreset','Als Vorlage speichern','copy'],['sync31','Mit Vorlage vergleichen'],['demo','Status ändern'],['demo','Projekt löschen']])
+case 'projectName':return ask('Projektname',root.n,s=>{root.n=s;saved.n=s})
+case 'demo':return toast('Verwaltungsaktion im Prototyp nur angedeutet')
+case 'close':return
+}
+render(reset)}
+let template=duplicate(root);template.n='Flottenbau';template.linked=false
+document.onclick=e=>{let b=e.target.closest('[data-act]');if(b)action(b.dataset.act,get(b.dataset.id),b.dataset.id)}
+document.onkeydown=e=>{if(e.target.matches('[role=button]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}else if(e.key==='Escape'&&!dlg.open&&edit)action('cancel')}
+document.oncontextmenu=e=>{let gr=e.target.closest('[data-act=group31]');if(gr){e.preventDefault();return dispatch31('group31',gr.dataset.id)}let r=e.target.closest('[data-node]');if(!r||dlg.open||e.target.tagName==='INPUT')return;let n=get(r.dataset.node);if(edit||n.k==='goal'){e.preventDefault();action(edit?['item','goal'].includes(n.k)?'line':'menu':'rule',n)}}
+document.oninput=e=>{let b=e.target
+if(b.dataset.q){let m=get(b.dataset.q);m.q=Math.max(1,Math.floor(+b.value||1));document.querySelectorAll('[data-dist]').forEach(span=>{let x=get(span.dataset.dist),p=parent(x);span.innerHTML=allocation(p.k==='phase'?p:parent(p),x)});$('errors').innerHTML=err().map(esc).join('<br>')}
+if(b.id==='filter'){filter=b.value;render();$('filter').focus()}}
+document.onchange=e=>{let b=e.target
+if(dlg.open){if(b.dataset.src31!=null){draft.sources=sourceNames.filter((s,i)=>dlg.querySelector('[data-src31="'+i+'"]').checked);dlg.querySelector(".toggle31 small").textContent=draft.sources.length+" von "+sourceNames.length+" aktiv"}return}
+if(b.id==='sort31'){sort=b.selectedIndex;reverse=false;return render()}
+if(b.dataset.op!=null){numeric[b.dataset.op][0]=b.selectedIndex;return render()}
+if(b.dataset.num!=null){numeric[b.dataset.num][1]=Math.max(0,Math.floor(+b.value));return render()}
+if(b.dataset.q){b.value=get(b.dataset.q).q;return}
+if(b.dataset.check){let n=get(b.dataset.check);n.done=b.checked;if(n.k==='phase')steps(n).forEach(x=>x.done=n.done);if(n.k==='step'&&!n.done)parent(n).done=false;saved=clone(root)}
+else if(b.id==='width')width=+b.value
+else if(b.id==='icons')icons=b.checked
+else if(b.id==='size'){size=parseInt(b.value);for(let r of [root,saved]){r.kids=r.kids.filter(n=>!n.extra);for(let j=3;j<size;j++){let x=sample(j);delete x.group;all(x).forEach(t=>{delete t.group;if(t.k==='item')t.v=0});x.extra=true;r.kids.push(x)}}}
+else return;render()}
+let drag
+document.ondragstart=e=>{let r=e.target.closest('[data-node]');if(!edit||!r)return;drag=get(r.dataset.node);e.dataTransfer.setData('text/plain',drag.n)}
+document.ondragover=e=>{let r=e.target.closest('[data-node]'),n=get(r?.dataset.node);if(drag&&n&&drag.k===n.k&&parent(drag)===parent(n)){e.preventDefault();r.classList.add('drop')}}
+document.ondragleave=e=>e.target.closest('[data-node]')?.classList.remove('drop')
+document.ondrop=e=>{e.preventDefault();let n=get(e.target.closest('[data-node]')?.dataset.node);if(drag&&n&&drag.k===n.k&&parent(drag)===parent(n))move(drag,0,n);drag=null;render()}
+document.ondragend=()=>{drag=null;document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'))}
+render()
+</script></body></html>

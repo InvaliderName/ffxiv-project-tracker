@@ -119,3 +119,7 @@ Am 15.12.2026 bestätigte Dalamud das Update auf 0.1.0.1. Erster erfolgreicher A
 | Plugin aktualisieren | Versionswechsel, Itemauswahl und Cache bestätigt. Anzahl aktiver Installationen noch offen. |
 
 Ohne Cache mit einem bisher ungenutzten Charakter testen. Vor dem Update ausgewähltes Item und Mengen notieren. Für den Cache-Test nach dem Update Allagan Tools zunächst deaktiviert lassen.
+
+## 3.1 · Prüfung offen
+
+Native Darstellung, Skalierung und Fokus im Spiel abnehmen. Phase 3 Nr. 13, 17 und 25 gezielt nachprüfen. Keine Löschung des bestehenden Caches.
