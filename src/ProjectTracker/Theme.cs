@@ -7,7 +7,7 @@ namespace ProjectTracker;
 internal sealed partial class Tracker
 {
     private static bool german; public static void SetLanguage(string language) => german=Presentation.German(language);
-    private static string Word(string key)=>Words.Get(key,german);
+    internal static string Word(string key)=>Words.Get(key,german);
     private static string L(string en,string de) => Presentation.Local(german,en,de);
     private static Vector4 Hex(int rgb) => new((rgb>>16)/255f,((rgb>>8)&255)/255f,(rgb&255)/255f,1);
     private static readonly Vector4 Gold=Hex(0xf5c46e), Green=Hex(0x65dab0), Red=Hex(0xff8796),

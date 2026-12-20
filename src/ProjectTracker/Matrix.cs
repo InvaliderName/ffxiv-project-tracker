@@ -16,8 +16,8 @@ internal sealed partial class Tracker
         try
         {
             if(!ImGui.CollapsingHeader($"{title}  ·  {entries.Length}###section",ImGuiTreeNodeFlags.DefaultOpen))return;
-            if(Primary(L("+ Group","+ Gruppe"))) groups.Add(Guid.NewGuid());
-            Same(); ImGui.TextColored(Gray,$"{entries.Count(x=>x.Group==null)} "+L("independent","unabhängig"));
+            if(Primary(Word("+ Group"))) groups.Add(Guid.NewGuid());
+            Same(); ImGui.TextColored(Gray,$"{entries.Count(x=>x.Group==null)} "+Word("independent"));
             if(entries.Length==0)return;
             int page=matrixPages.GetValueOrDefault(typeof(T));
             const int batch=48;
@@ -51,16 +51,16 @@ internal sealed partial class Tracker
                     string name="G"+(1+groups.IndexOf(id));
                     var members=entries.Where(x=>x.Group==id).ToArray();
                     ImGui.PushID(id.ToString());
-                    if(Btn(name,L("Manage group","Gruppe verwalten"))||ImGui.IsItemClicked(ImGuiMouseButton.Right)) ImGui.OpenPopup("manage");
+                    if(Btn(name,Word("Manage group"))||ImGui.IsItemClicked(ImGuiMouseButton.Right)) ImGui.OpenPopup("manage");
                     if(ImGui.BeginPopup("manage"))
                     {
                         try
                         {
                             Text(name+" · "+members.Length);
                             foreach(var m in members) Text(PathFor(draft.Data,m));
-                            if(members.Length>1 && ImGui.MenuItem(L("Merge structures","Strukturen zusammenführen"))) FusionDialog(draft,members[0].Id);
-                            if(ImGui.MenuItem(L("Delete group","Gruppe auflösen")))
-                                Ask(name+L(" · Remove all memberships? Elements are kept."," · Alle Zuordnungen lösen? Elemente bleiben erhalten."),null,_=>{
+                            if(members.Length>1 && ImGui.MenuItem(Word("Merge structures"))) FusionDialog(draft,members[0].Id);
+                            if(ImGui.MenuItem(Word("Delete group")))
+                                Ask(name+Word(" · Remove all memberships? Elements are kept."),null,_=>{
                                     foreach(var m in members) tree.Join(m,null);
                                     groups.Remove(id);
                                 });
@@ -82,7 +82,7 @@ internal sealed partial class Tracker
                     }
                     ImGui.TableNextRow(); ImGui.TableSetColumnIndex(0);
                     var path=PathFor(draft.Data,n);
-                    Text(n.Name+(n.Group==null?L("  ·  independent","  ·  frei"):"")); Tip(path);
+                    Text(n.Name+(n.Group==null?Word("  ·  independent"):"")); Tip(path);
                     j=0;
                     foreach(var id in columns)
                     {
@@ -91,7 +91,7 @@ internal sealed partial class Tracker
                         if(ImGui.RadioButton($"##{n.Id}{id}",n.Group==id))
                         {
                             if(n.Group==null||n.Group==id) tree.Join(n,n.Group==null?id:null);
-                            else Ask(path+" · G"+(groups.IndexOf(n.Group.Value)+1)+" → "+name+"? "+L("The current membership will end.","Die bisherige Zuordnung endet."),null,_=>tree.Join(n,id,true));
+                            else Ask(path+" · G"+(groups.IndexOf(n.Group.Value)+1)+" → "+name+"? "+Word("The current membership will end."),null,_=>tree.Join(n,id,true));
                         }
                         Tip(path+" · "+name);
                     }

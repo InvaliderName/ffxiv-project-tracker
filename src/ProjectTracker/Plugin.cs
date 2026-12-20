@@ -54,7 +54,7 @@ public sealed class Plugin : IDalamudPlugin
         try
         {
             tools.Start();
-            registered = commands.AddHandler(Command, new CommandInfo((_, _) => Open()) { HelpMessage = "Project Tracker öffnen" });
+            registered = commands.AddHandler(Command, new CommandInfo((_, _) => Open()) { HelpMessage = Tracker.Word("Project Tracker öffnen") });
             if (!registered) throw new InvalidOperationException("Befehl bereits belegt.");
             pi.UiBuilder.Draw += Draw;
             pi.UiBuilder.OpenMainUi += Open;
@@ -64,7 +64,7 @@ public sealed class Plugin : IDalamudPlugin
         catch { Dispose(); throw; }
     }
 
-    private void Open() { ui.Open = true; ui.Request = true; }
+    private void Open() { ui.FocusMain = true; ui.Open = true; ui.Request = true; }
 
     private void Draw()
     {
@@ -102,7 +102,7 @@ public sealed class Plugin : IDalamudPlugin
             if (!ui.Connected)
             {
                 session.Disconnect();
-                ui.Error = "Allagan Tools fehlt oder ist noch nicht bereit.";
+                ui.Error = Tracker.Word("Allagan Tools fehlt oder ist noch nicht bereit.");
                 retryAt = 0;
                 return;
             }
@@ -115,10 +115,10 @@ public sealed class Plugin : IDalamudPlugin
         catch (Exception ex)
         {
             session.Disconnect();
-            var message = ex is InvalidDataException ? ex.Message :
+            var message = ex is InvalidDataException ? Tracker.Word(ex.Message) :
                 ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException
-                    ? "Lokaler Cache konnte nicht gelesen oder geschrieben werden."
-                    : "IPC-Abfrage fehlgeschlagen. Allagan Tools prüfen.";
+                    ? Tracker.Word("Lokaler Cache konnte nicht gelesen oder geschrieben werden.")
+                    : Tracker.Word("IPC-Abfrage fehlgeschlagen. Allagan Tools prüfen.");
             if (message != ui.Error) log.Warning(ex, message);
             ui.Error = message;
             retryAt = probeAt = now + 5000;

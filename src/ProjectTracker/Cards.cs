@@ -14,22 +14,27 @@ internal sealed partial class Tracker
     }
 
     private static string Q(Quality q)=>Presentation.QualityName(q,german);
-    private string GoalName(GoalTarget t)=>goals.Catalog(t.Kind).FirstOrDefault(x=>x.Id==t.Row).Name??L("Unknown goal","Unbekanntes Ziel");
-    private string GoalInfo(GoalTarget t)=>GoalName(t)+(t.Minimum is {} value?" · Level "+value:"");
+    private readonly Dictionary<GoalKind,Dictionary<uint,string>> goalNames=[];
+    private string GoalName(GoalTarget t)
+    {
+        if(!goalNames.TryGetValue(t.Kind,out var items)) goalNames[t.Kind]=items=goals.Catalog(t.Kind).ToDictionary(x=>x.Id,x=>x.Name);
+        return items.GetValueOrDefault(t.Row,Word("Unknown goal"));
+    }
+    private string GoalInfo(GoalTarget t)=>GoalName(t)+(t.Minimum is {} value?" · "+Word("Level")+" " +value:"");
     private string Line(Material m)=>$"{ItemName(m.Item)} · {Q(m.Quality)} × {m.Quantity} {m.Acquisition} {m.Notes}";
     private IEnumerable<Node> Members(Preset d)=>new Structure(d).Nodes.Append(d).Concat(d.Phases.SelectMany(x=>x.Goals)).Concat(d.Roles);
     private string Summary(Node n)
     {
-        var lines=new List<string>{n.Name,n.Description,n.Automatic?L("Automatic","Automatisch"):L("Manual","Manuell")};
-        if(n is Step {Manual:true})lines.Add(L("Manual task","Manuelle Aufgabe"));
+        var lines=new List<string>{n.Name,n.Description,n.Automatic?Word("Automatic"):Word("Manual")};
+        if(n is Step {Manual:true})lines.Add(Word("Manual task"));
         if(n is Phase or Step) lines.AddRange(Structure.Lines(n).Select(Line));
         if(n is Requirement g)lines.Add(GoalInfo(g.Target));
         return string.Join(" · ",lines.Where(x=>!string.IsNullOrWhiteSpace(x)));
     }
     private string ValueText(object? value, Preset d) => value switch
     {
-        null=>L("Absent","Nicht vorhanden"),
-        bool flag=>flag?L("Yes","Ja"):L("No","Nein"),
+        null=>Word("Absent"),
+        bool flag=>flag?Word("Yes"):Word("No"),
         Guid key=>Members(d).FirstOrDefault(x=>x.Id==key)?.Name ??
             string.Join(", ",Members(d).Where(x=>x.Group==key||x.Link==key).Select(x=>x.Name)),
         Node node=>Summary(node),
@@ -43,7 +48,7 @@ internal sealed partial class Tracker
     {
         return string.Join(" › ",path.Split('/').Select(part=>
         {
-            if(Guid.TryParse(part,out var id)) return versions.SelectMany(Members).FirstOrDefault(x=>x.Id==id)?.Name??L("Entry","Eintrag");
+            if(Guid.TryParse(part,out var id)) return versions.SelectMany(Members).FirstOrDefault(x=>x.Id==id)?.Name??Word("Entry");
             if(part.StartsWith("MaterialKey"))
                 foreach(var m in versions.SelectMany(x=>new Structure(x).Nodes).Where(n=>n is Phase or Step).SelectMany(Structure.Lines))
                     if(m.Key.ToString()==part)return ValueText(m.Key,versions[0]);
@@ -73,14 +78,14 @@ internal sealed partial class Tracker
             else if(msg.Contains("Hinweise für") && a!=null && b!=null)
                 yield return label+" · "+Summary(a)+" → "+Summary(b);
             else if(msg.Contains("Step-Abschlüsse"))
-                yield return label+" · "+L("Completed steps","Erledigte Schritte")+" "+p.Done.Where(x=>x.Key.Phase==c.Id).Sum(x=>x.Steps.Count)+" → "+plan.Result.Done.Where(x=>x.Key.Phase==c.Id).Sum(x=>x.Steps.Count)+" · "+(plan.Result.Done.Any(x=>x.Key.Phase==c.Id&&x.Closed)?L("Closed","Abgeschlossen"):L("Open","Offen"));
+                yield return label+" · "+Word("Completed steps")+" "+p.Done.Where(x=>x.Key.Phase==c.Id).Sum(x=>x.Steps.Count)+" → "+plan.Result.Done.Where(x=>x.Key.Phase==c.Id).Sum(x=>x.Steps.Count)+" · "+(plan.Result.Done.Any(x=>x.Key.Phase==c.Id&&x.Closed)?Word("Closed"):Word("Open"));
             else if(msg.Contains("ergänzt:"))yield return "+ "+label;
             else if(msg.Contains("entfernt:")&&!msg.StartsWith("Bindung"))yield return "− "+label;
-            else if(msg.Contains("Betroffener Fortschritt"))yield return label+" · "+(a is Requirement g?GoalInfo(g.Target):"—")+" → "+(b is Requirement h?GoalInfo(h.Target):"—")+L(" · Progress reopened"," · Fortschritt wird geöffnet");
-            else yield return label+" · "+(msg.Contains("automation")?L("Automation or links changed","Automatik oder Verknüpfung geändert"):
-                msg.Contains("Ausnahme")?L("Override removed","Ausnahme entfällt"):
-                msg.Contains("Reihenfolge")?L("Order changed","Reihenfolge geändert"):
-                msg.Contains("Aufgabe")?L("Task changed, progress reopened","Aufgabe geändert, Fortschritt geöffnet"):L("Assignment changed","Zuordnung geändert"));
+            else if(msg.Contains("Betroffener Fortschritt"))yield return label+" · "+(a is Requirement g?GoalInfo(g.Target):"—")+" → "+(b is Requirement h?GoalInfo(h.Target):"—")+Word(" · Progress reopened");
+            else yield return label+" · "+(msg.Contains("automation")?Word("Automation or links changed"):
+                msg.Contains("Ausnahme")?Word("Override removed"):
+                msg.Contains(Word("Reihenfolge"))?Word("Order changed"):
+                msg.Contains("Aufgabe")?Word("Task changed, progress reopened"):Word("Assignment changed"));
         }
     }
 }

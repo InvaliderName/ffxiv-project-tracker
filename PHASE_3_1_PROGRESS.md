@@ -27,3 +27,9 @@ Nächster Schritt beim Checkpoint: D Gruppen und Vergleich.
 Vier klappbare Bereiche, Fusionsfolgen aus Preview, Typwerte im Dreifachvergleich und laufende Validierung umgesetzt. 265/265 lokal, Plugin kompiliert. Native Tabellen mit eigenem Scrollen, Konfliktkarten nacheinander. Übersetzung aller Beschriftungen folgt in E.
 
 Nächster Schritt beim Checkpoint: Sprache, Fokus und Spieldaten.
+
+## P31-E Lokalisierung, Fokus und Spieldaten
+
+Sprachkatalog DE und EN, einmaliger Fokus, lokale Anzeigenamen, Diagnosen und Einstellungen umgesetzt. 269/269 lokal, Plugin kompiliert. SDK-Lauf D 50598121540 grün. Schreibweise und Fokus im Client prüfen. Unbekannte externe Fehlermeldungen können Originaltext enthalten.
+
+Nächster Schritt beim Checkpoint: F Version, SDK, Paket und Abnahmeplan.

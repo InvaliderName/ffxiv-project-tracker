@@ -176,6 +176,11 @@ try
     var group31=Guid.NewGuid();
     tree31.Join(ph31,group31);tree31.Join(ph31,null);
     Check(ph31.Group==null && ph31.Steps[0].Group==null && ph31.Materials[0].Quantity==150,"matrix toggles membership only");
+    Check(Words.Get("Settings",true)=="Einstellungen" && Words.Get("Settings",Presentation.German("French"))=="Settings","German labels and English fallback");
+    Check(Words.Error("Ambiguous name: Custom ABC",true).EndsWith("Custom ABC"),"preserve user name");
+    string originalName="High Mythril Ore";
+    Check(Search.Match(originalName,"hIGh*ORE") && originalName=="High Mythril Ore","wildcard leaves display casing intact");
+    Check(Presentation.QualityName(Quality.HqOnly,true)=="HQ" && Presentation.QualityName(Quality.Any,false)=="Any","quality labels");
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

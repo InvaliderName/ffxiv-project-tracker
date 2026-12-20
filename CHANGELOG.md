@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P31-E Lokalisierung, Fokus und Spieldaten · Sprachkatalog DE und EN, einmaliger Fokus, lokale Anzeigenamen, Diagnosen und Einstellungen umgesetzt.
+
 - P31-D Gruppenmatrix und Konfliktvorschau · Vier klappbare Bereiche, Fusionsfolgen aus Preview, Typwerte im Dreifachvergleich und laufende Validierung umgesetzt.
 
 - P31-C Materialien und Navigation · Zweispaltige Materialansicht mit Suche, vier Sortierkriterien, Richtung, Zahlenfiltern und Reset sowie Hervorhebung der Navigation umgesetzt.
