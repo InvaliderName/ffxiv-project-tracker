@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P31-C Materialien und Navigation · Zweispaltige Materialansicht mit Suche, vier Sortierkriterien, Richtung, Zahlenfiltern und Reset sowie Hervorhebung der Navigation umgesetzt.
+
 - P31-B Layouts und Editor · Globale Layoutwahl, gemeinsamer Instanzrenderer und rechts angeordnete Editoraktionen implementiert.
 
 - P31-A Designsystem und Referenz · Theme, gemeinsame Buttons und Sprachfallback implementiert.

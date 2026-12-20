@@ -15,3 +15,9 @@ Nächster Schritt beim Checkpoint: Remote-Übertragung prüfen, dann B.
 Globale Layoutwahl, gemeinsamer Instanzrenderer und rechts angeordnete Editoraktionen implementiert. 252/252 lokal, Plugin kompiliert. Schmaler Hybrid nutzt eine Kombobox, Karten nutzen ImGui-Tabellen. Größen und Umbrüche im Spiel offen.
 
 Nächster Schritt beim Checkpoint: C Material und Navigation.
+
+## P31-C Materialien und Navigation
+
+Zweispaltige Materialansicht mit Suche, vier Sortierkriterien, Richtung, Zahlenfiltern und Reset sowie Hervorhebung der Navigation umgesetzt. 260/260 lokal, Plugin kompiliert. Sortierung und Mengenfilter nutzen weiterhin Balance.Amount einschließlich Überschuss, der Balken nutzt die Anrechnung. Ingame offen.
+
+Nächster Schritt beim Checkpoint: D Gruppen und Vergleich.

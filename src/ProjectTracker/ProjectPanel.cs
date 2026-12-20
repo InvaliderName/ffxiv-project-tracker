@@ -50,11 +50,11 @@ internal sealed partial class Tracker
         var edge = pos + new Vector2(w,h);
         var tone = Color(ratio);
         uint Tint(Vector4 c,float alpha) => ImGui.GetColorU32(new Vector4(c.X,c.Y,c.Z,alpha));
-        draw.AddRectFilled(pos,edge,Tint(tone,.14f),3);
+        draw.AddRectFilled(pos,edge,Tint(tone,.065f),3);
         if (ratio > 0)
         {
             var end = pos + new Vector2(w*(float)Math.Min(1,ratio.Value),h);
-            var col = Tint(tone,.42f);
+            var col = Tint(tone,.32f);
             var start = settings.Gradient ? Tint(tone,.18f) : col;
             draw.AddRectFilledMultiColor(pos,end,start,col,col,start);
         }
@@ -80,12 +80,12 @@ internal sealed partial class Tracker
         try
         {
             var d=p.Definition;
-            Text(p.Name);
+            ImGui.TextColored(Violet,p.Name);
             if (ImGui.BeginPopupContextItem("project")) { try { Actions(p.Id,false); } finally { ImGui.EndPopup(); } }
             Same(); ImGui.TextColored(p.Status==ProjectStatus.Active ? Green : Gray,p.Status.ToString());
             if (!pop) { Same(); if (Btn("Pop out")) OpenProject(p.Id,true); }
             Same(); if (Btn("Settings")) ProjectSettings(p);
-            if (p.Status!=ProjectStatus.Archived) { Same(); if (Btn("Edit")) EditProject(p); }
+            if (p.Status!=ProjectStatus.Archived) { Same(); if (Primary("Edit")) EditProject(p); }
             Same();
             var has = session.Data != null;
             ImGui.TextColored(!has ? Red : session.Current ? Green : Gold, has ? session.Status : "No inventory");
@@ -153,8 +153,8 @@ internal sealed partial class Tracker
             dirty |= settings.Remember && !edit;
         }
         var mode=Presentation.LayoutOrDefault(settings.View);
-        if (Btn("++","Expand all")) Toggle(nodes,true);
-        Same(); if (Btn("--","Collapse all")) Toggle(nodes,false);
+        if (Btn("»","Expand all")) Toggle(nodes,true);
+        Same(); if (Btn("«","Collapse all")) Toggle(nodes,false);
         if (p!=null)
         {
             Same(); if (Btn("- Steps","Collapse completed steps")) Toggle(nodes.OfType<Step>().Where(s=>p.Done.Any(x=>x.Steps.Contains(s.Id))),false);
@@ -375,46 +375,81 @@ internal sealed partial class Tracker
     private void Materials(Project p,Balance b)
     {
         if (!filters.TryGetValue(p.Id,out var f)) filters[p.Id]=f=new();
-        if (f.Active && Btn("Reset filters")) filters[p.Id]=f=new();
-        if (!ImGui.BeginTable("stock",5,ImGuiTableFlags.Resizable|ImGuiTableFlags.RowBg|ImGuiTableFlags.ScrollY|ImGuiTableFlags.BordersInnerV)) return;
+        var labels=new[]{"Name",L("Required","Bedarf"),L("Amount","Bestand"),L("Missing","Fehlmenge")};
+        var wide=ImGui.GetContentRegionAvail().X>Unit*43;
+        ImGui.SetNextItemWidth(wide?ImGui.GetContentRegionAvail().X-Unit*31:-1);
+        ImGui.InputTextWithHint("##search",L("Search materials","Material suchen"),ref f.Name,100);
+        if(wide) Same();
+        ImGui.SetNextItemWidth(Unit*9);
+        if(ImGui.BeginCombo("##sort",labels[f.Column]))
+        {
+            try { for(int i=0;i<4;i++) if(ImGui.Selectable(labels[i],i==f.Column)) f.Column=i; }
+            finally { ImGui.EndCombo(); }
+        }
+        Same();
+        if(ImGui.ArrowButton("##direction",f.Descending?ImGuiDir.Down:ImGuiDir.Up)) f.Descending=!f.Descending;
+        Tip(L("Reverse order","Sortierrichtung wechseln"));
+        Same();
+        if(Btn(f.Numbers.Any(x=>x.Mode!=0)?"Filter •":"Filter")) ImGui.OpenPopup("filters");
+        if(ImGui.BeginPopup("filters"))
+        {
+            try
+            {
+                string[] options=[L("All","Alle"),"= 0","> 0","= X","< X","> X"];
+                for(int i=0;i<3;i++)
+                {
+                    ImGui.PushID(i);
+                    var n=f.Numbers[i];
+                    Text(labels[i+1]);
+                    ImGui.SetNextItemWidth(Unit*7);
+                    if(ImGui.BeginCombo("##op",options[n.Mode]))
+                    {
+                        for(int j=0;j<options.Length;j++) if(ImGui.Selectable(options[j],j==n.Mode)) n.Mode=j;
+                        ImGui.EndCombo();
+                    }
+                    if(n.Mode>=3) { Same(); ImGui.SetNextItemWidth(Unit*9); ImGui.InputInt("##X",ref n.Value); n.Value=Math.Max(0,n.Value); }
+                    ImGui.PopID();
+                }
+            }
+            finally { ImGui.EndPopup(); }
+        }
+        Same(); if(Btn(L("Reset","Zurücksetzen"))) { f.Name=""; foreach(var n in f.Numbers) n.Mode=n.Value=0; }
+        if (!ImGui.BeginTable("stock",2,ImGuiTableFlags.Resizable|ImGuiTableFlags.RowBg|ImGuiTableFlags.ScrollY)) return;
         try
         {
-            string[] labels = ["Name","Required","Amount","Missing",""];
-            foreach(var l in labels) ImGui.TableSetupColumn(l,ImGuiTableColumnFlags.WidthStretch,l=="Name"?3:l==""?2:1);
+            ImGui.TableSetupColumn("Material",ImGuiTableColumnFlags.WidthStretch,1);
+            ImGui.TableSetupColumn(L("Progress","Fortschritt"),ImGuiTableColumnFlags.WidthStretch,1.2f);
             ImGui.TableSetupScrollFreeze(0,1);
-            ImGui.TableNextRow();
-            for(int i=0;i<4;i++)
-            {
-                ImGui.TableSetColumnIndex(i);
-                if (Btn(labels[i]+(f.Column==i ? f.Descending?" -":" +" : ""))) { f.Descending=f.Column==i && !f.Descending; f.Column=i; }
-                Same();
-                var active=i==0 ? f.Name.Length!=0 : f.Numbers[i-1].Mode!=0;
-                if(active) ImGui.PushStyleColor(ImGuiCol.Text,Gold);
-                if(Btn("v##filter"+i,"Filter "+labels[i])) ImGui.OpenPopup("filter"+i);
-                if(active) ImGui.PopStyleColor();
-                if(!ImGui.BeginPopup("filter"+i)) continue;
-                if(i==0) ImGui.InputText("Contains",ref f.Name,100);
-                else
-                {
-                    var n=f.Numbers[i-1];
-                    string[] options=["All","= 0","> 0","= X","< X","> X"];
-                    for(int j=0;j<options.Length;j++) if(ImGui.RadioButton(options[j],n.Mode==j)) n.Mode=j;
-                    if(n.Mode>=3) { ImGui.InputInt("X",ref n.Value); n.Value=Math.Max(0,n.Value); }
-                }
-                ImGui.EndPopup();
-            }
+            ImGui.TableHeadersRow();
             foreach(var d in f.Apply(b,ItemName))
             {
                 ImGui.TableNextRow();
                 ImGui.TableSetColumnIndex(0);
                 Icon(d.Key.Item,settings.MaterialIcons);
                 var name=ItemName(d.Key.Item)+" · "+d.Key.Quality;
-                Text(name);
+                Text(name); Tip(name);
                 var amount=b.Amount(d);
-                ImGui.TableSetColumnIndex(1); Text(d.Remaining.ToString());
-                ImGui.TableSetColumnIndex(2); Text(amount?.ToString()??"?");
-                ImGui.TableSetColumnIndex(3); ImGui.TextColored(d.Missing==null?Gray:d.Missing==0?Green:Red,d.Missing?.ToString()??"?");
-                ImGui.TableSetColumnIndex(4); Bar("",amount,d.Remaining,d.Remaining==0?true:null);
+                ImGui.TableSetColumnIndex(1);
+                var (quantity,missing,progress)=Presentation.Stock(d,german);
+                Text(quantity); Same();
+                ImGui.TextColored(d.Missing==null?Gray:d.Missing==0?Green:Red,missing);
+                if(ImGui.GetContentRegionAvail().X>Unit*7) Same();
+                var start=ImGui.GetCursorScreenPos();
+                var size=new Vector2(Math.Max(1,ImGui.GetContentRegionAvail().X),ImGui.GetFrameHeight());
+                var draw=ImGui.GetWindowDrawList();
+                draw.AddRectFilled(start,start+size,ImGui.GetColorU32(Hex(0x272d3c)),Space);
+                var tone=Color(progress);
+                if(progress>0)
+                {
+                    var color=ImGui.GetColorU32(tone*.55f+new Vector4(0,0,0,.45f));
+                    var left=settings.Gradient?ImGui.GetColorU32(tone*.28f+new Vector4(0,0,0,.72f)):color;
+                    draw.AddRectFilledMultiColor(start,start+new Vector2(size.X*(float)progress.Value,size.Y),left,color,color,left);
+                }
+                string percent=progress==null?L("Unknown","Unbekannt"):$"{progress*100:0} %";
+                var center=start+(size-ImGui.CalcTextSize(percent))*.5f;
+                draw.AddText(center+Vector2.One,0xff000000,percent);
+                draw.AddText(center,0xffffffff,percent);
+                ImGui.Dummy(size);
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.BeginTooltip();

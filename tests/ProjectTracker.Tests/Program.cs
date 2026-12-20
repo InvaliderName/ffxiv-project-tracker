@@ -156,6 +156,13 @@ try
     foreach(var layoutMode in Enum.GetValues<ViewMode>())
         Check(System.Text.Json.JsonSerializer.Deserialize<ViewMode>(System.Text.Json.JsonSerializer.Serialize(layoutMode))==Presentation.LayoutOrDefault(layoutMode),"layout round trip "+layoutMode);
     Check(before==System.Text.Json.JsonSerializer.Serialize(sample),"presentation independent from project");
+    Demand stock=new(new(1,Quality.Any),140,100,16,0);
+    Check(Presentation.Stock(stock,true)==("16/40","(24)",.4),"remaining stock presentation");
+    Check(Presentation.Stock(stock with {Nq=null},false).Ratio==null,"unknown percentage");
+    Check(Presentation.Stock(stock with {Nq=0},false).Ratio==0,"known zero");
+    Check(Presentation.Stock(stock with {Completed=140,Nq=0},false).Ratio==1,"completed material");
+    foreach(int column in Enumerable.Range(0,4))
+        Check(new Filters{Column=column}.Apply(view,x=>x.ToString()).Count()==2,"sort available "+column);
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

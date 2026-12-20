@@ -273,7 +273,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             ImGui.PushID(id.ToString());
             try
             {
-                if (Btn(Name(id)))
+                if ((preset?template:selected)==id ? Primary(Name(id)) : Btn(Name(id)))
                 {
                     if (preset) template=id; else OpenProject(id);
                     if (map.InFolder.ContainsKey(id)) ImGui.CloseCurrentPopup();

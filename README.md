@@ -59,3 +59,5 @@ Lizenz AGPL-3.0-only. Der Quellstand gehört zum jeweiligen Release-Tag. Keine �
 [Verbindlicher Entwurf](docs/design/Project-Tracker-Design.html) · [Entwicklungsstand](PHASE_3_1_PROGRESS.md). Die HTML-Datei lässt sich offline öffnen. Das Plugin zeichnet nativ über ImGui. Veröffentlichung und Ingame-Abnahme stehen aus.
 
 Unter Einstellungen → Darstellung schaltet die globale Wahl Hybrid (Standard), Hierarchie oder Abschnitte sofort zwischen Instanzdetail, Baum und Karten um. Sie gilt auch für Entwürfe. Im schmalen Hybridfenster öffnet die Auswahl oben die Instanzliste.
+
+In 3.1 zeigt Materialien angerechnete Menge / Restbedarf (Fehlmenge). Ein Fragezeichen kennzeichnet fehlende Daten. Der Tooltip nennt auch Überschuss. Suche, Sortierfeld und Richtung stehen über der Tabelle. Filter enthält alle drei numerischen Bedingungen. Zurücksetzen löscht Suche und Bedingungen.
