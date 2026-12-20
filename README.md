@@ -12,9 +12,9 @@ Für die aktuelle Testversion unter /xlsettings → Experimental → Custom Plug
 
 Unter /xlplugins nach Project Tracker suchen und installieren. Weitere Versionen erscheinen im selben Kanal.
 
-## Bedienung ab 0.3.0.0
+## Bedienung ab 0.3.1.0
 
-[Stand von Phase 3](PHASE_3_ABSCHLUSS.md) · [Testversion 0.3.0.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.0.0) ist über den bestehenden Kanal verfügbar.
+[Stand von Phase 3](PHASE_3_ABSCHLUSS.md) · [Testversion 0.3.1.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.1.0) ist über den bestehenden Kanal verfügbar.
 
 Öffne `/ptracker`. Die erste Nutzung legt im vorhandenen Konfigurationsverzeichnis einen aktiven Bestand unter `tracker-v3` an. Die alten Testprojekte und Vorlagen erscheinen dort absichtlich nicht. Vorhandene Originale bleiben zusätzlich zur geprüften Sicherung unter `backups/pre-v3-…` bestehen. Itemauswahl und Allagan-Tools-Cache werden weiterverwendet.
 
@@ -23,7 +23,7 @@ Unter /xlplugins nach Project Tracker suchen und installieren. Weitere Versionen
 3. **+ Step** legt einen leeren Schritt an. Die Step-Zuordnung teilt den Phasenbedarf auf. Weiß, Gelb, Grün und Rot bedeuten unverteilt, teilweise, vollständig und überverteilt. Der Tooltip zeigt die Mengen. Erst **Save** schreibt die vollständige gültige Definition.
 4. Über **+ Goal** einen Job mit Mindestlevel oder ein Mount wählen. **Auto** gilt auch für spätere Kinder. Rechtsklick auf das Ziel erlaubt manuelle Ausnahmen. Inventarbesitz erledigt keinen Materialverbrauch. Ein einmaliger Bedarf gehört in eine Phase genau einer Instanz.
 5. Über **Project Settings** die Quellen und Gruppen einstellen. Die FC-Truhe ist zunächst ausgeschlossen. **Apply to draft** und danach **Save** verwenden. Bei einer Gruppierung bleiben alte Inhalte individuell. Erst **Merge Structures** führt sie nach Vorschau zusammen. Hierarchiestufen getrennt gruppieren.
-6. **Progress** zeigt direkte und zugeteilte Mengen getrennt. **Materials** zeigt den Restbedarf. Spaltenköpfe sortieren, v öffnet Filter. Ein Fragezeichen steht für unbekannten Bestand. Klick auf den Inventarstatus aktualisiert die Bestände.
+6. **Progress** zeigt direkte und zugeteilte Mengen getrennt. **Materials** zeigt den Restbedarf. Die Werkzeugleiste bietet Suche, Sortierung und Filter. Ein Fragezeichen steht für unbekannten Bestand. Klick auf den Inventarstatus aktualisiert die Bestände.
 7. Rechtsklick auf einen Projektnamen für Bearbeitung, Duplikat, Ordner, Status, Reset, Löschung und **Save as Preset**. Unter **Presets → Custom** eine Vorlage bearbeiten oder ein Projekt anlegen. Ein gelber Vorlagenname kennzeichnet eine Abweichung. Anklicken öffnet den Vergleich. Vor der Übernahme die Folgen für abgeschlossene Aufgaben prüfen.
 8. **Settings → Appearance** steuert die separate Navigation, Wiederherstellung, Baumzustände, Balken und Icons. **Pop out** öffnet ein eigenes Projektfenster. Geschlossene temporäre Fenster kehren bei erneuter Auswahl ins Hauptfenster zurück.
 9. **Diagnostics** zeigt einen Bericht ohne Charakter-ID, Projekt- oder Instanznamen. **Refresh** erzeugt ihn neu. Kopie und Export verwenden diesen Stand. Export überschreibt nur `tracker-v3/diagnostics.txt`. Vor dem Teilen prüfen. **Inventory lookup** zeigt die Aufschlüsselung nach Quelle.
@@ -56,7 +56,7 @@ Lizenz AGPL-3.0-only. Der Quellstand gehört zum jeweiligen Release-Tag. Keine �
 
 ## Entwicklung 3.1
 
-[Verbindlicher Entwurf](docs/design/Project-Tracker-Design.html) · [Entwicklungsstand](PHASE_3_1_PROGRESS.md). Die HTML-Datei lässt sich offline öffnen. Das Plugin zeichnet nativ über ImGui. Veröffentlichung und Ingame-Abnahme stehen aus.
+[Verbindlicher Entwurf](docs/design/Project-Tracker-Design.html) · [Entwicklungsstand](PHASE_3_1_PROGRESS.md). Die HTML-Datei lässt sich offline öffnen. Das Plugin zeichnet nativ über ImGui. Die Testversion ist veröffentlicht. Die Ingame-Abnahme steht aus.
 
 Unter Einstellungen → Darstellung schaltet die globale Wahl Hybrid (Standard), Hierarchie oder Abschnitte sofort zwischen Instanzdetail, Baum und Karten um. Sie gilt auch für Entwürfe. Im schmalen Hybridfenster öffnet die Auswahl oben die Instanzliste.
 

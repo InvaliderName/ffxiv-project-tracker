@@ -51,3 +51,9 @@ Nächster Schritt beim Checkpoint: SDK- und Paketnachweis für F2 dokumentieren,
 Testplan und Entwicklungsbericht dokumentiert. 275/275 Prüfungen im Windows-Lauf 50598819878, Paket 0.3.1.0 validiert, keine Veröffentlichung. 0/24 manuell geprüft.
 
 Nächster Schritt beim Checkpoint: Block 1 ab A01 nach Freigabe mit Testdaten.
+
+## P31-R Veröffentlichung
+
+Am 20.12.2026 wurde [v0.3.1.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.1.0) von 09349b1 über den bestehenden Kanal veröffentlicht. Der [manuelle Release-Lauf](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50599883235) bestand 275 Prüfungen mit 0 Warnungen und 0 Fehlern. Der Publish-Job verglich die öffentlichen Downloads von repo.json und latest.zip erfolgreich mit den Build-Dateien. Die Ingame-Abnahme bleibt offen.
+
+Nächster Schritt: A01 nach Freigabe des Testblocks und der Testdaten.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.1.0 – 2026-12-20 (Phase-3.1-Test)
+
 - P31-F3 Testplan und Entwicklungsbericht · Testplan und Entwicklungsbericht dokumentiert.
 
 - P31-F2 Vergleich und Regression · Lokale Änderungen im Vorlagenvergleich separat einsehbar, Entwurfsname live geprüft und Sortierrichtung aller vier Kriterien abgesichert.
