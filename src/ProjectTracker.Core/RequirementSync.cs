@@ -44,7 +44,7 @@ public sealed partial class Structure
                     plan.Changes.Add(new(peer,collision??prior,value,true));
                 continue;
             }
-            if (peer.Id!=n.Id && reconnect && prior!=value)
+            if (peer.Id!=n.Id && (reconnect || original==null && prior!=null) && prior!=value)
                 plan.Changes.Add(new(peer,prior,value,false));
             plan.Write(()=>
             {
@@ -66,6 +66,9 @@ public sealed partial class Structure
         return plan;
     }
 
+    private static bool SameGoal(Requirement a, Requirement b) =>
+        a.Target.Kind==b.Target.Kind && a.Target.Row==b.Target.Row && a.Target.Role==b.Target.Role;
+
     public void GoalChange(Node n, Requirement? old, Requirement? value) => PlanGoal(n,old,value).Apply();
 
     public RequirementPlan PlanGoal(Node n, Requirement? old, Requirement? value)
@@ -81,13 +84,13 @@ public sealed partial class Structure
             var prior=peer.Id==n.Id ? old : goals.SingleOrDefault(g=>g.Link==link);
             if (peer.Id!=n.Id && prior==null && old!=null)
             {
-                var candidates=goals.Where(g=>g.Target==old.Target).ToArray();
+                var candidates=goals.Where(g=>g.Target==old.Target ||
+                    reconnect && SameGoal(g,old)).ToArray();
                 if (candidates.Length>1) throw new InvalidOperationException("Ambiguous target");
                 prior=candidates.SingleOrDefault();
             }
             var local=peer.Id==n.Id ? null : goals.Find(g=>g.Individual &&
-                (g==prior || (value!=null && g.Target.Kind==value.Target.Kind &&
-                    g.Target.Row==value.Target.Row && g.Target.Role==value.Target.Role)));
+                (g==prior || value!=null && SameGoal(g,value)));
             if (local!=null)
             {
                 if (old==null || reconnect || prior!=local) plan.Changes.Add(new(peer,local,value,true));

@@ -171,17 +171,21 @@ public sealed partial class Structure(Preset draft)
             // Recursive copies are explicit user duplicates. A fusion copies only shared content.
             bool includeLocal = recursive && dest.Id == target.Id;
             var incoming = Lines(source).Where(x=>includeLocal || !x.Individual).ToList();
-            Lines(dest).RemoveAll(x=>!x.Individual);
+            // A local exception on the chosen side does not request deletion on the other side.
+            Lines(dest).RemoveAll(x=>!x.Individual && !Lines(source).Any(m=>m.Individual && m.Key==x.Key)
+                && !(dest is Phase dp && !incoming.Any(m=>m.Key==x.Key)
+                    && dp.Steps.Any(st=>st.Materials.Any(m=>m.Individual && m.Key==x.Key))));
             foreach (var m in incoming)
                 if (!Lines(dest).Any(x=>x.Key==m.Key)) Lines(dest).Add(m);
             var phase = dest as Phase ?? Owner((Step)dest);
             var locals = Goals(dest).Where(g=>g.Individual).ToArray();
-            var prior = Goals(dest).Where(g=>!g.Individual).ToList();
+            var prior = Goals(dest).Where(g=>!g.Individual &&
+                !Goals(source).Any(x=>x.Individual && (SameGoal(x,g) || x.Link.HasValue && x.Link==g.Link))).ToList();
             phase.Goals.RemoveAll(g => prior.Contains(g));
             foreach (var goal in Goals(source))
             {
                 if (!includeLocal && goal.Individual) continue;
-                if (locals.Any(g=>g.Target==goal.Target || goal.Link.HasValue && goal.Link==g.Link)) continue;
+                if (locals.Any(g=>SameGoal(g,goal) || goal.Link.HasValue && goal.Link==g.Link)) continue;
                 var same = prior.Find(g => goal.Link.HasValue && g.Link==goal.Link) ?? prior.Find(g => g.Target == goal.Target);
                 if (same != null) prior.Remove(same);
                 phase.Goals.Add(goal with { Id = same?.Id ?? Guid.NewGuid(), Step = dest is Step ? dest.Id : null });
@@ -212,6 +216,7 @@ public sealed partial class Structure(Preset draft)
         var result = new Fusion(copy, [], []);
         var root = tree.Nodes.Single(n => n.Id == member);
         if (root.Group == null) throw new InvalidOperationException("Choose a group");
+        var original = tree.Nodes.Select(x=>x.Id).ToHashSet();
         void Combine(Node[] items, string path)
         {
             if (items[0] is not Instance)
@@ -220,11 +225,12 @@ public sealed partial class Structure(Preset draft)
                     throw new InvalidOperationException("Detach overlapping child groups before merging.");
                 var group = items[0].Group ?? Guid.NewGuid();
                 foreach (var x in items) x.Group = group;
-                if (items.Select(tree.Content).Distinct().Count() > 1)
+                var candidates = items.Where(x=>original.Contains(x.Id)).ToArray();
+                if (candidates.Select(tree.Content).Distinct().Count() > 1)
                 {
-                    var winner = resolutions != null && resolutions.TryGetValue(items[0].Id, out var key)
-                        ? items.SingleOrDefault(x => x.Id == key) : null;
-                    if (winner == null) result.Conflicts.Add(new(path, items.Select(x => (x.Id, tree.Content(x))).ToArray()));
+                    var winner = resolutions != null && resolutions.TryGetValue(candidates[0].Id, out var key)
+                        ? candidates.SingleOrDefault(x => x.Id == key) : null;
+                    if (winner == null) result.Conflicts.Add(new(path, candidates.Select(x => (x.Id, tree.Content(x))).ToArray()));
                     else
                     {
                         foreach (var item in items) item.Group = null;

@@ -135,3 +135,7 @@ Ingame-Sichtprüfung und Update ausstehend. Die vorherige Version liest strikt u
 ## B2 · Gruppenmatrix
 
 Bei mehr als 48 Gruppen pro Ebene bleiben zusätzliche Seiten mit horizontaler Bildlaufleiste. Bei sehr kleinen Höhen kann auch das Einstellungsfenster scrollen. Lange Namen sind gekürzt, der vollständige Pfad steht im Tooltip. Im Spiel Schriftzeichen, Skalierung und Gruppenklicks prüfen.
+
+## C1 · Integration 0.3.2.0
+
+Keine Rückwärtsfreigabe für ältere Programmversionen nach dem Speichern individueller Zeilen. Vor dem Update vollständige Sicherung behalten. Spielschrift, Skalierung und reale Bedienung noch offen.

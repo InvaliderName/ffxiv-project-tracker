@@ -485,12 +485,19 @@ internal sealed partial class Tracker
                 ImGui.TableSetColumnIndex(0);
                 Icon(d.Key.Item,settings.MaterialIcons);
                 var name=ItemName(d.Key.Item)+" · "+Q(d.Key.Quality);
-                Text(name); Tip(name);
+                ImGui.AlignTextToFramePadding(); Text(name); Tip(name);
                 var amount=b.Amount(d);
                 ImGui.TableSetColumnIndex(1);
                 var (quantity,missing,progress)=Presentation.Stock(d);
-                Text(quantity); Same();
-                ImGui.TextColored(d.Missing==null?Gray:d.Missing==0?Green:Red,missing);
+                const float scale=1.15f;
+                void AmountText(string value,Vector4 tone)
+                {
+                    float w=LabelWidth(value)*scale+2;
+                    Caption(ImGui.GetCursorScreenPos(),w,ImGui.GetFrameHeight(),value,tone,scale);
+                    ImGui.Dummy(new(w,ImGui.GetFrameHeight()));
+                }
+                AmountText(quantity,Vector4.One); Same();
+                AmountText(missing,d.Missing==null?Gray:d.Missing==0?Green:Red);
                 Flow(7);
                 var start=ImGui.GetCursorScreenPos();
                 var size=new Vector2(Math.Max(1,ImGui.GetContentRegionAvail().X),ImGui.GetFrameHeight());
@@ -504,9 +511,10 @@ internal sealed partial class Tracker
                     draw.AddRectFilledMultiColor(start,start+new Vector2(size.X*(float)progress.Value,size.Y),left,color,color,left);
                 }
                 string percent=progress==null?Word("Unknown"):$"{progress*100:0} %";
-                var center=start+(size-ImGui.CalcTextSize(percent))*.5f;
-                draw.AddText(center+Vector2.One,0xff000000,percent);
-                draw.AddText(center,0xffffffff,percent);
+                float textScale=Math.Min(scale,size.X/Math.Max(1,LabelWidth(percent)));
+                var center=start+(size-ImGui.CalcTextSize(percent)*textScale)*.5f;
+                draw.AddText(ImGui.GetFont(),Unit*textScale,center+Vector2.One,0xff000000,percent);
+                draw.AddText(ImGui.GetFont(),Unit*textScale,center,0xffffffff,percent);
                 ImGui.Dummy(size);
                 if (ImGui.IsItemHovered())
                 {

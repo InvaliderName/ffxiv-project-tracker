@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- C1 · Integration 0.3.2.0 · Version 0.3.2.0 in Prüfung. Beim Verbinden abweichende Werte prüfen. Individuelle Ausnahmen bleiben erhalten. Die Mengenanzeige in Materials ist größer.
+
 - B2 · Gruppenmatrix · Über den Matrizen gemeinsam nach Struktur oder Gruppe sortieren. Die zweite Zeile zeigt die Herkunft. G-Nummern gelten pro Ebene. Gruppen über die Überschrift verwalten. Löschen löst alle Mitgliedschaften dieser Gruppe.
 
 - A2 · Individuelle Anforderungen und B1 · Matrixmodell · [=] Gemeinsam und [•] Individuell im Material- und Zielpicker wählen oder direkt an einer Zeile umschalten. Vor der Übernahme abweichende Werte prüfen. Individuelle Ausnahmen bleiben bei der Bestätigung erhalten. Der Phasenbedarf bleibt nach dem Entfernen einer Zuweisung bestehen.

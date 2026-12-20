@@ -140,3 +140,5 @@ Phase 3.1 · UI-Korrektur 0.3.1.1 veröffentlicht und über den öffentlichen Ka
 A2 · Individuelle Anforderungen und B1 · Matrixmodell · Implementiert, lokal geprüft. Ingame offen.
 
 B2 · Gruppenmatrix · Implementiert, lokal geprüft. Ingame offen.
+
+C1 · Integration 0.3.2.0 · Implementiert, lokal geprüft. Ingame offen.

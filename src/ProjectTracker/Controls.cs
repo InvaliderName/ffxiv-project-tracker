@@ -74,7 +74,7 @@ internal sealed partial class Tracker
         {
             if(ImGui.Checkbox(parent==null?Word("Automatic Completion"):"Auto##"+node.Id,ref value))
             {
-                if(node is Requirement g && parent!=null) tree.GoalChange(parent,g,g with { Automatic=value });
+                if(node is Requirement g && parent!=null) Review([tree.PlanGoal(parent,g,g with { Automatic=value })],false);
                 else node.Automatic=value;
             }
             Tip(Word("Automatic completion · supported goals only. Consumption stays manual."));
@@ -232,7 +232,9 @@ internal sealed partial class Tracker
             ImGui.TextColored(Gray,Word("Optional information"));
             ImGui.InputTextWithHint(Word("Acquisition"),Word("Market Board, vendor, crafting"),ref source,256);
             ImGui.InputTextWithHint(Word("Notes"),Word("Personal notes"),ref notes,512);
-            if(Btn(Word("Save")) || ImGui.IsKeyPressed(ImGuiKey.Enter))
+            bool duplicate=quality!=m.Quality && Structure.Lines(n).Any(x=>x.Key==new MaterialKey(m.Item,quality));
+            if(duplicate) Warning(Word("Quality already present"));
+            if(!duplicate && (Btn(Word("Save")) || ImGui.IsKeyPressed(ImGuiKey.Enter)))
             {
                 var next=m with { Quality=quality,Acquisition=source,Notes=notes };
                 Review([tree.PlanMaterial(n,m.Key,next)],true);
@@ -303,11 +305,11 @@ internal sealed partial class Tracker
                 ImGui.SetNextItemWidth(115);
                 if(ImGui.InputInt($"{ItemName(key.Item)} · {Q(key.Quality)}##{key}",ref count)) chosen[key]=count;
             }
-            if((Btn($"{Word("Add selected")} ({chosen.Count})") || ImGui.IsKeyPressed(ImGuiKey.Enter)) && chosen.Count>0 && chosen.Values.All(q=>q>0))
+            bool mixed=!perStep && chosen.Keys.Any(key=>Structure.Lines(node).Any(x=>x.Key==key && x.Individual!=individual));
+            if(mixed) Warning(Word("Change the existing row's scope first"));
+            if(!mixed && (Btn($"{Word("Add selected")} ({chosen.Count})") || ImGui.IsKeyPressed(ImGuiKey.Enter)) && chosen.Count>0 && chosen.Values.All(q=>q>0))
             {
                 if(!perStep && chosen.Any(x=>(long)(Structure.Lines(node).Find(m=>m.Key==x.Key)?.Quantity??0)+x.Value>int.MaxValue)) throw new InvalidOperationException(Word("Quantity too large"));
-                if(!perStep && chosen.Keys.Any(key=>Structure.Lines(node).Any(x=>x.Key==key && x.Individual!=individual)))
-                    throw new InvalidOperationException(Word("Change the existing row's scope first"));
                 List<RequirementPlan> plans=[];
                 foreach(var (key,count) in chosen)
                 {
