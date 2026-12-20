@@ -39,7 +39,7 @@ internal sealed partial class Tracker
     }
 
     private static Vector4 Color(double? ratio) => ratio == null ? Gray : ratio <= 0 ? Red : ratio >= 1 ? Green : Gold;
-    private void Bar(string name,long? amount,long total,bool? closed=null,float width=-1)
+    private void Bar(string name,long? amount,long total,bool? closed=null,float width=-1,Vector4? accent=null)
     {
         double? ratio = total > 0 ? (double?)amount / total : closed == true ? 1 : 0;
         if (closed == false && ratio >= 1) ratio = .99;
@@ -50,13 +50,14 @@ internal sealed partial class Tracker
         var edge = pos + new Vector2(w,h);
         var tone = Color(ratio);
         uint Tint(Vector4 c,float alpha) => ImGui.GetColorU32(new Vector4(c.X,c.Y,c.Z,alpha));
-        draw.AddRectFilled(pos,edge,Tint(tone,.065f),3);
+        draw.AddRectFilled(pos,edge,Tint(tone,.065f),Space);
         if (ratio > 0)
         {
+            var origin=pos+new Vector2(0,h-Math.Max(2,Unit*.19f));
             var end = pos + new Vector2(w*(float)Math.Min(1,ratio.Value),h);
-            var col = Tint(tone,.32f);
-            var start = settings.Gradient ? Tint(tone,.18f) : col;
-            draw.AddRectFilledMultiColor(pos,end,start,col,col,start);
+            var col = Tint(tone,.93f);
+            var start = settings.Gradient ? Tint(tone,.42f) : col;
+            draw.AddRectFilledMultiColor(origin,end,start,col,col,start);
         }
         var suffix = closed == true ? $"{Word("Done")} · {total}" : amount == null ? $"? / {total}" :
             $"{amount} / {total}  {(closed == false && amount == total ? Word("Open") : $"{Math.Min(1,ratio ?? 0)*100:0}%")}";
@@ -67,11 +68,12 @@ internal sealed partial class Tracker
         if (w > size.X+16)
         {
             ImGui.PushClipRect(pos,edge-new Vector2(size.X+12,0),true);
-            draw.AddText(pos+offset,0xffffffff,name);
+            draw.AddText(pos+offset,accent.HasValue?ImGui.GetColorU32(accent.Value):0xffffffff,name);
             ImGui.PopClipRect();
         }
         ImGui.PopClipRect();
         ImGui.Dummy(new Vector2(w,h));
+        if(name.Length>0 && ImGui.CalcTextSize(name).X+size.X+16>w) Tip(name+" · "+suffix);
     }
 
     partial void ProjectView(Project p,bool pop)
@@ -216,7 +218,7 @@ internal sealed partial class Tracker
             }
             else
             {
-                Bar(n.Name,count,total,done);
+                Bar(n.Name,count,total,done,accent:n is Step?null:accent);
                 Tip(n.Name+"\n"+n.Description);
                 if(ImGui.IsItemClicked()) { expanded[n.Id]=open=!open; dirty|=settings.Remember; }
             }
@@ -320,7 +322,7 @@ internal sealed partial class Tracker
                 foreach(var item in list)
                 {
                     ImGui.TableNextColumn();
-                    ImGui.TableSetBgColor(ImGuiTableBgTarget.CellBg,ImGui.GetColorU32(Surface));
+                    ImGui.TableSetBgColor(ImGuiTableBgTarget.CellBg,ImGui.GetColorU32(Hex(0x121724)));
                     ImGui.Spacing(); RenderInstance(item); ImGui.Spacing();
                 }
             }
@@ -430,7 +432,7 @@ internal sealed partial class Tracker
                 Text(name); Tip(name);
                 var amount=b.Amount(d);
                 ImGui.TableSetColumnIndex(1);
-                var (quantity,missing,progress)=Presentation.Stock(d,german);
+                var (quantity,missing,progress)=Presentation.Stock(d);
                 Text(quantity); Same();
                 ImGui.TextColored(d.Missing==null?Gray:d.Missing==0?Green:Red,missing);
                 Flow(7);

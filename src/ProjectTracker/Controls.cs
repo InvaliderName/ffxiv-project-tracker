@@ -96,12 +96,12 @@ internal sealed partial class Tracker
         {
             var label=n is Instance?"Phase":Word("Step");
             if(Btn("+ "+label)) Ask(Word(n is Instance?"New phase":"New step"),"",name=>tree.Add(n,name));
-            if(n is Phase) Same();
+            if(n is Phase) Flow(11);
         }
         if(n is not Instance)
         {
             if(Btn(Word("+ Item"))) ItemPicker(tree,n);
-            Same(); if(Btn(Word("+ Goal"))) GoalPicker(tree,n);
+            Flow(5); if(Btn(Word("+ Goal"))) GoalPicker(tree,n);
         }
     }
 

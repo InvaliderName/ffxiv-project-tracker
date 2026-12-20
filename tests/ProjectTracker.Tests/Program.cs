@@ -152,15 +152,21 @@ try
     Check(before==System.Text.Json.JsonSerializer.Serialize(sample),"diagnostics read only");
     Check(Presentation.German("German") && !Presentation.German("English") && !Presentation.German("Japanese"),"UI client fallback");
     Check(Presentation.Local(true,"Open","Öffnen")=="Öffnen" && Presentation.Local(false,"Open","Öffnen")=="Open","UI language");
+    var displaySettings=System.Text.Json.JsonSerializer.Deserialize<AppearanceSettings>("{}")!;
+    Check(displaySettings.View==ViewMode.Hybrid,"missing layout in legacy settings");
     Check(default(ViewMode)==ViewMode.Hybrid && Presentation.LayoutOrDefault((ViewMode)99)==ViewMode.Hybrid,"existing settings default");
     foreach(var layoutMode in Enum.GetValues<ViewMode>())
-        Check(System.Text.Json.JsonSerializer.Deserialize<ViewMode>(System.Text.Json.JsonSerializer.Serialize(layoutMode))==Presentation.LayoutOrDefault(layoutMode),"layout round trip "+layoutMode);
+    {
+        displaySettings.View=layoutMode;
+        var settingsText=System.Text.Json.JsonSerializer.Serialize(displaySettings);
+        Check(System.Text.Json.JsonSerializer.Deserialize<AppearanceSettings>(settingsText)!.View==layoutMode,"layout round trip "+layoutMode);
+    }
     Check(before==System.Text.Json.JsonSerializer.Serialize(sample),"presentation independent from project");
     Demand stock=new(new(1,Quality.Any),140,100,16,0);
-    Check(Presentation.Stock(stock,true)==("16/40","(24)",.4),"remaining stock presentation");
-    Check(Presentation.Stock(stock with {Nq=null},false).Ratio==null,"unknown percentage");
-    Check(Presentation.Stock(stock with {Nq=0},false).Ratio==0,"known zero");
-    Check(Presentation.Stock(stock with {Completed=140,Nq=0},false).Ratio==1,"completed material");
+    Check(Presentation.Stock(stock)==("16/40","(24)",.4),"remaining stock presentation");
+    Check(Presentation.Stock(stock with {Nq=null}).Ratio==null,"unknown percentage");
+    Check(Presentation.Stock(stock with {Nq=0}).Ratio==0,"known zero");
+    Check(Presentation.Stock(stock with {Completed=140,Nq=0}).Ratio==1,"completed material");
     foreach(int column in Enumerable.Range(0,4))
         Check(new Filters{Column=column}.Apply(view,x=>x.ToString()).Count()==2,"sort available "+column);
     var draft31=Structure.Empty("Test");

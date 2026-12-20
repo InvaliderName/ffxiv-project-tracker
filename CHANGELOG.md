@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P31-F1 Release-Kandidat 0.3.1.0 · Version 0.3.1.0, lesbarere Balken und Test der geerbten Layoutoption.
+
 - P31-E Lokalisierung, Fokus und Spieldaten · Sprachkatalog DE und EN, einmaliger Fokus, lokale Anzeigenamen, Diagnosen und Einstellungen umgesetzt.
 
 - P31-D Gruppenmatrix und Konfliktvorschau · Vier klappbare Bereiche, Fusionsfolgen aus Preview, Typwerte im Dreifachvergleich und laufende Validierung umgesetzt.

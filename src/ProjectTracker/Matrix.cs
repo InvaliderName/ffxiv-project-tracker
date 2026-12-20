@@ -16,11 +16,13 @@ internal sealed partial class Tracker
         try
         {
             if(!ImGui.CollapsingHeader($"{title}  ·  {entries.Length}###section",ImGuiTreeNodeFlags.DefaultOpen))return;
-            if(Primary(Word("+ Group"))) groups.Add(Guid.NewGuid());
+            bool created=Primary(Word("+ Group"));
+            if(created) groups.Add(Guid.NewGuid());
             Same(); ImGui.TextColored(Gray,$"{entries.Count(x=>x.Group==null)} "+Word("independent"));
             if(entries.Length==0)return;
             int page=matrixPages.GetValueOrDefault(typeof(T));
             const int batch=48;
+            if(created)page=(groups.Count-1)/batch;
             page=Math.Clamp(page,0,(Math.Max(1,groups.Count)-1)/batch);
             if(groups.Count>batch)
             {
@@ -52,6 +54,7 @@ internal sealed partial class Tracker
                     var members=entries.Where(x=>x.Group==id).ToArray();
                     ImGui.PushID(id.ToString());
                     if(Btn(name,Word("Manage group"))||ImGui.IsItemClicked(ImGuiMouseButton.Right)) ImGui.OpenPopup("manage");
+                    if(created && id==groups[^1]) ImGui.SetScrollHereX(1);
                     if(ImGui.BeginPopup("manage"))
                     {
                         try

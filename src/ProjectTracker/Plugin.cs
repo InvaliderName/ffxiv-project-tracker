@@ -7,11 +7,10 @@ using ProjectTracker.Core;
 namespace ProjectTracker;
 
 [Serializable]
-public sealed class Settings : IPluginConfiguration
+public sealed class Settings : AppearanceSettings, IPluginConfiguration
 {
     public bool Separate, Always, Restore, Remember;
     public bool Gradient = true, Icons = true, ProjectIcons = true, MaterialIcons = true, EditorIcons = true, TipIcons = true;
-    public ViewMode View { get; set; } = ViewMode.Hybrid;
     public int Version { get; set; } = 1;
     public uint SelectedItem { get; set; }
 }

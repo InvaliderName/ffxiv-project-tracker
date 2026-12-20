@@ -123,3 +123,5 @@ Ohne Cache mit einem bisher ungenutzten Charakter testen. Vor dem Update ausgew�
 ## 3.1 · Prüfung offen
 
 Native Darstellung, Skalierung und Fokus im Spiel abnehmen. Phase 3 Nr. 13, 17 und 25 gezielt nachprüfen. Keine Löschung des bestehenden Caches.
+
+Gegenüber dem Webentwurf sind Tabellen separat scrollbar, Gruppen ab 49 seitenweise erreichbar und Konflikte vertikal angeordnet. Browservergleich im Spiel bei 650/1050/1450 px nachholen. Diagnosebericht und unerwartete Laufzeitfehler können technische Originaltexte enthalten.

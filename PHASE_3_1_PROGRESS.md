@@ -33,3 +33,9 @@ Nächster Schritt beim Checkpoint: Sprache, Fokus und Spieldaten.
 Sprachkatalog DE und EN, einmaliger Fokus, lokale Anzeigenamen, Diagnosen und Einstellungen umgesetzt. 269/269 lokal, Plugin kompiliert. SDK-Lauf D 50598121540 grün. Schreibweise und Fokus im Client prüfen. Unbekannte externe Fehlermeldungen können Originaltext enthalten.
 
 Nächster Schritt beim Checkpoint: F Version, SDK, Paket und Abnahmeplan.
+
+## P31-F1 Release-Kandidat 0.3.1.0
+
+Version 0.3.1.0, lesbarere Balken und Test der geerbten Layoutoption. Lokal Roslyn 270/270 und Package.ps1 erfolgreich, keine Compilerwarnungen. Gleicher Kanal, keine Veröffentlichung.
+
+Nächster Schritt beim Checkpoint: SDK-Lauf prüfen und Testplan, Status und Bericht sichern.
