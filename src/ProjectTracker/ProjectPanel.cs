@@ -82,7 +82,7 @@ internal sealed partial class Tracker
         try
         {
             var d=p.Definition;
-            ImGui.TextColored(Violet,p.Name);
+            ImGui.TextColored(Violet,p.Name); Tip(p.Name+"\n"+d.Description);
             if (ImGui.BeginPopupContextItem("project")) { try { Actions(p.Id,false); } finally { ImGui.EndPopup(); } }
             Flow(9); ImGui.TextColored(p.Status==ProjectStatus.Active ? Green : Gray,Word(p.Status.ToString()));
             if (!pop) { Flow(9); if (Btn(Word("Pop out"))) OpenProject(p.Id,true); }
@@ -304,8 +304,9 @@ internal sealed partial class Tracker
             }
             if(rail)
             {
-                if(ImGui.BeginChild("rail",new Vector2(Math.Min(width*.26f,Unit*18),0),true)) SelectInstance();
-                ImGui.EndChild(); Same();
+                bool showRail=ImGui.BeginChild("rail",new Vector2(Math.Min(width*.26f,Unit*18),0),true);
+                try { if(showRail) SelectInstance(); } finally { ImGui.EndChild(); }
+                Same();
             }
             else if(ImGui.BeginCombo("##instances",current.Name))
             {

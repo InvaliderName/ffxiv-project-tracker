@@ -55,6 +55,21 @@ internal sealed partial class Tracker
             return Word(part);
         }));
     }
+    private IEnumerable<string> LocalChanges(Preset basis,Preset local)
+    {
+        var old=Members(basis).ToDictionary(n=>n.Id);
+        foreach(var n in Members(local))
+        {
+            if(!old.Remove(n.Id,out var prior)) { yield return "+ "+PathFor(local,n); continue; }
+            var before=Summary(prior);
+            var after=Summary(n);
+            if(before!=after) yield return before+" → "+after;
+            if(n.Group!=prior.Group||n.Link!=prior.Link)
+                yield return PathFor(local,n)+" · "+Word("Assignment changed");
+        }
+        foreach(var deleted in old.Values) yield return "− "+PathFor(basis,deleted);
+    }
+
     private IEnumerable<string> Differences(Project p,Migration plan)
     {
         var d=plan.Result.Definition;
@@ -84,7 +99,7 @@ internal sealed partial class Tracker
             else if(msg.Contains("Betroffener Fortschritt"))yield return label+" · "+(a is Requirement g?GoalInfo(g.Target):"—")+" → "+(b is Requirement h?GoalInfo(h.Target):"—")+Word(" · Progress reopened");
             else yield return label+" · "+(msg.Contains("automation")?Word("Automation or links changed"):
                 msg.Contains("Ausnahme")?Word("Override removed"):
-                msg.Contains(Word("Reihenfolge"))?Word("Order changed"):
+                msg.Contains("Reihenfolge")?Word("Order changed"):
                 msg.Contains("Aufgabe")?Word("Task changed, progress reopened"):Word("Assignment changed"));
         }
     }

@@ -44,6 +44,7 @@ public static class Words
         ["Requirement"]=("Requirement","Anforderung"),
         ["Level"]=("Level","Stufe"),
         ["Search by name or ID"]=("Search by name or ID","Nach Name oder ID suchen"),
+        ["Progress after update"]=("Changes to apply","Zu übernehmende Änderungen"),
         ["Projects"]=("Projects","Projekte"),
         ["Confirm"]=("Confirm","Bestätigen"),
         ["Cancel"]=("Cancel","Abbrechen"),

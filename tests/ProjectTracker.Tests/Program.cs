@@ -187,6 +187,15 @@ try
     string originalName="High Mythril Ore";
     Check(Search.Match(originalName,"hIGh*ORE") && originalName=="High Mythril Ore","wildcard leaves display casing intact");
     Check(Presentation.QualityName(Quality.HqOnly,true)=="HQ" && Presentation.QualityName(Quality.Any,false)=="Any","quality labels");
+    var localKeys=new[]{"Projects","Presets","Settings","Diagnostics","Progress after update","Save","Cancel"};
+    Check(localKeys.All(key=>Words.Get(key,true)!=Words.Get(key,false)),"localized workspace actions");
+    foreach(int column in Enumerable.Range(0,4))
+    {
+        var sort=new Filters{Column=column};
+        var forward=sort.Apply(view,n=>n.ToString()).Select(x=>x.Key).ToList();
+        sort.Descending=true;
+        Check(forward.AsEnumerable().Reverse().SequenceEqual(sort.Apply(view,n=>n.ToString()).Select(x=>x.Key)),"sort direction "+column);
+    }
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

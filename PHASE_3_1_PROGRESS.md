@@ -39,3 +39,9 @@ Nächster Schritt beim Checkpoint: F Version, SDK, Paket und Abnahmeplan.
 Version 0.3.1.0, lesbarere Balken und Test der geerbten Layoutoption. Lokal Roslyn 270/270 und Package.ps1 erfolgreich, keine Compilerwarnungen. Gleicher Kanal, keine Veröffentlichung.
 
 Nächster Schritt beim Checkpoint: SDK-Lauf prüfen und Testplan, Status und Bericht sichern.
+
+## P31-F2 Vergleich und Regression
+
+Lokale Änderungen im Vorlagenvergleich separat einsehbar, Entwurfsname live geprüft und Sortierrichtung aller vier Kriterien abgesichert. 275/275 lokal sowie lokale Paketprüfung erfolgreich. F1 Windows-Lauf 50598599700 erfolgreich.
+
+Nächster Schritt beim Checkpoint: SDK- und Paketnachweis für F2 dokumentieren, Testblöcke bereitstellen.

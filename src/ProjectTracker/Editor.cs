@@ -142,7 +142,8 @@ internal sealed partial class Tracker
     }
     private List<string> Issues(Draft e)
     {
-        var issues=Validation.Errors(e.Data,id=>Names.ContainsKey(id)).Select(x=>Presentation.Issue(x,ItemName,german)).ToList();
+        var definition=e.Template || e.Project?.Standalone==true || e.Project==null && e.Source==null ? e.Data with { Name=e.Name } : e.Data;
+        var issues=Validation.Errors(definition,id=>Names.ContainsKey(id)).Select(x=>Presentation.Issue(x,ItemName,german)).ToList();
         if(string.IsNullOrWhiteSpace(e.Name)) issues.Add(Word("Name required"));
         return issues;
     }
@@ -266,9 +267,12 @@ internal sealed partial class Tracker
         bool newer=current.Version>p.Definition.Version;
         Migration Preview()=>newer ? store.Preview(p,current.Version,choices:answers) : store.PreviewEdit(p,current);
         var plan=Preview();
+        var localChanges=LocalChanges(p.Basis??p.Definition,p.Definition).ToArray();
         dialog=()=>
         {
             Text($"{p.Name} · v{p.Definition.Version} → v{current.Version}");
+            if(localChanges.Length>0 && ImGui.CollapsingHeader(Word("Local project")+" · "+localChanges.Length))
+                foreach(var line in localChanges) ImGui.TextWrapped(line);
             if(plan.Conflicts.FirstOrDefault() is {} conflict)
             {
                 ImGui.TextColored(Gold,Word("Open decisions")+" · "+plan.Conflicts.Count);
@@ -295,10 +299,11 @@ internal sealed partial class Tracker
             }
             else
             {
+                ImGui.TextColored(Violet,Word("Progress after update"));
                 foreach(var change in Differences(p,plan)) ImGui.TextWrapped(change);
                 if(plan.Changes.Count==0) Text(Word("No structural changes to apply."));
                 if(p.Status!=ProjectStatus.Archived && (newer || plan.Changes.Count>0) &&
-                    Btn(newer?Word("Apply update with backup"):Word("Replace local definition with preset")))
+                    Primary(newer?Word("Apply update with backup"):Word("Replace local definition with preset")))
                     Ask(Word("Apply these changes with a backup?"),null,_=>
                     {
                         Keep(newer?store.Upgrade(p,current.Version,choices:answers):store.Edit(p,current,p.Name));
