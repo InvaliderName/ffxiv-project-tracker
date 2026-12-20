@@ -45,3 +45,9 @@ Nächster Schritt beim Checkpoint: SDK-Lauf prüfen und Testplan, Status und Ber
 Lokale Änderungen im Vorlagenvergleich separat einsehbar, Entwurfsname live geprüft und Sortierrichtung aller vier Kriterien abgesichert. 275/275 lokal sowie lokale Paketprüfung erfolgreich. F1 Windows-Lauf 50598599700 erfolgreich.
 
 Nächster Schritt beim Checkpoint: SDK- und Paketnachweis für F2 dokumentieren, Testblöcke bereitstellen.
+
+## P31-F3 Testplan und Entwicklungsbericht
+
+Testplan und Entwicklungsbericht dokumentiert. 275/275 Prüfungen im Windows-Lauf 50598819878, Paket 0.3.1.0 validiert, keine Veröffentlichung. 0/24 manuell geprüft.
+
+Nächster Schritt beim Checkpoint: Block 1 ab A01 nach Freigabe mit Testdaten.

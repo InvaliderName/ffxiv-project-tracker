@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P31-F3 Testplan und Entwicklungsbericht · Testplan und Entwicklungsbericht dokumentiert.
+
 - P31-F2 Vergleich und Regression · Lokale Änderungen im Vorlagenvergleich separat einsehbar, Entwurfsname live geprüft und Sortierrichtung aller vier Kriterien abgesichert.
 
 - P31-F1 Release-Kandidat 0.3.1.0 · Version 0.3.1.0, lesbarere Balken und Test der geerbten Layoutoption.

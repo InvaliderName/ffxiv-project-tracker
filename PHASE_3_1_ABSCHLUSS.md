@@ -1,0 +1,41 @@
+# Phase 3.1 · Entwicklungsbericht 0.3.1.0
+
+20.12.2026 · Implementiert und automatisiert geprüft. Die Ingame-Prüfung sowie die technische und gestalterische Abnahme stehen aus. Nach der manuellen Abnahme diesen Bericht um den getesteten Stand, Befunde und Entscheidungen ergänzen.
+
+[Arbeitsstand](PHASE_3_1_PROGRESS.md) · [Testplan](PHASE_3_1_TESTPLAN.md) · [Teststatus](PHASE_3_1_TESTSTATUS.md)
+
+## Umsetzung auf main
+
+| Checkpoint | Ergebnis |
+| --- | --- |
+| d31eab4 | [Freigegebene HTML-Referenz](docs/design/Project-Tracker-Design.html), Designregeln und gemeinsames Theme mit lokal begrenzten ImGui-Stilen |
+| 9ca94e2 | A Hybrid als Standard, B Hierarchie, C Abschnitte. Gemeinsame Strukturdarstellung für Projekt und Editor, globale Auswahl in den Darstellungseinstellungen |
+| 2732b73 | Navigation und Materialansicht mit Suche, vier Sortierkriterien, Richtung, Filtern und Rücksetzen |
+| fa16c58 | Projekteinstellungen, Gruppenmatrix, Fusion und Vorlagenabgleich |
+| fc4afe1 | Sprache, Spieldaten und einmalige Fokussierung beim Öffnen |
+| 7e53742 | Versionsstand und Paketprüfung |
+| dd2f48a | Lokale Änderungen im Vergleich, Prüfung des Entwurfsnamens und zusätzliche Sortiertests |
+
+Die Layouts nutzen gemeinsame Inhalte, Aktionen und Zustände. Hybrid kombiniert Auswahl und Detailbereich, Hierarchie zeigt kompakte Zeilen und Abschnitte trennen die Instanzen räumlich. Die Mengen stehen beim Material. Validierungsinformationen folgen dem aktuellen Entwurf. Die abschließende Prüfung beim Speichern bleibt bestehen.
+
+Materialzeilen kombinieren Name, Qualität und optionales Icon mit angerechnetem Bestand, Restbedarf, Fehlmenge und Prozentbalken. Unbekannte Mengen bleiben unterscheidbar. Im Onyx-Beispiel mit 100 erledigten Einheiten und 14 angerechneten Einheiten lautet die Darstellung 14/200 (186), 7 %. Gesamtbedarf und Herkunft sind zurückgestellt.
+
+Allgemeine Einstellungen und die drei Gruppenebenen stehen untereinander und sind getrennt einklappbar. Plus erstellt Gruppen, Zellen ändern die Mitgliedschaft, Wechsel erfordern Bestätigung. Das Kopfmenü bietet Fusion und Auflösung. Beim Zusammenführen aktualisiert die bestehende Vorschau die Konsequenzen der Auswahl. 120 Onyx bei 150 zugewiesenen Einheiten ergeben 30 Überschuss. Die Wahl von 150 deckt die Verteilung. Der Vorlagenvergleich zeigt Basis, Projekt und Vorlage sowie lokale Änderungen. Die zusätzlichen Vergleichsfelder dienen der Anzeige und werden nicht persistiert.
+
+Die Bedienoberfläche folgt dem deutschen Client, sonst verwendet sie Englisch. Spielnamen stammen aus den verfügbaren Spielinformationen. Für Items wird der formatierte Spielname mit Rückgriff auf den Datenblattnamen verwendet. Suchvergleiche ignorieren Großschreibung, ohne Nutzernamen oder die Anzeige umzuschreiben. Generierte Meldungen, Originalschreibweise und Sprachfallback im Client gegenprüfen. Die Zuordnung bestehender Meldungstexte kann bei abweichenden Formulierungen Lücken haben. Diagnosen und externe Ausnahmen können technische Texte enthalten.
+
+## Abweichungen und Grenzen
+
+ImGui verwendet flächige Farben, eine kompakte Auswahl im Hybridlayout und gleich hohe Karten je Reihe. Dadurch kann bei unterschiedlich langen Instanzen Freiraum entstehen. Fixierte Tabellenköpfe und Namensspalten erfordern eigene Scrollflächen. Ab 49 Gruppen begrenzen Seiten die Spaltenzahl pro Tabelle. Konfliktoptionen stehen untereinander, damit lange Inhalte auch in schmalen Fenstern lesbar bleiben. Im Spiel insbesondere Mausradübergänge, Fokus, Skalierung, Kontrast, große Strukturen und Fensterpositionen bei 650, 1050 und 1450 px mit der Referenz vergleichen.
+
+## Nachweise und Datenerhalt
+
+- Ausgangspunkt 4e5085e mit 245 Prüfungen. 275/275 lokal mit Roslyn und .NET 10 sowie im [Windows-SDK-Lauf für dd2f48a](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50598819878). 0 Warnungen, 0 Fehler. Zusätzliche Prüfungen betreffen u. a. Layoutpersistenz, Sprache, Validierung, Vergleichsdaten, Gruppen und Materialsortierung. Die Tests prüfen keine gerenderten Spielfenster.
+- Dalamud 15.0.4.3, API 15. Paket und Manifest für 0.3.1.0 erfolgreich validiert. [CI-Artefakt](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50598819878/artifacts/17355181311), SHA-256 des hochgeladenen Artefaktarchivs `a9249626992be41ed5d3bcdc30f8f2c632eed5acd39349f62f38c52b83b3c195`. Veröffentlichung übersprungen. Der öffentliche Updatekanal bleibt unverändert.
+- Gleicher interner Name und gleiche Datenpfade. Die Layoutauswahl ergänzt die Konfiguration mit Standard Hybrid. Keine Datenmigration oder Änderung der Berechnungs-, Gruppen- und Entscheidungsregeln vorgesehen. Produktivdaten und Cache blieben unangetastet. Der Datenerhalt bei einem tatsächlich installierten Update von 0.3.0.0 ist noch nicht bestätigt. Dafür A01 bis A04 mit freigegebenen Kopien durchführen.
+
+## Manuelle Abnahme
+
+0 von 24 Fällen durchgeführt. Kein laufender Spielclient bei der Prüfung und keine Freigabe für den ersten Block mit Testdaten. Die offenen Einzelprüfungen der Phase 3 sind B06 (13), C04 (17) und C05 (25). Keine Ergebnisse aus früheren Versionen angerechnet.
+
+Empfehlung: Block 1 mit dem geprüften Paket und freigegebenem Testbestand beginnen. Nach jedem Block Ergebnisse sichern und auf Freigabe warten. Technische Abnahme erst nach erfolgreicher Update- und Regressionsprüfung empfehlen, gestalterische Abnahme nach Sichtprüfung aller drei Layouts und Dialoge. Release und Phase 4 bleiben gesonderten Entscheidungen vorbehalten.

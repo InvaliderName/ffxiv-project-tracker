@@ -65,3 +65,5 @@ In 3.1 zeigt Materialien angerechnete Menge / Restbedarf (Fehlmenge). Ein Fragez
 Projekteinstellungen zeigen Inventar und drei einklappbare Matrizen. + Gruppe erzeugt eine Spalte. Punkt anklicken zum Zuordnen oder Lösen, Gruppenwechsel bestätigen. Gruppenüberschrift per Klick oder Rechtsklick öffnen. Nur zugeordnete Gruppen überleben das Schließen. Fusion zuerst in den Einstellungsentwurf, danach in den Editor übernehmen. Erst Speichern schreibt den geprüften Stand. Für den Vorlagenvergleich die verknüpfte Vorlage anklicken.
 
 Bei deutschem Client erscheint die Bedienoberfläche auf Deutsch, sonst auf Englisch. Eigene Bezeichnungen bleiben erhalten. Spieldaten folgen der verfügbaren Spielsprache. Suchmuster wie *onyx* ignorieren die Großschreibung. Über Diagnose bleiben Bericht, Kopieren und Dateiexport verfügbar.
+
+[Entwicklungsbericht 0.3.1.0](PHASE_3_1_ABSCHLUSS.md) · [Ingame-Testplan](PHASE_3_1_TESTPLAN.md) · [Teststatus](PHASE_3_1_TESTSTATUS.md)
