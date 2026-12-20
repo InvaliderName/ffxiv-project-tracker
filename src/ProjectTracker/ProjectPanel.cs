@@ -139,6 +139,7 @@ internal sealed partial class Tracker
         else Apply();
     }
 
+    private readonly Dictionary<Guid,Guid> selection = [];
     private void Hierarchy(Preset d,Project? p,Balance? balance,bool edit=false)
     {
         var tree = new Structure(d);
@@ -151,6 +152,7 @@ internal sealed partial class Tracker
             foreach(var node in subset) expanded[node.Id]=value;
             dirty |= settings.Remember && !edit;
         }
+        var mode=Presentation.LayoutOrDefault(settings.View);
         if (Btn("++","Expand all")) Toggle(nodes,true);
         Same(); if (Btn("--","Collapse all")) Toggle(nodes,false);
         if (p!=null)
@@ -164,7 +166,7 @@ internal sealed partial class Tracker
         bool Row(Node n,Node parent,PhaseKey? key,bool? done,long count,long total,bool initial)
         {
             if (!expanded.TryGetValue(n.Id,out var open)) expanded[n.Id]=open=initial;
-            if (Btn(open?"-":"+")) { expanded[n.Id]=open=!open; dirty |= settings.Remember && !edit; }
+            if (ImGui.ArrowButton("##fold",open?ImGuiDir.Down:ImGuiDir.Right)) { expanded[n.Id]=open=!open; dirty |= settings.Remember && !edit; }
             Same();
             if (key.HasValue && p!=null && done.HasValue)
             {
@@ -180,15 +182,44 @@ internal sealed partial class Tracker
             }
             if (n is Step { Manual:true }) { Text("Manual"); Same(); }
             if (n.Group.HasValue) { ImGui.TextColored(Gold,"[=]"); Tip("Linked "+n.GetType().Name+" group"); Same(); }
-            if (edit) EditNode(tree,n,parent);
-            if (edit && n is Phase ph)
+            var accent=n is Instance?Violet:n is Phase?Hex(0x9ec8ef):Gray;
+            var at=ImGui.GetCursorScreenPos();
+            float available=ImGui.GetContentRegionAvail().X;
+            var draw=ImGui.GetWindowDrawList();
+            var height=ImGui.GetFrameHeight();
+            if(n is not Step)
             {
-                var status = PhaseDistribution.Calculate(ph).Status;
-                ImGui.TextColored(AllocationColor(status),status.ToString()); Same();
+                draw.AddRectFilled(at,at+new Vector2(available,height),ImGui.GetColorU32(n is Instance?Raised:Surface),Space);
+                draw.AddRectFilled(at,at+new Vector2(3,height),ImGui.GetColorU32(accent),1);
             }
-            if (p==null) Text(n.Name); else Bar(n.Name,count,total,done);
-            Tip(n.Name+"\n"+n.Description);
-            if (ImGui.IsItemClicked()) { expanded[n.Id]=open=!open; dirty |= settings.Remember && !edit; }
+            if(p==null)
+            {
+                float actions=edit?(n is Phase?25:n is Instance?14:20)*Unit:0;
+                bool wrap=available-actions<10*Unit;
+                float label=wrap?available:available-actions;
+                ImGui.PushClipRect(at,at+new Vector2(Math.Max(1,label),height),true);
+                draw.AddText(at+new Vector2(Space,(height-Unit)/2),ImGui.GetColorU32(n is Step?Vector4.One:accent),n.Name);
+                ImGui.PopClipRect();
+                ImGui.Dummy(new Vector2(Math.Max(1,label-Space),height));
+                Tip(n.Name+"\n"+n.Description);
+                if(ImGui.IsItemClicked()) { expanded[n.Id]=open=!open;dirty|=settings.Remember&&!edit; }
+                if(edit)
+                {
+                    if(!wrap) Same();
+                    EditNode(tree,n,parent);
+                    if(n is Phase ph)
+                    {
+                        var status=PhaseDistribution.Calculate(ph).Status;
+                        ImGui.TextColored(AllocationColor(status),AllocationText(status));
+                    }
+                }
+            }
+            else
+            {
+                Bar(n.Name,count,total,done);
+                Tip(n.Name+"\n"+n.Description);
+                if(ImGui.IsItemClicked()) { expanded[n.Id]=open=!open; dirty|=settings.Remember; }
+            }
             return open;
         }
         void Section(Node node,Func<bool> header,Action content)
@@ -197,15 +228,19 @@ internal sealed partial class Tracker
             try
             {
                 if (!header()) return;
-                ImGui.Indent();
-                try { content(); } finally { ImGui.Unindent(); }
+                float pad=mode==ViewMode.Hierarchy?Unit*.68f:Space;
+                var start=ImGui.GetCursorScreenPos()+new Vector2(pad*.35f,0);
+                ImGui.Indent(pad);
+                try { content(); } finally { ImGui.Unindent(pad); }
+                if(mode==ViewMode.Hierarchy)
+                    ImGui.GetWindowDrawList().AddLine(start,new Vector2(start.X,ImGui.GetCursorScreenPos().Y),ImGui.GetColorU32(Hex(0x453c59)));
             }
             finally { ImGui.PopID(); }
         }
-        foreach (var i in d.Instances.ToArray())
+        void RenderInstance(Instance i)
         {
             var phases = tree.Children(i).Cast<Phase>().ToArray();
-            Section(i,()=>Row(i,d,null,null,p?.Done.Count(x=>x.Key.Instance==i.Id && x.Closed)??0,phases.Length,d.Instances.Count==1),()=>
+            Section(i,()=>Row(i,d,null,null,p?.Done.Count(x=>x.Key.Instance==i.Id && x.Closed)??0,phases.Length,mode!=ViewMode.Hierarchy || d.Instances.Count==1),()=>
             {
                 foreach(var phase in phases)
                 {
@@ -213,7 +248,7 @@ internal sealed partial class Tracker
                     var progress = p?.State(key) ?? new Progress(key,false,[]);
                     var shares = balance?.Portions(new(key,phase),progress).ToArray();
                     var dist=PhaseDistribution.Calculate(phase);
-                    bool initial = d.Instances.Count==1 && room>0;
+                    bool initial = (mode==ViewMode.Hybrid || d.Instances.Count==1) && room>0;
                     room-=1+phase.Steps.Count+phase.Materials.Count+phase.Goals.Count;
                     Section(phase,()=>Row(phase,i,key,progress.Closed,progress.Steps.Count,phase.Steps.Count,initial),()=>
                     {
@@ -245,7 +280,62 @@ internal sealed partial class Tracker
                 }
             });
         }
+
+        var list=d.Instances.ToArray();
+        if(list.Length==0)return;
+        float width=ImGui.GetContentRegionAvail().X;
+        if(mode==ViewMode.Hybrid && list.Length>1)
+        {
+            var current=list.FirstOrDefault(x=>x.Id==selection.GetValueOrDefault(owner))??list[0];
+            bool rail=width>=Unit*(edit?67:52);
+            void SelectInstance()
+            {
+                foreach(var item in list)
+                {
+                    var phases=tree.Children(item).Count();
+                    var completed=p?.Done.Count(x=>x.Key.Instance==item.Id&&x.Closed);
+                    var label=item.Name+"  ·  "+(completed.HasValue?completed+"/":"")+phases;
+                    if(ImGui.Selectable(label+"###pick"+item.Id,current==item)) current=item;
+                    Tip(item.Name+"\n"+item.Description);
+                }
+                selection[owner]=current.Id;
+            }
+            if(rail)
+            {
+                if(ImGui.BeginChild("rail",new Vector2(Math.Min(width*.26f,Unit*18),0),true)) SelectInstance();
+                ImGui.EndChild(); Same();
+            }
+            else if(ImGui.BeginCombo("##instances",current.Name))
+            {
+                try { SelectInstance(); } finally { ImGui.EndCombo(); }
+            }
+            bool visible=ImGui.BeginChild("detail"+current.Id,new Vector2(0,0),false);
+            try { if(visible) RenderInstance(current); } finally { ImGui.EndChild(); }
+            return;
+        }
+        if(mode==ViewMode.Sections && ImGui.BeginTable("cards",Math.Clamp((int)(width/((edit?53:34)*Unit)),1,Math.Min(3,list.Length)),ImGuiTableFlags.BordersInnerV|ImGuiTableFlags.PadOuterX))
+        {
+            try
+            {
+                foreach(var item in list)
+                {
+                    ImGui.TableNextColumn();
+                    ImGui.TableSetBgColor(ImGuiTableBgTarget.CellBg,ImGui.GetColorU32(Surface));
+                    ImGui.Spacing(); RenderInstance(item); ImGui.Spacing();
+                }
+            }
+            finally { ImGui.EndTable(); }
+        }
+        else foreach(var item in list) RenderInstance(item);
     }
+
+    private static string AllocationText(Allocation a) => a switch
+    {
+        Allocation.Overallocated=>L("Overallocated","Überverteilt"),
+        Allocation.PartiallyAllocated=>L("Partly assigned","Teilweise verteilt"),
+        Allocation.FullyAllocated=>L("Fully assigned","Vollständig verteilt"),
+        _=>L("Unassigned","Unverteilt")
+    };
 
     private static Vector4 AllocationColor(Allocation a) => a switch
     {

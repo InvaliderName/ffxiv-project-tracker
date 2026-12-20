@@ -26,7 +26,7 @@ internal sealed partial class Tracker
     }
     partial void ClearSession()
     {
-        editor=null; deferred=null; filters.Clear(); comparison.Clear();
+        editor=null; deferred=null; selection.Clear(); filters.Clear(); comparison.Clear();
         ClearReport();
     }
     partial void ClearReport();
@@ -116,8 +116,8 @@ internal sealed partial class Tracker
         Window((e.Template?"Preset":"Project")+" editor###PTeditor",ref show,()=>
         {
             ImGui.SetNextItemWidth(Math.Max(110,ImGui.GetContentRegionAvail().X-310));
-            ImGui.InputText("##title",ref e.Name,140); Same();
-            if(Btn("Save")) { SaveDraft(e); return; }
+            ImGui.InputText("##title",ref e.Name,140); if(ImGui.GetContentRegionAvail().X>32*Unit) Same();
+            if(Primary("Save")) { SaveDraft(e); return; }
             Same(); if(Btn("Cancel") || dialog==null && ImGui.IsKeyPressed(ImGuiKey.Escape)) { editor=null; return; }
             Same(); if(Btn(e.Template?"Preset Settings":"Project Settings")) SettingsDialog(e);
             Same(); if(Btn("+ Instance")) Ask("New instance","",name=>e.Data.Instances.Add(new(){Name=name}));

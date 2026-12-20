@@ -152,6 +152,10 @@ try
     Check(before==System.Text.Json.JsonSerializer.Serialize(sample),"diagnostics read only");
     Check(Presentation.German("German") && !Presentation.German("English") && !Presentation.German("Japanese"),"UI client fallback");
     Check(Presentation.Local(true,"Open","Öffnen")=="Öffnen" && Presentation.Local(false,"Open","Öffnen")=="Open","UI language");
+    Check(default(ViewMode)==ViewMode.Hybrid && Presentation.LayoutOrDefault((ViewMode)99)==ViewMode.Hybrid,"existing settings default");
+    foreach(var layoutMode in Enum.GetValues<ViewMode>())
+        Check(System.Text.Json.JsonSerializer.Deserialize<ViewMode>(System.Text.Json.JsonSerializer.Serialize(layoutMode))==Presentation.LayoutOrDefault(layoutMode),"layout round trip "+layoutMode);
+    Check(before==System.Text.Json.JsonSerializer.Serialize(sample),"presentation independent from project");
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

@@ -96,13 +96,12 @@ internal sealed partial class Tracker
         {
             var label=n is Instance?"Phase":"Step";
             if(Btn("+ "+label)) Ask("New "+label,"",name=>tree.Add(n,name));
-            Same();
+            if(n is Phase) Same();
         }
         if(n is not Instance)
         {
             if(Btn("+ Item")) ItemPicker(tree,n);
             Same(); if(Btn("+ Goal")) GoalPicker(tree,n);
-            Same();
         }
     }
 
@@ -115,13 +114,14 @@ internal sealed partial class Tracker
             try
             {
                 int qty=m.Quantity;
-                ImGui.SetNextItemWidth(108);
+                Icon(m.Item,settings.EditorIcons);
+                ImGui.SetNextItemWidth(Unit*7);
                 if(ImGui.InputInt("##quantity",ref qty)) tree.MaterialChange(n,m.Key,m with {Quantity=qty});
                 Same();
                 if(Btn("x","Remove from draft")) tree.MaterialChange(n,m.Key,null);
                 Same();
                 if(Btn("...","Quality, acquisition and notes")) EditMaterial(tree,n,m);
-                Same(); Icon(m.Item,settings.EditorIcons);
+                Same();
                 ImGui.TextColored(AllocationColor(row.Status),$"{ItemName(m.Item)} · {m.Quality} · {row.Assigned}/{row.Total}");
                 Tip($"Phase {row.Total} · Assigned {row.Assigned} · Free {row.Unassigned} · Excess {row.Excess}\n"+
                     string.Join("\n",row.Steps.Select(x=>$"{x.Name} × {x.Quantity}")));

@@ -229,7 +229,13 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
 
     private void Appearance()
     {
-        Text("Appearance");
+        Text(L("Appearance","Darstellung"));
+        foreach(var mode in Enum.GetValues<ViewMode>())
+        {
+            var label=mode switch { ViewMode.Hierarchy=>L("Hierarchy","Hierarchie"),ViewMode.Sections=>L("Sections","Abschnitte"),_=>"Hybrid" };
+            if(mode!=ViewMode.Hybrid) Same();
+            if(ImGui.RadioButton(label,Presentation.LayoutOrDefault(settings.View)==mode)) { settings.View=mode;save(); }
+        }
         bool Option(string label,ref bool value)
         {
             if (!ImGui.Checkbox(label,ref value)) return false;

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- P31-B Layouts und Editor · Globale Layoutwahl, gemeinsamer Instanzrenderer und rechts angeordnete Editoraktionen implementiert.
+
 - P31-A Designsystem und Referenz · Theme, gemeinsame Buttons und Sprachfallback implementiert.
 
 ## 0.3.0.0 – 2026-12-17 (Phase-3-Test)

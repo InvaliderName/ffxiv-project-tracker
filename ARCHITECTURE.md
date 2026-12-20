@@ -169,3 +169,5 @@ Materialverbrauch, Mindestbestand, Beobachtung, manuelle Aufgaben und Inhaltszä
 ## 3.1 · Native Darstellung
 
 docs/design/Project-Tracker-Design.html ist eine reine Referenz. Theme kapselt ImGui-Farben und Größen im Draw-Aufruf per IDisposable. Presentation enthält UI-nahe, ohne Spiel testbare Entscheidungen. Keine neue Datenmigration.
+
+ViewMode liegt in der Dalamud-Konfiguration. Der gemeinsame Hierarchy-Renderer ordnet RenderInstance über Auswahl, linearen Baum oder Tabellenzellen an. Nur Auswahl und Aufklappzustand betreffen die Darstellung. Die Karten einer Zeile teilen die Höhe des längsten Inhalts.
