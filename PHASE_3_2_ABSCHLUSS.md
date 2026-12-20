@@ -1,6 +1,6 @@
 # Phase 3.2 · Vorläufiger technischer Abschlussbericht
 
-Stand 20.12.2026 · Noch keine Testveröffentlichung, keine technische oder ergonomische Abnahme.
+Stand 21.12.2026 · Testversion veröffentlicht, keine technische oder ergonomische Abnahme.
 
 ## Checkpoints auf main
 
@@ -27,6 +27,10 @@ Optionales Individual-Feld, fehlend oder false bedeutet bisheriges Verhalten. Ke
 
 [Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50691254836) mit 0 Fehlern und 0 Warnungen. Paket und repo.json für ProjectTracker, API 15, ein Kanal geprüft. SHA256 von latest.zip dieses Laufs lautet 9FBB593E4F5F9AC31777EA8F3E65F2E42F27F39EF693C1B7244B5ABBCACE661D. Spätere Pakete separat prüfen.
 
+## Veröffentlichung am 21.12.2026
+
+[Release-Lauf 50692137266](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50692137266) · Commit 8b58532 · 353/353 Prüfungen, 0 Warnungen, 0 Fehler. [Testversion 0.3.2.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.2.0) veröffentlicht. Der Workflow hat die öffentlichen Downloads von repo.json und latest.zip per Hash mit den Build-Dateien verglichen. SHA256 von latest.zip lautet CCE39B243B527EF82F5E6274E7519FDDA0E143467FC71DFB8577647F99ECD1CA. Regulärer Ingame-Updateweg und Abnahme offen.
+
 ## Offen
 
-Publikation nach ausdrücklicher Freigabe. Danach reguläres Update, Bestand und Ergonomie gemäß PHASE_3_2_TESTPLAN.md und PHASE_3_2_TESTSTATUS.md in sechs einzeln freizugebenden Blöcken prüfen. Alle 20 Fälle offen. Abschlussbericht nach Durchführung ergänzen. Keine weitere Phase begonnen.
+Reguläres Update, Bestand und Ergonomie gemäß PHASE_3_2_TESTPLAN.md und PHASE_3_2_TESTSTATUS.md in sechs einzeln freizugebenden Blöcken prüfen. Alle 20 Fälle offen. Abschlussbericht nach Durchführung ergänzen. Keine weitere Phase begonnen.

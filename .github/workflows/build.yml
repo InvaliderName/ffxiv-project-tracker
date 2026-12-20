@@ -46,7 +46,7 @@ jobs:
             artifacts/package/repo.json
   publish:
     needs: build
-    if: github.event_name == 'push' && github.repository == 'InvaliderName/ffxiv-project-tracker' && github.ref == 'refs/heads/main' && github.event.before == '192bfee0b782b54450924f00640441993d52c526' && github.event.head_commit.message == 'Publish approved Project Tracker 0.3.2.0'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release != ''
     runs-on: windows-latest
     timeout-minutes: 10
     permissions:
@@ -60,7 +60,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: '0.3.2.0'
+          VERSION: ${{ inputs.release }}
         run: |
           $manifest = (Get-Content repo.json -Raw | ConvertFrom-Json)
           if ($env:VERSION -cne $manifest.AssemblyVersion -or $env:VERSION -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw 'Wrong version' }

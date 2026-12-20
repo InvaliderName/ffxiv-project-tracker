@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- C1 · Integration 0.3.2.0 · Version 0.3.2.0 in Prüfung. Beim Verbinden abweichende Werte prüfen. Individuelle Ausnahmen bleiben erhalten. Die Mengenanzeige in Materials ist größer.
+## 0.3.2.0 – 2026-12-21 (Phase-3.2-Test)
+
+- C1 · Integration 0.3.2.0 · Beim Verbinden abweichende Werte prüfen. Individuelle Ausnahmen bleiben erhalten. Die Mengenanzeige in Materials ist größer.
 
 - B2 · Gruppenmatrix · Über den Matrizen gemeinsam nach Struktur oder Gruppe sortieren. Die zweite Zeile zeigt die Herkunft. G-Nummern gelten pro Ebene. Gruppen über die Überschrift verwalten. Löschen löst alle Mitgliedschaften dieser Gruppe.
 

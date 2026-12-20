@@ -2,7 +2,7 @@
 
 Lokal 353/353 mit .NET 10 und Roslyn. Windows CI 50691254836 ebenfalls 353/353, Build ohne Warnungen oder Fehler. ImGui-Probe außerhalb des Spiels siehe PHASE_3_2_PROGRESS.md.
 
-Ingame 0/20 geprüft. Veröffentlichung und Freigabe für Block 1 ausstehend. Nächste ID 1.1. Striche bedeuten ungeprüft. Je Fall Projektstand und Ergebnis unmittelbar dokumentieren, Fehler mit Reproduktion und UX getrennt, Rest und nächste ID angeben, committen und pushen. Korrekturen getrennt behandeln.
+Ingame 0/20 geprüft. Testversion 0.3.2.0 veröffentlicht und öffentlich verifiziert (Lauf 50692137266). Freigabe für Block 1 ausstehend. Nächste ID 1.1. Striche bedeuten ungeprüft. Je Fall Projektstand und Ergebnis unmittelbar dokumentieren, Fehler mit Reproduktion und UX getrennt, Rest und nächste ID angeben, committen und pushen. Korrekturen getrennt behandeln.
 
 | ID | Fall | Ist / Hinweise | Ergebnis | Fehler | UX | Rest |
 |---|---|---|---|---|---|---|

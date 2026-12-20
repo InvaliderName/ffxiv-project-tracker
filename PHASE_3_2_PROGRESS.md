@@ -1,6 +1,6 @@
 # Phase 3.2 · Entwicklungsstand
 
-Basis 3de2347 · Testversion in Vorbereitung. Nur synthetische Daten. Keine Veröffentlichung oder Abnahme.
+Basis 3de2347 · Testversion veröffentlicht. Nur synthetische Daten. Keine Abnahme.
 
 ## A1 · Textänderungen
 
@@ -23,3 +23,7 @@ B2 06b803e grün im Windows-Lauf 50686282314. 353 lokale Prüfungen bestanden, l
 ## C2 · Prüfdokumentation
 
 c9500ad · CI 50691254836, 353/353, Build 0 Warnungen und 0 Fehler, Manifest und ZIP gültig. Testplan und Status mit 20 Fällen sowie vorläufiger Bericht liegen vor. Nächster Schritt ist die Freigabe zur Testveröffentlichung.
+
+## R · 21.12.2026
+
+[Release-Lauf 50692137266](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50692137266) · Commit 8b58532 · 353/353 Prüfungen, 0 Warnungen, 0 Fehler. [Testversion 0.3.2.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.2.0) veröffentlicht. Der Workflow hat die öffentlichen Downloads von repo.json und latest.zip per Hash mit den Build-Dateien verglichen. SHA256 von latest.zip lautet CCE39B243B527EF82F5E6274E7519FDDA0E143467FC71DFB8577647F99ECD1CA. Regulärer Ingame-Updateweg und Abnahme offen. Manueller Auslöser wiederhergestellt.

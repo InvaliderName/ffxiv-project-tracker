@@ -142,3 +142,5 @@ A2 · Individuelle Anforderungen und B1 · Matrixmodell · Implementiert, lokal 
 B2 · Gruppenmatrix · Implementiert, lokal geprüft. Ingame offen.
 
 C1 · Integration 0.3.2.0 · Implementiert, lokal geprüft. Ingame offen.
+
+Phase 3.2 · Testversion 0.3.2.0 veröffentlicht. Sechs Ingame-Blöcke sowie technische und ergonomische Abnahme stehen aus.

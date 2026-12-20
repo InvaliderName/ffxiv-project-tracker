@@ -16,7 +16,7 @@ Unter /xlplugins nach Project Tracker suchen und installieren. Weitere Versionen
 
 Ab 0.3.1.1 zeigt Hybrid bei mehreren Instanzen eine Kartenauswahl. Bei einer Instanz steht die ganze Breite für die Struktur zur Verfügung. Details zum Zielstatus stehen im Tooltip.
 
-[Stand von Phase 3](PHASE_3_ABSCHLUSS.md) · [Testversion 0.3.1.1](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.1.1) ist über den bestehenden Kanal verfügbar.
+[Stand von Phase 3](PHASE_3_ABSCHLUSS.md) · [Testversion 0.3.2.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.2.0) ist über den bestehenden Kanal verfügbar.
 
 Öffne `/ptracker`. Die erste Nutzung legt im vorhandenen Konfigurationsverzeichnis einen aktiven Bestand unter `tracker-v3` an. Die alten Testprojekte und Vorlagen erscheinen dort absichtlich nicht. Vorhandene Originale bleiben zusätzlich zur geprüften Sicherung unter `backups/pre-v3-…` bestehen. Itemauswahl und Allagan-Tools-Cache werden weiterverwendet.
 
@@ -78,4 +78,4 @@ Im Editor ändert „Umbenennen“ bzw. „Beschreibung“ das gewählte Feld f�
 
 Über den Matrizen gemeinsam nach Struktur oder Gruppe sortieren. Die zweite Zeile zeigt die Herkunft. G-Nummern gelten pro Ebene. Gruppen über die Überschrift verwalten. Löschen löst alle Mitgliedschaften dieser Gruppe.
 
-Version 0.3.2.0 in Prüfung. Beim Verbinden abweichende Werte prüfen. Individuelle Ausnahmen bleiben erhalten. Die Mengenanzeige in Materials ist größer.
+Testversion 0.3.2.0. Beim Verbinden abweichende Werte prüfen. Individuelle Ausnahmen bleiben erhalten. Die Mengenanzeige in Materials ist größer.
