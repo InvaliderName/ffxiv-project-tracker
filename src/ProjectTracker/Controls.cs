@@ -6,6 +6,51 @@ namespace ProjectTracker;
 internal sealed partial class Tracker
 {
     private (Guid Owner,Guid Node)? dragging;
+    private static string Scope(bool individual)=>individual?Word("Individual"):Word("Shared");
+
+    private static void ScopeChoice(ref bool individual)
+    {
+        if(ImGui.RadioButton("[=] "+Scope(false),!individual)) individual=false;
+        Tip(Word("Apply changes to your group"));
+        Same();
+        if(ImGui.RadioButton("[•] "+Scope(true),individual)) individual=true;
+        Tip(Word("Keep this requirement here only"));
+    }
+
+    private void ScopeButton(IScopedRequirement line,Func<RequirementPlan> toggle)
+    {
+        bool local=line.Individual;
+        bool wide=ImGui.GetContentRegionAvail().X>43*Unit;
+        var label=(local?"[•]":"[=]")+(wide?" "+Scope(local):"");
+        ImGui.PushStyleColor(ImGuiCol.Text,local?Gold:Violet);
+        bool clicked;
+        try { clicked=Btn(label,Scope(local)+" · "+(local?Word("Share with group"):Word("Detach this requirement"))); }
+        finally { ImGui.PopStyleColor(); }
+        if(clicked) Review([toggle()],false);
+        Same();
+    }
+
+    private void Review(List<RequirementPlan> plans,bool closePicker)
+    {
+        void Apply()
+        {
+            foreach(var plan in plans) plan.Apply(true);
+            if(closePicker) dialog=null;
+        }
+        if(!plans.Any(p=>p.NeedsConfirmation)) { Apply(); return; }
+        string Detail(IScopedRequirement? x)=>x switch
+        {
+            Material m=>Line(m),
+            Requirement g=>Summary(g),
+            _=>Word("Absent")
+        };
+        var rows=plans.SelectMany(p=>p.Changes).Select(change=>
+            PathFor(editor!.Data,change.Owner)+" · "+(change.Excluded
+                ? Word("Keep unchanged")+" · "+Detail(change.Before)
+                : Detail(change.Before)+" → "+Detail(change.After)));
+        Ask(Word("Review group changes")+"\n"+string.Join("\n",rows)+"\n"+Word("Apply only to compatible members?"),null,_=>Apply());
+    }
+
     private void Automation(Node node, Node? parent)
     {
         var d=editor!.Data;
@@ -126,6 +171,7 @@ internal sealed partial class Tracker
             {
                 int qty=m.Quantity;
                 Inset(Space);
+                ScopeButton(m,()=>tree.PlanMaterial(n,m.Key,m with { Individual=!m.Individual }));
                 Icon(m.Item,settings.EditorIcons);
                 var title=ItemName(m.Item)+" · "+Q(m.Quality);
                 float space=ImGui.GetContentRegionAvail().X;
@@ -153,6 +199,7 @@ internal sealed partial class Tracker
             ImGui.PushID(g.Id.ToString());
             try
             {
+                ScopeButton(g,()=>tree.PlanGoal(n,g,g with { Individual=!g.Individual }));
                 Automation(g,n); Same();
                 if(Btn(Word("Edit"))) GoalPicker(tree,n,g);
                 Same(); if(Btn("x")) tree.GoalChange(n,g,null);
@@ -181,15 +228,14 @@ internal sealed partial class Tracker
         {
             Text(ItemName(m.Item));
             quality=QualityChoice(quality);
-            ImGui.InputText(Word("Acquisition"),ref source,256);
-            ImGui.InputText(Word("Notes"),ref notes,512);
+            ImGui.Separator();
+            ImGui.TextColored(Gray,Word("Optional information"));
+            ImGui.InputTextWithHint(Word("Acquisition"),Word("Market Board, vendor, crafting"),ref source,256);
+            ImGui.InputTextWithHint(Word("Notes"),Word("Personal notes"),ref notes,512);
             if(Btn(Word("Save")) || ImGui.IsKeyPressed(ImGuiKey.Enter))
             {
                 var next=m with { Quality=quality,Acquisition=source,Notes=notes };
-                if(quality!=m.Quality && tree.Peers(n).Any(peer=>Structure.Lines(peer).Any(x=>x.Key==next.Key)))
-                    throw new InvalidOperationException(Word("Quality already present"));
-                tree.MaterialChange(n,m.Key,next);
-                dialog=null;
+                Review([tree.PlanMaterial(n,m.Key,next)],true);
             }
             Same(); if(Cancel()) dialog=null;
         };
@@ -198,7 +244,7 @@ internal sealed partial class Tracker
     private void ItemPicker(Structure tree,Node node)
     {
         var phase=node as Phase ?? tree.Owner((Step)node);
-        bool restricted=node is Step, perStep=false;
+        bool restricted=node is Step, perStep=false, individual=false;
         var quality=Quality.Any;
         int quantity=1;
         string search="";
@@ -215,6 +261,7 @@ internal sealed partial class Tracker
         caption=Word("Add materials");
         dialog=()=>
         {
+            ScopeChoice(ref individual);
             if(node is Step)
             {
                 if(ImGui.RadioButton(Word("Phase items"),restricted)) { restricted=true; Refresh(); }
@@ -259,14 +306,17 @@ internal sealed partial class Tracker
             if((Btn($"{Word("Add selected")} ({chosen.Count})") || ImGui.IsKeyPressed(ImGuiKey.Enter)) && chosen.Count>0 && chosen.Values.All(q=>q>0))
             {
                 if(!perStep && chosen.Any(x=>(long)(Structure.Lines(node).Find(m=>m.Key==x.Key)?.Quantity??0)+x.Value>int.MaxValue)) throw new InvalidOperationException(Word("Quantity too large"));
+                if(!perStep && chosen.Keys.Any(key=>Structure.Lines(node).Any(x=>x.Key==key && x.Individual!=individual)))
+                    throw new InvalidOperationException(Word("Change the existing row's scope first"));
+                List<RequirementPlan> plans=[];
                 foreach(var (key,count) in chosen)
                 {
                     var target=perStep ? tree.Add(phase,ItemName(key.Item)) : node;
                     var prior=Structure.Lines(target).Find(m=>m.Key==key);
-                    var material=prior==null?new Material(key.Item,count,key.Quality):prior with { Quantity=checked(prior.Quantity+count) };
-                    tree.MaterialChange(target,key,material);
+                    var material=prior==null?new Material(key.Item,count,key.Quality){Individual=individual}:prior with { Quantity=checked(prior.Quantity+count) };
+                    plans.Add(tree.PlanMaterial(target,key,material));
                 }
-                dialog=null;
+                Review(plans,true);
             }
             Same(); if(Cancel()) dialog=null;
         };
@@ -274,6 +324,7 @@ internal sealed partial class Tracker
 
     private void GoalPicker(Structure tree,Node node,Requirement? old=null)
     {
+        bool individual=old?.Individual??false;
         var kind=old?.Target.Kind??GoalKind.Mount;
         int level=(int)(old?.Target.Minimum??1);
         string search="";
@@ -283,6 +334,7 @@ internal sealed partial class Tracker
         caption=Word("Requirement");
         dialog=()=>
         {
+            if(old==null) ScopeChoice(ref individual);
             foreach(var type in Enum.GetValues<GoalKind>())
                 if(ImGui.RadioButton(Word(type.ToString()),type==kind) && kind!=type)
                 {
@@ -302,8 +354,7 @@ internal sealed partial class Tracker
             finally { ImGui.EndChild(); }
             if((Btn(Word("Save")) || ImGui.IsKeyPressed(ImGuiKey.Enter)) && row>0 && (kind==GoalKind.Mount || level>0))
             {
-                tree.GoalChange(node,old,new Requirement { Name=name, Target=new(kind,row,kind==GoalKind.JobLevel?level:null), Automatic=old?.Automatic??false });
-                dialog=null;
+                Review([tree.PlanGoal(node,old,new Requirement { Individual=individual, Name=name, Target=new(kind,row,kind==GoalKind.JobLevel?level:null), Automatic=old?.Automatic??false })],true);
             }
             Same(); if(Cancel()) dialog=null;
         };

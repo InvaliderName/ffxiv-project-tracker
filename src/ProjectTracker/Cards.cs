@@ -21,14 +21,14 @@ internal sealed partial class Tracker
         return items.GetValueOrDefault(t.Row,Word("Unknown goal"));
     }
     private string GoalInfo(GoalTarget t)=>GoalName(t)+(t.Minimum is {} value?" · "+Word("Level")+" " +value:"");
-    private string Line(Material m)=>$"{ItemName(m.Item)} · {Q(m.Quality)} × {m.Quantity} {m.Acquisition} {m.Notes}";
+    private string Line(Material m)=>$"{ItemName(m.Item)} · {Q(m.Quality)} × {m.Quantity} · {Scope(m.Individual)} {m.Acquisition} {m.Notes}";
     private IEnumerable<Node> Members(Preset d)=>new Structure(d).Nodes.Append(d).Concat(d.Phases.SelectMany(x=>x.Goals)).Concat(d.Roles);
     private string Summary(Node n)
     {
         var lines=new List<string>{n.Name,n.Description,n.Automatic?Word("Automatic"):Word("Manual")};
         if(n is Step {Manual:true})lines.Add(Word("Manual task"));
         if(n is Phase or Step) lines.AddRange(Structure.Lines(n).Select(Line));
-        if(n is Requirement g)lines.Add(GoalInfo(g.Target));
+        if(n is Requirement g)lines.Add(GoalInfo(g.Target)+" · "+Scope(g.Individual));
         return string.Join(" · ",lines.Where(x=>!string.IsNullOrWhiteSpace(x)));
     }
     private string ValueText(object? value, Preset d) => value switch
@@ -79,7 +79,9 @@ internal sealed partial class Tracker
             var b=Members(d).FirstOrDefault(n=>n.Id==c.Id);
             string label=b==null?a==null?p.Name:PathFor(p.Definition,a):PathFor(d,b);
             var msg=c.Message;
-            if(c.Type==ChangeType.Description && !msg.Contains("Hinweise für") && a!=null && b!=null)
+            if(msg=="Scope" && a is Requirement previous && b is Requirement current)
+                yield return label+" · "+Scope(previous.Individual)+" → "+Scope(current.Individual);
+            else if(c.Type==ChangeType.Description && !msg.Contains("Hinweise für") && a!=null && b!=null)
                 yield return $"{a.Name} {a.Description} → {b.Name} {b.Description}";
             else if(c.Type==ChangeType.Materials && a!=null && b!=null)
             {

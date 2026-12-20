@@ -127,3 +127,7 @@ Ohne Cache mit einem bisher ungenutzten Charakter testen. Vor dem Update ausgew�
 Native Darstellung, Skalierung und Fokus im Spiel abnehmen. Phase 3 Nr. 13, 17 und 25 gezielt nachprüfen. Keine Löschung des bestehenden Caches.
 
 Gegenüber dem Webentwurf sind Tabellen separat scrollbar, Gruppen ab 49 seitenweise erreichbar und Konflikte vertikal angeordnet. Browservergleich im Spiel bei 650/1050/1450 px nachholen. Diagnosebericht und unerwartete Laufzeitfehler können technische Originaltexte enthalten.
+
+## A2 · Individuelle Anforderungen und B1 · Matrixmodell
+
+Ingame-Sichtprüfung und Update ausstehend. Die vorherige Version liest strikt und kann Dateien mit neu gesetzter Individual-Markierung nicht öffnen. Vor einem Downgrade gesicherte kompatible Daten verwenden. Kein Zugriff auf produktive Daten.

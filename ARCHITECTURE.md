@@ -185,3 +185,5 @@ Visuals.cs bündelt native ImGui-Zeichenoperationen für Kopf, Status, Beschrift
 ## 3.2 · Struktur
 
 Structure.EditText nutzt Peers der eigenen Ebene. Group ist die Mitgliedschaft, Link ordnet Geschwister über Eltern hinweg zu. Die Namenssuche dient nur der initialen Zuordnung. Fortschritt bleibt an stabilen Schlüsseln.
+
+IScopedRequirement.Individual ist optional und bei false im JSON ausgelassen. Alte Definitionen und Umschläge bleiben unverändert, keine Umschreibung beim Laden. Bestehende Sicherungen vor Edit und Upgrade gelten weiter. RequirementPlan prüft vor dem Schreiben, bindet Goals über Link und behält lokale IDs. Individuelle Stepzeilen ergänzen nur die eigene Phase. Fusion übernimmt gemeinsame Inhalte, explizite Kopien auch lokale Inhalte. Bei gleichzeitig abweichender Reichweite und geänderten Inhalten entscheidet der Drei-Wege-Vergleich zeilenweise.

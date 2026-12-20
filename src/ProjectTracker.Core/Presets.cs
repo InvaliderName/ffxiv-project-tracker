@@ -6,9 +6,14 @@ public enum Quality { Any, NqOnly, HqOnly }
 public enum Allocation { Unallocated, PartiallyAllocated, FullyAllocated, Overallocated }
 
 public readonly record struct MaterialKey(uint Item, Quality Quality);
+// Missing on pre-3.2 records. Default scope keeps their original JSON and semantics.
+public interface IScopedRequirement { bool Individual { get; } }
+
 public sealed record Material(uint Item, int Quantity, Quality Quality = Quality.Any,
-    string? Acquisition = null, string? Notes = null)
+    string? Acquisition = null, string? Notes = null) : IScopedRequirement
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Individual { get; init; }
     [System.Text.Json.Serialization.JsonIgnore]
     public MaterialKey Key => new(Item, Quality);
 }

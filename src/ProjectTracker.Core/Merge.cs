@@ -60,7 +60,11 @@ internal sealed class Merge(IReadOnlyDictionary<string, Choice>? choices)
             var x = left.GetValueOrDefault(k);
             var y = right.GetValueOrDefault(k);
             var label = $"{path}/{k}";
-            var value = b != null && x != null && y != null ? combine(label, b, x, y)
+            // A local opt-out and an incoming content edit require a deliberate whole-row choice.
+            bool scopeConflict = x is IScopedRequirement lx && y is IScopedRequirement ry &&
+                lx.Individual != ry.Individual && !Same(b,x) && !Same(b,y);
+            var value = scopeConflict ? Pick(label,b,x,y,true)
+                : b != null && x != null && y != null ? combine(label, b, x, y)
                 : Pick(label, b, x, y, b != null && x != null && y == null && protectedNode?.Invoke(x) == true);
             if (value != null) result.Add(value);
         }
@@ -80,6 +84,7 @@ internal sealed class Merge(IReadOnlyDictionary<string, Choice>? choices)
     private List<Material> Lines(string p, List<Material> a, List<Material> l, List<Material> r) =>
         ListOf(p + "/Material", a, l, r, m => m.Key, (path, b, x, y) => y with
         {
+            Individual = Pick(path + "/Individual", b.Individual, x.Individual, y.Individual),
             Quantity = Pick(path + "/Menge", b.Quantity, x.Quantity, y.Quantity),
             Acquisition = Pick(path + "/Beschaffung", b.Acquisition, x.Acquisition, y.Acquisition),
             Notes = Pick(path + "/Hinweis", b.Notes, x.Notes, y.Notes)
@@ -100,6 +105,7 @@ internal sealed class Merge(IReadOnlyDictionary<string, Choice>? choices)
         Goals = ListOf(p + "/Ziel", a.Goals, l.Goals, r.Goals, g => g.Id, (path, b, x, y) =>
             Text(path, b, x, y) with
             {
+                Individual = Pick(path + "/Individual", b.Individual, x.Individual, y.Individual),
                 Step = Pick(path + "/Step", b.Step, x.Step, y.Step),
                 Target = Pick(path + "/Zielobjekt", b.Target, x.Target, y.Target)
             })

@@ -1,0 +1,54 @@
+using ProjectTracker.Core;
+
+internal static class MatrixTests
+{
+    public static Preset Large()
+    {
+        var d=Structure.Empty("Synthetic");
+        var t=new Structure(d);
+        d.Instances.Clear();
+        var group=Guid.NewGuid();
+        foreach(var job in new[]{"Paladin","Warrior","Dragoon","Monk","Bard","Ninja","White Mage","Black Mage","Summoner","Scholar"})
+        {
+            var n=new Instance {Name=job};
+            d.Instances.Add(n);
+            t.Join(n,group);
+        }
+        for(int i=0;i<8;i++)
+        {
+            var p=(Phase)t.Add(d.Instances[0],i==0?"Zodiac":"Phase "+(i+1));
+            for(int j=0;j<7;j++)
+                t.Add(p,j==0?"Weapon + Materia":j==1?new string('A',100):"Step "+j);
+        }
+        return d;
+    }
+
+    public static void Run(Action<bool,string> check)
+    {
+        var d=Large();
+        var tree=new Structure(d);
+        var original=System.Text.Json.JsonSerializer.Serialize(d);
+        var steps=new MatrixModel();
+        var rows=steps.Rows<Step>(d,false);
+        var phases=new MatrixModel();
+        check(new MatrixModel().Rows<Instance>(d,false).Length==10 && phases.Rows<Phase>(d,false).Length==80 &&
+              rows.Length==560 && steps.Groups.Count==56,"10 instances, 80 phases, 560 steps, 56 groups");
+        check(rows[56].Parent=="Warrior › Zodiac" && rows[0].Parent=="Paladin › Zodiac" && rows[1].Element.Name.Length==100,"structural order and repeated long names");
+        var sorted=steps.Rows<Step>(d,true);
+        check(sorted.Take(10).All(x=>x.Element.Group==steps.Groups[0]) && sorted[10].Element.Group==steps.Groups[1],"stable group sort");
+        check(original==System.Text.Json.JsonSerializer.Serialize(d),"matrix sorting preserves graph");
+        var id=steps.Groups[2];
+        var old=steps.Groups[1];
+        steps.Delete(tree,rows,old);
+        check(steps.Label(id)=="G2" && rows[2].Element.Group==id && phases.Label(phases.Groups[0])=="G1","dense labels preserve identities by level");
+        check(steps.Rows<Step>(d,true).TakeLast(10).All(x=>x.Element.Group==null),"ungrouped rows last");
+        var fresh=steps.Add();
+        check(steps.Label(fresh)=="G56" && steps.Rows<Step>(d,false).Length==560,"append empty column");
+        foreach(var key in steps.Groups.ToArray()) steps.Delete(tree,rows,key);
+        check(steps.Groups.Count==0 && rows.All(x=>x.Element.Group==null) && steps.Label(steps.Add())=="G1","remove all groups and restart");
+        check(MatrixModel.Heights([80,800,900],680,60).SequenceEqual([80f,300f,300f]),"redistribute short table space");
+        check(MatrixModel.Heights([0,0,900],680,60)[2]==680,"collapsed sections free height");
+        check(MatrixModel.Heights([30,40,0],700,60).Sum()==70,"short tables stay short");
+        check(MatrixModel.NameWidth(1050,15)==450 && MatrixModel.ColumnWidth(15)==60 && MatrixModel.NameWidth(300,15)==165,"horizontal metrics independent of group count");
+    }
+}

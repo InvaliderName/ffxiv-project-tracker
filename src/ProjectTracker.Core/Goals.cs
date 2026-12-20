@@ -15,8 +15,10 @@ public record GoalTarget(GoalKind Kind, uint Row, decimal? Minimum = null, Guid?
         _ => false
     });
 }
-public sealed record Requirement : Node
+public sealed record Requirement : Node, IScopedRequirement
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Individual { get; init; }
     public required GoalTarget Target { get; init; }
     public Guid? Step { get; set; }
 }

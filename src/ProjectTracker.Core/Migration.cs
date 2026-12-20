@@ -45,6 +45,8 @@ public record Migration(Project Result, List<Difference> Changes)
         Compare(before.Roles, next.Roles, "Rolle", (_, _) => { });
         void Describe(Node a, Node b)
         {
+            if (a is Requirement previous && b is Requirement current && previous.Individual != current.Individual)
+                changes.Add(new(ChangeType.Description,b.Id,"Scope"));
             if (a.Automatic != b.Automatic || a.Group != b.Group || a.Link != b.Link)
                 changes.Add(new(ChangeType.Structure, b.Id, $"{b.Name}: automation or grouping changed"));
             if (a.Name != b.Name || a.Description != b.Description)

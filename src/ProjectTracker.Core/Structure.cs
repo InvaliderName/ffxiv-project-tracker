@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace ProjectTracker.Core;
 
 // Target is the owning foreign key. In schema 2 there are no shared phase rows.
-public sealed class Structure(Preset draft)
+public sealed partial class Structure(Preset draft)
 {
     public static Preset Empty(string name) => new() { Schema = 2, Name = name, Instances = [new() { Name = "Default" }] };
     public IEnumerable<Node> Nodes => draft.Instances.Cast<Node>().Concat(draft.Phases).Concat(draft.Phases.SelectMany(p => p.Steps));
@@ -161,44 +161,6 @@ public sealed class Structure(Preset draft)
         : Owner((Step)n).Goals.Where(g => g.Step == n.Id).ToList();
     public static List<Material> Lines(Node n) => n is Phase p ? p.Materials : ((Step)n).Materials;
 
-    public void MaterialChange(Node n, MaterialKey key, Material? value)
-    {
-        foreach (var peer in Peers(n).ToArray())
-        {
-            var list = Lines(peer);
-            var index = list.FindIndex(x => x.Key == key);
-            if (value == null) { if (index >= 0) list.RemoveAt(index); continue; }
-            if (index >= 0) list[index] = value;
-            else list.Add(value);
-            if (peer is Step s && !Owner(s).Materials.Any(m => m.Key == value.Key))
-                foreach (var target in Peers(Owner(s)).Cast<Phase>())
-                    if (!target.Materials.Any(m => m.Key == value.Key)) target.Materials.Add(value);
-        }
-    }
-
-    public void GoalChange(Node n, Requirement? old, Requirement? value)
-    {
-        var peers = Peers(n).ToArray();
-        var link = old?.Link ?? Guid.NewGuid();
-        var matches = peers.Select(peer =>
-        {
-            var found = old == null ? null : Goals(peer).SingleOrDefault(g => g.Id == old.Id || old.Link != null && g.Link == old.Link);
-            if (old != null && found == null)
-            {
-                var candidates = Goals(peer).Where(g => g.Target == old.Target).ToArray();
-                if (candidates.Length > 1) throw new InvalidOperationException("Ambiguous target");
-                found = candidates.SingleOrDefault();
-            }
-            return (peer, found);
-        }).ToArray();
-        foreach (var (peer, found) in matches)
-        {
-            var phase = peer as Phase ?? Owner((Step)peer);
-            if (found != null) phase.Goals.Remove(found);
-            if (value != null) phase.Goals.Add(value with { Id = found?.Id ?? Guid.NewGuid(), Link = link, Step = peer is Step ? peer.Id : null });
-        }
-    }
-
     private void CopyInto(Node source, Node target, bool recursive)
     {
         foreach (var dest in Peers(target).ToArray())
@@ -206,14 +168,21 @@ public sealed class Structure(Preset draft)
             dest.Description = source.Description;
             dest.Automatic = source.Automatic;
             if (dest is Step step) step.Manual = ((Step)source).Manual;
-            Lines(dest).Clear();
-            Lines(dest).AddRange(Lines(source));
+            // Recursive copies are explicit user duplicates. A fusion copies only shared content.
+            bool includeLocal = recursive && dest.Id == target.Id;
+            var incoming = Lines(source).Where(x=>includeLocal || !x.Individual).ToList();
+            Lines(dest).RemoveAll(x=>!x.Individual);
+            foreach (var m in incoming)
+                if (!Lines(dest).Any(x=>x.Key==m.Key)) Lines(dest).Add(m);
             var phase = dest as Phase ?? Owner((Step)dest);
-            var prior = Goals(dest);
+            var locals = Goals(dest).Where(g=>g.Individual).ToArray();
+            var prior = Goals(dest).Where(g=>!g.Individual).ToList();
             phase.Goals.RemoveAll(g => prior.Contains(g));
             foreach (var goal in Goals(source))
             {
-                var same = prior.Find(g => g.Target == goal.Target);
+                if (!includeLocal && goal.Individual) continue;
+                if (locals.Any(g=>g.Target==goal.Target || goal.Link.HasValue && goal.Link==g.Link)) continue;
+                var same = prior.Find(g => goal.Link.HasValue && g.Link==goal.Link) ?? prior.Find(g => g.Target == goal.Target);
                 if (same != null) prior.Remove(same);
                 phase.Goals.Add(goal with { Id = same?.Id ?? Guid.NewGuid(), Step = dest is Step ? dest.Id : null });
             }
@@ -223,7 +192,7 @@ public sealed class Structure(Preset draft)
         }
         if (target is Step)
             foreach (var peer in Peers(target).Cast<Step>())
-                foreach (var item in peer.Materials)
+                foreach (var item in peer.Materials.Where(x=>!x.Individual))
                     foreach (var owner in Peers(Owner(peer)).Cast<Phase>())
                         if (!owner.Materials.Any(x=>x.Key==item.Key)) owner.Materials.Add(item);
         if (recursive)
@@ -233,7 +202,7 @@ public sealed class Structure(Preset draft)
     private string Content(Node node) => JsonSerializer.Serialize(new
     {
         node.Automatic, node.Description, Manual = (node as Step)?.Manual,
-        Materials = Lines(node), Targets = Goals(node).Select(g => new { g.Target, g.Name, g.Description, g.Automatic })
+        Materials = Lines(node).Where(m=>!m.Individual), Targets = Goals(node).Where(g=>!g.Individual).Select(g => new { g.Target, g.Name, g.Description, g.Automatic })
     });
 
     public Fusion Preview(Guid member, IReadOnlyDictionary<Guid, Guid>? resolutions = null)
@@ -291,7 +260,8 @@ public sealed class Structure(Preset draft)
                         result.Changes.Add($"{path} / {item.Name}: + {label}");
                         var old = item.Group;
                         item.Group = null;
-                        child = tree.Add(item, label, set.First());
+                        child = tree.Add(item, label);
+                        tree.CopyInto(set.First(), child, false);
                         item.Group = old;
                     }
                     child.Link = link;
@@ -314,7 +284,7 @@ public sealed class Structure(Preset draft)
             object Fields(Node n) => new { n.Name, n.Description, n.Automatic, Group = Map(n.Group), Link = Map(n.Link) };
             var tree = new Structure(d);
             object Requirements(Node n) => new { Materials = Lines(n), Goals = tree.Goals(n).Select(g =>
-                new { g.Name, g.Description, g.Automatic, g.Target.Kind, g.Target.Row, g.Target.Minimum, Role = Map(g.Target.Role) }) };
+                new { g.Name, g.Description, g.Automatic, g.Individual, g.Target.Kind, g.Target.Row, g.Target.Minimum, Role = Map(g.Target.Role) }) };
             return JsonSerializer.Serialize(new { d.Description, d.Automatic,
                 Roles = d.Roles.Select(r => new { Id = Map(r.Id), r.Name, r.Description }),
                 Instances = d.Instances.Select(i => new { Instance = Fields(i),

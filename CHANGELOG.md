@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A2 · Individuelle Anforderungen und B1 · Matrixmodell · [=] Gemeinsam und [•] Individuell im Material- und Zielpicker wählen oder direkt an einer Zeile umschalten. Vor der Übernahme abweichende Werte prüfen. Individuelle Ausnahmen bleiben bei der Bestätigung erhalten. Der Phasenbedarf bleibt nach dem Entfernen einer Zuweisung bestehen.
+
 - Gruppierte Phasen und Steps übernehmen Namens- und Beschreibungsänderungen. Instanztexte bleiben lokal.
 
 ## 0.3.1.1 – 2026-12-20 (Phase-3.1-Test)

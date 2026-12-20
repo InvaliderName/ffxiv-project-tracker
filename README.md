@@ -73,3 +73,5 @@ Bei deutschem Client erscheint die Bedienoberfläche auf Deutsch, sonst auf Engl
 ## Entwicklung 3.2
 
 Im Editor ändert „Umbenennen“ bzw. „Beschreibung“ das gewählte Feld für die gesamte zugehörige Phasen- oder Stepgruppe. Instanznamen und -beschreibungen bleiben individuell. Das bloße Gruppieren gleicht vorhandene Inhalte nicht an.
+
+[=] Gemeinsam und [•] Individuell im Material- und Zielpicker wählen oder direkt an einer Zeile umschalten. Vor der Übernahme abweichende Werte prüfen. Individuelle Ausnahmen bleiben bei der Bestätigung erhalten. Der Phasenbedarf bleibt nach dem Entfernen einer Zuweisung bestehen.

@@ -310,6 +310,19 @@ public static class Words
         ["Versionskonflikt."]=("Version conflict.","Versionskonflikt."),
         ["Widersprüchliche Daten im selben Slot."]=("Conflicting entries in one slot.","Widersprüchliche Daten im selben Slot."),
         ["Wrong group type."]=("Wrong group type.","Falsche Gruppenebene."),
+        ["Individual"]=("Individual","Individuell"),
+        ["Shared"]=("Shared","Gemeinsam"),
+        ["Keep this requirement here only"]=("Keep this requirement here only","Diese Anforderung nur hier verwenden"),
+        ["Apply changes to your group"]=("Apply changes to your group","Änderungen an die Gruppe weitergeben"),
+        ["Detach this requirement"]=("Detach this requirement","Diese Anforderung entkoppeln"),
+        ["Share with group"]=("Share with group","Mit der Gruppe teilen"),
+        ["Review group changes"]=("Review group changes","Gruppenänderungen prüfen"),
+        ["Apply only to compatible members?"]=("Apply only to compatible members?","Nur für konfliktfreie Mitglieder übernehmen?"),
+        ["Keep unchanged"]=("Keep unchanged","Bleibt unverändert"),
+        ["Change the existing row's scope first"]=("Change the existing row's scope first","Zuerst die Zuordnung der vorhandenen Zeile ändern"),
+        ["Optional information"]=("Optional information","Zusätzliche Informationen (optional)"),
+        ["Personal notes"]=("Personal notes","Persönliche Hinweise"),
+        ["Market Board, vendor, crafting"]=("Market Board, vendor, crafting","Marktbrett, Händler, Herstellung"),
     };
     public static string Get(string key,bool german)=>Labels.TryGetValue(key,out var pair)?(german?pair.De:pair.En):key;
     public static string Error(string text,bool german)
