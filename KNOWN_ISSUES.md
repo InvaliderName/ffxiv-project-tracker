@@ -1,5 +1,7 @@
 # Prüfstand und bekannte Einschränkungen
 
+**0.3.1.1 · Sichtprüfung offen.** In 0.3.1.0 fehlte bei einer abgeschlossenen Instanz die visuelle Trennung der Ebenen. Korrektur in Ansicht und Editor im Spiel gegen die HTML-Referenz prüfen, auch mit langen Namen und UI-Skalierung.
+
 ## Phase 3 · technische Testversion
 
 **Lange Ordnernamen (19.12.2026).** Bei rund 290 Pixeln Breite schneidet die separate Projektnavigation den Testnamen „T19 Navigation und Materialvergleich mit besonders langem Ordnernamen“ ab. Im Test war kein Tooltip mit dem vollständigen Namen sichtbar. Ordnerverwaltung und Projekterhalt funktionieren.

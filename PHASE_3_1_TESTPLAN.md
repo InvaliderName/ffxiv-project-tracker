@@ -1,8 +1,8 @@
-# Manueller Testplan · Project Tracker 0.3.1.0
+# Manueller Testplan · Project Tracker 0.3.1.1
 
 ## Sichere Durchführung
 
-Voraussetzung für jeden Fall ist die Freigabe des jeweiligen Blocks und der Testdaten. Nur im isolierten Profil mit Dalamud API 15, genau einer geladenen Plugin-Version und freigegebenen Testkopien arbeiten. Für A01 zuerst 0.3.0.0, danach das geprüfte CI-Paket über einen freigegebenen lokalen Testweg verwenden. Keine parallele Installation oder produktive Datenänderung. Keine Automatisierung im Spiel. Die [Designreferenz](docs/design/Project-Tracker-Design.html) lokal daneben öffnen. Ingame-Skalierung und Sprache vor Beginn notieren.
+Voraussetzung für jeden Fall ist die Freigabe des jeweiligen Blocks und der Testdaten. Nur im isolierten Profil mit Dalamud API 15, genau einer geladenen Plugin-Version und freigegebenen Testkopien arbeiten. Für A01 zuerst 0.3.1.0, danach 0.3.1.1 über den bestehenden Dalamud-Kanal verwenden. Der direkte Sprung von 0.3.0.0 bleibt separat unbelegt. Keine parallele Installation oder produktive Datenänderung. Keine Automatisierung im Spiel. Die [Designreferenz](docs/design/Project-Tracker-Design.html) lokal daneben öffnen. Ingame-Skalierung und Sprache vor Beginn notieren.
 
 Testdaten ohne Vorgänger selbst über Projekte → + Projekt → Leeres Projekt bzw. Vorlagen → Eigene → + Vorlage anlegen. Präfix PT31 und Fall-ID nutzen. Automatik aus, sofern nicht ausdrücklich geprüft. Nur den gewünschten Testbestand als Quelle aktivieren. Mengen vorher in der Diagnose ablesen. Ein Schritt wird über + Schritt unter seiner Phase erstellt. Für Zuweisungen zunächst Material an der Phase anlegen, dann über + Material im Schritt auswählen. Bei Bestätigungsvorschauen auch die Auswirkungen lesen.
 
@@ -15,7 +15,7 @@ Wiederherstellung für jede ID: nicht benötigte Entwürfe abbrechen, lokale Tes
 ### A01 · Update und Datenerhalt
 
 - **Start** 0.3.0.0, freigegebene isolierte Testkopie mit Projekt, verknüpfter Vorlage, Gruppen, erledigtem Schritt und Cache.
-- **Ablauf** Bei entladenem Plugin das ganze Konfigurationsverzeichnis sichern. Namen, Versionen, Fortschritt, Gruppenzuordnung, Fensteroptionen und Inventarmengen notieren. 0.3.1.0 im selben Testprofil statt 0.3.0.0 laden. /ptracker öffnen und Werte vergleichen.
+- **Ablauf** Bei entladenem Plugin das ganze Konfigurationsverzeichnis sichern. Namen, Versionen, Fortschritt, Gruppenzuordnung, Fensteroptionen und Inventarmengen notieren. 0.3.1.1 im selben Testprofil statt 0.3.0.0 laden. /ptracker öffnen und Werte vergleichen.
 - **Soll** Hybrid als Standard. Keine verschwundenen Daten, keine doppelten Einträge. Gleiche Quellen und Fortschritte.
 - **Protokoll** [A01](PHASE_3_1_TESTSTATUS.md#a01)
 

@@ -22,7 +22,7 @@ internal sealed partial class Tracker
         var value=inherited!=null || node.Automatic;
         if(inherited!=null)
         {
-            ImGui.TextColored(Green,"[Auto]");
+            Chip("Auto",Green);
             Tip(Word("Automatic completion inherited from ")+inherited.Name);
         }
         else
@@ -34,6 +34,17 @@ internal sealed partial class Tracker
             }
             Tip(Word("Automatic completion · supported goals only. Consumption stays manual."));
         }
+    }
+
+    private static bool HasAllocation(Node n) => n is Phase ph && (ph.Materials.Any() || ph.Steps.Any(s=>s.Materials.Any()));
+
+    private static float EditorToolsWidth(Node n)
+    {
+        float width=ButtonWidth("::")+ButtonWidth("...")+ImGui.GetFrameHeight()+LabelWidth("Auto")+5*Gap;
+        if(n is not Step) width+=ButtonWidth("+ "+(n is Instance?"Phase":Word("Step")))+Gap;
+        if(n is not Instance) width+=ButtonWidth(Word("+ Item"))+ButtonWidth(Word("+ Goal"))+2*Gap;
+        if(HasAllocation(n)) width+=LabelWidth(AllocationText(Allocation.PartiallyAllocated))+Unit*2;
+        return width;
     }
 
     partial void EditNode(Structure tree,Node n,Node parent)
@@ -114,7 +125,16 @@ internal sealed partial class Tracker
             try
             {
                 int qty=m.Quantity;
+                Inset(Space);
                 Icon(m.Item,settings.EditorIcons);
+                var title=ItemName(m.Item)+" · "+Q(m.Quality);
+                float space=ImGui.GetContentRegionAvail().X;
+                bool wrap=space<24*Unit;
+                float nameWidth=Math.Max(1,wrap?space:space-18*Unit);
+                Caption(ImGui.GetCursorScreenPos(),nameWidth,ImGui.GetFrameHeight(),title,System.Numerics.Vector4.One);
+                ImGui.Dummy(new System.Numerics.Vector2(nameWidth,ImGui.GetFrameHeight()));
+                Tip(title);
+                if(!wrap) Same();
                 ImGui.SetNextItemWidth(Unit*7);
                 if(ImGui.InputInt("##quantity",ref qty)) tree.MaterialChange(n,m.Key,m with {Quantity=qty});
                 Same();
@@ -122,7 +142,7 @@ internal sealed partial class Tracker
                 Same();
                 if(Btn("...",Word("Quality, acquisition and notes"))) EditMaterial(tree,n,m);
                 Same();
-                ImGui.TextColored(AllocationColor(row.Status),$"{ItemName(m.Item)} · {Q(m.Quality)} · {row.Assigned}/{row.Total}");
+                Chip($"{row.Assigned}/{row.Total}",AllocationColor(row.Status));
                 Tip($"Phase {row.Total} · {Word("Assigned")} {row.Assigned} · {Word("Free")} {row.Unassigned} · {Word("Excess")} {row.Excess}\n"+
                     string.Join("\n",row.Steps.Select(x=>$"{x.Name} × {x.Quantity}")));
             }

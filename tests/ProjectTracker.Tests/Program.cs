@@ -196,6 +196,17 @@ try
         sort.Descending=true;
         Check(forward.AsEnumerable().Reverse().SequenceEqual(sort.Apply(view,n=>n.ToString()).Select(x=>x.Key)),"sort direction "+column);
     }
+    foreach(float scale in new[] { 1f, 1.5f, 2f })
+    {
+        float unit=13*scale, digits=unit*7;
+        foreach(float width in new[] { 155f, 325f, 650f, 1050f, 1450f })
+        {
+            var (name,track)=Presentation.MeterSpace(width,unit,digits,false);
+            Check(name>=0 && track>=0 && name+track+Math.Min(width,digits)<=width &&
+                (track==0 || track>=3*unit && track<=13*unit && name>=7*unit),
+                $"separate name, track and quantity at {width} x {scale}");
+        }
+    }
     Console.WriteLine($"{checks} checks passed");
 }
 finally { root.Delete(true); }

@@ -59,18 +59,6 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
         if (hint.Length > 0) Tip(hint);
         return hit;
     }
-    private void Tab(string label, Action draw)
-    {
-        bool activate = label==Word("Projects") && selectProjects;
-        if(activate) selectProjects=false;
-        if (!ImGui.BeginTabItem(label,activate ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None)) return;
-        try { draw(); } finally { ImGui.EndTabItem(); }
-    }
-    private static void Tabs(string id, Action draw)
-    {
-        if (!ImGui.BeginTabBar(id)) return;
-        try { draw(); } finally { ImGui.EndTabBar(); }
-    }
     private void Ask(string title, string? initial, Action<string> accept,bool allowEmpty=false)
     {
         var input = initial ?? "";
@@ -158,9 +146,8 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
         if (!initialized) Load();
         if (!Open && !settings.Remember && selected!=Guid.Empty) layout.Expanded.Remove(selected);
         if (Open) Window("Project Tracker###ProjectTracker",ref Open, () =>
-            Tabs("main", () =>
-            {
-                Tab(Word("Projects"), () =>
+            Switcher("main",
+                (Word("Projects"), () =>
                 {
                     if (settings.Separate)
                     {
@@ -169,19 +156,16 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
                     else Navigation(false,false);
                     if (projects.TryGetValue(selected,out var p) && !detached.Contains(selected)) ProjectView(p,false);
                     else Text(Word("Select a project or create one from the navigation."));
-                });
-                Tab(Word("Presets"), () => Tabs("catalog", () =>
-                {
-                    Tab(Word("Custom"), () =>
+                 }),
+                (Word("Presets"), () => Switcher("catalog",
+                    (Word("Custom"), () =>
                     {
                         Navigation(true,false);
                         if (presets.TryGetValue(template,out var d)) PresetView(d);
-                    });
-                    Tab(Word("Built-in"), () => Text(Word("No built-in presets in this version.")));
-                }));
-                Tab(Word("Settings"), Appearance);
-                Tab(Word("Diagnostics"), () => Report());
-            }));
+                    }),
+                    (Word("Built-in"), () => Text(Word("No built-in presets in this version."))))),
+                (Word("Settings"), Appearance),
+                (Word("Diagnostics"), () => Report())));
         if (settings.Separate && navigator)
             Window(Word("Project navigation###PTnav"),ref navigator, () => Navigation(false,true), 290);
         foreach (var id in detached.ToArray())
@@ -321,7 +305,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             }
             finally { ImGui.PopID(); }
         }
-        if (!vertical) ImGui.BeginChild("strip",new Vector2(0,ImGui.GetFrameHeightWithSpacing()+25),false,ImGuiWindowFlags.HorizontalScrollbar);
+        if (!vertical) ImGui.BeginChild("strip",new Vector2(0,ImGui.GetFrameHeightWithSpacing()+ImGui.GetStyle().ScrollbarSize),false,ImGuiWindowFlags.HorizontalScrollbar);
         try
         {
             if (Btn(preset ? Word("+ Preset") : Word("+ Project"))) NewDocument(preset);

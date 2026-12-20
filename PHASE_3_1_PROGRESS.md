@@ -57,3 +57,9 @@ Nächster Schritt beim Checkpoint: Block 1 ab A01 nach Freigabe mit Testdaten.
 Am 20.12.2026 wurde [v0.3.1.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.1.0) von 09349b1 über den bestehenden Kanal veröffentlicht. Der [manuelle Release-Lauf](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50599883235) bestand 275 Prüfungen mit 0 Warnungen und 0 Fehlern. Der Publish-Job verglich die öffentlichen Downloads von repo.json und latest.zip erfolgreich mit den Build-Dateien. Die Ingame-Abnahme bleibt offen.
 
 Nächster Schritt: A01 nach Freigabe des Testblocks und der Testdaten.
+
+## P31-UX · 20.12.2026 · Korrektur 0.3.1.1
+
+Im Ingame-Bild von 0.3.1.0 mit einer vollständig abgeschlossenen Instanz dominierten durchgehende Linien. Die Gliederung der HTML-Referenz fehlte. Projektkopf mit Statusmarken, kurze rechtsbündige Balken neben den Namen, abgestufte Phasen und Schritte sowie Instanzkarten im Hybridlayout. Der Editor nutzt dieselbe Gliederung und zeigt die Verteilung nur bei Material an. Berechnung, Speicherung und Inventarzugriff bleiben unverändert.
+
+Lokal 290/290 Prüfungen mit Roslyn und .NET 10, davon 15 Breiten- und Skalierungsfälle. Paketprüfung erfolgreich. Separater ImGui-Test mit synthetischen Daten ohne Spiel und ohne Itemicons in allen drei Layouts bei 650, 1050 und 1450 px für Ansicht und Editor. Einzelinstanz und zwei Instanzen geprüft, Hybrid bei 1050 px zusätzlich als Bild gesichtet. Schrift, Skalierung, echte Ziele und Bedienung im Spiel bleiben zu prüfen. Keine Abnahme, kein Start von Phase 4.

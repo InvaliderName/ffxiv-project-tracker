@@ -1,3 +1,4 @@
+using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using ProjectTracker.Core;
 
@@ -115,15 +116,36 @@ internal sealed partial class Tracker
         bool show=true;
         Window((e.Template?Word("Preset editor"):Word("Project editor"))+"###PTeditor",ref show,()=>
         {
-            ImGui.SetNextItemWidth(Math.Max(110,ImGui.GetContentRegionAvail().X-38*Unit));
-            ImGui.InputText("##title",ref e.Name,140); Flow(36);
-            if(Primary(Word("Save"))) { SaveDraft(e); return; }
-            Same(); if(Btn(Word("Cancel")) || dialog==null && ImGui.IsKeyPressed(ImGuiKey.Escape)) { editor=null; return; }
-            Flow(14); if(Btn(e.Template?Word("Preset Settings"):Word("Project Settings"))) SettingsDialog(e);
-            Flow(10); if(Btn(Word("+ Instance"))) Ask(Word("New instance"),"",name=>e.Data.Instances.Add(new(){Name=name}));
+            var at=ImGui.GetCursorScreenPos();
+            float width=ImGui.GetContentRegionAvail().X;
+            float line=ImGui.GetFrameHeightWithSpacing();
+            float inner=Math.Max(1,width-2*Unit);
+            string saveLabel=Word("Save"), cancelLabel=Word("Cancel");
+            string options=e.Template?Word("Preset Settings"):Word("Project Settings");
+            float buttons=ButtonWidth(saveLabel)+ButtonWidth(cancelLabel)+Gap;
+            bool stack=inner<ButtonWidth(options)+ButtonWidth(Word("+ Instance"))+ButtonWidth(Word("Automatic Completion"))+4*Gap;
+            Panel(at,new Vector2(width,line*(stack?5:4)+Unit*1.65f));
+            FoldSpace(Unit*.8f); Inset(Unit);
+            Caption(ImGui.GetCursorScreenPos(),inner-buttons-Gap,ImGui.GetFrameHeight(),e.Name,Vector4.One,1.42f);
+            ImGui.Dummy(new Vector2(Math.Max(1,inner-buttons-Gap),ImGui.GetFrameHeight()));
+            Tip(e.Name);
+            Same();
+            if(Primary(saveLabel)) { SaveDraft(e); return; }
+            Same(); if(Btn(cancelLabel) || dialog==null && ImGui.IsKeyPressed(ImGuiKey.Escape)) { editor=null; return; }
+            Inset(Unit);
+            ImGui.SetNextItemWidth(inner);
+            ImGui.InputText("##title",ref e.Name,140);
+            Tip(Word("Name"));
             var desc=e.Data.Description;
-            if(ImGui.InputText(Word("Description"),ref desc,1024)) e.Data.Description=desc;
+            Inset(Unit);
+            ImGui.SetNextItemWidth(inner);
+            if(ImGui.InputTextWithHint("##desc",Word("Description"),ref desc,1024)) e.Data.Description=desc;
+            Inset(Unit);
             Automation(e.Data,null);
+            if(stack) Inset(Unit); else Same();
+            if(Btn(options)) SettingsDialog(e);
+            Same(); if(Btn(Word("+ Instance"))) Ask(Word("New instance"),"",name=>e.Data.Instances.Add(new(){Name=name}));
+            ImGui.Dummy(new Vector2(1,Unit));
             e.Errors=Issues(e);
             foreach(var error in e.Errors) Warning(error);
             ImGui.Separator();

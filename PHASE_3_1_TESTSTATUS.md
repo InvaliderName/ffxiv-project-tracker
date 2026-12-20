@@ -1,6 +1,6 @@
-# Teststatus 0.3.1.0
+# Teststatus 0.3.1.1
 
-20.12.2026 · Keine manuelle Durchführung. 0/24 geprüft. Einstieg A01 nach Freigabe eines isolierten Profils, der Testdaten und des ersten Blocks. Beim Entwicklungsabschluss war kein ffxiv_dx11-Prozess sichtbar. Die alten Teilprüfungen zählen nicht als bestandene Tests dieser Version.
+20.12.2026 · Keine manuelle Durchführung. 0/24 geprüft. Einstieg A01 nach Freigabe eines isolierten Profils, der Testdaten und des ersten Blocks. Der Auftraggeber prüft den Download im Spiel selbst. Der Screenshot von 0.3.1.0 belegt eine gestalterische Abweichung, keinen vollständigen Testfall. Die alten Teilprüfungen zählen nicht als bestandene Tests dieser Version.
 
 [Testplan](PHASE_3_1_TESTPLAN.md) · Statuswerte: Nicht begonnen, Blockiert, Teilweise geprüft, Bestanden, Fehlgeschlagen. Nach jedem Fall sofort persistieren. Bei Fehlschlägen genaue Reproduktion ergänzen. Keine privaten Daten oder vollständigen Diagnosen einchecken.
 

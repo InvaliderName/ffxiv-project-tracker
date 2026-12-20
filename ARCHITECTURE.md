@@ -177,3 +177,7 @@ Die Matrix ruft Structure.Join und Preview auf. Tabellen frieren Kopf und Namens
 IDataManager.Language bestimmt die Sprache. Words bündelt Beschriftungen, Presentation formatiert Validierungs- und Mengenangaben. Item.Name statt der grammatischen Singularform liefert den Suchindex. Für die Anzeige wird Dalamud ItemUtil.GetItemName ohne HQ-Symbol verwendet, bei leerem Ergebnis Item.Name. Keine künstliche Großschreibung. Mount.Singular und ClassJob.Name liefern die verfügbaren lokalisierten Texte. Die Rohdaten können sprachabhängig klein beginnen. Tasten und Fenster verwenden die vorhandenen ImGui-IDs. Fokusanforderungen werden beim nächsten Begin einmalig verbraucht.
 
 Settings erbt die öffentliche View-Eigenschaft aus AppearanceSettings. Fehlt das Feld, gilt Hybrid. Tests prüfen das fehlende Feld und die drei Roundtrips mit System.Text.Json. Der tatsächliche Dalamud-Neustart ist separat abzunehmen.
+
+## Darstellung 0.3.1.1
+
+Visuals.cs bündelt native ImGui-Zeichenoperationen für Kopf, Status, Beschriftung und Fortschritt. Presentation.MeterSpace trennt verfügbare Breite für Namen, Balken und Wert unabhängig vom Fortschrittsmodell. Theme kapselt die skalierten Abstände.

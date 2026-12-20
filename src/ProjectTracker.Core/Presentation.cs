@@ -10,6 +10,14 @@ public class AppearanceSettings
 
 public static class Presentation
 {
+    // Reserve room for the numeric result first. Drop the track on narrow rows.
+    public static (float Label,float Track) MeterSpace(float width,float unit,float digits,bool standalone)
+    {
+        float free=Math.Max(0,width-digits);
+        float track=standalone?free-.7f*unit:Math.Min(Math.Min(width*.20f,13*unit),free-9*unit);
+        if(track<3*unit) track=0;
+        return (standalone?0:Math.Max(0,free-track-(track>0?1.5f:.5f)*unit),track);
+    }
     public static bool German(string client) => client == "German";
     public static string Local(bool german, string english, string deutsch) => german ? deutsch : english;
     public static ViewMode LayoutOrDefault(ViewMode mode) => Enum.IsDefined(mode) ? mode : ViewMode.Hybrid;
