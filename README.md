@@ -16,7 +16,7 @@ Unter /xlplugins nach Project Tracker suchen und installieren. Weitere Versionen
 
 Ab 0.3.1.1 zeigt Hybrid bei mehreren Instanzen eine Kartenauswahl. Bei einer Instanz steht die ganze Breite für die Struktur zur Verfügung. Details zum Zielstatus stehen im Tooltip.
 
-[Stand von Phase 3](PHASE_3_ABSCHLUSS.md) · [Testversion 0.3.1.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.1.0) ist über den bestehenden Kanal verfügbar.
+[Stand von Phase 3](PHASE_3_ABSCHLUSS.md) · [Testversion 0.3.1.1](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.1.1) ist über den bestehenden Kanal verfügbar.
 
 Öffne `/ptracker`. Die erste Nutzung legt im vorhandenen Konfigurationsverzeichnis einen aktiven Bestand unter `tracker-v3` an. Die alten Testprojekte und Vorlagen erscheinen dort absichtlich nicht. Vorhandene Originale bleiben zusätzlich zur geprüften Sicherung unter `backups/pre-v3-…` bestehen. Itemauswahl und Allagan-Tools-Cache werden weiterverwendet.
 
@@ -68,4 +68,4 @@ Projekteinstellungen zeigen Inventar und drei einklappbare Matrizen. + Gruppe er
 
 Bei deutschem Client erscheint die Bedienoberfläche auf Deutsch, sonst auf Englisch. Eigene Bezeichnungen bleiben erhalten. Spieldaten folgen der verfügbaren Spielsprache. Suchmuster wie *onyx* ignorieren die Großschreibung. Über Diagnose bleiben Bericht, Kopieren und Dateiexport verfügbar.
 
-[Entwicklungsbericht 0.3.1.0](PHASE_3_1_ABSCHLUSS.md) · [Ingame-Testplan](PHASE_3_1_TESTPLAN.md) · [Teststatus](PHASE_3_1_TESTSTATUS.md)
+[Entwicklungsbericht 0.3.1.x](PHASE_3_1_ABSCHLUSS.md) · [Ingame-Testplan](PHASE_3_1_TESTPLAN.md) · [Teststatus](PHASE_3_1_TESTSTATUS.md)

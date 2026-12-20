@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.1.1 – 2026-12-20 (Phase-3.1-Test)
+
 - Projektkopf mit Statusmarken, kurze rechtsbündige Balken neben den Namen, abgestufte Phasen und Schritte sowie Instanzkarten im Hybridlayout. Der Editor nutzt dieselbe Gliederung und zeigt die Verteilung nur bei Material an.
 
 ## 0.3.1.0 – 2026-12-20 (Phase-3.1-Test)

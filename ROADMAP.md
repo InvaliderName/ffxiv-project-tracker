@@ -131,4 +131,4 @@ Geplant am 19.12.2026. Die aktuelle [Restbedarfsansicht](README.md) und die [Abn
 - Beim Überfahren des Balkens erklärt der Tooltip den Klammerwert und schlüsselt die 100 nach Quelle und Menge auf. Im Beispiel stammen 100 aus dem Schritt „Herstellung“ in der Phase „Verarbeitung“ der Instanz „Produktion“. Den aktuellen Bestandsanteil von 14 separat ausweisen.
 - Die genaue Darstellung der Quellen bleibt offen. Instanznamen sind voraussichtlich gut unterscheidbar, Phasen- und Schrittnamen wiederholen sich eher. Bei der Gestaltung eine nach Instanz gruppierte Ansicht prüfen, die gleichnamige Einträge ohne lange Pfade unterscheidbar macht.
 
-Phase 3.1 · UI-Korrektur 0.3.1.1 implementiert und lokal geprüft. Ingame-Abnahme offen.
+Phase 3.1 · UI-Korrektur 0.3.1.1 veröffentlicht und über den öffentlichen Kanal verifiziert. Ingame-Abnahme offen.

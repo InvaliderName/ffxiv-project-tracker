@@ -63,3 +63,9 @@ Nächster Schritt: A01 nach Freigabe des Testblocks und der Testdaten.
 Im Ingame-Bild von 0.3.1.0 mit einer vollständig abgeschlossenen Instanz dominierten durchgehende Linien. Die Gliederung der HTML-Referenz fehlte. Projektkopf mit Statusmarken, kurze rechtsbündige Balken neben den Namen, abgestufte Phasen und Schritte sowie Instanzkarten im Hybridlayout. Der Editor nutzt dieselbe Gliederung und zeigt die Verteilung nur bei Material an. Berechnung, Speicherung und Inventarzugriff bleiben unverändert.
 
 Lokal 290/290 Prüfungen mit Roslyn und .NET 10, davon 15 Breiten- und Skalierungsfälle. Paketprüfung erfolgreich. Separater ImGui-Test mit synthetischen Daten ohne Spiel und ohne Itemicons in allen drei Layouts bei 650, 1050 und 1450 px für Ansicht und Editor. Einzelinstanz und zwei Instanzen geprüft, Hybrid bei 1050 px zusätzlich als Bild gesichtet. Schrift, Skalierung, echte Ziele und Bedienung im Spiel bleiben zu prüfen. Keine Abnahme, kein Start von Phase 4.
+
+## Veröffentlichung 0.3.1.1 · 20.12.2026
+
+[Korrektur 8bdc660](https://github.com/InvaliderName/ffxiv-project-tracker/commit/8bdc660ce4e5ca7173844d341a1e025daa887e44) · [Windows-CI](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50660366473) · [Release-Lauf 7c2dffc](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50660512464) · [v0.3.1.1](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.1.1)
+
+Beide Builds mit 290/290 Prüfungen, ohne Compilerwarnungen oder Fehler. Der einmalige Auslöser war an Repository, main, Vorgänger und Freigabe-Commit gebunden. Der ursprüngliche Workflow wurde wiederhergestellt. Die CI verglich beide öffentlichen Dateien mit dem Paket. Separat geprüft wurden das öffentliche Manifest 0.3.1.1 und latest.zip (SHA-256 E26825F95A157D38FA6E8CE0EC5ABF9CBCC5F206CC1B88D484DE19412042B8C4). Den Download in Dalamud prüft der Auftraggeber. 0/24 manuelle Fälle für diese Version bestätigt.
