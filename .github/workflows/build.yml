@@ -44,6 +44,14 @@ jobs:
           path: |
             artifacts/package/latest.zip
             artifacts/package/repo.json
+      - name: Build standalone UI Lab preview
+        run: dotnet build src/ProjectTrackerUiLab -c Release -o artifacts/UiLab
+      - name: Check standalone UI Lab package
+        run: ./build/UiLab.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProjectTrackerUiLab
+          path: artifacts/ProjectTrackerUiLab.zip
   publish:
     needs: build
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release != ''

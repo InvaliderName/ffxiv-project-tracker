@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- UI Lab 0.1.0.0 als gesonderte ImGui-Designprobe und separates Build-Artefakt ergänzt.
+
 ## 0.3.2.0 – 2026-12-21 (Phase-3.2-Test)
 
 - C1 · Integration 0.3.2.0 · Beim Verbinden abweichende Werte prüfen. Individuelle Ausnahmen bleiben erhalten. Die Mengenanzeige in Materials ist größer.

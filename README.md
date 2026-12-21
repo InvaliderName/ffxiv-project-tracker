@@ -79,3 +79,5 @@ Im Editor ändert „Umbenennen“ bzw. „Beschreibung“ das gewählte Feld f�
 Über den Matrizen gemeinsam nach Struktur oder Gruppe sortieren. Die zweite Zeile zeigt die Herkunft. G-Nummern gelten pro Ebene. Gruppen über die Überschrift verwalten. Löschen löst alle Mitgliedschaften dieser Gruppe.
 
 Testversion 0.3.2.0. Beim Verbinden abweichende Werte prüfen. Individuelle Ausnahmen bleiben erhalten. Die Mengenanzeige in Materials ist größer.
+
+[UI Lab](UI_LAB.md) · Eigenständiger, optionaler Designprototyp mit /ptui und Beispieldaten.

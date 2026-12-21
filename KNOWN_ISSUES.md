@@ -139,3 +139,5 @@ Bei mehr als 48 Gruppen pro Ebene bleiben zusätzliche Seiten mit horizontaler B
 ## C1 · Integration 0.3.2.0
 
 Keine Rückwärtsfreigabe für ältere Programmversionen nach dem Speichern individueller Zeilen. Vor dem Update vollständige Sicherung behalten. Spielschrift, Skalierung und reale Bedienung noch offen.
+
+UI Lab · Nur visuelle Beispiele, keine echte Synchronisierung oder Fortschrittsberechnung. Schrift und Fenstergrößen im Spiel noch ungeprüft.

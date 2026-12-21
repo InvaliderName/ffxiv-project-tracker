@@ -191,3 +191,5 @@ IScopedRequirement.Individual ist optional und bei false im JSON ausgelassen. Al
 MatrixModel erzeugt Ansichtszeilen in Instanzreihenfolge und teilt die Höhe auf offene Tabellen auf. Die Spaltenbreite hängt nur von der Schrift ab, die Namensbreite zusätzlich vom Fenster. Sitzungsreihenfolge nach Gruppen-ID, dichte Nummerierung je Ebene. Leere Gruppen sind nur bis Dialogende vorhanden. Nach Neustart bestimmt die erste Begegnung in Strukturreihenfolge die Nummern. Keine Speicherung der Sortierung oder Nummern.
 
 Bei Fusionen sind nur Originalknoten Konfliktquellen. Ein für individuelle Stepzuweisungen notwendiger Phasenbedarf bleibt beim Austausch gemeinsamer Listen erhalten. Für Goals gilt die fachliche Identität aus Typ, Ziel und Rolle auch bei anderer Schwelle.
+
+UI Lab · ProjectTrackerUiLab hat ein eigenes lokales Pluginmanifest, keine Projektverweise und keine Persistenz. Der Prototyp nutzt nur CommandManager und UiBuilder. Die Produktions-DLL bleibt unverändert.

@@ -1,0 +1,10 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <Author>InvaliderName</Author>
+    <Name>Project Tracker UI Lab</Name>
+    <Punchline>Native UI preview with sample data. Open with /ptui.</Punchline>
+    <Description>Standalone visual prototype. No saved data, inventory or Project Tracker connection.</Description>
+    <Use_DalamudPackager>false</Use_DalamudPackager>
+  </PropertyGroup>
+</Project>
