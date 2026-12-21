@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.3.1 – 2026-12-21 (Testversion)
+
 - Instanzliste und Gruppenleiste unabhängig per Ziehen anpassen und per Doppelklick zurücksetzen.
 
 - UI Lab · Instanzkarten und Mitgliedersuche ohne Jobkürzel. In schmalen Fenstern wechselt die Instanzauswahl in den Editor.
