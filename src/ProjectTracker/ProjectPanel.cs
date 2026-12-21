@@ -378,9 +378,10 @@ internal sealed partial class Tracker
             }
             if(rail)
             {
-                bool showRail=ImGui.BeginChild("rail",new Vector2(Math.Min(width*.22f,Unit*12.5f),0),true);
+                float railWidth=Unit*Presentation.PaneWidth(settings.InstanceWidth,width/Unit,false);
+                bool showRail=ImGui.BeginChild("rail",new Vector2(railWidth,0),true);
                 try { if(showRail) SelectInstance(false); } finally { ImGui.EndChild(); }
-                Same();
+                Divider(false,railWidth,width);
             }
             else
             {

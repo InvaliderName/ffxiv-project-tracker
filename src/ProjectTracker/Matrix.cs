@@ -89,8 +89,8 @@ internal sealed partial class Tracker
         var room=ImGui.GetContentRegionAvail();
         bool side=settings.Links==LinkMode.Sidebar && room.X>=53*Unit;
         bool split=side && showLinks && Focus()!=null;
-        float panel=Math.Clamp(room.X*.31f,21*Unit,28*Unit);
-        bool visible=ImGui.BeginChild("editorBody",new Vector2(split?room.X-panel-Gap:0,0),false);
+        float panel=Unit*Presentation.PaneWidth(settings.GroupWidth,room.X/Unit,true);
+        bool visible=ImGui.BeginChild("editorBody",new Vector2(split?room.X-panel-Unit:0,0),false);
         try { if(visible) Hierarchy(draft.Data,null,null,true); }
         finally { ImGui.EndChild(); }
         if(!showLinks || Focus() is not {} focus) { showLinks=false; return; }
@@ -99,7 +99,7 @@ internal sealed partial class Tracker
             wasSide=true;
             requestPicker=false;
             if(!split)return;
-            Same();
+            Divider(true,panel,room.X);
             bool draw=ImGui.BeginChild("links",new Vector2(0,0),true);
             try { if(draw) LinkPanel(draft,focus); }
             finally { ImGui.EndChild(); }

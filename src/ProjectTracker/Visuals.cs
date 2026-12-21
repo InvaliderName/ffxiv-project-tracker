@@ -11,6 +11,36 @@ internal sealed partial class Tracker
     private static float ButtonWidth(string label)=>LabelWidth(label)+ImGui.GetStyle().FramePadding.X*2;
     private static float Gap=>ImGui.GetStyle().ItemSpacing.X;
 
+    private float dragStartWidth;
+    private bool dividerChanged;
+    private void Divider(bool groups,float width,float available)
+    {
+        float h=Math.Max(1,ImGui.GetItemRectSize().Y);
+        ImGui.SameLine(0,0);
+        var pos=ImGui.GetCursorScreenPos();
+        ImGui.InvisibleButton(groups?"##groupDivider":"##instanceDivider",new Vector2(Unit,h));
+        bool active=ImGui.IsItemActive(), hot=ImGui.IsItemHovered();
+        if(active || hot) ImGui.SetMouseCursor(ImGuiMouseCursor.ResizeEw);
+        var draw=ImGui.GetWindowDrawList();
+        var top=pos+new Vector2(Unit*.5f,0);
+        var center=top+new Vector2(0,h*.5f);
+        var grip=new Vector2(0,Math.Min(1.6f*Unit,h*.45f));
+        draw.AddLine(top,top+new Vector2(0,h),Ink(Violet,active||hot?.84f:.18f));
+        draw.AddLine(center-grip,center+grip,Ink(Violet,active||hot?1:.55f),Unit*.2f);
+        if(hot && !active) Tip(Word("Drag to resize · Double-click to reset"));
+        if(ImGui.IsItemActivated()) dragStartWidth=width/Unit;
+        bool reset=hot && ImGui.IsMouseDoubleClicked(ImGuiMouseButton.Left);
+        if(reset || active && ImGui.IsMouseDragging(ImGuiMouseButton.Left))
+        {
+            float delta=ImGui.GetMouseDragDelta(ImGuiMouseButton.Left).X/Unit;
+            float value=reset?0:Presentation.PaneWidth(dragStartWidth+(groups?-delta:delta),available/Unit,groups);
+            if(groups) settings.GroupWidth=value; else settings.InstanceWidth=value;
+            dividerChanged=true;
+        }
+        if(ImGui.IsItemDeactivated() && dividerChanged) { save(); dividerChanged=false; }
+        ImGui.SameLine(0,0);
+    }
+
     // Draw only within the assigned label column, including at non-default game scales.
     private static void Caption(Vector2 at,float width,float height,string text,Vector4 color,float scale=1)
     {

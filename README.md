@@ -91,3 +91,5 @@ Unter Einstellungen → Erscheinungsbild Layout und Bedienart getrennt wählen. 
 - Direktwahl verbindet zwei Elemente derselben Ebene nach Bestätigung. Die Zielgruppe hat Vorrang. Ein freies Ziel folgt der Quelle. Zwei freie Elemente bilden eine neue Gruppe.
 - Über Mitglieder die Fusion prüfen oder alle Verbindungen der Gruppe löschen. Speichern übernimmt den Entwurf. Abbrechen verwirft ihn.
 - Titel oder Bearbeiten öffnet die Namens- und Beschreibungsfelder. + am Element öffnet die passenden Ergänzungen. … enthält u. a. Automatik, Umbenennen und Sortieren.
+
+In Hybrid die senkrechte Linie rechts der Instanzen ziehen. Im Editor lässt sich die Gruppenleiste über ihre linke Kante anpassen. Doppelklick stellt die jeweilige Standardbreite wieder her. Beide Werte gelten projektübergreifend.

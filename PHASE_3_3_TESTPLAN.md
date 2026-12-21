@@ -10,3 +10,5 @@ Nur synthetische Testdaten nutzen. Nach jedem Block anhalten und Freigabe abwart
 | 2 / L2 | U2, Direktwahl über Instanzen, freie und belegte Ziele, Lösen und Gruppe löschen | Wechsel bestätigt, Inhalte erhalten | Verwerfen |
 | 3 / R1 | U2, synthetische Kopie mit individuellen Waffen, 120/150 Onyx fusionieren und speichern | Konfliktvorschau, lokale Anforderungen und Sicherung erhalten | Testkopie schließen |
 | 3 / R2 | Synthetische 10 Instanzen mit 8 Phasen und mehr als 50 Stepgruppen, G2 und G52 suchen, Liste scrollen, Mitglied wählen | Treffer exakt, kein Seitenwechsel nötig | Entwurf verwerfen, alte Anzeigeoptionen wiederherstellen |
+
+U3 · Nach U2 synthetisches Projekt in Hybrid mit Seitenleiste öffnen. Beide Griffe nach innen ziehen, Fenster verkleinern und wieder vergrößern, Editor schließen und erneut öffnen. Soll sind zwei unabhängige Breiten und erreichbare mittlere Aktionen. Per Doppelklick beide Breiten zurücksetzen.

@@ -197,3 +197,5 @@ UI Lab · ProjectTrackerUiLab hat ein eigenes lokales Pluginmanifest, keine Proj
 ## 3.3 · Editor und Gruppen
 
 AppearanceSettings.Links ist eine additive lokale Anzeigeoption mit Standard Sidebar. Keine Änderung der Projektschemata. MatrixModel liefert stabile Gruppenreihenfolge und Pfade für die gefilterte Liste. Auswahl per Knoten-ID im aktuellen Entwurf. LinkPicker.Connect ruft nach Bestätigung Structure.Join auf. Gruppen ohne Mitglieder verschwinden aus der Liste. Fusion schreibt in den Entwurf, Save nutzt die bestehenden Prüfungen und Sicherungen.
+
+InstanceWidth und GroupWidth sind unabhängige Anzeigeoptionen in Textzeilen. Null wählt die adaptive Breite. Beim Verkleinern begrenzt PaneWidth nur die Darstellung. Beim Loslassen speichert der Tracker die Einstellung. Keine Änderung der Projektdaten.

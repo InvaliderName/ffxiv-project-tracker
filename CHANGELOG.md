@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Instanzliste und Gruppenleiste unabhängig per Ziehen anpassen und per Doppelklick zurücksetzen.
+
 - UI Lab · Instanzkarten und Mitgliedersuche ohne Jobkürzel. In schmalen Fenstern wechselt die Instanzauswahl in den Editor.
 
 - UI Lab 0.1.0.0 als gesonderte ImGui-Designprobe und separates Build-Artefakt ergänzt.

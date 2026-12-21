@@ -28,12 +28,23 @@ public static class LinkPicker
 [Serializable]
 public class AppearanceSettings
 {
+    public float InstanceWidth { get; set; }
+    public float GroupWidth { get; set; }
     public LinkMode Links { get; set; } = LinkMode.Sidebar;
     public ViewMode View { get; set; } = ViewMode.Hybrid;
 }
 
 public static class Presentation
 {
+    // Preferences are in text lines. Zero restores the adaptive default.
+    public static float PaneWidth(float requested,float available,bool groups)
+    {
+        float standard=groups?Math.Clamp(available*.31f,21,28):Math.Min(available*.22f,12.5f);
+        float min=groups?19:10;
+        float reserve=groups?31:34;
+        return Math.Clamp(float.IsFinite(requested) && requested>0?requested:standard,min,Math.Max(min,available-reserve-1));
+    }
+
     // Reserve room for the numeric result first. Drop the track on narrow rows.
     public static (float Label,float Track) MeterSpace(float width,float unit,float digits,bool standalone)
     {

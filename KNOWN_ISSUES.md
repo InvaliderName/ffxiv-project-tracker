@@ -145,3 +145,5 @@ UI Lab · Nur visuelle Beispiele, keine echte Synchronisierung oder Fortschritts
 ## 3.3 · Editor und Gruppen
 
 Die ImGui-Probe verwendet eine Ersatzschrift. Lange Namen werden teilweise gekürzt und per Tooltip ergänzt. Schrift, DPI, Dialogfokus, Scrollen und Update im Spiel bleiben offen. Frühere Matrixprüfungen durch die Editorfälle ersetzen. Offene fachliche 3.2-Fälle bleiben gültig.
+
+3.3.1 · Bei geringer Breite bleiben der horizontale Instanzstreifen und das Gruppen-Popover aktiv. Dort gibt es keine vertikale Trennlinie. Prüfung mit Spielschrift und DPI steht aus.

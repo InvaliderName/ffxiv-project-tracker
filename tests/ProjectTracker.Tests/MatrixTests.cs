@@ -65,6 +65,10 @@ internal static class MatrixTests
         check(new AppearanceSettings().Links==LinkMode.Sidebar && Words.Get("Unlink",true)=="Lösen","default and localization");
         check(MatrixModel.Heights([80,800,900],680,60).SequenceEqual([80f,300f,300f]),"redistribute short table space");
         check(MatrixModel.Heights([0,0,900],680,60)[2]==680,"collapsed sections free height");
+        check(Presentation.PaneWidth(0,120,false)==12.5f && Presentation.PaneWidth(0,120,true)==28,"adaptive pane defaults");
+        check(Presentation.PaneWidth(24,120,false)==24 && Presentation.PaneWidth(36,120,true)==36,"independent custom widths");
+        check(Presentation.PaneWidth(100,48,false)==13 && Presentation.PaneWidth(100,53,true)==21,"protect content on resize");
+        check(Presentation.PaneWidth(1,120,false)==10 && Presentation.PaneWidth(1,120,true)==19,"side pane minima");
         check(MatrixModel.Heights([30,40,0],700,60).Sum()==70,"short tables stay short");
         check(MatrixModel.NameWidth(1050,15)==450 && MatrixModel.ColumnWidth(15)==60 && MatrixModel.NameWidth(300,15)==165,"horizontal metrics independent of group count");
     }
