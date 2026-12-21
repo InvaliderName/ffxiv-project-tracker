@@ -7,7 +7,7 @@ internal sealed class Preview
 {
     internal bool Visible = true;
     private static readonly string[] Jobs = ["Paladin","Warrior","Dragoon","Monk","Ninja","Bard","Black Mage","Summoner","White Mage","Scholar"];
-    private static readonly string[] Codes = ["PLD","WAR","DRG","MNK","NIN","BRD","BLM","SMN","WHM","SCH"];
+
     private static readonly string[] Relics = ["Excalibur + Aegis","Ragnarok","Longinus","Kaiser Knuckles","Sasuke's Blades","Yoichi Bow","Lilith Rod","Apocalypse","Nirvana","Last Resort"];
     private static readonly string[] Phases = ["Zodiac","Zenith","Atma","Animus","Novus","Nexus","Zodiac Braves","Zodiac Zeta"];
     private static readonly string[][] Steps = [
@@ -115,7 +115,9 @@ internal sealed class Preview
         var colors=new (ImGuiCol,int)[]{(ImGuiCol.WindowBg,Bg),(ImGuiCol.ChildBg,Bg),(ImGuiCol.Border,Edge),
             (ImGuiCol.TitleBg,0x191927),(ImGuiCol.TitleBgActive,0x241e36),(ImGuiCol.Text,White),
             (ImGuiCol.TextDisabled,Muted),(ImGuiCol.FrameBg,0x0d111b),(ImGuiCol.ScrollbarBg,Bg),
-            (ImGuiCol.ScrollbarGrab,0x464158),(ImGuiCol.ScrollbarGrabHovered,Purple)};
+            (ImGuiCol.Button,Active),(ImGuiCol.ButtonHovered,Hover),(ImGuiCol.ButtonActive,Purple),
+            (ImGuiCol.Header,Active),(ImGuiCol.HeaderHovered,Hover),(ImGuiCol.HeaderActive,Purple),
+            (ImGuiCol.PopupBg,Card),(ImGuiCol.ScrollbarGrab,0x464158),(ImGuiCol.ScrollbarGrabHovered,Purple)};
         foreach(var (key,c) in colors)ImGui.PushStyleColor(key,Color(c));
         ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding,V(12,10));
         ImGui.PushStyleVar(ImGuiStyleVar.FramePadding,V(8,7));
@@ -169,11 +171,15 @@ internal sealed class Preview
         Gap(76);Gap();
         if(page>=2){Info();return;}
         bool side=page==1&&panel;
-        float rail=w>1040?205:w>890?150:60;
+        float rail=w>1040?164:w>890?125:0;
         float right=side?Math.Clamp(w*.31f,282,382):0;
         float h=Height-43;
-        Child("jobs",rail,h,JobsList); Same(10);
-        Child("content",w-rail-right-(side?20:10),h,Editor);
+        if(rail>0)
+        {
+            Child("instances",rail,h,InstanceList);
+            Same(10);
+        }
+        Child("content",w-(rail>0?rail+10:0)-(side?right+10:0),h,()=>Editor(rail==0));
         if(side){Same(10);Child("groups",right,h,Panel);}
         Gap();
         if(Button("side",page==0?T("Bearbeiten","Edit"):panel?T("Leiste schließen","Close panel"):T("Gruppen öffnen","Show groups"),152,true))
@@ -187,25 +193,20 @@ internal sealed class Preview
         Same(12);Label(T("Nur Vorschau   /   keine Speicherung","Preview only   /   changes are temporary"));
     }
 
-    private void JobsList()
+    private static string FullName(int i)=>Jobs[i]+" ("+Relics[i]+")";
+
+    private void InstanceList()
     {
-        bool wide=Width>100;
-        Label(wide?T("INSTANZEN   /   10","INSTANCES   /   10"):"JOBS",Violet,12);
+        Label(T("INSTANZEN","INSTANCES"),Violet,12);
         for(int i=0;i<Jobs.Length;i++)
         {
             float w=Width;
-            if(Hit("job"+i,w,wide?56:40,out var at,out bool hot))job=i;
+            if(Hit("instance"+i,w,54,out var at,out bool hot))job=i;
             bool sel=i==job;
-            Box(at,w,wide?56:40,sel?Active:hot?Hover:0x151925,sel?Purple:0);
-            float y=wide?16:8;
-            Box(at+V(7,y),39,24,i<2?0x253249:i<8?0x382530:0x183632,i<2?0x3c465f:i<8?0x593945:0x295349);
-            Text(at,12,y+5,Codes[i],i<2?0xb5cafa:i<8?Rose:Mint,13);
-            if(wide)
-            {
-                Text(at,55,9,Jobs[i],White,14,w-60,true);
-                Text(at,55,30,Relics[i],Muted,12.5f,w-58);
-            }
-            if(hot)ImGui.SetTooltip(Jobs[i]+" · "+Relics[i]);
+            Box(at,w,54,sel?Active:hot?Hover:0x151925,sel?Purple:0);
+            Text(at,10,9,Jobs[i],White,14,w-18,true);
+            Text(at,10,29,Relics[i],Muted,14,w-18);
+            if(hot)ImGui.SetTooltip(FullName(i));
         }
     }
 
@@ -224,15 +225,37 @@ internal sealed class Preview
         Line(at,width-32,5,width-32,20,0x56496a);
         Text(at,width-25,5,Count(g,p,s).ToString(),0xcbbadc,13);
     }
-    private void Editor()
+    private void Editor(bool compact)
     {
         float w=Width;
         bool edit=page==1;
-        if(Hit("jobhead",w,45,out var pos,out bool hot)&&edit)Select(-1,-1);
-        Text(pos,4,0,T("INSTANZ","INSTANCE"),Violet,11.5f);
-        Text(pos,4,18,Jobs[job]+" ("+Relics[job]+")",White,16,w-110,true);
-        if(edit)Badge(pos+V(w-96,7),94,-1,-1);
-        if(hot)ImGui.SetTooltip(Jobs[job]+" · "+Relics[job]);
+        if(compact)
+        {
+            ImGui.SetNextItemWidth((w-(edit?103:0))*Scale);
+            if(ImGui.BeginCombo("##instance",FullName(job)))
+            {
+                try
+                {
+                    for(int i=0;i<Jobs.Length;i++)
+                        if(ImGui.Selectable(FullName(i),i==job))job=i;
+                }
+                finally { ImGui.EndCombo(); }
+            }
+            if(edit)
+            {
+                Same();
+                if(Hit("instanceGroup",95,28,out var badge,out _))Select(-1,-1);
+                Badge(badge,94,-1,-1);
+            }
+        }
+        else
+        {
+            if(Hit("jobhead",w,45,out var pos,out bool hot)&&edit)Select(-1,-1);
+            Text(pos,4,0,T("INSTANZ","INSTANCE"),Violet,11.5f);
+            Text(pos,4,18,FullName(job),White,16,w-(edit?110:8),true);
+            if(edit)Badge(pos+V(w-96,7),94,-1,-1);
+            if(hot)ImGui.SetTooltip(FullName(job));
+        }
         ImGui.SetNextItemWidth((w-43)*Scale);
         ImGui.InputTextWithHint("##find",T("Phase, Step oder G-Nr.","Phase, step or group"),ref search,80);
         Same();
@@ -314,7 +337,7 @@ internal sealed class Preview
         if(Button("groups",T("Gruppen","Groups")+" · "+max,(w-6)/2,!members))members=false;
         Same();if(Button("members",T("Mitglieder","Members")+" · "+n,(w-6)/2,members))members=true;
         ImGui.SetNextItemWidth(-1);
-        ImGui.InputTextWithHint("##filter",members?T("Job suchen","Find job"):T("Gruppe oder Name suchen","Find group or name"),ref filter,80);
+        ImGui.InputTextWithHint("##filter",members?T("Instanz suchen","Find instance"):T("Gruppe oder Name suchen","Find group or name"),ref filter,80);
         Gap();
         Child($"list{phase}/{step}/{members}",0,Math.Max(40,Height-40),()=>{
             bool found=false;
@@ -322,13 +345,13 @@ internal sealed class Preview
             {
                 for(int j=0;j<Jobs.Length;j++)
                 {
-                    if(!(Jobs[j]+Codes[j]).Contains(filter,StringComparison.OrdinalIgnoreCase))continue;
+                    if(!FullName(j).Contains(filter,StringComparison.OrdinalIgnoreCase))continue;
                     for(int i=1;i<=baseCount;i++)
                     {
                         var (p,s)=Pair(i);
                         if(Current==0||Group(j,p,s)!=Current)continue;
                         found=true;
-                        if(Entry($"member{j}/{i}",Codes[j],Jobs[j],p<0?Relics[j]:Name(p,s),j==job&&p==phase&&s==step))
+                        if(Entry($"member{j}/{i}","",Jobs[j],p<0?Relics[j]:Name(p,s),j==job&&p==phase&&s==step))
                         {job=j;phase=p;step=s;if(p>=0)expanded.Add(p);search="";return;}
                     }
                 }
@@ -336,7 +359,7 @@ internal sealed class Preview
             else for(int i=1;i<=max;i++)
             {
                 var (p,s)=i<=baseCount?Pair(i):(phase,step);
-                string name=i>baseCount?T("Neue Gruppe","New group"):p<0?T("Alle Jobs","All jobs"):Name(p,s);
+                string name=i>baseCount?T("Neue Gruppe","New group"):p<0?T("Alle Instanzen","All instances"):Name(p,s);
                 string sub=(s<0||i>baseCount?"":Phases[p]+" · ")+Count(i,p,s)+T(" Mitglieder"," members");
                 if(!(G(i)+" "+name+" "+sub).Contains(filter,StringComparison.OrdinalIgnoreCase))continue;
                 found=true;
@@ -363,9 +386,10 @@ internal sealed class Preview
         float w=Width;
         bool hit=Hit(id,w,54,out var at,out var hot);
         Box(at,w,54,sel?Active:hot?Hover:0x1e2231,sel?Purple:Edge);
-        Text(at,10,20,code,Violet,13);
-        Text(at,50,8,name,White,14,w-78,true);
-        Text(at,50,29,sub,Muted,12,w-58);
+        float start=code.Length==0?12:50;
+        if(code.Length!=0)Text(at,10,20,code,Violet,13);
+        Text(at,start,8,name,White,14,w-start-28,true);
+        Text(at,start,29,sub,Muted,12,w-start-8);
         if(hot)ImGui.SetTooltip(name+" / "+sub);
         if(sel){Line(at,w-23,24,w-19,28,Mint,2);Line(at,w-19,28,w-12,20,Mint,2);}
         return hit;
@@ -382,7 +406,7 @@ internal sealed class Preview
         else
         {
             Label(T("Eigenständige ImGui-Vorschau · keine Verbindung zu Projekten oder Inventar","Standalone ImGui preview · no project or inventory connection"));
-            Label($"10 jobs  /  80 phases  /  {Index.Length*10} steps  /  {Scale:0.00}x");
+            Label($"10 instances  /  80 phases  /  {Index.Length*10} steps  /  {Scale:0.00}x");
         }
     }
 }
