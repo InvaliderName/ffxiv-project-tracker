@@ -6,11 +6,13 @@ Lokal bestanden mit Roslyn und Dalamud API 15, 358 Checks inklusive Direktwahl, 
 
 | Fall | Status | Ist, Fehler, UX |
 |---|---|---|
-| U1 | offen | ausstehend |
-| U2 | offen | ausstehend |
-| L1 | offen | ausstehend |
-| L2 | offen | ausstehend |
-| R1 | offen | ausstehend |
-| R2 | offen | ausstehend |
+| U1 | Nicht begonnen | ausstehend |
+| U2 | Nicht begonnen | ausstehend |
+| L1 | Nicht begonnen | ausstehend |
+| L2 | Nicht begonnen | ausstehend |
+| R1 | Nicht begonnen | ausstehend |
+| R2 | Nicht begonnen | ausstehend |
 
 Als Nächstes nach Veröffentlichung Block 1. Keine Abnahme.
+
+[GitHub Actions](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/50906886503) · 358 Checks bestanden, Build ohne Fehler oder Warnungen. Paket und Manifest validiert. Öffentliches Manifest und ZIP stimmen mit den veröffentlichten Builddateien überein. SHA-256 des Plugin-ZIP 9CE51CE48C3A3C053AEE3686650CFE9C89E01C08F33E6D78B34A3374F7A8A0C1.

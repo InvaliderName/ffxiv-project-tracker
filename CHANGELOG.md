@@ -2,11 +2,13 @@
 
 ## Unreleased
 
-- Project Tracker · ImGuiLab-Ansichten, schmale Instanzleiste, Suche und Gruppenwahl im Editor per Seitenleiste, Popover oder Direktwahl. Die Matrix entfällt.
-
 - UI Lab · Instanzkarten und Mitgliedersuche ohne Jobkürzel. In schmalen Fenstern wechselt die Instanzauswahl in den Editor.
 
 - UI Lab 0.1.0.0 als gesonderte ImGui-Designprobe und separates Build-Artefakt ergänzt.
+
+## 0.3.3.0 – 2026-12-21 (Testversion)
+
+- Project Tracker · ImGuiLab-Ansichten, schmale Instanzleiste, Suche und Gruppenwahl im Editor per Seitenleiste, Popover oder Direktwahl. Die Matrix entfällt.
 
 ## 0.3.2.0 – 2026-12-21 (Phase-3.2-Test)
 
