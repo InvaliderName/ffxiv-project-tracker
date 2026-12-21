@@ -49,6 +49,20 @@ internal static class MatrixTests
         check(MatrixModel.Labels(d,order)[fresh]=="G56","new membership in first row preserves appended column");
         foreach(var key in steps.Groups.ToArray()) steps.Delete(tree,rows,key);
         check(steps.Groups.Count==0 && rows.All(x=>x.Element.Group==null) && steps.Label(steps.Add())=="G1","remove all groups and restart");
+        var a=rows[0].Element;
+        var b=rows[1].Element;
+        LinkPicker.Connect(tree,a,b);
+        check(a.Group!=null && a.Group==b.Group,"direct pair creates a shared group");
+        var c=rows[2].Element;
+        LinkPicker.Connect(tree,a,c);
+        check(c.Group==a.Group,"free target joins source");
+        var target=Guid.NewGuid();
+        tree.Join(c,target,true);
+        LinkPicker.Connect(tree,b,c);
+        check(b.Group==target && a.Group!=target,"grouped target takes precedence");
+        check(LinkPicker.Matches("g2","G2",rows) && !LinkPicker.Matches("G2","G20",rows) &&
+            LinkPicker.Matches(rows[1].Parent,"G2",rows),"exact group and parent search");
+        check(new AppearanceSettings().Links==LinkMode.Sidebar && Words.Get("Unlink",true)=="Lösen","default and localization");
         check(MatrixModel.Heights([80,800,900],680,60).SequenceEqual([80f,300f,300f]),"redistribute short table space");
         check(MatrixModel.Heights([0,0,900],680,60)[2]==680,"collapsed sections free height");
         check(MatrixModel.Heights([30,40,0],700,60).Sum()==70,"short tables stay short");

@@ -24,7 +24,7 @@ Ab 0.3.1.1 zeigt Hybrid bei mehreren Instanzen eine Kartenauswahl. Bei einer Ins
 2. **+ Item** öffnet die Suche. Teilstrings, IDs und Sternmuster wie `* Ingot` funktionieren. Mengen vor der Auswahl eingeben oder mit **Set all** auf die Auswahl anwenden. Einzelmengen sind bearbeitbar. Pro Item ist ein neuer Step möglich.
 3. **+ Step** legt einen leeren Schritt an. Die Step-Zuordnung teilt den Phasenbedarf auf. Weiß, Gelb, Grün und Rot bedeuten unverteilt, teilweise, vollständig und überverteilt. Der Tooltip zeigt die Mengen. Erst **Save** schreibt die vollständige gültige Definition.
 4. Über **+ Goal** einen Job mit Mindestlevel oder ein Mount wählen. **Auto** gilt auch für spätere Kinder. Rechtsklick auf das Ziel erlaubt manuelle Ausnahmen. Inventarbesitz erledigt keinen Materialverbrauch. Ein einmaliger Bedarf gehört in eine Phase genau einer Instanz.
-5. Über **Project Settings** die Quellen und Gruppen einstellen. Die FC-Truhe ist zunächst ausgeschlossen. **Apply to draft** und danach **Save** verwenden. Bei einer Gruppierung bleiben alte Inhalte individuell. Erst **Merge Structures** führt sie nach Vorschau zusammen. Hierarchiestufen getrennt gruppieren.
+5. Über **Project Settings** die Quellen einstellen. Die FC-Truhe ist zunächst ausgeschlossen. **Apply to draft** und danach **Save** verwenden. Bei einer Gruppierung bleiben alte Inhalte individuell. Erst **Merge Structures** führt sie nach Vorschau zusammen. Hierarchiestufen getrennt gruppieren.
 6. **Progress** zeigt direkte und zugeteilte Mengen getrennt. **Materials** zeigt den Restbedarf. Die Werkzeugleiste bietet Suche, Sortierung und Filter. Ein Fragezeichen steht für unbekannten Bestand. Klick auf den Inventarstatus aktualisiert die Bestände.
 7. Rechtsklick auf einen Projektnamen für Bearbeitung, Duplikat, Ordner, Status, Reset, Löschung und **Save as Preset**. Unter **Presets → Custom** eine Vorlage bearbeiten oder ein Projekt anlegen. Ein gelber Vorlagenname kennzeichnet eine Abweichung. Anklicken öffnet den Vergleich. Vor der Übernahme die Folgen für abgeschlossene Aufgaben prüfen.
 8. **Settings → Appearance** steuert die separate Navigation, Wiederherstellung, Baumzustände, Balken und Icons. **Pop out** öffnet ein eigenes Projektfenster. Geschlossene temporäre Fenster kehren bei erneuter Auswahl ins Hauptfenster zurück.
@@ -64,7 +64,7 @@ Unter Einstellungen → Darstellung schaltet die globale Wahl Hybrid (Standard),
 
 In 3.1 zeigt Materialien angerechnete Menge / Restbedarf (Fehlmenge). Ein Fragezeichen kennzeichnet fehlende Daten. Der Tooltip nennt auch Überschuss. Suche, Sortierfeld und Richtung stehen über der Tabelle. Filter enthält alle drei numerischen Bedingungen. Zurücksetzen löscht Suche und Bedingungen.
 
-Projekteinstellungen zeigen Inventar und drei einklappbare Matrizen. + Gruppe erzeugt eine Spalte. Punkt anklicken zum Zuordnen oder Lösen, Gruppenwechsel bestätigen. Gruppenüberschrift per Klick oder Rechtsklick öffnen. Nur zugeordnete Gruppen überleben das Schließen. Fusion zuerst in den Einstellungsentwurf, danach in den Editor übernehmen. Erst Speichern schreibt den geprüften Stand. Für den Vorlagenvergleich die verknüpfte Vorlage anklicken.
+Die Projekteinstellungen enthalten die Inventarquellen. Für den Vorlagenvergleich die verknüpfte Vorlage anklicken.
 
 Bei deutschem Client erscheint die Bedienoberfläche auf Deutsch, sonst auf Englisch. Eigene Bezeichnungen bleiben erhalten. Spieldaten folgen der verfügbaren Spielsprache. Suchmuster wie *onyx* ignorieren die Großschreibung. Über Diagnose bleiben Bericht, Kopieren und Dateiexport verfügbar.
 
@@ -76,8 +76,18 @@ Im Editor ändert „Umbenennen“ bzw. „Beschreibung“ das gewählte Feld f�
 
 [=] Gemeinsam und [•] Individuell im Material- und Zielpicker wählen oder direkt an einer Zeile umschalten. Vor der Übernahme abweichende Werte prüfen. Individuelle Ausnahmen bleiben bei der Bestätigung erhalten. Der Phasenbedarf bleibt nach dem Entfernen einer Zuweisung bestehen.
 
-Über den Matrizen gemeinsam nach Struktur oder Gruppe sortieren. Die zweite Zeile zeigt die Herkunft. G-Nummern gelten pro Ebene. Gruppen über die Überschrift verwalten. Löschen löst alle Mitgliedschaften dieser Gruppe.
+Die Matrix aus 3.2 wurde in 3.3 durch die Gruppenwahl im Editor ersetzt.
 
 Testversion 0.3.2.0. Beim Verbinden abweichende Werte prüfen. Individuelle Ausnahmen bleiben erhalten. Die Mengenanzeige in Materials ist größer.
 
 [UI Lab](UI_LAB.md) · Eigenständiger, optionaler Designprototyp mit /ptui und Beispieldaten.
+
+## 3.3 · Gruppen im Editor
+
+Unter Einstellungen → Erscheinungsbild Layout und Bedienart getrennt wählen. Hybrid, Hierarchie und Abschnitte gelten für Ansicht und Editor. Die Seitenleiste ist voreingestellt. Auf schmalen Flächen öffnet sich die Auswahl als Popover.
+
+- Im Projekt- oder Vorlageneditor das Kettensymbol anklicken. Die Zahl rechts nennt die Mitgliederzahl. Rechtsklick auf Name oder Symbol öffnet die Verwaltung auch bei Direktwahl.
+- Nach Name, Pfad oder exakter G-Nummer suchen. Gruppe öffnen und zuordnen. „Frei“ zeigt ungebundene Elemente der Ebene. „+ Gruppe“ erstellt eine Gruppe mit dem gewählten Element. „Lösen“ entfernt dessen Zuordnung.
+- Direktwahl verbindet zwei Elemente derselben Ebene nach Bestätigung. Die Zielgruppe hat Vorrang. Ein freies Ziel folgt der Quelle. Zwei freie Elemente bilden eine neue Gruppe.
+- Über Mitglieder die Fusion prüfen oder alle Verbindungen der Gruppe löschen. Speichern übernimmt den Entwurf. Abbrechen verwirft ihn.
+- Titel oder Bearbeiten öffnet die Namens- und Beschreibungsfelder. + am Element öffnet die passenden Ergänzungen. … enthält u. a. Automatik, Umbenennen und Sortieren.

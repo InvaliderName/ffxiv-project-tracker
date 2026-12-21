@@ -193,3 +193,7 @@ MatrixModel erzeugt Ansichtszeilen in Instanzreihenfolge und teilt die Höhe auf
 Bei Fusionen sind nur Originalknoten Konfliktquellen. Ein für individuelle Stepzuweisungen notwendiger Phasenbedarf bleibt beim Austausch gemeinsamer Listen erhalten. Für Goals gilt die fachliche Identität aus Typ, Ziel und Rolle auch bei anderer Schwelle.
 
 UI Lab · ProjectTrackerUiLab hat ein eigenes lokales Pluginmanifest, keine Projektverweise und keine Persistenz. Der Prototyp nutzt nur CommandManager und UiBuilder. Die Produktions-DLL bleibt unverändert.
+
+## 3.3 · Editor und Gruppen
+
+AppearanceSettings.Links ist eine additive lokale Anzeigeoption mit Standard Sidebar. Keine Änderung der Projektschemata. MatrixModel liefert stabile Gruppenreihenfolge und Pfade für die gefilterte Liste. Auswahl per Knoten-ID im aktuellen Entwurf. LinkPicker.Connect ruft nach Bestätigung Structure.Join auf. Gruppen ohne Mitglieder verschwinden aus der Liste. Fusion schreibt in den Entwurf, Save nutzt die bestehenden Prüfungen und Sicherungen.

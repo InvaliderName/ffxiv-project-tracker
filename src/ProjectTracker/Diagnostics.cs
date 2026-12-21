@@ -247,6 +247,18 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             if(mode!=ViewMode.Hybrid) Same();
             if(ImGui.RadioButton(label,Presentation.LayoutOrDefault(settings.View)==mode)) { settings.View=mode;save(); }
         }
+        ImGui.TextColored(Violet,Word("Editor links"));
+        foreach(var style in Enum.GetValues<LinkMode>())
+        {
+            if(style!=LinkMode.Popover) Flow(12);
+            if(ImGui.RadioButton(LinkTitle(style),settings.Links==style))
+            {
+                settings.Links=style;
+                ResetLinks();
+                save();
+            }
+        }
+        ImGui.Separator();
         bool Option(string label,ref bool value)
         {
             if (!ImGui.Checkbox(label,ref value)) return false;

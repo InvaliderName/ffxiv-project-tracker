@@ -85,11 +85,7 @@ internal sealed partial class Tracker
 
     private static float EditorToolsWidth(Node n)
     {
-        float width=ButtonWidth("::")+ButtonWidth("...")+ImGui.GetFrameHeight()+LabelWidth("Auto")+5*Gap;
-        if(n is not Step) width+=ButtonWidth("+ "+(n is Instance?"Phase":Word("Step")))+Gap;
-        if(n is not Instance) width+=ButtonWidth(Word("+ Item"))+ButtonWidth(Word("+ Goal"))+2*Gap;
-        if(HasAllocation(n)) width+=LabelWidth(AllocationText(Allocation.PartiallyAllocated))+Unit*2;
-        return width;
+        return ButtonWidth("::")+ButtonWidth("...")+ButtonWidth("+")+4*Gap+Unit*6.8f;
     }
 
     partial void EditNode(Structure tree,Node n,Node parent)
@@ -129,6 +125,8 @@ internal sealed partial class Tracker
         {
             try
             {
+                if(ImGui.MenuItem(Word("Manage group"))) Inspect(n);
+                Automation(n,parent);
                 if(ImGui.MenuItem(Word("Rename"))) Ask("Name",n.Name,name=>tree.EditText(n,name));
                 if(ImGui.MenuItem(Word("Description"))) Ask(Word("Description"),n.Description,description=>tree.EditText(n,description:description),true);
                 if(n is Step step && ImGui.MenuItem(step.Manual?Word("Remove manual task"):Word("Require manual task"))) step.Manual=!step.Manual;
@@ -147,17 +145,21 @@ internal sealed partial class Tracker
             }
             finally { ImGui.EndPopup(); }
         }
-        Same(); Automation(n,parent); Same();
-        if(n is not Step)
+        Same();
+        if(Btn("+",Word("Add"))) ImGui.OpenPopup("addRow");
+        if(ImGui.BeginPopup("addRow"))
         {
-            var label=n is Instance?"Phase":Word("Step");
-            if(Btn("+ "+label)) Ask(Word(n is Instance?"New phase":"New step"),"",name=>tree.Add(n,name));
-            if(n is Phase) Flow(11);
-        }
-        if(n is not Instance)
-        {
-            if(Btn(Word("+ Item"))) ItemPicker(tree,n);
-            Flow(5); if(Btn(Word("+ Goal"))) GoalPicker(tree,n);
+            try
+            {
+                if(n is not Step && ImGui.MenuItem("+ "+(n is Instance?"Phase":Word("Step"))))
+                    Ask(Word(n is Instance?"New phase":"New step"),"",name=>tree.Add(n,name));
+                if(n is not Instance)
+                {
+                    if(ImGui.MenuItem(Word("+ Item"))) ItemPicker(tree,n);
+                    if(ImGui.MenuItem(Word("+ Goal"))) GoalPicker(tree,n);
+                }
+            }
+            finally { ImGui.EndPopup(); }
         }
     }
 

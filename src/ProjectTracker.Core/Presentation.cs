@@ -2,9 +2,33 @@ namespace ProjectTracker.Core;
 
 public enum ViewMode { Hybrid, Hierarchy, Sections }
 
+public enum LinkMode { Popover, Sidebar, Direct }
+
+public static class LinkPicker
+{
+    public static bool Matches(string query, string label, IEnumerable<MatrixRow> members)
+    {
+        query=query.Trim();
+        if(query.Length==0) return true;
+        if(query.Length>1 && char.ToUpperInvariant(query[0])=='G' && query.Skip(1).All(char.IsDigit))
+            return label.Equals(query,StringComparison.OrdinalIgnoreCase);
+        return members.Any(x=>x.Path.Contains(query,StringComparison.OrdinalIgnoreCase));
+    }
+
+    // Only called after preview and confirmation. A grouped target takes precedence.
+    public static void Connect(Structure tree, Node source, Node target)
+    {
+        if(source.GetType()!=target.GetType() || source.Id==target.Id) throw new ArgumentException();
+        var group=target.Group??source.Group??Guid.NewGuid();
+        tree.Join(source,group,true);
+        tree.Join(target,group);
+    }
+}
+
 [Serializable]
 public class AppearanceSettings
 {
+    public LinkMode Links { get; set; } = LinkMode.Sidebar;
     public ViewMode View { get; set; } = ViewMode.Hybrid;
 }
 

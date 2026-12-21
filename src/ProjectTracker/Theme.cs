@@ -10,7 +10,7 @@ internal sealed partial class Tracker
     internal static string Word(string key)=>Words.Get(key,german);
     private static Vector4 Hex(int rgb) => new((rgb>>16)/255f,((rgb>>8)&255)/255f,(rgb&255)/255f,1);
     private static readonly Vector4 Gold=Hex(0xf5c46e), Green=Hex(0x65dab0), Red=Hex(0xff8796),
-        Gray=Hex(0xa6aec1), Violet=Hex(0xc5afff), Surface=Hex(0x141923), Raised=Hex(0x222038);
+        Gray=Hex(0xa6aec1), Violet=Hex(0xc5afff), Surface=Hex(0x171b28), Raised=Hex(0x222337);
     private static float Unit => ImGui.GetTextLineHeight();
     private static float Space => Unit*.4f;
     private sealed class Theme : IDisposable
@@ -19,11 +19,11 @@ internal sealed partial class Tracker
         private void Set(ImGuiCol id,int rgb) { ImGui.PushStyleColor(id,Hex(rgb)); colors++; }
         public Theme()
         {
-            Set(ImGuiCol.WindowBg,0x10141e); Set(ImGuiCol.ChildBg,0x141923); Set(ImGuiCol.PopupBg,0x191d2b);
-            Set(ImGuiCol.Text,0xedf0f7); Set(ImGuiCol.TextDisabled,0xa6aec1); Set(ImGuiCol.Border,0x343346);
-            Set(ImGuiCol.Separator,0x343346); Set(ImGuiCol.FrameBg,0x0d111b);
-            Set(ImGuiCol.TitleBg,0x141923); Set(ImGuiCol.TitleBgActive,0x211e33);
-            Set(ImGuiCol.TableHeaderBg,0x222038); Set(ImGuiCol.CheckMark,0xc5afff);
+            Set(ImGuiCol.WindowBg,0x111520); Set(ImGuiCol.ChildBg,0x171b28); Set(ImGuiCol.PopupBg,0x191d2b);
+            Set(ImGuiCol.Text,0xedf0f7); Set(ImGuiCol.TextDisabled,0xa6aec1); Set(ImGuiCol.Border,0x343448);
+            Set(ImGuiCol.Separator,0x343448); Set(ImGuiCol.FrameBg,0x0d111b);
+            Set(ImGuiCol.TitleBg,0x171b28); Set(ImGuiCol.TitleBgActive,0x211e33);
+            Set(ImGuiCol.TableHeaderBg,0x222337); Set(ImGuiCol.CheckMark,0xc5afff);
             Set(ImGuiCol.Button,0x242237); Set(ImGuiCol.Tab,0x191d2b); Set(ImGuiCol.Header,0x332b49);
             Set(ImGuiCol.TabActive,0x49386b); Set(ImGuiCol.SliderGrab,0xa589e4);
             foreach(var id in new[]{ImGuiCol.ButtonHovered,ImGuiCol.FrameBgHovered,ImGuiCol.TabHovered,ImGuiCol.HeaderHovered}) Set(id,0x493b67);
@@ -39,7 +39,7 @@ internal sealed partial class Tracker
     }
     private static bool Primary(string label)
     {
-        ImGui.PushStyleColor(ImGuiCol.Button,Hex(0x6948ad));
+        ImGui.PushStyleColor(ImGuiCol.Button,Hex(0x76569f));
         try { return Btn(label); } finally { ImGui.PopStyleColor(); }
     }
 }

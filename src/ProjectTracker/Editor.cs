@@ -17,11 +17,13 @@ internal sealed partial class Tracker
         public List<string> Errors = [];
     }
     private Draft? editor;
+    private bool details;
     private Action? deferred;
     private void Start(Draft draft)
     {
         if (editor != null) throw new InvalidOperationException(Word("Save or cancel the open draft first."));
         layout.Expanded.Remove(Guid.Empty);
+        ResetLinks(); structureSearch=""; details=draft.Name.Length==0;
         editor=draft; focusEditor=true;
         dialog=null;
     }
@@ -122,39 +124,45 @@ internal sealed partial class Tracker
             float line=ImGui.GetFrameHeightWithSpacing();
             float inner=Math.Max(1,width-2*Unit);
             string saveLabel=Word("Save"), cancelLabel=Word("Cancel");
-            string options=e.Template?Word("Preset Settings"):Word("Project Settings");
-            float buttons=ButtonWidth(saveLabel)+ButtonWidth(cancelLabel)+Gap;
-            bool stack=inner<ButtonWidth(options)+ButtonWidth(Word("+ Instance"))+ButtonWidth(Word("Automatic Completion"))+4*Gap;
-            Panel(at,new Vector2(width,line*(stack?5:4)+Unit*1.65f));
-            FoldSpace(Unit*.8f); Inset(Unit);
-            Caption(ImGui.GetCursorScreenPos(),inner-buttons-Gap,ImGui.GetFrameHeight(),e.Name,Vector4.One,1.42f);
-            ImGui.Dummy(new Vector2(Math.Max(1,inner-buttons-Gap),ImGui.GetFrameHeight()));
-            Tip(e.Name);
-            Same();
-            if(Primary(saveLabel)) { SaveDraft(e); return; }
-            Same(); if(Btn(cancelLabel) || dialog==null && ImGui.IsKeyPressed(ImGuiKey.Escape)) { editor=null; return; }
-            Inset(Unit);
-            ImGui.SetNextItemWidth(inner);
-            ImGui.InputText("##title",ref e.Name,140);
-            Tip(Word("Name"));
-            var desc=e.Data.Description;
-            Inset(Unit);
-            ImGui.SetNextItemWidth(inner);
-            if(ImGui.InputTextWithHint("##desc",Word("Description"),ref desc,1024)) e.Data.Description=desc;
-            Inset(Unit);
+            float buttons=ButtonWidth(saveLabel)+ButtonWidth(cancelLabel)+ButtonWidth(Word("Edit"))+3*Gap;
+            float offset=inner>buttons+Unit*18?Unit*4.6f:0;
+            Panel(at,new Vector2(width,line*2+Unit*1.65f));
+            if(offset>0) Compass(at+new Vector2(Unit*2.7f,line+Unit*.8f));
+            FoldSpace(Unit*.8f); Inset(Unit+offset);
+            float title=Math.Max(1,inner-buttons-offset);
+            Caption(ImGui.GetCursorScreenPos(),title,ImGui.GetFrameHeight(),Word(e.Template?"Preset editor":"Project editor").ToUpperInvariant(),Violet,.93f);
+            ImGui.Dummy(new Vector2(title,ImGui.GetFrameHeight()));
+            Same(); if(Btn(Word("Edit"))) details=!details;
+            Same(); if(Primary(saveLabel)) { SaveDraft(e); return; }
+            Same(); if(Btn(cancelLabel) || dialog==null && !showLinks && directSource==null && !ImGui.IsAnyItemActive() && !ImGui.IsPopupOpen("",ImGuiPopupFlags.AnyPopup) && ImGui.IsKeyPressed(ImGuiKey.Escape)) { editor=null; return; }
+            Inset(Unit+offset);
+            string summary=$"{e.Data.Instances.Count} {Word("Instances")}   /   {e.Data.Phases.Count} {Word("Phases")}   /   {e.Data.Phases.Sum(x=>x.Steps.Count)} {Word("Steps")}";
+            float info=inner-offset>LabelWidth(summary)+20*Unit?LabelWidth(summary)+Gap:0;
+            float nameWidth=Math.Max(1,inner-offset-info);
+            Caption(ImGui.GetCursorScreenPos(),nameWidth,ImGui.GetFrameHeight(),e.Name,Vector4.One,1.42f);
+            if(ImGui.InvisibleButton("##name",new Vector2(nameWidth,ImGui.GetFrameHeight()))) details=!details;
+            Tip(e.Name+"\n"+e.Data.Description);
+            if(info>0) { Same(); ImGui.TextColored(Gray,summary); }
+            ImGui.Dummy(new Vector2(1,Unit*.75f));
+            if(details)
+            {
+                ImGui.SetNextItemWidth(-1);
+                ImGui.InputTextWithHint("##title",Word("Name"),ref e.Name,140);
+                var desc=e.Data.Description;
+                ImGui.SetNextItemWidth(-1);
+                if(ImGui.InputTextWithHint("##desc",Word("Description"),ref desc,1024)) e.Data.Description=desc;
+            }
             Automation(e.Data,null);
-            if(stack) Inset(Unit); else Same();
-            if(Btn(options)) SettingsDialog(e);
-            Same(); if(Btn(Word("+ Instance"))) Ask(Word("New instance"),"",name=>e.Data.Instances.Add(new(){Name=name}));
-            ImGui.Dummy(new Vector2(1,Unit));
+            if(!e.Template) { Flow(15); if(Btn(Word("Project Settings"))) SettingsDialog(e); }
+            Flow(11); if(Btn(Word("+ Instance"))) Ask(Word("New instance"),"",name=>e.Data.Instances.Add(new(){Name=name}));
             e.Errors=Issues(e);
             foreach(var error in e.Errors) Warning(error);
             ImGui.Separator();
             deferred=null;
-            Hierarchy(e.Data,null,null,true);
+            LinkWorkspace(e);
             deferred?.Invoke(); deferred=null;
             if(!ImGui.IsMouseDown(ImGuiMouseButton.Left)) dragging=null;
-        },980);
+        },1160);
         if(!show) { editor=null; dialog=null; }
     }
 
@@ -207,12 +215,8 @@ internal sealed partial class Tracker
     {
         caption=e.Template?Word("Preset settings"):Word("Project settings");
         var original=e;
-        e=new Draft(System.Text.Json.JsonSerializer.Deserialize<Preset>(System.Text.Json.JsonSerializer.Serialize(e.Data))!,e.Name,e.Template,e.Project,e.Source) { Inventory=e.Inventory with { Sources=e.Inventory.Sources.ToHashSet() } };
+        e=new Draft(e.Data,e.Name,e.Template,e.Project,e.Source) { Inventory=e.Inventory with { Sources=e.Inventory.Sources.ToHashSet() } };
 
-        MatrixModel instances=new(groupOrder),phases=new(groupOrder),steps=new(groupOrder);
-        bool[] expanded=[true,true,true];
-        bool byGroup=false;
-        matrixPages.Clear();
         dialog=()=>
         {
             if(!e.Template && ImGui.CollapsingHeader(Word("General · Inventory sources"),ImGuiTreeNodeFlags.DefaultOpen))
@@ -228,22 +232,7 @@ internal sealed partial class Tracker
                     if(ImGui.Checkbox(name,ref use)) { if(use)e.Inventory.Sources.Add(source);else e.Inventory.Sources.Remove(source); }
                 }
             }
-            if(ImGui.RadioButton(Word("Structure order"),!byGroup)) byGroup=false;
-            Same(); if(ImGui.RadioButton(Word("Synchronization group"),byGroup)) byGroup=true;
-            var a=instances.Rows<Instance>(e.Data,byGroup);
-            var b=phases.Rows<Phase>(e.Data,byGroup);
-            var c=steps.Rows<Step>(e.Data,byGroup);
-            var room=ImGui.GetContentRegionAvail();
-            var line=ImGui.GetFrameHeightWithSpacing();
-            float[] requested=[MatrixHeight(a,instances.Groups.Count,room.X),
-                MatrixHeight(b,phases.Groups.Count,room.X), MatrixHeight(c,steps.Groups.Count,room.X)];
-            for(int i=0;i<3;i++) if(!expanded[i]) requested[i]=0;
-            float fixedSpace=(4+expanded.Count(x=>x))*line+3*ImGui.GetStyle().ItemSpacing.Y;
-            var heights=MatrixModel.Heights(requested,room.Y-fixedSpace,line*3.5f);
-            Matrix<Instance>(e,instances,a,Word("Instance groups"),heights[0],expanded,0);
-            Matrix<Phase>(e,phases,b,Word("Phase groups"),heights[1],expanded,1);
-            Matrix<Step>(e,steps,c,Word("Step groups"),heights[2],expanded,2);
-            if(Primary(Word("Apply to draft"))) {original.Data=e.Data; original.Inventory=e.Inventory; dialog=null;}
+            if(Primary(Word("Apply to draft"))) { original.Inventory=e.Inventory; dialog=null;}
             Same(); if(Cancel()) dialog=null;
         };
     }

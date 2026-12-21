@@ -141,3 +141,7 @@ Bei mehr als 48 Gruppen pro Ebene bleiben zusätzliche Seiten mit horizontaler B
 Keine Rückwärtsfreigabe für ältere Programmversionen nach dem Speichern individueller Zeilen. Vor dem Update vollständige Sicherung behalten. Spielschrift, Skalierung und reale Bedienung noch offen.
 
 UI Lab · Nur visuelle Beispiele, keine echte Synchronisierung oder Fortschrittsberechnung. Schrift und Fenstergrößen im Spiel noch ungeprüft.
+
+## 3.3 · Editor und Gruppen
+
+Die ImGui-Probe verwendet eine Ersatzschrift. Lange Namen werden teilweise gekürzt und per Tooltip ergänzt. Schrift, DPI, Dialogfokus, Scrollen und Update im Spiel bleiben offen. Frühere Matrixprüfungen durch die Editorfälle ersetzen. Offene fachliche 3.2-Fälle bleiben gültig.

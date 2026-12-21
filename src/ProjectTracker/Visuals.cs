@@ -55,19 +55,33 @@ internal sealed partial class Tracker
         }
     }
 
+    private static void Compass(Vector2 center)
+    {
+        var draw=ImGui.GetWindowDrawList();
+        var r=Unit*1.52f;
+        draw.AddCircle(center,r,Ink(Hex(0x9974e3)),32);
+        foreach(int x in new[]{-1,1}) foreach(int y in new[]{-1,1})
+        {
+            var elbow=center+new Vector2(x,y)*r*.28f;
+            draw.AddLine(center+new Vector2(0,y*r*1.1f),elbow,Ink(Violet));
+            draw.AddLine(elbow,center+new Vector2(x*r*.82f,0),Ink(Violet));
+            draw.AddLine(elbow,center+new Vector2(x,y)*r*.68f,Ink(Hex(0x9974e3)));
+        }
+    }
+
     private static void Panel(Vector2 pos,Vector2 size)
     {
         var draw=ImGui.GetWindowDrawList();
-        draw.AddRectFilled(pos,pos+size,Ink(Hex(0x201e34)),Unit*.78f);
-        draw.AddRect(pos,pos+size,Ink(Hex(0x443b60)),Unit*.78f);
+        draw.AddRectFilled(pos,pos+size,Ink(Hex(0x242039)),Unit*.78f);
+        draw.AddRect(pos,pos+size,Ink(Hex(0x403556)),Unit*.78f);
         // Subtle constellation motif, contained inside the title panel.
         if(size.X<38*Unit) return;
         var a=pos+new Vector2(size.X*.48f,size.Y*.65f);
         for(int i=1;i<=7;i++)
         {
             var b=pos+new Vector2(size.X*(.48f+i*.07f),size.Y*(.21f+(i*3%5)*.135f));
-            draw.AddLine(a,b,Ink(Violet,.085f));
-            draw.AddCircleFilled(b,Unit*.13f,Ink(Violet,.2f));
+            draw.AddLine(a,b,Ink(Violet,.18f));
+            draw.AddCircleFilled(b,Unit*.13f,Ink(Violet,.55f));
             a=b;
         }
     }
