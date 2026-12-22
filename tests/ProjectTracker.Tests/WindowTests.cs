@@ -1,0 +1,52 @@
+using ProjectTracker.Core;
+
+internal static class WindowTests
+{
+    public static void Run(string root,Action<bool,string> check)
+    {
+        var one=new WindowId(WindowKind.Project,Guid.NewGuid());
+        var two=new WindowId(WindowKind.Project,Guid.NewGuid());
+        var ids=Enum.GetValues<WindowKind>().Select(k=>new WindowId(k,one.Project).Key).ToArray();
+        check(ids.Distinct().Count()==ids.Length,"unique window keys across roles");
+        check(one.Key=="PT"+one.Project.ToString("N") && one.Key!=two.Key && new WindowId(WindowKind.Navigation).Key=="PTnav","legacy popout and navigation keys");
+        var editor=new WindowId(WindowKind.ProjectEditor);
+        var preset=new WindowId(WindowKind.PresetEditor);
+        var picker=new WindowId(WindowKind.Materials);
+        check(!editor.Size.Compact && !picker.Size.Compact && new WindowId(WindowKind.EditMaterial).Size.Compact && new WindowId(WindowKind.NewInstance).Size.Compact,"compact dialogs vs workspaces");
+        var flow=new WindowFlow();
+        flow.Focus(one);flow.Focus(two);
+        check(!flow.Take(one)&&flow.Take(two)&&!flow.Take(two),"last focus request consumed once");
+        flow.Open(picker.Kind,"Material",()=>{},editor);
+        var first=flow.Current;
+        flow.Open(picker.Kind,"Materials",()=>throw new Exception(),editor);
+        check(ReferenceEquals(flow.Current,first)&&flow.Take(picker),"reopen retains dialog and refocuses");
+        flow.Open(WindowKind.ReviewRequirements,"Review",()=>{},picker);
+        flow.Focus(one);
+        check(flow.Take(new(WindowKind.ReviewRequirements))&&!flow.Take(one),"top dialog takes priority");
+        flow.Close();
+        check(ReferenceEquals(first,flow.Current)&&flow.Take(picker),"cancel restores exact parent draft");
+        flow.Close();
+        check(flow.Current==null&&flow.Take(editor)&&!flow.Take(editor),"return to owner once");
+        flow.Open(picker.Kind,"Materials",()=>{},editor);
+        flow.Open(WindowKind.ReviewRequirements,"Review",()=>{},picker);
+        flow.Close(true);
+        check(flow.Current==null&&flow.Take(editor),"accept closes picker chain");
+        Bounds main=new(0,0,1280,720),second=new(-1920,0,1920,1080),valid=new(-1550,70,900,520);
+        check(WindowPlacement.Screen(valid,[main,second])==second && WindowPlacement.Fit(valid,editor.Size,1,second)==valid,"negative monitor coordinates preserved");
+        check(WindowPlacement.Fit(valid,editor.Size,1,main).X==0,"removed monitor");
+        check(WindowPlacement.Fit(new(5,5,1,1),editor.Size,2,main)==new Bounds(5,5,1080,680),"scaled minimum");
+        check(WindowPlacement.Fit(null,editor.Size,2,new(0,0,400,240))==new Bounds(0,0,400,240),"small display limits");
+        check(!WindowPlacement.Valid(new(float.NaN,2,4,5))&&!WindowPlacement.Valid(new(1,2,-1,10)),"invalid bounds ignored");
+        var l=new Layout();
+        l.Geometry[one.Key]=valid;l.Geometry["PTnav"]=new(3,5,300,600);
+        l.Windows.Add(one.Project);l.Expanded[one.Project]=new(){{two.Project,true}};
+        l.Save(root,42);
+        var restored=Layout.Load(root,42);
+        restored.Geometry[two.Key]=main;restored.Geometry[editor.Key]=valid;restored.Geometry[preset.Key]=second;
+        restored.Save(root,42);
+        var next=Layout.Load(root,42);
+        check(next.Geometry[one.Key]==valid&&next.Geometry[two.Key]==main&&next.Geometry["PTnav"].Width==300,"preserve existing geometry when adding keys");
+        check(next.Geometry[editor.Key]!=next.Geometry[preset.Key] && next.Windows.Single()==one.Project && next.Expanded[one.Project][two.Project],"independent editors and preserved UI state");
+        check(File.Exists(Path.Combine(root,"layout-42.json.bak")),"verified layout write retains backup");
+    }
+}

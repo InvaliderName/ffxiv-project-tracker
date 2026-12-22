@@ -101,3 +101,6 @@ In Hybrid die senkrechte Linie rechts der Instanzen ziehen. Im Editor lässt sic
 
 
 Unter Settings → Appearance → Display density (Einstellungen → Darstellung → Darstellungsdichte) sind Comfortable, Compact (Standard) und Dense global für alle Layouts und Editoren wählbar. Bei wenig Platz rücken Status und Werkzeuge in eine weitere Zeile.
+
+
+[Window Management](WINDOW_MANAGEMENT.md) dokumentiert die laufende technische Prüfung der Fenster.

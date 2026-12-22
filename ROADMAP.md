@@ -160,3 +160,6 @@ Nach A und B zuerst Ingame-Vergleich und Zwischenabnahme. Danach C Funktionsinte
 
 
 0.3.3.3 · Anpassung der Dichte für die Zwischenabnahme B umgesetzt. Keine Freigabe der folgenden Arbeitspakete.
+
+
+Window Management A · Inventar und getestete Größen- und Fokusregeln vorbereitet. Anbindung und Spielprüfung offen.

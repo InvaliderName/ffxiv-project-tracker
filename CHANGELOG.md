@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Window Management · Schlüssel, Größenklassen und Fokusmodell mit Regressionstests vorbereitet.
+
 ## 0.3.3.3 – 2026-12-22 (Testversion)
 
 - Drei globale Darstellungsdichten mit Compact als Standard, kompakter Projektkopf und zusammengefasste Werkzeuge bei ausreichender Breite.

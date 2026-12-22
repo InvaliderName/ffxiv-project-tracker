@@ -207,3 +207,6 @@ Lab.cs und LabComponents.cs enthalten übernommene Zeichen- und Interaktionsfunk
 
 
 0.3.3.3 · AppearanceSettings.Density ist eine additive Darstellungsoption mit Standard Compact. LayoutMetrics steuert Lab-Zeichnung und Trefferflächen in logischen Einheiten sowie die Theme-Abstände. Die Kopfkarte reserviert anhand gemessener Textbreiten Platz für Aktionen. Keine Migration von Fach- oder Inventardaten.
+
+
+WindowPolicy trennt stabile Identitäten, Layoutgrenzen und Fokusereignisse von der ImGui-Ausgabe. Siehe [Fensterinventar](WINDOW_MANAGEMENT.md).

@@ -155,3 +155,6 @@ Reale Schrift, Hover, Scrollen und Laufzeit bei vollständig geöffnetem Großpr
 
 
 0.3.3.3 · Kompakte Bedienflächen und Umbruch des Kopfbereichs bei Spielschrift, langer deutscher Beschriftung und individueller UI-Skalierung ingame prüfen. Sehr lange Namen bleiben per Tooltip lesbar.
+
+
+Window Management A · Gemeinsame Dialog- und Editor-IDs als Ursache geteilter Geometrien identifiziert. [Analyse](WINDOW_MANAGEMENT.md).
