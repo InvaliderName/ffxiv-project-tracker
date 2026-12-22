@@ -23,7 +23,7 @@ Block 1 beginnt mit WM-22 vor und nach Update sowie WM-01 bis 07. Block 2 prüft
 | WM-13 | Wiederaufruf | In A einen ungespeicherten Namen eintragen. Im Stammfenster A erneut bearbeiten, danach B aufrufen. | Ein Entwurf, Fokus auf A, Name erhalten. Keine ungefragte Ersetzung durch B. | — / — / — | Nicht begonnen |
 | WM-14 | Zwei Pop-outs | A und B separat öffnen, verschieden dimensionieren, beide schließen, in umgekehrter Folge erneut öffnen. | Ort, Größe und Fokus jeweils korrekt. | — / — / — | Nicht begonnen |
 | WM-15 | Fensterwechsel | Mit beiden Pop-outs und offenem Editor mehrfach auf Titelleisten klicken und jeweils zwei Sekunden warten. | Auswahl bleibt vorn, kein Zurückspringen. | — / — / — | Nicht begonnen |
-| WM-16 | Spiel-Fokus | Bei geöffnetem Tracker Chatfeld im Spiel anklicken, warten und Text ohne Absenden eingeben. Eingabe verwerfen. | Kein Zurückholen von Fokus oder Tastatur. | — / — / — | Nicht begonnen |
+| WM-16 | Spiel-Fokus | Bei geöffnetem Tracker Chatfeld im Spiel anklicken, warten und Text ohne Absenden eingeben. Eingabe verwerfen. | Kein Zurückholen von Fokus oder Tastatur. | 23.12.2026 · 0.3.3.4 · Tracker offen, Chat nach mehreren Sekunden weiterhin fokussiert. Testtext vollständig in Vorschau und Eingabe, anschließend gelöscht und mit Escape verlassen. Nichts gesendet. / Kein Fokusverlust / Unauffällig. | Bestanden |
 | WM-17 | Kleine Fenster | A, Editor, Materialauswahl und Vergleich auf Mindestmaße ziehen und bis zur letzten Aktion scrollen. | Bedienelemente erreichbar, keine überdeckten Aktionen. | — / — / — | Nicht begonnen |
 | WM-18 | Sprachen | DE und EN für WM-04 bis 07 mit langen Bezeichnungen und langer Löschbestätigung wiederholen. | Inhalt lesbar, Umbruch oder Scrollen, Bestätigung und Abbruch erreichbar. | — / — / — | Nicht begonnen |
 | WM-19 | Neustart | Maße von A, Hauptfenster und T notieren, Entwürfe schließen. Plugin neu laden, Fenster wieder aufrufen. | Maße erhalten. Wiederöffnung von Pop-outs gemäß Optionen. | — / — / — | Nicht begonnen |
@@ -38,4 +38,4 @@ Block 1 beginnt mit WM-22 vor und nach Update sowie WM-01 bis 07. Block 2 prüft
 | WM-28 | Einstellungen und Anlage | Projekt aus Vorlage beginnen, abbrechen. A über Settings öffnen, Quellen temporär umschalten und mit X schließen. Erneut prüfen. | Passende Höhe, Editor erhalten, ursprüngliche Quellen unverändert. | — / — / — | Nicht begonnen |
 | WM-29 | Bestätigungen | Bei Testkopien Rename, Reset, Löschen, offene Ziele und Speichern mit Backup einzeln öffnen und abbrechen. Speichern mit Backup ausschließlich auf A bestätigen. | Abbruch ohne Schreibvorgang. Nur bestätigte Teständerung samt Sicherung, sinnvoller Fokus. | — / — / — | Nicht begonnen |
 
-Fortsetzung: Block 1 beendet. Pause bis Freigabe für Block 2 ab WM-08.
+Fortsetzung: WM-09, danach Dialoge und Gruppen. Block 3 direkt freigegeben.
