@@ -70,7 +70,15 @@ Ein Entwicklungscheckpoint stellt nicht automatisch eine öffentliche Plugin-Ver
 
 ## Verbindliche UI- und UX-Regeln ab 3.1
 
-MGDB und [finaler HTML-Entwurf](docs/design/Project-Tracker-Design.html) sind die visuelle Referenz. Größere UI-Änderungen vorab prototypisch darstellen und vom Auftraggeber freigeben lassen. Designwerte zentral pflegen, Komponenten in allen Fenstern und allen drei Layouts wiederverwenden. Bei Erweiterungen immer Projekt, Editor und sämtliche Layouts berücksichtigen. Keine Funktion aus gestalterischen Gründen streichen. Neue Texte zentral lokalisieren. Verständliche Namen statt IDs, JSON und technischer Werte verwenden. Spielschreibweise und Nutzereingaben erhalten, Suchnormalisierung isolieren.
+ImGuiLab (InvaliderName/ImGuiLab) ist die verbindliche visuelle und technische Referenz. MGDB und HTML bleiben Entwurfsquellen.
+
+1. Funktion und Bedienung konzipieren.
+2. Bei umfangreichen Änderungen bei Bedarf HTML-Prototyp erstellen.
+3. Neue Komponenten zuerst in ImGuiLab entwickeln und ingame prüfen.
+4. Abgenommene Renderer aus dem geprüften Lab-Commit übernehmen, Daten und Aktionen im Tracker anbinden. Quelle und Abweichungen dokumentieren. Keine Laufzeitkopplung.
+5. Funktion und Gestaltung getrennt abnehmen. Für kleine Änderungen an vorhandenen Komponenten entfällt der vollständige Zyklus.
+
+Designwerte zentral pflegen, Komponenten in allen Fenstern und allen drei Layouts wiederverwenden. Bei Erweiterungen immer Projekt, Editor und sämtliche Layouts berücksichtigen. Keine Funktion aus gestalterischen Gründen streichen. Neue Texte zentral lokalisieren. Verständliche Namen statt IDs, JSON und technischer Werte verwenden. Spielschreibweise und Nutzereingaben erhalten, Suchnormalisierung isolieren.
 
 ## Manueller Prüfstandard für jede Phase
 
