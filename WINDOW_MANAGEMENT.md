@@ -31,3 +31,10 @@ Die [Ingame-Matrix](WINDOW_MANAGEMENT_TESTPLAN.md) enthält 29 offene Fälle in 
 
 
 [Prüfung des Kandidaten 6a3ef07](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/51192441612) erfolgreich. SDK-Build mit 0 Fehlern und 0 Warnungen, 392 Checks bestanden, Paket 0.3.3.4 validiert. Der Veröffentlichungsschritt wurde übersprungen. Testfreigabe und Ingame-Prüfung stehen aus.
+
+
+## Testveröffentlichung 23.12.2026
+
+Nach ausdrücklicher Freigabe wurde [v0.3.3.4](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.3.4) über den bestehenden Kanal bereitgestellt. [Workflow 51193300844](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/51193300844) für 608634d mit unverändertem Plugin-Code gegenüber 6a3ef07, 392 Checks, 0 Warnungen, 0 Fehlern. Öffentliche Downloads von Manifest und ZIP stimmten per SHA-256 mit den Artefakten überein. Der einmalige Auslöser war an Repository, main, vorherigen Commit und Commitnachricht gebunden. Der manuelle Workflow ist wiederhergestellt.
+
+WM-22 ist vor dem Update teilweise geprüft. Der Ingame-Nachvergleich und die drei Testblöcke sind offen. Keine technische oder gestalterische Endabnahme.
