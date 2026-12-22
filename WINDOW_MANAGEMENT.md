@@ -28,3 +28,6 @@ Lokal 392 Checks bestanden. Zehn zusätzliche Prüfungen in einem isolierten tem
 Stand B 040373d, [GitHub-Prüfung](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/51191874594) erfolgreich. Der Übersetzungsschlüssel der Projektnavigation ist nun von der Fensterkennung getrennt. Lokale Roslyn-Kompilierung, 392 Checks, zehn isolierte ImGui-Prüfungen und Paketprüfung einschließlich Manifest für 0.3.3.4 erfolgreich. Der vollständige SDK-Build erfolgt auf GitHub. Kein Zugriff auf Nutzerdaten oder das Spiel.
 
 Die [Ingame-Matrix](WINDOW_MANAGEMENT_TESTPLAN.md) enthält 29 offene Fälle in drei Blöcken. Vor dem Update mit gesonderter Zustimmung WM-22 lesend erfassen. Veröffentlichung nur nach Freigabe. Die tatsächliche Darstellung unter Dalamud, Fokusverhalten, Mehrmonitorbetrieb und der Erhalt echter Daten beim Update sind noch offen. Nach jedem Block auf Freigabe warten.
+
+
+[Prüfung des Kandidaten 6a3ef07](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/51192441612) erfolgreich. SDK-Build mit 0 Fehlern und 0 Warnungen, 392 Checks bestanden, Paket 0.3.3.4 validiert. Der Veröffentlichungsschritt wurde übersprungen. Testfreigabe und Ingame-Prüfung stehen aus.
