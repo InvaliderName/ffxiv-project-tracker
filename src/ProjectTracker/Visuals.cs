@@ -85,37 +85,6 @@ internal sealed partial class Tracker
         }
     }
 
-    private static void Compass(Vector2 center)
-    {
-        var draw=ImGui.GetWindowDrawList();
-        var r=Unit*1.52f;
-        draw.AddCircle(center,r,Ink(Hex(0x9974e3)),32);
-        foreach(int x in new[]{-1,1}) foreach(int y in new[]{-1,1})
-        {
-            var elbow=center+new Vector2(x,y)*r*.28f;
-            draw.AddLine(center+new Vector2(0,y*r*1.1f),elbow,Ink(Violet));
-            draw.AddLine(elbow,center+new Vector2(x*r*.82f,0),Ink(Violet));
-            draw.AddLine(elbow,center+new Vector2(x,y)*r*.68f,Ink(Hex(0x9974e3)));
-        }
-    }
-
-    private static void Panel(Vector2 pos,Vector2 size)
-    {
-        var draw=ImGui.GetWindowDrawList();
-        draw.AddRectFilled(pos,pos+size,Ink(Hex(0x242039)),Unit*.78f);
-        draw.AddRect(pos,pos+size,Ink(Hex(0x403556)),Unit*.78f);
-        // Subtle constellation motif, contained inside the title panel.
-        if(size.X<38*Unit) return;
-        var a=pos+new Vector2(size.X*.48f,size.Y*.65f);
-        for(int i=1;i<=7;i++)
-        {
-            var b=pos+new Vector2(size.X*(.48f+i*.07f),size.Y*(.21f+(i*3%5)*.135f));
-            draw.AddLine(a,b,Ink(Violet,.18f));
-            draw.AddCircleFilled(b,Unit*.13f,Ink(Violet,.55f));
-            a=b;
-        }
-    }
-
     private static void FoldSpace(float amount)=>ImGui.SetCursorPosY(ImGui.GetCursorPosY()+amount);
     private static void Inset(float amount)=>ImGui.SetCursorPosX(ImGui.GetCursorPosX()+amount);
 
@@ -133,21 +102,14 @@ internal sealed partial class Tracker
             for(int i=0;i<items.Length;i++)
             {
                 string name=items[i].Name;
-                float w=LabelWidth(name)+Unit*1.45f;
+                float w=Math.Max(LabelWidth(name)+Unit*1.45f,(i==3?107:85)*Lab.Scale);
                 if(used>0 && used+w+Gap<=width) {Same(); used+=Gap;} else used=0;
-                var pos=ImGui.GetCursorScreenPos();
-                float h=Unit*(id=="main"?2.45f:2.1f);
-                if(ImGui.InvisibleButton(name,new Vector2(w,h))) selected=i;
-                bool on=i==selected;
-                var draw=ImGui.GetWindowDrawList();
-                if(ImGui.IsItemHovered()||on) draw.AddRectFilled(pos,pos+new Vector2(w,h),Ink(Violet,on?.11f:.06f),Space);
-                Caption(pos+new Vector2(Unit*.725f,0),w,h,name,on?Violet:Gray);
-                if(on) draw.AddRectFilled(pos+new Vector2(0,h-2),pos+new Vector2(w,h),Ink(Violet),1);
+                if(Lab.Button("tab"+i,name,w/Lab.Scale,i==selected)) selected=i;
                 used+=w;
             }
             activeTabs[key]=selected;
             ImGui.SetCursorPosX(left);
-            ImGui.Separator();
+            Lab.Gap();
             items[selected].Body();
         }
         finally { ImGui.PopID(); }

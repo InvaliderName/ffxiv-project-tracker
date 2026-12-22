@@ -83,11 +83,6 @@ internal sealed partial class Tracker
 
     private static bool HasAllocation(Node n) => n is Phase ph && (ph.Materials.Any() || ph.Steps.Any(s=>s.Materials.Any()));
 
-    private static float EditorToolsWidth(Node n)
-    {
-        return ButtonWidth("::")+ButtonWidth("...")+ButtonWidth("+")+4*Gap+Unit*6.8f;
-    }
-
     partial void EditNode(Structure tree,Node n,Node parent)
     {
         var d=editor!.Data;
@@ -101,7 +96,7 @@ internal sealed partial class Tracker
             }
             else tree.Move(parent,n,offset);
         }
-        Btn("::",Word("Drag to another row in this section"));
+        if(ImGui.IsItemClicked(ImGuiMouseButton.Right)) ImGui.OpenPopup("node");
         if(ImGui.IsItemActive() && ImGui.IsMouseDragging(ImGuiMouseButton.Left)) dragging=(parent.Id,n.Id);
         if(dragging is {} from && from.Owner==parent.Id && from.Node!=n.Id &&
             ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem) && ImGui.IsMouseReleased(ImGuiMouseButton.Left))
@@ -119,12 +114,22 @@ internal sealed partial class Tracker
                 else tree.Move(parent,tree.Children(parent).ElementAt(origin),dest-origin);
             };
         }
-        Same();
-        if(Btn("...",Word("Edit, move, duplicate or delete"))) ImGui.OpenPopup("node");
+        Lab.Same(0);
+        if(Lab.Hit("##tools",30,n is Instance?45:n is Phase?41:36,out var pos,out var hot)) ImGui.OpenPopup("node");
+        Lab.Text(pos,4,n is Step?8:10,"...",hot?Lab.White:Lab.Muted,15);
+        Tip(Word("Edit, move, duplicate or delete"));
         if(ImGui.BeginPopup("node"))
         {
             try
             {
+                if(n is not Step && ImGui.MenuItem("+ "+(n is Instance?"Phase":Word("Step"))))
+                    Ask(Word(n is Instance?"New phase":"New step"),"",name=>tree.Add(n,name));
+                if(n is not Instance)
+                {
+                    if(ImGui.MenuItem(Word("+ Item"))) ItemPicker(tree,n);
+                    if(ImGui.MenuItem(Word("+ Goal"))) GoalPicker(tree,n);
+                }
+                ImGui.Separator();
                 if(ImGui.MenuItem(Word("Manage group"))) Inspect(n);
                 Automation(n,parent);
                 if(ImGui.MenuItem(Word("Rename"))) Ask("Name",n.Name,name=>tree.EditText(n,name));
@@ -142,22 +147,6 @@ internal sealed partial class Tracker
                 {
                     if(n is Instance inst) tree.DeleteInstance(inst); else tree.Remove(parent,n);
                 });
-            }
-            finally { ImGui.EndPopup(); }
-        }
-        Same();
-        if(Btn("+",Word("Add"))) ImGui.OpenPopup("addRow");
-        if(ImGui.BeginPopup("addRow"))
-        {
-            try
-            {
-                if(n is not Step && ImGui.MenuItem("+ "+(n is Instance?"Phase":Word("Step"))))
-                    Ask(Word(n is Instance?"New phase":"New step"),"",name=>tree.Add(n,name));
-                if(n is not Instance)
-                {
-                    if(ImGui.MenuItem(Word("+ Item"))) ItemPicker(tree,n);
-                    if(ImGui.MenuItem(Word("+ Goal"))) GoalPicker(tree,n);
-                }
             }
             finally { ImGui.EndPopup(); }
         }

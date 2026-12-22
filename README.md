@@ -93,3 +93,8 @@ Unter Einstellungen → Erscheinungsbild Layout und Bedienart getrennt wählen. 
 - Titel oder Bearbeiten öffnet die Namens- und Beschreibungsfelder. + am Element öffnet die passenden Ergänzungen. … enthält u. a. Automatik, Umbenennen und Sortieren.
 
 In Hybrid die senkrechte Linie rechts der Instanzen ziehen. Im Editor lässt sich die Gruppenleiste über ihre linke Kante anpassen. Doppelklick stellt die jeweilige Standardbreite wieder her. Beide Werte gelten projektübergreifend.
+
+
+## ImGuiLab · Zwischenstand B
+
+[Vergleich und Grenzen](UI_LAB_PROGRESS.md) · [Manuelle Prüfungen](UI_LAB_TESTPLAN.md). Der Tracker läuft eigenständig.

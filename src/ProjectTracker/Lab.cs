@@ -9,6 +9,12 @@ internal static partial class Lab
     internal const int White=0xedf0f7, Muted=0xa6aec1, Violet=0xc5afff, Edge=0x343448,
         Bg=0x111520, Card=0x171b28, Raised=0x222337, Active=0x342950, Hover=0x332c4b,
         Purple=0x76569f, Mint=0x65dab0, Rose=0xff99aa;
+    internal static readonly (ImGuiCol,int)[] Colors=new (ImGuiCol,int)[]{(ImGuiCol.WindowBg,Bg),(ImGuiCol.ChildBg,Bg),(ImGuiCol.Border,Edge),
+            (ImGuiCol.TitleBg,0x191927),(ImGuiCol.TitleBgActive,0x241e36),(ImGuiCol.Text,White),
+            (ImGuiCol.TextDisabled,Muted),(ImGuiCol.FrameBg,0x0d111b),(ImGuiCol.ScrollbarBg,Bg),
+            (ImGuiCol.Button,Active),(ImGuiCol.ButtonHovered,Hover),(ImGuiCol.ButtonActive,Purple),
+            (ImGuiCol.Header,Active),(ImGuiCol.HeaderHovered,Hover),(ImGuiCol.HeaderActive,Purple),
+            (ImGuiCol.PopupBg,Card),(ImGuiCol.ScrollbarGrab,0x464158),(ImGuiCol.ScrollbarGrabHovered,Purple)};
     internal static float Scale => ImGui.GetTextLineHeight()/14f;
     internal static Vector2 V(float x,float y) => new Vector2(x,y)*Scale;
     internal static Vector4 Color(int c) => new((c>>16)/255f,((c>>8)&255)/255f,(c&255)/255f,1);

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- ImGuiLab-Integration A/B mit gemeinsamen Tabs, Titelkarten, Instanzliste, Strukturzeilen und Gruppenindikatoren. Zwischenabnahme offen.
+
 ## 0.3.3.1 – 2026-12-21 (Testversion)
 
 - Instanzliste und Gruppenleiste unabhängig per Ziehen anpassen und per Doppelklick zurücksetzen.

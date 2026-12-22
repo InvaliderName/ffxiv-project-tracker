@@ -65,6 +65,10 @@ internal static class MatrixTests
         check(new AppearanceSettings().Links==LinkMode.Sidebar && Words.Get("Unlink",true)=="Lösen","default and localization");
         check(MatrixModel.Heights([80,800,900],680,60).SequenceEqual([80f,300f,300f]),"redistribute short table space");
         check(MatrixModel.Heights([0,0,900],680,60)[2]==680,"collapsed sections free height");
+        check(Presentation.InstanceLabel("Paladin (Excalibur + Aegis)","8")==("Paladin","Excalibur + Aegis"),"split optional instance subtitle");
+        check(Presentation.InstanceLabel("Lot 5","8")==("Lot 5","8"),"arbitrary name stays intact");
+        check(Presentation.StepLabel("1 - Weapon",1)=="Weapon" && Presentation.StepLabel("02 - Oil",2)=="Oil","avoid duplicate ordinal");
+        check(Presentation.StepLabel("50 - Oil",2)=="50 - Oil" && Presentation.StepLabel("1 - ",1)=="1 - ","keep nonordinal text");
         check(Presentation.PaneWidth(0,120,false)==12.5f && Presentation.PaneWidth(0,120,true)==28,"adaptive pane defaults");
         check(Presentation.PaneWidth(24,120,false)==24 && Presentation.PaneWidth(36,120,true)==36,"independent custom widths");
         check(Presentation.PaneWidth(100,48,false)==13 && Presentation.PaneWidth(100,53,true)==21,"protect content on resize");

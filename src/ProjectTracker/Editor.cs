@@ -119,31 +119,14 @@ internal sealed partial class Tracker
         bool show=true;
         Window((e.Template?Word("Preset editor"):Word("Project editor"))+"###PTeditor",ref show,()=>
         {
-            var at=ImGui.GetCursorScreenPos();
-            float width=ImGui.GetContentRegionAvail().X;
-            float line=ImGui.GetFrameHeightWithSpacing();
-            float inner=Math.Max(1,width-2*Unit);
-            string saveLabel=Word("Save"), cancelLabel=Word("Cancel");
-            float buttons=ButtonWidth(saveLabel)+ButtonWidth(cancelLabel)+ButtonWidth(Word("Edit"))+3*Gap;
-            float offset=inner>buttons+Unit*18?Unit*4.6f:0;
-            Panel(at,new Vector2(width,line*2+Unit*1.65f));
-            if(offset>0) Compass(at+new Vector2(Unit*2.7f,line+Unit*.8f));
-            FoldSpace(Unit*.8f); Inset(Unit+offset);
-            float title=Math.Max(1,inner-buttons-offset);
-            Caption(ImGui.GetCursorScreenPos(),title,ImGui.GetFrameHeight(),Word(e.Template?"Preset editor":"Project editor").ToUpperInvariant(),Violet,.93f);
-            ImGui.Dummy(new Vector2(title,ImGui.GetFrameHeight()));
-            Same(); if(Btn(Word("Edit"))) details=!details;
-            Same(); if(Primary(saveLabel)) { SaveDraft(e); return; }
-            Same(); if(Btn(cancelLabel) || dialog==null && !showLinks && directSource==null && !ImGui.IsAnyItemActive() && !ImGui.IsPopupOpen("",ImGuiPopupFlags.AnyPopup) && ImGui.IsKeyPressed(ImGuiKey.Escape)) { editor=null; return; }
-            Inset(Unit+offset);
-            string summary=$"{e.Data.Instances.Count} {Word("Instances")}   /   {e.Data.Phases.Count} {Word("Phases")}   /   {e.Data.Phases.Sum(x=>x.Steps.Count)} {Word("Steps")}";
-            float info=inner-offset>LabelWidth(summary)+20*Unit?LabelWidth(summary)+Gap:0;
-            float nameWidth=Math.Max(1,inner-offset-info);
-            Caption(ImGui.GetCursorScreenPos(),nameWidth,ImGui.GetFrameHeight(),e.Name,Vector4.One,1.42f);
-            if(ImGui.InvisibleButton("##name",new Vector2(nameWidth,ImGui.GetFrameHeight()))) details=!details;
+            string summary=StructureSummary(e.Data);
+            Lab.Title(Word(e.Template?"Preset editor":"Project editor").ToUpperInvariant(),e.Name,summary);
             Tip(e.Name+"\n"+e.Data.Description);
-            if(info>0) { Same(); ImGui.TextColored(Gray,summary); }
-            ImGui.Dummy(new Vector2(1,Unit*.75f));
+            if(ImGui.IsItemClicked()) details=!details;
+            if(Primary(Word("Save"))) { SaveDraft(e); return; }
+            Same(); if(Btn(Word("Cancel")) || dialog==null && !showLinks && directSource==null && !ImGui.IsAnyItemActive() && !ImGui.IsPopupOpen("",ImGuiPopupFlags.AnyPopup) && ImGui.IsKeyPressed(ImGuiKey.Escape)) { editor=null; return; }
+            Same(); if(Btn(Word("Edit"))) details=!details;
+            Flow(16); Automation(e.Data,null);
             if(details)
             {
                 ImGui.SetNextItemWidth(-1);
@@ -152,9 +135,10 @@ internal sealed partial class Tracker
                 ImGui.SetNextItemWidth(-1);
                 if(ImGui.InputTextWithHint("##desc",Word("Description"),ref desc,1024)) e.Data.Description=desc;
             }
-            Automation(e.Data,null);
             if(!e.Template) { Flow(15); if(Btn(Word("Project Settings"))) SettingsDialog(e); }
             Flow(11); if(Btn(Word("+ Instance"))) Ask(Word("New instance"),"",name=>e.Data.Instances.Add(new(){Name=name}));
+            Flow(9); if(Btn(Word("Groups")) && e.Data.Instances.Count>0)
+                Inspect(e.Data.Instances.FirstOrDefault(x=>x.Id==selection.GetValueOrDefault(Guid.Empty))??e.Data.Instances[0]);
             e.Errors=Issues(e);
             foreach(var error in e.Errors) Warning(error);
             ImGui.Separator();

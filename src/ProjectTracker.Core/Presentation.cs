@@ -36,6 +36,20 @@ public class AppearanceSettings
 
 public static class Presentation
 {
+    public static (string Title,string Detail) InstanceLabel(string name,string fallback)
+    {
+        int split=name.LastIndexOf(" (",StringComparison.Ordinal);
+        return split>0 && name.EndsWith(')') && split+3<name.Length
+            ? (name[..split],name[(split+2)..^1]) : (name,fallback);
+    }
+
+    public static string StepLabel(string name,int index)
+    {
+        int dash=name.IndexOf(" - ",StringComparison.Ordinal);
+        return dash>0 && dash+3<name.Length && int.TryParse(name[..dash],out int prefix) && prefix==index
+            ? name[(dash+3)..] : name;
+    }
+
     // Preferences are in text lines. Zero restores the adaptive default.
     public static float PaneWidth(float requested,float available,bool groups)
     {

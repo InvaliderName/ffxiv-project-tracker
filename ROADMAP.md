@@ -152,3 +152,8 @@ UI Lab · Isolierte Designprobe, kein Phasenbeginn. Ingame-Vergleich offen.
 Die ImGuiLab-Oberfläche und die drei Gruppenbedienarten sind in den Tracker integriert. Ingame-Prüfung sowie fachliche und ergonomische Abnahme stehen aus. Phase 4 bleibt zurückgestellt.
 
 3.3.1 · Veränderbare Seitenbreiten umgesetzt. Ingame-Abnahme offen.
+
+
+## UI-Integration
+
+Nach A und B zuerst Ingame-Vergleich und Zwischenabnahme. Danach C Funktionsintegration, D übrige Fenster und E Regression und Abnahme. [Prüfplan](UI_LAB_TESTPLAN.md).

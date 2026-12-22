@@ -50,25 +50,10 @@ internal sealed partial class Tracker
 
     private void LinkBadge(Node node,string label,int count,Draft draft)
     {
-        var at=ImGui.GetCursorScreenPos();
-        var size=new Vector2(Unit*6.8f,ImGui.GetFrameHeight());
-        if(ImGui.InvisibleButton("##link",size)) PickLink(draft,node);
-        bool hot=ImGui.IsItemHovered();
-        var draw=ImGui.GetWindowDrawList();
-        bool selected=node.Id==directSource || showLinks && node.Id==linkFocus;
-        draw.AddRectFilled(at,at+size,Ink(Hex(selected?0x564178:hot?0x403556:count==0?0x191d2b:0x2c2343)),Space);
-        draw.AddRect(at,at+size,Ink(selected?Violet:Hex(0x534172)),Space);
-        var center=at+new Vector2(Unit,size.Y/2);
-        var offset=new Vector2(.19f,-.19f)*Unit;
-        draw.AddCircle(center-offset,.31f*Unit,Ink(Violet),14);
-        draw.AddCircle(center+offset,.31f*Unit,Ink(Violet),14);
-        draw.AddLine(center-offset,center+offset,Ink(Violet));
-        Caption(at+new Vector2(Unit*1.95f,0),Unit*(count==0?4.7f:2.8f),size.Y,label,Violet);
-        if(count>0)
-        {
-            draw.AddLine(at+new Vector2(Unit*4.85f,3),at+new Vector2(Unit*4.85f,size.Y-3),Ink(Violet,.35f));
-            Caption(at+new Vector2(Unit*5.15f,0),Unit*1.64f,size.Y,count.ToString(),Gray);
-        }
+        float height=node is Instance?45:node is Phase?41:36;
+        if(Lab.Hit("##link",99,height,out var at,out var hot)) PickLink(draft,node);
+        Lab.Badge(at+Lab.V(0,(height-25)/2),91,label,count);
+        if(hot) ImGui.GetWindowDrawList().AddRect(at+Lab.V(0,(height-25)/2),at+Lab.V(91,(height+25)/2),Ink(Violet),Space);
         if(ImGui.IsItemClicked(ImGuiMouseButton.Right)) Inspect(node);
         if(hot) Tip(PathFor(draft.Data,node)+"\n"+label+" · "+LinkTitle(settings.Links)+"\n"+Word("Manage group"));
     }
@@ -125,20 +110,6 @@ internal sealed partial class Tracker
         else showLinks=false;
     }
 
-    private static bool LinkEntry(string key,string name,string path,string code,bool selected)
-    {
-        var pos=ImGui.GetCursorScreenPos();
-        var size=new Vector2(Math.Max(1,ImGui.GetContentRegionAvail().X),Unit*(path.Length==0?2:3.3f));
-        bool hit=ImGui.InvisibleButton(key,size);
-        var draw=ImGui.GetWindowDrawList();
-        draw.AddRectFilled(pos,pos+size,Ink(Hex(selected?0x382c54:ImGui.IsItemHovered()?0x302b46:0x202435)),Space);
-        float right=LabelWidth(code)+Unit;
-        Caption(pos+new Vector2(Space,0),size.X-right-Space,Unit*2,name,Vector4.One);
-        Caption(pos+new Vector2(size.X-right+Space,0),right,Unit*2,code,Violet);
-        if(path.Length>0) Caption(pos+new Vector2(Space,Unit*1.75f),size.X-2*Space,Unit*1.25f,path,Gray);
-        Tip(name+"\n"+path);
-        return hit;
-    }
     private void LinkPanel(Draft draft,Node n)
     {
         var tree=new Structure(draft.Data);
@@ -203,7 +174,7 @@ internal sealed partial class Tracker
                 {
                     if(!LinkPicker.Matches(linkSearch,inspectGroup is Guid id?model.Label(id):"",[row]))continue;
                     found=true;
-                    if(LinkEntry("##"+row.Element.Id,row.Element.Name,row.Parent,Word("Choose an element"),row.Element==n))
+                    if(Lab.Entry("##"+row.Element.Id,"",row.Element.Name,row.Parent,row.Element==n))
                     { linkFocus=row.Element.Id;inspectGroup=null;showFree=false;linkSearch="";break; }
                 }
             }
@@ -214,7 +185,7 @@ internal sealed partial class Tracker
                 if(!LinkPicker.Matches(linkSearch,code,members))continue;
                 found=true;
                 var first=members.First();
-                if(LinkEntry("##"+id,code+" · "+first.Element.Name,first.Parent,members.Count().ToString(),n.Group==id) ||
+                if(Lab.Entry("##"+id,code,first.Element.Name,first.Parent+" · "+members.Count(),n.Group==id) ||
                     ImGui.IsItemClicked(ImGuiMouseButton.Right))
                 { inspectGroup=id;linkSearch="";break; }
             }

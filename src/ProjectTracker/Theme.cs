@@ -19,23 +19,19 @@ internal sealed partial class Tracker
         private void Set(ImGuiCol id,int rgb) { ImGui.PushStyleColor(id,Hex(rgb)); colors++; }
         public Theme()
         {
-            Set(ImGuiCol.WindowBg,0x111520); Set(ImGuiCol.ChildBg,0x171b28); Set(ImGuiCol.PopupBg,0x191d2b);
-            Set(ImGuiCol.Text,0xedf0f7); Set(ImGuiCol.TextDisabled,0xa6aec1); Set(ImGuiCol.Border,0x343448);
-            Set(ImGuiCol.Separator,0x343448); Set(ImGuiCol.FrameBg,0x0d111b);
-            Set(ImGuiCol.TitleBg,0x171b28); Set(ImGuiCol.TitleBgActive,0x211e33);
-            Set(ImGuiCol.TableHeaderBg,0x222337); Set(ImGuiCol.CheckMark,0xc5afff);
-            Set(ImGuiCol.Button,0x242237); Set(ImGuiCol.Tab,0x191d2b); Set(ImGuiCol.Header,0x332b49);
-            Set(ImGuiCol.TabActive,0x49386b); Set(ImGuiCol.SliderGrab,0xa589e4);
-            foreach(var id in new[]{ImGuiCol.ButtonHovered,ImGuiCol.FrameBgHovered,ImGuiCol.TabHovered,ImGuiCol.HeaderHovered}) Set(id,0x493b67);
-            foreach(var id in new[]{ImGuiCol.ButtonActive,ImGuiCol.FrameBgActive,ImGuiCol.HeaderActive}) Set(id,0x604994);
-            foreach(var v in new[]{ImGuiStyleVar.WindowRounding,ImGuiStyleVar.ChildRounding,ImGuiStyleVar.FrameRounding,ImGuiStyleVar.TabRounding,ImGuiStyleVar.PopupRounding})
-                ImGui.PushStyleVar(v,Space);
-            ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding,new Vector2(Unit*.95f,Unit*.7f));
+            foreach(var (id,color) in Lab.Colors) Set(id,color);
+            Set(ImGuiCol.TableHeaderBg,Lab.Raised); Set(ImGuiCol.CheckMark,Lab.Violet);
+            Set(ImGuiCol.Separator,Lab.Edge); Set(ImGuiCol.SliderGrab,Lab.Purple);
+            Set(ImGuiCol.FrameBgHovered,Lab.Hover); Set(ImGuiCol.FrameBgActive,Lab.Active);
+            ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding,Lab.V(12,10));
+            ImGui.PushStyleVar(ImGuiStyleVar.FramePadding,Lab.V(8,7));
+            ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing,Lab.V(5,3));
+            ImGui.PushStyleVar(ImGuiStyleVar.WindowRounding,10*Lab.Scale);
+            ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding,6*Lab.Scale);
+            ImGui.PushStyleVar(ImGuiStyleVar.ScrollbarSize,8*Lab.Scale);
             ImGui.PushStyleVar(ImGuiStyleVar.CellPadding,new Vector2(Space*1.6f,Space));
-            ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing,new Vector2(Space*1.2f,Space*.8f));
-            ImGui.PushStyleVar(ImGuiStyleVar.FramePadding,new Vector2(Space*1.45f,Space*.76f));
         }
-        public void Dispose() { ImGui.PopStyleVar(9); ImGui.PopStyleColor(colors); }
+        public void Dispose() { ImGui.PopStyleVar(7); ImGui.PopStyleColor(colors); }
     }
     private static bool Primary(string label)
     {
