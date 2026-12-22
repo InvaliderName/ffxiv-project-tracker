@@ -9,7 +9,7 @@ Block 1 beginnt mit WM-22 vor und nach Update sowie WM-01 bis 07. Block 2 prüft
 | ID | Funktion | Schritte und Daten | Ziel und Soll | Ist / Fehler / UX | Status |
 |---|---|---|---|---|---|
 | WM-01 | Hauptfenster | Hauptfenster auf 900 × 600 ziehen, versetzen, schließen und /ptracker aufrufen. | Ort und Größe bleiben erhalten. | 23.12.2026 · 0.3.3.4 · 900 × 600 bei (120, 80) nach X und /ptracker wiederhergestellt. / Kein Größenfehler / X lässt die eingeklappte Titelleiste sichtbar. | Bestanden |
-| WM-02 | Projekteditor | A bearbeiten, auf 1000 × 650 ziehen, schließen und erneut öffnen. | Hauptfenster unverändert, Editor stellt eigene Maße wieder her. | — / — / — | Nicht begonnen |
+| WM-02 | Projekteditor | A bearbeiten, auf 1000 × 650 ziehen, schließen und erneut öffnen. | Hauptfenster unverändert, Editor stellt eigene Maße wieder her. | 23.12.2026 · 0.3.3.4 · Materialtest nach Cancel und Edit wieder 1000 × 650 bei (60, 60), Hauptfenster 900 × 600 unverändert. / Kein Fehler / Unauffällig. | Bestanden |
 | WM-03 | Preseteditor | T bearbeiten, auf 800 × 550 setzen, schließen, dann A und T nacheinander bearbeiten. | Eigene Position und Größe je Editorart. | — / — / — | Nicht begonnen |
 | WM-04 | Neue Instanz | Im Entwurf von A + Instance wählen, Namen tippen und abbrechen. | Kleiner Eingabedialog mit sichtbaren Schaltflächen, Entwurf unverändert. | — / — / — | Nicht begonnen |
 | WM-05 | Material bearbeiten | WM-04 wiederholen, dann vorhandenes Testmaterial bearbeiten, anschließend erneut + Instance. | Materialdialog bietet Platz für Qualität und Notizen, Eingabe bleibt klein. | — / — / — | Nicht begonnen |
@@ -38,4 +38,4 @@ Block 1 beginnt mit WM-22 vor und nach Update sowie WM-01 bis 07. Block 2 prüft
 | WM-28 | Einstellungen und Anlage | Projekt aus Vorlage beginnen, abbrechen. A über Settings öffnen, Quellen temporär umschalten und mit X schließen. Erneut prüfen. | Passende Höhe, Editor erhalten, ursprüngliche Quellen unverändert. | — / — / — | Nicht begonnen |
 | WM-29 | Bestätigungen | Bei Testkopien Rename, Reset, Löschen, offene Ziele und Speichern mit Backup einzeln öffnen und abbrechen. Speichern mit Backup ausschließlich auf A bestätigen. | Abbruch ohne Schreibvorgang. Nur bestätigte Teständerung samt Sicherung, sinnvoller Fokus. | — / — / — | Nicht begonnen |
 
-Fortsetzung: WM-02
+Fortsetzung: WM-04
