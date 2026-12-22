@@ -35,7 +35,7 @@ internal sealed partial class Tracker
         void Apply()
         {
             foreach(var plan in plans) plan.Apply(true);
-            if(closePicker) dialog=null;
+            if(closePicker) flow.Close(true);
         }
         if(!plans.Any(p=>p.NeedsConfirmation)) { Apply(); return; }
         string Detail(IScopedRequirement? x)=>x switch
@@ -48,7 +48,7 @@ internal sealed partial class Tracker
             PathFor(editor!.Data,change.Owner)+" · "+(change.Excluded
                 ? Word("Keep unchanged")+" · "+Detail(change.Before)
                 : Detail(change.Before)+" → "+Detail(change.After)));
-        Ask(Word("Review group changes")+"\n"+string.Join("\n",rows)+"\n"+Word("Apply only to compatible members?"),null,_=>Apply());
+        Ask(WindowKind.ReviewRequirements,Word("Review group changes")+"\n"+string.Join("\n",rows)+"\n"+Word("Apply only to compatible members?"),null,_=>Apply());
     }
 
     private void Automation(Node node, Node? parent)
@@ -123,7 +123,7 @@ internal sealed partial class Tracker
             try
             {
                 if(n is not Step && ImGui.MenuItem("+ "+(n is Instance?"Phase":Word("Step"))))
-                    Ask(Word(n is Instance?"New phase":"New step"),"",name=>tree.Add(n,name));
+                    Ask(n is Instance?WindowKind.NewPhase:WindowKind.NewStep,Word(n is Instance?"New phase":"New step"),"",name=>tree.Add(n,name));
                 if(n is not Instance)
                 {
                     if(ImGui.MenuItem(Word("+ Item"))) ItemPicker(tree,n);
@@ -132,8 +132,8 @@ internal sealed partial class Tracker
                 ImGui.Separator();
                 if(ImGui.MenuItem(Word("Manage group"))) Inspect(n);
                 Automation(n,parent);
-                if(ImGui.MenuItem(Word("Rename"))) Ask("Name",n.Name,name=>tree.EditText(n,name));
-                if(ImGui.MenuItem(Word("Description"))) Ask(Word("Description"),n.Description,description=>tree.EditText(n,description:description),true);
+                if(ImGui.MenuItem(Word("Rename"))) Ask(WindowKind.Rename,"Name",n.Name,name=>tree.EditText(n,name));
+                if(ImGui.MenuItem(Word("Description"))) Ask(WindowKind.Description,Word("Description"),n.Description,description=>tree.EditText(n,description:description),true);
                 if(n is Step step && ImGui.MenuItem(step.Manual?Word("Remove manual task"):Word("Require manual task"))) step.Manual=!step.Manual;
                 if(n is Step { Manual:true }) Tip(Word("Completion needs a deliberate action."));
                 if(ImGui.MenuItem(Word("Move up"))) deferred=()=>Move(-1);
@@ -143,7 +143,7 @@ internal sealed partial class Tracker
                     if(n is Instance inst) tree.Duplicate(inst);
                     else tree.Add(parent,n.Name+Word(" (copy)"),n);
                 };
-                if(ImGui.MenuItem(Word("Delete"))) Ask(Word("Remove ")+n.Name+Word(" and its mapped copies from the draft?"),null,_=>
+                if(ImGui.MenuItem(Word("Delete"))) Ask(WindowKind.DeleteNode,Word("Remove ")+n.Name+Word(" and its mapped copies from the draft?"),null,_=>
                 {
                     if(n is Instance inst) tree.DeleteInstance(inst); else tree.Remove(parent,n);
                 });
@@ -214,10 +214,9 @@ internal sealed partial class Tracker
     {
         string notes=m.Notes??"", source=m.Acquisition??"";
         var quality=m.Quality;
-        caption=Word("Edit material");
-        dialog=()=>
+        ShowDialog(WindowKind.EditMaterial,Word("Edit material"),()=>
         {
-            Text(ItemName(m.Item));
+            ImGui.TextWrapped(ItemName(m.Item));
             quality=QualityChoice(quality);
             ImGui.Separator();
             ImGui.TextColored(Gray,Word("Optional information"));
@@ -225,13 +224,13 @@ internal sealed partial class Tracker
             ImGui.InputTextWithHint(Word("Notes"),Word("Personal notes"),ref notes,512);
             bool duplicate=quality!=m.Quality && Structure.Lines(n).Any(x=>x.Key==new MaterialKey(m.Item,quality));
             if(duplicate) Warning(Word("Quality already present"));
-            if(!duplicate && (Btn(Word("Save")) || ImGui.IsKeyPressed(ImGuiKey.Enter)))
+            if(!duplicate && (Btn(Word("Save")) || KeyPressed(ImGuiKey.Enter)))
             {
                 var next=m with { Quality=quality,Acquisition=source,Notes=notes };
                 Review([tree.PlanMaterial(n,m.Key,next)],true);
             }
-            Same(); if(Cancel()) dialog=null;
-        };
+            Same(); if(Cancel()) flow.Close();
+        });
     }
 
     private void ItemPicker(Structure tree,Node node)
@@ -251,8 +250,7 @@ internal sealed partial class Tracker
             hits=options.Where(x=>Search.Match(x.Name,search)||x.Key.Item.ToString()==search).OrderBy(x=>x.Name).ToList();
         }
         Refresh();
-        caption=Word("Add materials");
-        dialog=()=>
+        ShowDialog(WindowKind.Materials,Word("Add materials"),()=>
         {
             ScopeChoice(ref individual);
             if(node is Step)
@@ -270,12 +268,12 @@ internal sealed partial class Tracker
             if(ImGui.InputTextWithHint("##find",Word("Item name, * or ID"),ref search,120)) Refresh();
             ImGui.InputInt(Word("Quantity"),ref quantity);
             Same(); if(Btn(Word("Set all"))) foreach(var key in chosen.Keys.ToArray()) chosen[key]=quantity;
-            ImGui.BeginChild("results",new System.Numerics.Vector2(0,200),true);
+            ImGui.BeginChild("results",new System.Numerics.Vector2(0,Math.Max(9*Unit,ImGui.GetContentRegionAvail().Y-(2+chosen.Count)*ImGui.GetFrameHeightWithSpacing())),true);
             try
             {
                 float height=ImGui.GetFrameHeightWithSpacing();
                 int start=Math.Clamp((int)(ImGui.GetScrollY()/height)-2,0,hits.Count);
-                int end=Math.Min(start+32,hits.Count);
+                int end=Math.Min(start+Math.Max(32,(int)(ImGui.GetWindowHeight()/height)+5),hits.Count);
                 if(start>0) ImGui.Dummy(new(1,start*height));
                 for(int i=start;i<end;i++)
                 {
@@ -298,7 +296,7 @@ internal sealed partial class Tracker
             }
             bool mixed=!perStep && chosen.Keys.Any(key=>Structure.Lines(node).Any(x=>x.Key==key && x.Individual!=individual));
             if(mixed) Warning(Word("Change the existing row's scope first"));
-            if(!mixed && (Btn($"{Word("Add selected")} ({chosen.Count})") || ImGui.IsKeyPressed(ImGuiKey.Enter)) && chosen.Count>0 && chosen.Values.All(q=>q>0))
+            if(!mixed && (Btn($"{Word("Add selected")} ({chosen.Count})") || KeyPressed(ImGuiKey.Enter)) && chosen.Count>0 && chosen.Values.All(q=>q>0))
             {
                 if(!perStep && chosen.Any(x=>(long)(Structure.Lines(node).Find(m=>m.Key==x.Key)?.Quantity??0)+x.Value>int.MaxValue)) throw new InvalidOperationException(Word("Quantity too large"));
                 List<RequirementPlan> plans=[];
@@ -311,8 +309,8 @@ internal sealed partial class Tracker
                 }
                 Review(plans,true);
             }
-            Same(); if(Cancel()) dialog=null;
-        };
+            Same(); if(Cancel()) flow.Close();
+        });
     }
 
     private void GoalPicker(Structure tree,Node node,Requirement? old=null)
@@ -324,8 +322,7 @@ internal sealed partial class Tracker
         uint row=old?.Target.Row??0;
         string name=old?.Name??"";
         var all=goals.Catalog(kind).ToArray();
-        caption=Word("Requirement");
-        dialog=()=>
+        ShowDialog(WindowKind.Goals,Word("Requirement"),()=>
         {
             if(old==null) ScopeChoice(ref individual);
             foreach(var type in Enum.GetValues<GoalKind>())
@@ -335,7 +332,7 @@ internal sealed partial class Tracker
                 }
             if(kind==GoalKind.JobLevel) ImGui.InputInt(Word("Level"),ref level);
             ImGui.InputTextWithHint("##goal",Word("Search by name or ID"),ref search,100);
-            ImGui.BeginChild("targets",new System.Numerics.Vector2(0,240),true);
+            ImGui.BeginChild("targets",new System.Numerics.Vector2(0,Math.Max(9*Unit,ImGui.GetContentRegionAvail().Y-2*ImGui.GetFrameHeightWithSpacing())),true);
             try
             {
                 foreach(var hit in all.Where(x=>Search.Match(x.Name,search)||x.Id.ToString()==search))
@@ -345,11 +342,11 @@ internal sealed partial class Tracker
                 }
             }
             finally { ImGui.EndChild(); }
-            if((Btn(Word("Save")) || ImGui.IsKeyPressed(ImGuiKey.Enter)) && row>0 && (kind==GoalKind.Mount || level>0))
+            if((Btn(Word("Save")) || KeyPressed(ImGuiKey.Enter)) && row>0 && (kind==GoalKind.Mount || level>0))
             {
                 Review([tree.PlanGoal(node,old,new Requirement { Individual=individual, Name=name, Target=new(kind,row,kind==GoalKind.JobLevel?level:null), Automatic=old?.Automatic??false })],true);
             }
-            Same(); if(Cancel()) dialog=null;
-        };
+            Same(); if(Cancel()) flow.Close();
+        });
     }
 }

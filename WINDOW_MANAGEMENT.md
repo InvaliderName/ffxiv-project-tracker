@@ -12,3 +12,12 @@ Basis bf67fa5, 0.3.3.3. KNOWN_ISSUES und PHASE_3_TESTS führen den im Hintergrun
 | Eingebettet und temporär | Gruppenleiste und Direktwahl im Editor, Gruppen-Popover linkPicker, Ordner-Popups, Kontextmenüs operations, project, node und rule, Untermenüs, Materialfilter, Sortier- und Operatorauswahl, Tooltips. ImGui-IDs im Elternkontext, keine separate dauerhafte Geometrie. Auswahl- und Ergebnislisten, Strukturbaum und Leisten bleiben Child-Bereiche. |
 
 WindowPolicy definiert Größenklassen, Identitäten, Platzierung und einmalige Fokusanforderungen mit Dialogkette. Keine Schemaänderung. Vorhandene Layoutschlüssel bleiben gültig. 392 lokale Checks einschließlich 17 neuer Prüfungen für Geometrie, Fokus, Dialoge und Layout-Backup. A isoliert getestet, noch keine geänderte Fensterdarstellung. Nächster Schritt B mit Anbindung und Testmatrix. Keine Freigabe zur Veröffentlichung.
+
+
+## B · Fensterintegration
+
+Letzter bestätigter Stand A c6433d5, [CI](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/51173591185) erfolgreich. Windows.cs zentralisiert Begin/End, Erstöffnung, Scrollen, Arbeitsflächen und Fokus. Alle Aufrufer verwenden WindowKind. Die vier alten Schalter und die Pop-out-Variable entfallen. Kein Fokus bei jedem Frame. Ein erneuter Aufruf desselben Entwurfs erhält seine Eingaben. Ein anderer Entwurf bleibt gesperrt. Beim Schließen einer Rückfrage über X oder Abbrechen bleibt der vorherige Dialog mitsamt Auswahl erhalten. Erfolgreiches Übernehmen darf die Kette schließen. Das Elternfenster hat bei aktivem Dialog kein schließbares X.
+
+Keine Migration. Der vorhandene Layout-Speicher sichert den letzten Stand beim Ersetzen. Die alten gemeinsam verwendeten ImGui-Einträge werden ignoriert. Arbeitsfenster haben skalierte Mindestmaße und individuelle persistente Geometrie, kompakte Fenster eine begrenzte Breite und automatische Höhe mit Scrollbereich. Die Hauptarbeitsfläche und bei aktivierten Viewports die gemeldeten Monitore einschließlich negativer Koordinaten dienen der Platzierung.
+
+Lokal 392 Checks bestanden. Zehn zusätzliche Prüfungen in einem isolierten temporären ImGui-Kontext mit Testdaten und Ersatzschrift erfolgreich. Fokus zwischen Editor und Hauptfenster, erneutes Aufrufen, Eingabe, lange Bestätigung, Rückkehr zur Eingabe, simuliertes X, Materialdialog, fehlende Kompaktspeicherung und Verkleinerung der Anzeigefläche. Neue Instanz 343 × 95, Edit Material 436 × 154. Keine Ingame-Ergebnisse. Nächster Schritt C mit Versionswechsel, Paket und manueller Testmatrix.

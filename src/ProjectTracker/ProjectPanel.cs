@@ -163,7 +163,7 @@ internal sealed partial class Tracker
             next.SetProgress(key,complete,step,goals.Values,true);
             Keep(store.Save(next));
         }
-        if (complete && p.NeedsConfirmation(key,step,goals.Values)) Ask(Word("Complete despite open goals?"),null,_=>Apply());
+        if (complete && p.NeedsConfirmation(key,step,goals.Values)) Ask(WindowKind.Complete,Word("Complete despite open goals?"),null,_=>Apply());
         else Apply();
     }
 

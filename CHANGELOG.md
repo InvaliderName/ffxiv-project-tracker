@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fensterzustände getrennt, kompakte Dialoge inhaltsabhängig dimensioniert, Öffnen und Rückkehr zum Aufrufer zentralisiert.
+
 - Window Management · Schlüssel, Größenklassen und Fokusmodell mit Regressionstests vorbereitet.
 
 ## 0.3.3.3 – 2026-12-22 (Testversion)

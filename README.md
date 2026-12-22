@@ -104,3 +104,6 @@ Unter Settings → Appearance → Display density (Einstellungen → Darstellung
 
 
 [Window Management](WINDOW_MANAGEMENT.md) dokumentiert die laufende technische Prüfung der Fenster.
+
+
+Fenster · Das Hauptfenster, beide Editorarten, Projektfenster und umfangreiche Auswahldialoge merken sich Ort und Größe. Ein erneuter Aufruf fokussiert den offenen Entwurf. X im untergeordneten Dialog kehrt zum Aufrufer zurück. Escape gilt für das fokussierte Fenster. Es bleibt bei einem aktiven Entwurf.

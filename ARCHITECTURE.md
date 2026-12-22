@@ -210,3 +210,6 @@ Lab.cs und LabComponents.cs enthalten übernommene Zeichen- und Interaktionsfunk
 
 
 WindowPolicy trennt stabile Identitäten, Layoutgrenzen und Fokusereignisse von der ImGui-Ausgabe. Siehe [Fensterinventar](WINDOW_MANAGEMENT.md).
+
+
+Windows.cs bindet WindowPolicy an ImGui an. Layout.Geometry bleibt pro Charakter im vorhandenen Format mit atomarem Austausch und .bak. PTnav, ProjectTracker und PT plus Projekt-GUID bleiben stabil. Die mehrdeutigen ImGui-Schlüssel PTeditor und PTdialog werden nicht vererbt oder gelöscht. Die Arbeitstypen PT.ProjectEditor, PT.PresetEditor, PT.Materials, PT.Goals, PT.Merge und PT.Compare haben eigene Einträge. Kompakte Fenster verwenden AlwaysAutoResize und NoSavedSettings. WindowFlow trägt Dialogkörper und Aufrufer durch verschachtelte Rückfragen.

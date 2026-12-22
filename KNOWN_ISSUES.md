@@ -158,3 +158,6 @@ Reale Schrift, Hover, Scrollen und Laufzeit bei vollständig geöffnetem Großpr
 
 
 Window Management A · Gemeinsame Dialog- und Editor-IDs als Ursache geteilter Geometrien identifiziert. [Analyse](WINDOW_MANAGEMENT.md).
+
+
+Window Management B · Die bekannten Fokus- und Größenprobleme sind im Code bearbeitet. Ingame offen bleiben insbesondere Popup-Übergänge, DPI, geänderte Bildschirmkonfiguration und Vordergrundverhalten.

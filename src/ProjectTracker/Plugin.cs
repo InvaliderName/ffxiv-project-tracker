@@ -63,7 +63,7 @@ public sealed class Plugin : IDalamudPlugin
         catch { Dispose(); throw; }
     }
 
-    private void Open() { ui.FocusMain = true; ui.Open = true; ui.Request = true; }
+    private void Open() { ui.ShowMain(); ui.Request = true; }
 
     private void Draw()
     {

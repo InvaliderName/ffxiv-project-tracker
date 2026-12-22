@@ -41,7 +41,7 @@ internal sealed partial class Tracker
         string Describe(Node node)=>PathFor(draft.Data,node)+" · "+(node.Group is Guid id?labels[id]:Word("Free"));
         var result=n.Group??source.Group;
         string action=result is Guid group?labels[group]:Word("New shared group");
-        Ask(Describe(source)+"\n"+Describe(n)+"\n→ "+action+"\n"+Word("Only the link changes. Use Merge structures to align existing content."),null,_=>
+        Ask(WindowKind.Connect,Describe(source)+"\n"+Describe(n)+"\n→ "+action+"\n"+Word("Only the link changes. Use Merge structures to align existing content."),null,_=>
         {
             LinkPicker.Connect(tree,source,n);
             ResetLinks();
@@ -70,7 +70,7 @@ internal sealed partial class Tracker
             Same(); if(Btn(Word("Groups"))) Inspect(src);
         }
         else directSource=null;
-        if(dialog==null && ImGui.IsKeyPressed(ImGuiKey.Escape) && !ImGui.IsAnyItemActive()) ResetLinks();
+        if(dialog==null && KeyPressed(ImGuiKey.Escape) && !ImGui.IsAnyItemActive()) ResetLinks();
         var room=ImGui.GetContentRegionAvail();
         bool side=settings.Links==LinkMode.Sidebar && room.X>=53*Unit;
         bool split=side && showLinks && Focus()!=null;
@@ -90,6 +90,7 @@ internal sealed partial class Tracker
             finally { ImGui.EndChild(); }
             return;
         }
+        if(dialog!=null) return;
         if(requestPicker || wasSide)
         {
             wasSide=false;
@@ -130,7 +131,7 @@ internal sealed partial class Tracker
         {
             if(n.Group==key) return;
             if(key is Guid id && n.Group.HasValue)
-                Ask(PathFor(draft.Data,n)+" · "+current+" → "+model.Label(id)+"? "+Word("The current membership will end."),null,_=>tree.Join(n,id,true));
+                Ask(WindowKind.SwitchGroup,PathFor(draft.Data,n)+" · "+current+" → "+model.Label(id)+"? "+Word("The current membership will end."),null,_=>tree.Join(n,id,true));
             else tree.Join(n,key);
         }
         if(n.Group is Guid key)
@@ -157,7 +158,7 @@ internal sealed partial class Tracker
             var members=groups[group].ToArray();
             if(n.Group!=group && Primary(Word("Assign")+" · "+model.Label(group))) { Assign(group); return; }
             if(members.Length>1 && Btn(Word("Merge structures"))) FusionDialog(draft,members[0].Element.Id,model.Label(group));
-            if(Btn(Word("Delete group"))) Ask(model.Label(group)+Word(" · Remove all memberships? Elements are kept."),null,_=>{
+            if(Btn(Word("Delete group"))) Ask(WindowKind.DeleteGroup,model.Label(group)+Word(" · Remove all memberships? Elements are kept."),null,_=>{
                 model.Delete(tree,rows,group);inspectGroup=null;
             });
         }

@@ -17,24 +17,10 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     private PresetStore library = null!;
     private Layout layout = null!, catalog = null!;
     private readonly HashSet<Guid> detached = [];
-    private Guid selected, template, focus;
+    private Guid selected, template;
     private bool selectProjects,geometryChanged,loadWarning;
-    private readonly HashSet<string> shownWindows = [];
     private bool navigator, initialized, dirty;
     private string notice = "";
-    public bool FocusMain;
-    private bool focusEditor,focusNav,focusDialog;
-    private Action? activeDialog;
-    private Action? dialog
-    {
-        get=>activeDialog;
-        set
-        {
-            if(value!=null && value!=activeDialog) focusDialog=true;
-            activeDialog=value;
-        }
-    }
-    private string caption = "";
     private Dictionary<uint,string>? names;
     private Dictionary<uint,string> Names => names ??= data.GetExcelSheet<Item>().Where(x => x.RowId != 0 && !x.Name.IsEmpty)
         .ToDictionary(x => x.RowId, x => x.Name.ExtractText());
@@ -59,37 +45,42 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
         if (hint.Length > 0) Tip(hint);
         return hit;
     }
-    private void Ask(string title, string? initial, Action<string> accept,bool allowEmpty=false)
+    private void Ask(WindowKind kind,string title,string? initial,Action<string> accept,bool allowEmpty=false)
     {
-        var input = initial ?? "";
-        var previous = dialog;
-        var priorCaption=caption;
-        dialog = () =>
+        var input=initial??"";
+        ShowDialog(kind,initial==null?Word("Confirm action"):title,()=>
         {
             ImGui.TextWrapped(title);
-            bool enter = initial != null && ImGui.InputText("##input",ref input,180,ImGuiInputTextFlags.EnterReturnsTrue);
-            if ((Primary(initial == null ? Word("Confirm") : Word("Save")) || enter) && (initial == null || allowEmpty || !string.IsNullOrWhiteSpace(input)))
+            if(initial!=null)
             {
+                if(ImGui.IsWindowAppearing()) ImGui.SetKeyboardFocusHere();
+                ImGui.SetNextItemWidth(-1);
+            }
+            bool enter=initial!=null && ImGui.InputText("##input",ref input,180,ImGuiInputTextFlags.EnterReturnsTrue);
+            if((Primary(initial==null?Word("Confirm"):Word("Save"))||enter) &&
+               (initial==null||allowEmpty||!string.IsNullOrWhiteSpace(input)))
+            {
+                var current=dialog;
                 accept(input.Trim());
-                if(dialog!=null){dialog=previous;caption=priorCaption;}
+                if(dialog==current)flow.Close();
+                return;
             }
             Same();
-            if (Btn(Word("Cancel")) || ImGui.IsKeyPressed(ImGuiKey.Escape)) {dialog = previous;caption=priorCaption;}
-        };
-        caption = initial==null?Word("Confirm action"):title;
+            if(Cancel())flow.Close();
+        });
     }
 
     private void OpenProject(Guid id, bool pop = false)
     {
-        if (detached.Contains(id)) { focus = id; return; }
+        if (detached.Contains(id)) { flow.Focus(new(WindowKind.Project,id)); return; }
         if (pop || settings.Separate && settings.Always)
         {
             detached.Add(id);
             if (selected == id) selected = default;
-            focus = id;
+            flow.Focus(new(WindowKind.Project,id));
             dirty = true;
         }
-        else { selected = id; Open = FocusMain = true; selectProjects=true; }
+        else { selected = id; ShowMain(); selectProjects=true; }
         if (!settings.Remember) layout.Expanded.Remove(id);
     }
 
@@ -101,8 +92,8 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     public void ClearProjects()
     {
         projects.Clear(); presets.Clear(); detached.Clear();
-        selected = template = focus = default;
-        dialog = null; shownWindows.Clear(); geometryChanged=false;
+        selected = template = default;
+        flow.Clear(); lastFrame.Clear(); running.Clear(); geometryChanged=false;
         initialized = dirty = navigator = false;
         notice = "";
         ClearSession();
@@ -138,20 +129,22 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
 
     private void DrawWorkspace()
     {
+        ReadScreens();
+        if(screens.Count==0)return;
         if (session.Character == 0)
         {
-            if (Open) Window("Project Tracker###ProjectTracker",ref Open, () => Text(Word("Log in to open projects.")));
+            if (Open) Window(new(WindowKind.Main),"Project Tracker",ref Open, () => Text(Word("Log in to open projects.")));
             return;
         }
         if (!initialized) Load();
         if (!Open && !settings.Remember && selected!=Guid.Empty) layout.Expanded.Remove(selected);
-        if (Open) Window("Project Tracker###ProjectTracker",ref Open, () =>
+        if (Open) Window(new(WindowKind.Main),"Project Tracker",ref Open, () =>
             Switcher("main",
                 (Word("Projects"), () =>
                 {
                     if (settings.Separate)
                     {
-                        if (Btn(Word("Open navigation"))) navigator = focusNav = true;
+                        if (Btn(Word("Open navigation"))) ShowNavigation();
                     }
                     else Navigation(false,false);
                     if (projects.TryGetValue(selected,out var p) && !detached.Contains(selected)) ProjectView(p,false);
@@ -167,21 +160,22 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
                 (Word("Settings"), Appearance),
                 (Word("Diagnostics"), () => Report())));
         if (settings.Separate && navigator)
-            Window(Word("Project navigation###PTnav"),ref navigator, () => Navigation(false,true), 290);
+            Window(new(WindowKind.Navigation),Word("Project navigation"),ref navigator, () => Navigation(false,true));
         foreach (var id in detached.ToArray())
         {
             if (!projects.TryGetValue(id,out var p)) continue;
             bool show = true;
-            if (focus == id) { ImGui.SetNextWindowFocus(); focus = default; }
-            Window($"{p.Name}###PT{id:N}", ref show, () => ProjectView(p,true));
+            Window(new(WindowKind.Project,id),p.Name, ref show, () => ProjectView(p,true));
             if (!show) { detached.Remove(id); dirty = true; }
         }
         DrawEditor();
-        if (dialog != null)
+        if(dialog is {} active)
         {
-            bool show = true;
-            Window(caption+"###PTdialog", ref show, dialog,900);
-            if (!show) dialog = null;
+            bool show=true;
+            Window(active.Id,active.Title,ref show,active.Body);
+            if(!show && dialog==active)flow.Close();
+            if(dialog==null && active.Owner.Kind is WindowKind.ProjectEditor or WindowKind.PresetEditor && editor==null)
+                ReturnFocus(editorOwner);
         }
         if(geometryChanged && !ImGui.IsMouseDown(ImGuiMouseButton.Left)) { dirty=true; geometryChanged=false; }
         if (dirty)
@@ -197,45 +191,6 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             catalog.Save(root,0);
             dirty = false;
         }
-    }
-
-    private void Window(string title,ref bool show,Action body,float width=830)
-    {
-        var key = title.Split("###").Last();
-        bool remember = initialized && (key=="PTnav" || key.StartsWith("PT") && key.Length==34);
-        if(remember && shownWindows.Add(key) && layout.Geometry.TryGetValue(key,out var box))
-        {
-            ImGui.SetNextWindowPos(new Vector2(box.X,box.Y));
-            ImGui.SetNextWindowSize(new Vector2(box.Width,box.Height));
-        }
-        else ImGui.SetNextWindowSize(new Vector2(width,540),ImGuiCond.FirstUseEver);
-        if(key=="PTeditor"&&focusEditor){ImGui.SetNextWindowFocus();focusEditor=false;}
-        if(key=="PTdialog"&&focusDialog){ImGui.SetNextWindowFocus();focusDialog=false;}
-        if(key=="PTnav"&&focusNav){ImGui.SetNextWindowFocus();focusNav=false;}
-        if(key=="ProjectTracker"&&FocusMain){ImGui.SetNextWindowFocus();FocusMain=false;}
-        var visible = ImGui.Begin(title,ref show);
-        try
-        {
-            if(!show) shownWindows.Remove(key);
-            if (!visible) return;
-            if(remember)
-            {
-                var pos=ImGui.GetWindowPos();
-                var size=ImGui.GetWindowSize();
-                var bounds=new Bounds(pos.X,pos.Y,size.X,size.Y);
-                if(layout.Geometry.GetValueOrDefault(key)!=bounds) { layout.Geometry[key]=bounds; geometryChanged=true; }
-            }
-            if (notice.Length > 0)
-            {
-                if (Btn(Word("Dismiss"))) notice = "";
-                Same(); ImGui.TextWrapped(Words.Error(notice,german));
-            }
-            bool blocked = dialog != null && !title.EndsWith("###PTdialog",StringComparison.Ordinal);
-            ImGui.BeginDisabled(blocked);
-            try { body(); } finally { ImGui.EndDisabled(); }
-        }
-        catch (Exception ex) { notice = ex.Message; }
-        finally { ImGui.End(); }
     }
 
     private void Appearance()
@@ -274,12 +229,12 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             if (!ImGui.Checkbox(label,ref value)) return false;
             dirty = true; save(); return true;
         }
-        if (Option(Word("Separate navigation window"),ref settings.Separate)) navigator = settings.Separate;
+        if (Option(Word("Separate navigation window"),ref settings.Separate)) { if(settings.Separate) ShowNavigation(); else navigator=false; }
         if (settings.Separate)
         {
             Option(Word("Always open projects in separate windows"),ref settings.Always);
             if (settings.Always) Option(Word("Restore open project windows on startup"),ref settings.Restore);
-            if (Btn(Word("Open navigation"))) navigator = focusNav = true;
+            if (Btn(Word("Open navigation"))) ShowNavigation();
         }
         Option(Word("Remember expanded/collapsed states"),ref settings.Remember);
         Text(Word("Progress bar style")); Same();
@@ -332,7 +287,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
         {
             if (Btn(preset ? Word("+ Preset") : Word("+ Project"))) NewDocument(preset);
             if (!vertical) Same();
-            if (Btn(Word("+ Folder"))) Ask(Word("Folder name"),"",name => { map.Folders.Add(new(Guid.NewGuid(),name)); dirty=true; });
+            if (Btn(Word("+ Folder"))) Ask(WindowKind.NewFolder,Word("Folder name"),"",name => { map.Folders.Add(new(Guid.NewGuid(),name)); dirty=true; });
             foreach (var f in map.Folders.ToArray())
             {
                 if (!vertical) Same();
@@ -340,10 +295,11 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
                 if (!ImGui.BeginPopup("dir"+f.Id)) continue;
                 try
                 {
-                    if (Btn(Word("Rename"))) Ask(Word("Rename folder"),f.Name,name=>{ map.Folders[map.Folders.IndexOf(f)] = f with { Name=name }; dirty=true; });
+                    if (Btn(Word("Rename"))) Ask(WindowKind.RenameFolder,Word("Rename folder"),f.Name,name=>{ map.Folders[map.Folders.IndexOf(f)] = f with { Name=name }; dirty=true; });
                     Same(); if (Btn(Word("Up"))) { map.Move(f,-1); dirty=true; }
                     Same(); if (Btn(Word("Down"))) { map.Move(f,1); dirty=true; }
-                    Same(); if (Btn(Word("Delete"))) Ask(Word("Remove folder and keep all entries?"),null,_=>{map.Remove(f);dirty=true;});
+                    Same(); if (Btn(Word("Delete"))) Ask(WindowKind.DeleteFolder,Word("Remove folder and keep all entries?"),null,_=>{map.Remove(f);dirty=true;});
+                    if(dialog!=null) ImGui.CloseCurrentPopup();
                     ImGui.Separator();
                     foreach (var id in ids.Where(id=>map.InFolder.GetValueOrDefault(id)==f.Id).OrderBy(Name)) Entry(id);
                 }

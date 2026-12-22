@@ -21,11 +21,19 @@ internal sealed partial class Tracker
     private Action? deferred;
     private void Start(Draft draft)
     {
-        if (editor != null) throw new InvalidOperationException(Word("Save or cancel the open draft first."));
+        if(editor!=null)
+        {
+            flow.Focus(EditorId(editor));
+            if(draft.Project?.Id==editor.Project?.Id && draft.Template==editor.Template &&
+                (draft.Project!=null || draft.Data.Id==editor.Data.Id)) return;
+            throw new InvalidOperationException(Word("Save or cancel the open draft first."));
+        }
         layout.Expanded.Remove(Guid.Empty);
         ResetLinks(); structureSearch=""; details=draft.Name.Length==0;
-        editor=draft; focusEditor=true;
-        dialog=null;
+        editorOwner=dialog?.Owner??drawing;
+        editor=draft;
+        flow.Close(true);
+        flow.Focus(EditorId(draft));
     }
     partial void ClearSession()
     {
@@ -54,17 +62,16 @@ internal sealed partial class Tracker
     partial void NewDocument(bool preset)
     {
         if (preset) { Start(new(Structure.Empty(Word("New preset")),Word("New preset"),true,null,null)); return; }
-        caption=Word("Create project");
-        dialog=()=>
+        ShowDialog(WindowKind.CreateProject,Word("Create project"),()=>
         {
-            if (Btn(Word("Empty Project"))) Start(new(Structure.Empty(Word("New project")),Word("New project"),false,null,null));
+            if (Btn(Word("Empty Project"))) { Start(new(Structure.Empty(Word("New project")),Word("New project"),false,null,null)); return; }
             ImGui.Separator(); Text(Word("From Preset"));
             foreach(var d in presets.Values.OrderBy(x=>x.Name))
-                if (Btn(d.Name+"##"+d.Id)) FromPreset(d);
-            if (Cancel()) dialog=null;
-        };
+                if (Btn(d.Name+"##"+d.Id)) { FromPreset(d); return; }
+            if (Cancel()) flow.Close();
+        });
     }
-    private static bool Cancel() => Btn(Word("Cancel")) || ImGui.IsKeyPressed(ImGuiKey.Escape);
+    private static bool Cancel() => Btn(Word("Cancel")) || KeyPressed(ImGuiKey.Escape);
     private void SavePreset(Preset d)
     {
         var result=library.Save(d);
@@ -79,9 +86,9 @@ internal sealed partial class Tracker
             var d=presets[id];
             if (ImGui.MenuItem(Word("Create Project"))) FromPreset(d);
             if (ImGui.MenuItem(Word("Edit"))) EditPreset(d);
-            if (ImGui.MenuItem(Word("Rename"))) Ask(Word("Preset name"),d.Name,name=>SavePreset(d with { Name=name }));
+            if (ImGui.MenuItem(Word("Rename"))) Ask(WindowKind.RenamePreset,Word("Preset name"),d.Name,name=>SavePreset(d with { Name=name }));
             if (ImGui.MenuItem(Word("Duplicate"))) EditPreset(d.Duplicate(d.Name+Word(" (copy)")));
-            if (ImGui.MenuItem(Word("Delete"))) Ask(Word("Delete preset ")+d.Name+Word("? Existing projects will remain available."),null,_=>
+            if (ImGui.MenuItem(Word("Delete"))) Ask(WindowKind.DeletePreset,Word("Delete preset ")+d.Name+Word("? Existing projects will remain available."),null,_=>
             {
                 library.Delete(id,d.Version); presets.Remove(id); catalog.InFolder.Remove(id); dirty=true;
             });
@@ -91,9 +98,9 @@ internal sealed partial class Tracker
         if(p.Status!=ProjectStatus.Archived)
         {
             if(ImGui.MenuItem(Word("Edit Project"))) EditProject(p);
-            if(ImGui.MenuItem(Word("Rename"))) Ask(Word("Project name"),p.Name,name=>Keep(store.Save(p with { Name=name })));
+            if(ImGui.MenuItem(Word("Rename"))) Ask(WindowKind.RenameProject,Word("Project name"),p.Name,name=>Keep(store.Save(p with { Name=name })));
             if(ImGui.MenuItem(Word("Project Settings"))) ProjectSettings(p);
-            if(ImGui.MenuItem(Word("Reset Project"))) Ask(Word("Reset all progress and overrides for ")+p.Name+Word("? Current goals may complete again."),null,_=>Keep(store.Reset(p)));
+            if(ImGui.MenuItem(Word("Reset Project"))) Ask(WindowKind.ResetProject,Word("Reset all progress and overrides for ")+p.Name+Word("? Current goals may complete again."),null,_=>Keep(store.Reset(p)));
         }
         if(ImGui.MenuItem(Word("Duplicate Project"))) { var copy=store.Duplicate(p); Keep(copy); OpenProject(copy.Id); }
         if(ImGui.MenuItem(Word("Save as Preset"))) EditPreset(p.Definition.Duplicate(p.Name));
@@ -106,7 +113,7 @@ internal sealed partial class Tracker
             }
             finally { ImGui.EndMenu(); }
         }
-        if(ImGui.MenuItem(Word("Delete Project"))) Ask(Word("Delete project ")+p.Name+Word(" and its progress?"),null,_=>
+        if(ImGui.MenuItem(Word("Delete Project"))) Ask(WindowKind.DeleteProject,Word("Delete project ")+p.Name+Word(" and its progress?"),null,_=>
         {
             store.Delete(p); goals.Forget(id); projects.Remove(id); detached.Remove(id);
             layout.InFolder.Remove(id); layout.Expanded.Remove(id); dirty=true;
@@ -117,14 +124,15 @@ internal sealed partial class Tracker
     {
         if(editor is not {} e) return;
         bool show=true;
-        Window((e.Template?Word("Preset editor"):Word("Project editor"))+"###PTeditor",ref show,()=>
+        bool cancelled=false;
+        Window(EditorId(e),e.Template?Word("Preset editor"):Word("Project editor"),ref show,()=>
         {
             string summary=StructureSummary(e.Data);
             Lab.Title(Word(e.Template?"Preset editor":"Project editor").ToUpperInvariant(),e.Name,summary);
             Tip(e.Name+"\n"+e.Data.Description);
             if(ImGui.IsItemClicked()) details=!details;
             if(Primary(Word("Save"))) { SaveDraft(e); return; }
-            Same(); if(Btn(Word("Cancel")) || dialog==null && !showLinks && directSource==null && !ImGui.IsAnyItemActive() && !ImGui.IsPopupOpen("",ImGuiPopupFlags.AnyPopup) && ImGui.IsKeyPressed(ImGuiKey.Escape)) { editor=null; return; }
+            Same(); if(Btn(Word("Cancel")) || dialog==null && !showLinks && directSource==null && !ImGui.IsAnyItemActive() && !ImGui.IsPopupOpen("",ImGuiPopupFlags.AnyPopup) && KeyPressed(ImGuiKey.Escape)) { cancelled=true; editor=null; return; }
             Same(); if(Btn(Word("Edit"))) details=!details;
             Flow(16); Automation(e.Data,null);
             if(details)
@@ -136,7 +144,7 @@ internal sealed partial class Tracker
                 if(ImGui.InputTextWithHint("##desc",Word("Description"),ref desc,1024)) e.Data.Description=desc;
             }
             if(!e.Template) { Flow(15); if(Btn(Word("Project Settings"))) SettingsDialog(e); }
-            Flow(11); if(Btn(Word("+ Instance"))) Ask(Word("New instance"),"",name=>e.Data.Instances.Add(new(){Name=name}));
+            Flow(11); if(Btn(Word("+ Instance"))) Ask(WindowKind.NewInstance,Word("New instance"),"",name=>e.Data.Instances.Add(new(){Name=name}));
             Flow(9); if(Btn(Word("Groups")) && e.Data.Instances.Count>0)
                 Inspect(e.Data.Instances.FirstOrDefault(x=>x.Id==selection.GetValueOrDefault(Guid.Empty))??e.Data.Instances[0]);
             e.Errors=Issues(e);
@@ -146,8 +154,9 @@ internal sealed partial class Tracker
             LinkWorkspace(e);
             deferred?.Invoke(); deferred=null;
             if(!ImGui.IsMouseDown(ImGuiMouseButton.Left)) dragging=null;
-        },1160);
-        if(!show) { editor=null; dialog=null; }
+        });
+        if(!show) editor=null;
+        if(editor==null && dialog==null && (!show || cancelled || e.Template || e.Project!=null))ReturnFocus(editorOwner);
     }
 
     private void Warning(string error)
@@ -182,7 +191,7 @@ internal sealed partial class Tracker
             }
             if(migration.Changes.Any(x=>x.Type==ChangeType.Structure || x.Type==ChangeType.Materials))
             {
-                Ask(string.Join("\n",Differences(latest,migration))+Word("\nSave with backup?"),null,_=>Commit());
+                Ask(WindowKind.SaveChanges,string.Join("\n",Differences(latest,migration))+Word("\nSave with backup?"),null,_=>Commit());
                 return;
             }
             Commit();
@@ -197,11 +206,11 @@ internal sealed partial class Tracker
 
     private void SettingsDialog(Draft e)
     {
-        caption=e.Template?Word("Preset settings"):Word("Project settings");
+
         var original=e;
         e=new Draft(e.Data,e.Name,e.Template,e.Project,e.Source) { Inventory=e.Inventory with { Sources=e.Inventory.Sources.ToHashSet() } };
 
-        dialog=()=>
+        ShowDialog(e.Template?WindowKind.PresetSettings:WindowKind.ProjectSettings,Word(e.Template?"Preset settings":"Project settings"),()=>
         {
             if(!e.Template && ImGui.CollapsingHeader(Word("General · Inventory sources"),ImGuiTreeNodeFlags.DefaultOpen))
             {
@@ -216,21 +225,17 @@ internal sealed partial class Tracker
                     if(ImGui.Checkbox(name,ref use)) { if(use)e.Inventory.Sources.Add(source);else e.Inventory.Sources.Remove(source); }
                 }
             }
-            if(Primary(Word("Apply to draft"))) { original.Inventory=e.Inventory; dialog=null;}
-            Same(); if(Cancel()) dialog=null;
-        };
+            if(Primary(Word("Apply to draft"))) { original.Inventory=e.Inventory; flow.Close();}
+            Same(); if(Cancel()) flow.Close();
+        },EditorId(original));
     }
     private void FusionDialog(Draft e,Guid member,string groupName)
     {
-        var previous=dialog;
         Dictionary<Guid,Guid> choices=[];
         var tree=new Structure(e.Data);
         var plan=tree.Preview(member);
-        var priorTitle=caption;
-        caption=Word("Merge preview")+" · "+groupName;
-        void Back(){ dialog=previous;caption=priorTitle; }
         Dictionary<Guid,Fusion> options=[];
-        dialog=()=>
+        ShowDialog(WindowKind.Merge,Word("Merge preview")+" · "+groupName,()=>
         {
             ImGui.TextWrapped(Word("Individual requirements stay with their owners."));
             Text(Word("Open decisions")+" · "+plan.Conflicts.Count);
@@ -268,21 +273,20 @@ internal sealed partial class Tracker
             else
             {
                 foreach(var error in Validation.Errors(plan.Draft)) Warning(Presentation.Issue(error,ItemName,german));
-                if(Primary(Word("Apply to draft"))) { e.Data=plan.Draft; Back(); }
+                if(Primary(Word("Apply to draft"))) { e.Data=plan.Draft; flow.Close(); }
             }
-            if(Cancel()) Back();
-        };
+            if(Cancel()) flow.Close();
+        });
     }
 
     partial void ComparePreset(Project p,Preset current)
     {
-        caption=Word("Compare with ")+current.Name;
         Dictionary<string,Choice> answers=[];
         bool newer=current.Version>p.Definition.Version;
         Migration Preview()=>newer ? store.Preview(p,current.Version,choices:answers) : store.PreviewEdit(p,current);
         var plan=Preview();
         var localChanges=LocalChanges(p.Basis??p.Definition,p.Definition).ToArray();
-        dialog=()=>
+        ShowDialog(WindowKind.Compare,Word("Compare with ")+current.Name,()=>
         {
             Text($"{p.Name} · v{p.Definition.Version} → v{current.Version}");
             if(localChanges.Length>0 && ImGui.CollapsingHeader(Word("Local project")+" · "+localChanges.Length))
@@ -318,13 +322,13 @@ internal sealed partial class Tracker
                 if(plan.Changes.Count==0) Text(Word("No structural changes to apply."));
                 if(p.Status!=ProjectStatus.Archived && (newer || plan.Changes.Count>0) &&
                     Primary(newer?Word("Apply update with backup"):Word("Replace local definition with preset")))
-                    Ask(Word("Apply these changes with a backup?"),null,_=>
+                    Ask(WindowKind.ApplyPreset,Word("Apply these changes with a backup?"),null,_=>
                     {
                         Keep(newer?store.Upgrade(p,current.Version,choices:answers):store.Edit(p,current,p.Name));
-                        dialog=null;
+                        flow.Close(true);
                     });
             }
-            if(Cancel()) dialog=null;
-        };
+            if(Cancel()) flow.Close();
+        });
     }
 }

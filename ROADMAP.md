@@ -163,3 +163,6 @@ Nach A und B zuerst Ingame-Vergleich und Zwischenabnahme. Danach C Funktionsinte
 
 
 Window Management A · Inventar und getestete Größen- und Fokusregeln vorbereitet. Anbindung und Spielprüfung offen.
+
+
+Window Management B · Renderer und Dialogaufrufe integriert, lokal geprüft. Paket- und Ingame-Prüfung folgen.
