@@ -130,7 +130,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     {
         if(Open || navigator || detached.Count>0 || editor!=null || dialog!=null)
         {
-            using var theme = new Theme();
+            using var theme = new Theme(settings.Density);
             DrawWorkspace();
         }
         else DrawWorkspace();
@@ -246,6 +246,16 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             var label=mode switch { ViewMode.Hierarchy=>Word("Hierarchy"),ViewMode.Sections=>Word("Sections"),_=>"Hybrid" };
             if(mode!=ViewMode.Hybrid) Same();
             if(ImGui.RadioButton(label,Presentation.LayoutOrDefault(settings.View)==mode)) { settings.View=mode;save(); }
+        }
+        ImGui.TextColored(Violet,Word("Density"));
+        foreach(var density in new[]{DisplayDensity.Comfortable,DisplayDensity.Compact,DisplayDensity.Dense})
+        {
+            if(density!=DisplayDensity.Comfortable) Flow(9);
+            if(ImGui.RadioButton(Word(density.ToString()),settings.Density==density))
+            {
+                settings.Density=density;
+                save();
+            }
         }
         ImGui.TextColored(Violet,Word("Editor links"));
         foreach(var style in Enum.GetValues<LinkMode>())

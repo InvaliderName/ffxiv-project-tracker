@@ -157,3 +157,6 @@ Die ImGuiLab-Oberfläche und die drei Gruppenbedienarten sind in den Tracker int
 ## UI-Integration
 
 Nach A und B zuerst Ingame-Vergleich und Zwischenabnahme. Danach C Funktionsintegration, D übrige Fenster und E Regression und Abnahme. [Prüfplan](UI_LAB_TESTPLAN.md).
+
+
+0.3.3.3 · Anpassung der Dichte für die Zwischenabnahme B umgesetzt. Keine Freigabe der folgenden Arbeitspakete.

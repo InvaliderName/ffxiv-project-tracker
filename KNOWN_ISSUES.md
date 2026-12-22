@@ -152,3 +152,6 @@ Die ImGui-Probe verwendet eine Ersatzschrift. Lange Namen werden teilweise gekü
 ## Lab-Integration B
 
 Reale Schrift, Hover, Scrollen und Laufzeit bei vollständig geöffnetem Großprojekt noch ingame prüfen. Lokale Messwerte und Unterschiede siehe [Vergleich](UI_LAB_PROGRESS.md).
+
+
+0.3.3.3 · Kompakte Bedienflächen und Umbruch des Kopfbereichs bei Spielschrift, langer deutscher Beschriftung und individueller UI-Skalierung ingame prüfen. Sehr lange Namen bleiben per Tooltip lesbar.

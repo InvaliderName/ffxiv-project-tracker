@@ -204,3 +204,6 @@ InstanceWidth und GroupWidth sind unabhängige Anzeigeoptionen in Textzeilen. Nu
 ## Lab-Komponenten
 
 Lab.cs und LabComponents.cs enthalten übernommene Zeichen- und Interaktionsfunktionen. ProjectPanel und Editor liefern echte Baumdaten und Aktionen, Matrix liefert Gruppen. Presentation trennt Anzeigetexte von gespeicherten Namen. Quellstand und Pflege siehe [Integrationsprotokoll](UI_LAB_PROGRESS.md).
+
+
+0.3.3.3 · AppearanceSettings.Density ist eine additive Darstellungsoption mit Standard Compact. LayoutMetrics steuert Lab-Zeichnung und Trefferflächen in logischen Einheiten sowie die Theme-Abstände. Die Kopfkarte reserviert anhand gemessener Textbreiten Platz für Aktionen. Keine Migration von Fach- oder Inventardaten.

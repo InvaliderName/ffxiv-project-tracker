@@ -33,3 +33,10 @@ Lokal mit .NET 10 und Dalamud API 15 kompiliert. 366 Checks inklusive vier neuer
 Orientierungswerte für CPU-Zeit je Frame über fünf Frames nach drei Aufwärmframes bei 1050 px mit vollständig geöffnetem Testpreset und Seitenleiste. Hybrid 1,47 ms, Hierarchy 4,90 ms, Sections 6,11 ms. Hierarchy mit Popover in einer Stichprobe bis 13 ms. Ohne Spiel, Inventar und GPU. Die kurze Stichprobe erlaubt keine belastbare Performanceabnahme.
 
 Am 22.12.2026 nach Freigabe [0.3.3.2](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.3.2) über den bestehenden Kanal veröffentlicht. B in 0eda66f, Release in 8f9f90a. [GitHub Actions](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/51131619330) mit 366 erfolgreichen Checks, 0 Warnungen, 0 Fehlern und gültigem Paket. Öffentliche Downloads von repo.json und latest.zip per Hash bestätigt. Einmaligen Auslöser wieder auf manuellen Workflow zurückgestellt. [Ingame-Block 1](UI_LAB_TESTPLAN.md) und gestalterische Zwischenfreigabe offen. C bis E einschließlich Detailintegration der Anforderungen, weiterer Dialoge und Abschlussbericht folgen erst nach Freigabe.
+
+
+## B · Dichtekorrektur 0.3.3.3
+
+Rückmeldung zum Ingame-Bild von 0.3.3.2 mit zehn Instanzen. Zu hoher Kopf und gedrängte Ansicht bei kleinerem Fenster. Bestehende Lab-Komponenten nutzen nun drei gemeinsame Maßsätze. Compact verwendet 54 Einheiten für die Karte, 44 für die Liste und 32/28 für Phasen/Steps. Comfortable bewahrt die bisherigen Zeilenhöhen. Dense verwendet 27/24. Aktionen und Fortschritt stehen direkt in der Karte, Projektstatus bei Bedarf darunter. Bei ausreichender Breite stehen Werkzeuge neben den Tabs. Zähler im Tooltip und bei Platz oben in der Karte. Instanznamen erhalten bei Bedarf Platz vom Balken.
+
+Lokaler Build und Paketprüfung erfolgreich. 375 Checks. Temporäre native ImGui-Probe mit Ersatzschrift, 10/80/530, drei Dichten × drei Layouts × drei Gruppenmodi × drei Breiten (650, 1050, 1450) × Ansicht und Editor ergab 162 Renderfälle ohne Ausnahme. Separate simulierte Zieh-, Speicher- und Rücksetzprobe beider Teiler. Stichproben der Darstellung geprüft. Keine Spielprüfung oder Abnahme.

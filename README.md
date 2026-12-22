@@ -98,3 +98,6 @@ In Hybrid die senkrechte Linie rechts der Instanzen ziehen. Im Editor lässt sic
 ## ImGuiLab · Zwischenstand B
 
 [Vergleich und Grenzen](UI_LAB_PROGRESS.md) · [Manuelle Prüfungen](UI_LAB_TESTPLAN.md). Der Tracker läuft eigenständig.
+
+
+Unter Settings → Appearance → Display density (Einstellungen → Darstellung → Darstellungsdichte) sind Comfortable, Compact (Standard) und Dense global für alle Layouts und Editoren wählbar. Bei wenig Platz rücken Status und Werkzeuge in eine weitere Zeile.

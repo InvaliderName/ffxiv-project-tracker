@@ -109,7 +109,8 @@ internal sealed partial class Tracker
             }
             activeTabs[key]=selected;
             ImGui.SetCursorPosX(left);
-            Lab.Gap();
+            if(id=="project" && selected==0 && width-used>Unit*24) Lab.Same(10);
+            else if(Lab.Size.Spacing==3) Lab.Gap();
             items[selected].Body();
         }
         finally { ImGui.PopID(); }

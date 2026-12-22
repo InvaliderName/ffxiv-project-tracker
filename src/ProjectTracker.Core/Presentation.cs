@@ -1,5 +1,18 @@
 namespace ProjectTracker.Core;
 
+public enum DisplayDensity { Compact, Comfortable, Dense }
+
+public readonly record struct LayoutMetrics(int Tab,int Title,int Item,int InstanceHeight,int PhaseHeight,int StepHeight,int Badge,int Padding,int Spacing)
+{
+    public static LayoutMetrics For(DisplayDensity density)=>density switch
+    {
+        DisplayDensity.Comfortable=>new(31,76,54,45,41,36,25,7,3),
+        DisplayDensity.Dense=>new(23,48,39,34,27,24,19,2,1),
+        _=>new(26,54,44,38,32,28,21,4,2)
+    };
+    public int Row(Node n)=>n is Instance?InstanceHeight:n is Phase?PhaseHeight:StepHeight;
+}
+
 public enum ViewMode { Hybrid, Hierarchy, Sections }
 
 public enum LinkMode { Popover, Sidebar, Direct }
@@ -28,6 +41,7 @@ public static class LinkPicker
 [Serializable]
 public class AppearanceSettings
 {
+    public DisplayDensity Density { get; set; } = DisplayDensity.Compact;
     public float InstanceWidth { get; set; }
     public float GroupWidth { get; set; }
     public LinkMode Links { get; set; } = LinkMode.Sidebar;

@@ -65,6 +65,18 @@ internal static class MatrixTests
         check(new AppearanceSettings().Links==LinkMode.Sidebar && Words.Get("Unlink",true)=="Lösen","default and localization");
         check(MatrixModel.Heights([80,800,900],680,60).SequenceEqual([80f,300f,300f]),"redistribute short table space");
         check(MatrixModel.Heights([0,0,900],680,60)[2]==680,"collapsed sections free height");
+        var metrics=LayoutMetrics.For(DisplayDensity.Compact);
+        check(metrics.PhaseHeight==32 && metrics.StepHeight==28 && metrics.Item==44 && metrics.Title==54,"compact metrics");
+        check(LayoutMetrics.For((DisplayDensity)999)==metrics,"unknown density falls back to compact");
+        check(System.Text.Json.JsonSerializer.Deserialize<AppearanceSettings>("{}")!.Density==DisplayDensity.Compact,"legacy settings default density");
+        foreach(var density in Enum.GetValues<DisplayDensity>())
+        {
+            var sizes=LayoutMetrics.For(density);
+            check(sizes.StepHeight>=14+2*sizes.Padding && sizes.Badge<=sizes.StepHeight && sizes.Title>=2*(14+2*sizes.Padding),"density control fit "+density);
+            var saved=new AppearanceSettings{Density=density,InstanceWidth=17,GroupWidth=19,View=ViewMode.Sections,Links=LinkMode.Direct};
+            var copy=System.Text.Json.JsonSerializer.Deserialize<AppearanceSettings>(System.Text.Json.JsonSerializer.Serialize(saved))!;
+            check(copy.Density==density && copy.InstanceWidth==17 && copy.GroupWidth==19 && copy.View==saved.View && copy.Links==saved.Links,"density and divider persistence "+density);
+        }
         check(Presentation.InstanceLabel("Paladin (Excalibur + Aegis)","8")==("Paladin","Excalibur + Aegis"),"split optional instance subtitle");
         check(Presentation.InstanceLabel("Lot 5","8")==("Lot 5","8"),"arbitrary name stays intact");
         check(Presentation.StepLabel("1 - Weapon",1)=="Weapon" && Presentation.StepLabel("02 - Oil",2)=="Oil","avoid duplicate ordinal");

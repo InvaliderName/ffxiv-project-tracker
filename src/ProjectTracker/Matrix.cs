@@ -50,10 +50,10 @@ internal sealed partial class Tracker
 
     private void LinkBadge(Node node,string label,int count,Draft draft)
     {
-        float height=node is Instance?45:node is Phase?41:36;
+        float height=Lab.Size.Row(node);
         if(Lab.Hit("##link",99,height,out var at,out var hot)) PickLink(draft,node);
-        Lab.Badge(at+Lab.V(0,(height-25)/2),91,label,count);
-        if(hot) ImGui.GetWindowDrawList().AddRect(at+Lab.V(0,(height-25)/2),at+Lab.V(91,(height+25)/2),Ink(Violet),Space);
+        Lab.Badge(at+Lab.V(0,(height-Lab.Size.Badge)/2),91,label,count);
+        if(hot) ImGui.GetWindowDrawList().AddRect(at+Lab.V(0,(height-Lab.Size.Badge)/2),at+Lab.V(91,(height+Lab.Size.Badge)/2),Ink(Violet),Space);
         if(ImGui.IsItemClicked(ImGuiMouseButton.Right)) Inspect(node);
         if(hot) Tip(PathFor(draft.Data,node)+"\n"+label+" · "+LinkTitle(settings.Links)+"\n"+Word("Manage group"));
     }

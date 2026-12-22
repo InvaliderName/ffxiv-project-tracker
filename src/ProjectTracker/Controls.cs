@@ -115,8 +115,8 @@ internal sealed partial class Tracker
             };
         }
         Lab.Same(0);
-        if(Lab.Hit("##tools",30,n is Instance?45:n is Phase?41:36,out var pos,out var hot)) ImGui.OpenPopup("node");
-        Lab.Text(pos,4,n is Step?8:10,"...",hot?Lab.White:Lab.Muted,15);
+        if(Lab.Hit("##tools",30,Lab.Size.Row(n),out var pos,out var hot)) ImGui.OpenPopup("node");
+        Lab.Text(pos,4,(Lab.Size.Row(n)-17)/2f,"...",hot?Lab.White:Lab.Muted,15);
         Tip(Word("Edit, move, duplicate or delete"));
         if(ImGui.BeginPopup("node"))
         {

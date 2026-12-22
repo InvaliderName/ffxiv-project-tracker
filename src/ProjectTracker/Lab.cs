@@ -6,6 +6,7 @@ namespace ProjectTracker;
 
 internal static partial class Lab
 {
+    internal static Core.LayoutMetrics Size=Core.LayoutMetrics.For(Core.DisplayDensity.Compact);
     internal const int White=0xedf0f7, Muted=0xa6aec1, Violet=0xc5afff, Edge=0x343448,
         Bg=0x111520, Card=0x171b28, Raised=0x222337, Active=0x342950, Hover=0x332c4b,
         Purple=0x76569f, Mint=0x65dab0, Rose=0xff99aa;
@@ -54,9 +55,9 @@ internal static partial class Lab
     }
     internal static bool Button(string id,string name,float w,bool active=false,int color=White)
     {
-        bool hit=Hit(id,w,31,out var pos,out bool hot);
-        Box(pos,w,31,hot?Hover:active?Active:Raised,active?Purple:Edge);
-        Text(pos,Math.Max(5,(w-ImGui.CalcTextSize(name).X/Scale)/2),8,name,active?Violet:color,14,w-8);
+        bool hit=Hit(id,w,Size.Tab,out var pos,out bool hot);
+        Box(pos,w,Size.Tab,hot?Hover:active?Active:Raised,active?Purple:Edge);
+        Text(pos,Math.Max(5,(w-ImGui.CalcTextSize(name).X/Scale)/2),(Size.Tab-14)/2f,name,active?Violet:color,14,w-8);
         return hit;
     }
     internal static void Child(string id,float w,float h,Action draw)

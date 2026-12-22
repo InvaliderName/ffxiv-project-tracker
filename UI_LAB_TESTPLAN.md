@@ -20,3 +20,8 @@ Je Block vorherigen Block und Freigabe voraussetzen. Innerhalb in ID-Reihenfolge
 ## Protokoll
 
 01 bis 10 jeweils **Nicht begonnen**. Ist, funktionale und ergonomische Abweichungen noch unbekannt. Alle Schritte offen. Nächste ID 01 nach Veröffentlichung. Lokale Simulation siehe [Entwicklungsstand](UI_LAB_PROGRESS.md).
+
+
+### Ergänzung zu Block 1 · 0.3.3.3
+
+01–03 auf 0.3.3.3 ausführen. Für 01 vor dem Update die bisherigen Breiten und Daten notieren. 02 zusätzlich in der Projektansicht mit dem großen Testprojekt durchführen. 03a nach 03 mit COMFORTABLE, COMPACT und DENSE in Deutsch und Englisch bei 650/1050/1450 px wiederholen. Titel, Status, Presetvergleich, Aktionsbuttons, Fortschritt, Umschalten, Checkboxen und Aufklappen auf getrennte Klickbereiche prüfen. Nach Neustart Dichte und Schiebeleisten kontrollieren. Auf Ausgangswerte zurückstellen. 03a nicht begonnen, Ist und Abweichungen offen. Danach Zwischenabnahme.

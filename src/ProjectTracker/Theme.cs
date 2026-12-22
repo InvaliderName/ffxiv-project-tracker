@@ -17,15 +17,16 @@ internal sealed partial class Tracker
     {
         private int colors;
         private void Set(ImGuiCol id,int rgb) { ImGui.PushStyleColor(id,Hex(rgb)); colors++; }
-        public Theme()
+        public Theme(DisplayDensity density=DisplayDensity.Compact)
         {
+            Lab.Size=LayoutMetrics.For(density);
             foreach(var (id,color) in Lab.Colors) Set(id,color);
             Set(ImGuiCol.TableHeaderBg,Lab.Raised); Set(ImGuiCol.CheckMark,Lab.Violet);
             Set(ImGuiCol.Separator,Lab.Edge); Set(ImGuiCol.SliderGrab,Lab.Purple);
             Set(ImGuiCol.FrameBgHovered,Lab.Hover); Set(ImGuiCol.FrameBgActive,Lab.Active);
             ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding,Lab.V(12,10));
-            ImGui.PushStyleVar(ImGuiStyleVar.FramePadding,Lab.V(8,7));
-            ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing,Lab.V(5,3));
+            ImGui.PushStyleVar(ImGuiStyleVar.FramePadding,Lab.V(8,Lab.Size.Padding));
+            ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing,Lab.V(5,Lab.Size.Spacing));
             ImGui.PushStyleVar(ImGuiStyleVar.WindowRounding,10*Lab.Scale);
             ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding,6*Lab.Scale);
             ImGui.PushStyleVar(ImGuiStyleVar.ScrollbarSize,8*Lab.Scale);
