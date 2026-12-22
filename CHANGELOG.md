@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.3.3 – 2026-12-22 (Testversion)
+
 - Drei globale Darstellungsdichten mit Compact als Standard, kompakter Projektkopf und zusammengefasste Werkzeuge bei ausreichender Breite.
 
 ## 0.3.3.2 – 2026-12-22 (Testversion)
