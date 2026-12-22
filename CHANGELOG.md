@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.3.2 – 2026-12-22 (Testversion)
+
 - ImGuiLab-Integration A/B mit gemeinsamen Tabs, Titelkarten, Instanzliste, Strukturzeilen und Gruppenindikatoren. Zwischenabnahme offen.
 
 ## 0.3.3.1 – 2026-12-21 (Testversion)
