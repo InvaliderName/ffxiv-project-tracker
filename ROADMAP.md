@@ -166,3 +166,6 @@ Window Management A · Inventar und getestete Größen- und Fokusregeln vorberei
 
 
 Window Management B · Renderer und Dialogaufrufe integriert, lokal geprüft. Paket- und Ingame-Prüfung folgen.
+
+
+Window Management 0.3.3.4 ist zur technischen Prüfung vorbereitet. Testveröffentlichung und drei manuelle Prüfblöcke stehen aus. Die gestalterische Überarbeitung und die Bibliotheksnavigation bleiben separat.

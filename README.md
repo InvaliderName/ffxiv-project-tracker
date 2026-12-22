@@ -107,3 +107,6 @@ Unter Settings → Appearance → Display density (Einstellungen → Darstellung
 
 
 Fenster · Das Hauptfenster, beide Editorarten, Projektfenster und umfangreiche Auswahldialoge merken sich Ort und Größe. Ein erneuter Aufruf fokussiert den offenen Entwurf. X im untergeordneten Dialog kehrt zum Aufrufer zurück. Escape gilt für das fokussierte Fenster. Es bleibt bei einem aktiven Entwurf.
+
+
+Die [Fensterverwaltung](WINDOW_MANAGEMENT.md) beschreibt Fensteridentitäten, Größen und Fokus. Die [Testmatrix](WINDOW_MANAGEMENT_TESTPLAN.md) erfasst die Ingame-Abnahme.

@@ -80,7 +80,7 @@ public static class Words
         ["No built-in presets in this version."]=("No built-in presets in this version.","Diese Version enthält keine integrierten Vorlagen."),
         ["Settings"]=("Settings","Einstellungen"),
         ["Diagnostics"]=("Diagnostics","Diagnose"),
-        ["Project navigation###PTnav"]=("Project navigation###PTnav","Projektnavigation###PTnav"),
+        ["Project navigation"]=("Project navigation","Projektnavigation"),
         ["Dismiss"]=("Dismiss","Schließen"),
         ["Separate navigation window"]=("Separate navigation window","Separates Navigationsfenster"),
         ["Always open projects in separate windows"]=("Always open projects in separate windows","Projekte immer in eigenen Fenstern öffnen"),

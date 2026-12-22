@@ -21,3 +21,10 @@ Letzter bestätigter Stand A c6433d5, [CI](https://github.com/InvaliderName/ffxi
 Keine Migration. Der vorhandene Layout-Speicher sichert den letzten Stand beim Ersetzen. Die alten gemeinsam verwendeten ImGui-Einträge werden ignoriert. Arbeitsfenster haben skalierte Mindestmaße und individuelle persistente Geometrie, kompakte Fenster eine begrenzte Breite und automatische Höhe mit Scrollbereich. Die Hauptarbeitsfläche und bei aktivierten Viewports die gemeldeten Monitore einschließlich negativer Koordinaten dienen der Platzierung.
 
 Lokal 392 Checks bestanden. Zehn zusätzliche Prüfungen in einem isolierten temporären ImGui-Kontext mit Testdaten und Ersatzschrift erfolgreich. Fokus zwischen Editor und Hauptfenster, erneutes Aufrufen, Eingabe, lange Bestätigung, Rückkehr zur Eingabe, simuliertes X, Materialdialog, fehlende Kompaktspeicherung und Verkleinerung der Anzeigefläche. Neue Instanz 343 × 95, Edit Material 436 × 154. Keine Ingame-Ergebnisse. Nächster Schritt C mit Versionswechsel, Paket und manueller Testmatrix.
+
+
+## C · Testkandidat 0.3.3.4
+
+Stand B 040373d, [GitHub-Prüfung](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/51191874594) erfolgreich. Der Übersetzungsschlüssel der Projektnavigation ist nun von der Fensterkennung getrennt. Lokale Roslyn-Kompilierung, 392 Checks, zehn isolierte ImGui-Prüfungen und Paketprüfung einschließlich Manifest für 0.3.3.4 erfolgreich. Der vollständige SDK-Build erfolgt auf GitHub. Kein Zugriff auf Nutzerdaten oder das Spiel.
+
+Die [Ingame-Matrix](WINDOW_MANAGEMENT_TESTPLAN.md) enthält 29 offene Fälle in drei Blöcken. Vor dem Update mit gesonderter Zustimmung WM-22 lesend erfassen. Veröffentlichung nur nach Freigabe. Die tatsächliche Darstellung unter Dalamud, Fokusverhalten, Mehrmonitorbetrieb und der Erhalt echter Daten beim Update sind noch offen. Nach jedem Block auf Freigabe warten.

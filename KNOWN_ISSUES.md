@@ -161,3 +161,6 @@ Window Management A · Gemeinsame Dialog- und Editor-IDs als Ursache geteilter G
 
 
 Window Management B · Die bekannten Fokus- und Größenprobleme sind im Code bearbeitet. Ingame offen bleiben insbesondere Popup-Übergänge, DPI, geänderte Bildschirmkonfiguration und Vordergrundverhalten.
+
+
+Fensterfokus und gemeinsam verwendete Dialoggrößen sind in 0.3.3.4 technisch bearbeitet. Die Bestätigung im Spiel steht aus. Frühere gemeinsame Größen können einzelnen Dialogen nicht eindeutig zugeordnet werden. Siehe [Testmatrix](WINDOW_MANAGEMENT_TESTPLAN.md).
