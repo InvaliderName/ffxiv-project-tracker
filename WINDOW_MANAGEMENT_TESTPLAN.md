@@ -33,9 +33,9 @@ Block 1 beginnt mit WM-22 vor und nach Update sowie WM-01 bis 07. Block 2 prüft
 | WM-23 | Anforderungsauswahl | + Goal öffnen, skalieren, Ziel wählen, abbrechen und erneut öffnen. Materialauswahl vergleichen. | Eigene Geometrie, kein gespeichertes Ziel. | — / — / — | Nicht begonnen |
 | WM-24 | Fusion und Vergleich | Gruppenfusion in A und Vorlagenvergleich von B mit neuer T-Version verschieden skalieren. Rückfrage zum Vergleich abbrechen und beide Fenster erneut öffnen. | Getrennte Maße, Rückkehr zum Vergleich, keine ungefragte Übernahme. | — / — / — | Nicht begonnen |
 | WM-25 | Ordner und Kontext | Testordner erstellen, Umbenennen und Löschen abbrechen. Kontextmenüs von A und T, Materialfilter, Sortierung und Regelmenü öffnen und schließen. | Eigene Menüs, keine blockierende Restfläche oder ungewollte Aktion. | — / — / — | Nicht begonnen |
-| WM-26 | Monitore | Bei aktivierten Viewports B auf zweiten Bildschirm verschieben und erneut öffnen. Bei geänderter Anzeige wiederholen, sofern verfügbar. | Gültige negative Position nutzbar, nach Wegfall Titelleiste erreichbar. | — / — / — | Nicht begonnen |
+| WM-26 | Monitore | Bei aktivierten Viewports B auf zweiten Bildschirm verschieben und erneut öffnen. Bei geänderter Anzeige wiederholen, sofern verfügbar. | Gültige negative Position nutzbar, nach Wegfall Titelleiste erreichbar. | 26.12.2026 · 0.3.3.4 · Nur Spielfenster als Koordinatenbereich verfügbar. / Monitorwechsel und Wegfall der Anzeige nicht durchführbar. / Lokal nachholen. | Blockiert |
 | WM-27 | UI-Skalierung | WM-04, 05 und 17 mit zweiter Auflösung und zweiter Dalamud-Skalierung wiederholen. | Mindestgrößen passen, kein unerreichbarer Dialog. | — / — / — | Nicht begonnen |
 | WM-28 | Einstellungen und Anlage | Projekt aus Vorlage beginnen, abbrechen. A über Settings öffnen, Quellen temporär umschalten und mit X schließen. Erneut prüfen. | Passende Höhe, Editor erhalten, ursprüngliche Quellen unverändert. | — / — / — | Nicht begonnen |
 | WM-29 | Bestätigungen | Bei Testkopien Rename, Reset, Löschen, offene Ziele und Speichern mit Backup einzeln öffnen und abbrechen. Speichern mit Backup ausschließlich auf A bestätigen. | Abbruch ohne Schreibvorgang. Nur bestätigte Teständerung samt Sicherung, sinnvoller Fokus. | — / — / — | Nicht begonnen |
 
-Fortsetzung: WM-26.
+Fortsetzung: WM-27.
