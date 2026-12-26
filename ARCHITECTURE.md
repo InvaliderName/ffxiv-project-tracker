@@ -213,3 +213,5 @@ WindowPolicy trennt stabile Identitäten, Layoutgrenzen und Fokusereignisse von 
 
 
 Windows.cs bindet WindowPolicy an ImGui an. Layout.Geometry bleibt pro Charakter im vorhandenen Format mit atomarem Austausch und .bak. PTnav, ProjectTracker und PT plus Projekt-GUID bleiben stabil. Die mehrdeutigen ImGui-Schlüssel PTeditor und PTdialog werden nicht vererbt oder gelöscht. Die Arbeitstypen PT.ProjectEditor, PT.PresetEditor, PT.Materials, PT.Goals, PT.Merge und PT.Compare haben eigene Einträge. Kompakte Fenster verwenden AlwaysAutoResize und NoSavedSettings. WindowFlow trägt Dialogkörper und Aufrufer durch verschachtelte Rückfragen.
+
+Ab 0.3.3.5 zeichnet ein wiederverwendeter Dalamud-WindowSystem-Host nur den jeweils aktiven WindowFlow-Dialog. Stabile ImGui-Schlüssel, Größenpolitik und Rückkehr zum Aufrufer bleiben beim Tracker. Beim gleichzeitigen Schließen über ImGui und Host gilt die Referenz des gerenderten Dialogs. Projektbaum und Editor erhalten skalierte Untergrenzen im scrollbaren Elternfenster. Messwerte und der initiale Scrollreset pro Materialauswahl sind flüchtig.

@@ -2,9 +2,9 @@
 
 ## Gemeinsame Angaben für jede ID
 
-Nur mit Freigabe zur Testveröffentlichung und regulärem Update. Vorher mit Zustimmung WM-22 als Vorherbild erfassen, sonst als blockiert kennzeichnen. Falls eine Vorheraufnahme fehlt, nicht rückwirkend als bestanden werten. Keine private Aufnahme in Git. Nur abgesicherte, eigens erstellte Testdaten verändern. A und B sind unterschiedliche aktive Testprojekte mit Material, Goal, gruppierten Steps und individuellen Ausnahmen, B ist mit der Testvorlage T verbunden. Für Konflikte nur Testkopien mit absichtlich abweichenden Werten. Ausgangszustand je Fall ohne offene Entwürfe, bisherige Positionen und Einstellungen protokolliert. Genannte Vorfälle liefern den Aufbau, jeder Lauf beginnt mit gesicherter Ausgangslage. Danach Entwurf verwerfen, ausschließlich Testkopien zurückstellen, geänderte Fenster und Optionen wiederherstellen. Keine Aktionen auf echten Daten außer freigegebenem Vergleich WM-22.
+Historischer Ablauf für 0.3.3.4 nach regulärem Update. Vorher mit Zustimmung WM-22 als Vorherbild erfassen, sonst als blockiert kennzeichnen. Falls eine Vorheraufnahme fehlt, nicht rückwirkend als bestanden werten. Keine private Aufnahme in Git. Nur abgesicherte, eigens erstellte Testdaten verändern. A und B sind unterschiedliche aktive Testprojekte mit Material, Goal, gruppierten Steps und individuellen Ausnahmen, B ist mit der Testvorlage T verbunden. Für Konflikte nur Testkopien mit absichtlich abweichenden Werten. Ausgangszustand je Fall ohne offene Entwürfe, bisherige Positionen und Einstellungen protokolliert. Genannte Vorfälle liefern den Aufbau, jeder Lauf beginnt mit gesicherter Ausgangslage. Danach Entwurf verwerfen, ausschließlich Testkopien zurückstellen, geänderte Fenster und Optionen wiederherstellen. Keine Aktionen auf echten Daten außer freigegebenem Vergleich WM-22.
 
-Block 1 beginnt mit WM-22 vor und nach Update sowie WM-01 bis 07. Block 2 prüft WM-08 bis 16. Block 3 umfasst WM-17 bis 21 und WM-23 bis 29. Je Block anhalten und auf Freigabe warten. Nach jeder ID Datum, Version, Teststand, Ist, Status, Fehler mit Reproduktion, UX separat, Rest und nächste ID dokumentieren, committen und pushen. Statuswerte laut AGENTS. Strich bedeutet noch keine Beobachtung. Bei Datenabweichungen abbrechen.
+Block 1 beginnt mit WM-22 vor und nach Update sowie WM-01 bis 07. Block 2 prüft WM-08 bis 16. Block 3 umfasst WM-17 bis 21 und WM-23 bis 29. Bei ausdrücklich beauftragten Work-Tests nach jedem Block auf Freigabe warten. Nach jeder ID Datum, Version, Teststand, Ist, Status, Fehler mit Reproduktion, UX separat, Rest und nächste ID dokumentieren, committen und pushen. Statuswerte laut AGENTS. Strich bedeutet noch keine Beobachtung. Bei Datenabweichungen abbrechen.
 
 | ID | Funktion | Schritte und Daten | Ziel und Soll | Ist / Fehler / UX | Status |
 |---|---|---|---|---|---|
@@ -38,4 +38,54 @@ Block 1 beginnt mit WM-22 vor und nach Update sowie WM-01 bis 07. Block 2 prüft
 | WM-28 | Einstellungen und Anlage | Projekt aus Vorlage beginnen, abbrechen. A über Settings öffnen, Quellen temporär umschalten und mit X schließen. Erneut prüfen. | Passende Höhe, Editor erhalten, ursprüngliche Quellen unverändert. | 26.12.2026 · 0.3.3.4 · Materialtest über Settings, alle sechs Quellen aktiv. FC Chest deaktiviert und X, Editor blieb erhalten. Bei erneutem Öffnen alle sechs aktiv. Test 26 über Kontextmenü Create Project als 1/1/1 im Editor, Cancel ohne Anlage. / Kein Fehler / Einstellungen ca. 570 × 164, Aktionen sichtbar. Reihenfolge der Teilfälle vertauscht. | Bestanden |
 | WM-29 | Bestätigungen | Bei Testkopien Rename, Reset, Löschen, offene Ziele und Speichern mit Backup einzeln öffnen und abbrechen. Speichern mit Backup ausschließlich auf A bestätigen. | Abbruch ohne Schreibvorgang. Nur bestätigte Teständerung samt Sicherung, sinnvoller Fokus. | 26.12.2026 · 0.3.3.4 · Materialtest (copy) per Rechtsklick. Rename mit markiertem Namen, Reset mit zweizeiligem Hinweis und Delete mit Projektname einzeln über Cancel geschlossen. Kopie weiterhin sichtbar, Wechsel zu Materials möglich. / Kein Fehler im geprüften Teil. Offene Ziele und Speichern mit Backup einschl. Nachweis der Sicherung erfordern abgesicherten Teststand. / Dialoghöhen passend. | Teilweise geprüft |
 
-Fortsetzung: Nach Block 3 pausiert. Fehler WM-08, WM-17 und WM-21 nachprüfen. Offene Teilfälle und blockierte Tests siehe Tabelle.
+## Nachtestliste 0.3.3.5 · Nutzerabnahme
+
+Stand 26.12.2026. Verlauf oben unverändert (18 bestanden, 3 fehlgeschlagen, 5 teilweise geprüft, 3 blockiert). **WM-08 bleibt fehlgeschlagen** und bewusst bis zur geplanten Entfernung der Direktwahl im UI Refinement zurückgestellt. Kein Nachtest. Für 0.3.3.5 ist kein Ingame-Ergebnis eingetragen. Durchführung durch den Nutzer, bei Bedarf mit ChatGPT.
+
+**Start für jede Zeile** · Version in Diagnostics prüfen. Nur gesicherte Testkopien verwenden. A = isolierte Materialtest-Kopie mit zwei Instanzen, gruppierten Steps und Onyx Any, T = isolierte Testvorlage (z. B. Kopie von Test 26), B = separates Testprojekt. Falls Voraussetzungen fehlen, Fall blockiert lassen. Keine echten Daten und ausdrücklich kein Zodiac. Ohne offenen Entwurf starten, Größen, Positionen, Layout und Optionen notieren. **Nach jeder Zeile** offene Dialoge schließen, Entwurf verwerfen, ursprüngliche Fenster und Optionen wiederherstellen. Nur ausdrücklich bezeichnete Testkopien verändern. Bei unerwarteten Datenänderungen stoppen.
+
+### Zuerst die vier Korrekturen · implementiert, manuell offen
+
+| ID | Start und Schritte | Erwartung |
+|---|---|---|
+| WM-17 | A → Progress. Hauptfenster auf etwa 534 × 352 bzw. Anschlag ziehen. Im Hybridmodus außen nach unten scrollen, Instanz wechseln, letzte Phase und letzten Step aufklappen. Innen bis zum letzten Eintrag scrollen. In Hierarchy und Sections wiederholen, auch in Edit. Materials, + Item und mit WM-24 den Vergleich jeweils bis zur letzten Aktion prüfen. Danach wieder vergrößern. | Kopf darf wegscrollen, Bauminhalt und Aktionen bleiben bedienbar. Keine feststeckende Instanzleiste. |
+| WM-21 | Fokusverwaltung in Dalamud prüfen und Einstellung notieren. A → Edit, Titel nur im Entwurf zu WM21 ändern. Onyx öffnen, HQ klicken und sofort Escape drücken. Erneut mit kurzer Pause, X und Cancel separat prüfen. Auch + Instance mit Texteingabe abbrechen. | Nur der Dialog schließt, kein Systemmenü. Editor direkt bedienbar, WM21 erhalten, Onyx weiter Any, keine neue Instanz. Editor abbrechen und Originaltitel prüfen. |
+| WM-05 | A → Edit → Onyx bearbeiten. Nach dem Öffnen kurz warten. Qualität, Beschaffung, Notiz, Aktionen und rechten Rand prüfen. Abbrechen, + Instance öffnen. Mit langem Namen und WM-27 wiederholen. | Kein Balken bei passendem Inhalt, bei echtem Überlauf bis zu den Aktionen scrollbar. Instanzdialog bleibt klein. |
+| WM-07 | A → Edit → Phase → + Item. Ersten Treffer merken, Fenster skalieren, „ore“ suchen, scrollen, auswählen und Menge ändern. Einige Sekunden warten. Abbrechen, + Instance abbrechen, + Item erneut öffnen. | Position bleibt während der Auswahl, Filter und Menge funktionieren. Neue Auswahl leer, erster Treffer oben, eigene Fenstergröße erhalten. |
+
+### Fünf Teilfälle · nur offene Schritte und betroffene Übergänge
+
+| ID | Vorbefund 0.3.3.4 und Einfluss | Voraussetzung, Bedienung und Soll |
+|---|---|---|
+| WM-11 | Instanz-X, Cancel und Enter geprüft. Dialogrückkehr geändert. | A → Edit → Phase → + Step. Namen tippen, rechts X wählen. Kein neuer Step, Editor sofort bedienbar. Mit WM-06 Enter und Abbrechen gegenprüfen. |
+| WM-18 | Kurze EN-Dialoge geprüft. Auto-Fit und Dialoghost betroffen. | Je ein deutscher und englischer Spielclient bzw. Sprachwechsel mit Neustart. WM-04 bis 07 mit langen Bezeichnungen wiederholen. Lange Testkopie über Kontextmenü löschen wählen und abbrechen. Texte lesbar oder scrollbar, Aktionen erreichbar. Sprache zurückstellen. |
+| WM-19 | Hauptfenster und Editor A nach Sitzungswechsel stabil. Geometriespeicher unverändert, Dialogübergänge neu. | A, T und Hauptfenster verschieden dimensionieren und schließen. A als Pop-out mit notierter Wiederherstellungsoption offen lassen. Plugin kontrolliert neu laden. Pop-out entsprechend Option, A und T nacheinander wieder öffnen und Maße vergleichen. |
+| WM-25 | Projekt- und Vorlagenmenüs, Sortierung und Filter geprüft. Nur Ordnerdialoge am neuen Host. | Leeren Testordner erstellen, Rename und Delete jeweils abbrechen. An offenem Goal von A per Rechtsklick Regelmenü öffnen und wegklicken. Name, Ordner und Regel unverändert, Oberfläche bedienbar. Nur neu angelegten leeren Testordner aufräumen. |
+| WM-29 | Rename, Reset, Delete an Kopie abgebrochen. Bestätigungshost geändert. | Gesichertes A mit unerfülltem Goal. Step-Abschluss anklicken und Warnung abbrechen, Fortschritt unverändert. In Edit eine Testphase ergänzen, Save, Sicherungsfrage abbrechen. Entwurf erhalten, Projekt unverändert. Erneut Save und nur auf A bestätigen. Neue Phase und neue Sicherungsdatei beim Testprojekt unter projects im Charakterordner anhand Zeitpunkt und Vorzustand prüfen. Testkopie separat zurückstellen. |
+
+### Drei blockierte Fälle · erst bei verfügbarer Voraussetzung
+
+| ID | Bisher und Einfluss | Voraussetzung, Bedienung und Soll |
+|---|---|---|
+| WM-24 | Keine nachgewiesene neuere T-Version für B. Host und Fokus betroffen. | B ausdrücklich verknüpft aus T erstellen, dann nur T um eine Testphase erweitern und speichern. In A über Gruppenmenü Merge Structures öffnen, skalieren und abbrechen. In B Vorlagenvergleich anders skalieren, Übernahme starten und Rückfrage abbrechen. Vergleich wieder aktiv. Beides neu öffnen, getrennte Maße und keine Übernahme prüfen. Nur temporäre Teststände zurücksetzen. |
+| WM-26 | Nur Spielfläche verfügbar gewesen. Platzierung unverändert. | Zweiter Monitor links, Viewports aktiv, Anzeigewechsel möglich. B als Pop-out dorthin ziehen, schließen und öffnen. Negative Position bleibt nutzbar. Fenster schließen, zweite Anzeige deaktivieren und erneut öffnen. Titelleiste erreichbar. Anzeigen wiederherstellen. |
+| WM-27 | Nur 2560 × 1440 geprüft. Höhen und Pixelrundung betroffen. | Zweite unterstützte Auflösung und andere Dalamud-Skalierung erforderlich. WM-04, 05 und 17 wiederholen. Passende Größen und alle Aktionen erreichbar. Auflösung und Skalierung zurücksetzen. |
+
+### Gezielte Regressionen zuvor bestandener Fälle
+
+Der gemeinsame Host betrifft Dialoge und Fokus. Die folgenden kurzen Kontrollen mit den obigen Schritten verbinden.
+
+| ID | Ausgangslage und Bedienung | Soll |
+|---|---|---|
+| WM-04 / WM-10 | A → Edit → + Instance, Namen tippen und abbrechen. + Step über Phasenmenü öffnen. | Beide vorne, direkt beschreibbar. Keine Instanz angelegt. |
+| WM-06 | In A → Edit Phase und darin Step mit Enter anlegen. Jeweils weiteren Versuch abbrechen. | Je ein Eintrag im Entwurf. Entwurf verwerfen. |
+| WM-12 | Im Entwurf von A in Produktion 2 Exercise Equipment ×1 Any individuell anlegen. In Produktion gemeinsam anbieten. Rückfrage mit X und im zweiten Lauf mit Cancel schließen. | Picker mit Haken, Menge und Scrollposition wieder aktiv, danach Cancel zurück zum Editor. |
+| WM-16 | Nach WM-21 ohne Dialog Chat anklicken, warten, Testtext ohne Senden tippen, löschen und Escape drücken. | Kein Tastaturentzug, normale Spielbedienung. |
+| WM-23 | A → Edit → + Goal skalieren, Company Chocobo wählen, abbrechen und neu öffnen. Mit WM-07 vergleichen. | Eigene Größe, keine übernommene Auswahl. |
+| WM-28 | T → Create Project abbrechen. A → Settings, FC Chest umschalten, X und erneut öffnen. | Kein Projekt angelegt, ursprüngliche Quelle erhalten, Editor erreichbar. |
+
+WM-01 bis 03, 09, 13 bis 15, 20 und 22 benötigen ohne weitere Auffälligkeiten keine Wiederholung. Fensteridentitäten, Persistenz, Navigation und Datenmodell bleiben unverändert.
+
+### Ergebnisfortschreibung
+
+Nächste ID WM-17. Neue Zeile je Rückmeldung unterhalb ergänzen, historische Zeilen erhalten. Format: Datum · Version · ID · nutzerseitig geprüft · Ausgangsdaten · Ist · Status · Fehler/Reproduktion · UX · Wiederherstellung · Rest und nächste ID. Fehlende Voraussetzungen als blockiert belassen.

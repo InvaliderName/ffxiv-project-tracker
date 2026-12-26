@@ -162,10 +162,4 @@ Nach A und B zuerst Ingame-Vergleich und Zwischenabnahme. Danach C Funktionsinte
 0.3.3.3 · Anpassung der Dichte für die Zwischenabnahme B umgesetzt. Keine Freigabe der folgenden Arbeitspakete.
 
 
-Window Management A · Inventar und getestete Größen- und Fokusregeln vorbereitet. Anbindung und Spielprüfung offen.
-
-
-Window Management B · Renderer und Dialogaufrufe integriert, lokal geprüft. Paket- und Ingame-Prüfung folgen.
-
-
-Window Management 0.3.3.4 ist zur technischen Prüfung vorbereitet. Testveröffentlichung und drei manuelle Prüfblöcke stehen aus. Die gestalterische Überarbeitung und die Bibliotheksnavigation bleiben separat.
+Window Management 0.3.3.4 · Alle drei Blöcke durchgeführt, 18/29 bestanden. Korrekturstand 0.3.3.5 implementiert, [Nutzerabnahme](WINDOW_MANAGEMENT_TESTPLAN.md) offen. Die gestalterische Überarbeitung und die Bibliotheksnavigation bleiben separat.
