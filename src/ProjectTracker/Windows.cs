@@ -55,7 +55,30 @@ internal sealed partial class Tracker
         }
     }
 
-    private void Window(WindowId id,string title,ref bool show,Action body)
+    // Only the active dialog participates in Dalamud's close-hotkey arbitration.
+    private sealed class DialogHost() : Dalamud.Interface.Windowing.Window("Project Tracker")
+    {
+        public Action? Content;
+        public override void Draw()=>Content?.Invoke();
+    }
+
+    private readonly Dalamud.Interface.Windowing.WindowSystem dialogSystem=new();
+    private DialogHost? host;
+    private float materialHeight;
+    private void DrawDialog(WindowDialog active)
+    {
+        if(host==null)
+        {
+            host=new() { DisableWindowSounds=true, DisableFadeInFadeOut=true,
+                AllowPinning=false, AllowClickthrough=false, AllowBackgroundBlur=false };
+            dialogSystem.AddWindow(host);
+        }
+        bool show=true;
+        Window(active.Id,active.Title,ref show,active.Body,host);
+        if(!show) flow.Cancel(active);
+    }
+
+    private void Window(WindowId id,string title,ref bool show,Action body,DialogHost? managed=null)
     {
         string key=id.Key;
         int frame=ImGui.GetFrameCount();
@@ -75,7 +98,8 @@ internal sealed partial class Tracker
         {
             flags|=ImGuiWindowFlags.NoSavedSettings|ImGuiWindowFlags.AlwaysAutoResize;
             float width=Math.Min(max.X,size.Width*scale);
-            ImGui.SetNextWindowSizeConstraints(new(width,0),new(width,max.Y));
+            float minimum=id.Kind==WindowKind.EditMaterial && !first?Math.Min(materialHeight,max.Y):0;
+            ImGui.SetNextWindowSizeConstraints(new(width,minimum),new(width,max.Y));
             if(first)
             {
                 var center=anchor==null?new Vector2(screen.X,screen.Y)+max/2:
@@ -104,49 +128,82 @@ internal sealed partial class Tracker
         bool blocked=dialog!=null && dialog.Id!=id;
         if(blocked) flags|=ImGuiWindowFlags.NoBringToFrontOnFocus;
         string label=title.Replace("##","#\u200b#")+"###"+key;
-        var visible=blocked?ImGui.Begin(label,flags):ImGui.Begin(label,ref show,flags);
-        drawing=id;
         try
         {
-            if(!show){lastFrame.Remove(id);running.Remove(id);return;}
-            var pos=ImGui.GetWindowPos();
-            var extent=ImGui.GetWindowSize();
-            var actual=new Bounds(pos.X,pos.Y,extent.X,extent.Y);
-            if(!ImGui.IsMouseDown(ImGuiMouseButton.Left))
+            if(managed!=null)
             {
-                var area=WindowPlacement.Screen(actual,screens);
-                // Keep a spanning window in place if its title is reachable.
-                if(actual.Y<area.Y || actual.Y+24>area.Y+area.Height ||
-                    actual.X+extent.X<area.X+80 || actual.X>area.X+area.Width-80 ||
-                    (screens.Count==1 || size.Compact) && (actual.X<area.X || actual.X+extent.X>area.X+area.Width ||
-                    actual.Y+extent.Y>area.Y+area.Height))
-                {
-                    var fit=WindowPlacement.Fit(actual,size,scale,area);
-                    ImGui.SetWindowPos(new Vector2(fit.X,fit.Y));
-                    actual=actual with { X=fit.X,Y=fit.Y };
-                }
+                managed.WindowName=label;
+                managed.Flags=flags;
+                managed.IsOpen=true;
+                managed.Content=()=>Render(true);
+                try { dialogSystem.Draw(); }
+                finally { managed.Content=null; }
+                show=managed.IsOpen;
+                if(!show){lastFrame.Remove(id);running.Remove(id);}
+                return;
             }
-            running[id]=actual;
-            if(!visible)return;
-            if(first && size.Compact) ImGui.SetScrollY(0);
-            if(initialized && !size.Compact && actual!=saved && WindowPlacement.Valid(actual))
-            {
-                layout.Geometry[key]=actual;
-                geometryChanged=true;
-            }
-            ImGui.BeginDisabled(blocked);
+            var visible=blocked?ImGui.Begin(label,flags):ImGui.Begin(label,ref show,flags);
             try
             {
-                if(!blocked && notice.Length>0)
-                {
-                    if(Btn(Word("Dismiss"))) notice="";
-                    Same(); ImGui.TextWrapped(Words.Error(notice,german));
-                }
-                body();
+                if(!show){lastFrame.Remove(id);running.Remove(id);return;}
+                Render(visible);
             }
-            finally { ImGui.EndDisabled(); }
+            finally { ImGui.End(); }
         }
-        catch(Exception ex){notice=ex.Message;}
-        finally {drawing=default; ImGui.End();}
+        finally
+        {
+            drawing=default;
+        }
+
+        void Render(bool visible)
+        {
+            drawing=id;
+            try
+            {
+                var pos=ImGui.GetWindowPos();
+                var extent=ImGui.GetWindowSize();
+                var actual=new Bounds(pos.X,pos.Y,extent.X,extent.Y);
+                if(!ImGui.IsMouseDown(ImGuiMouseButton.Left))
+                {
+                    var area=WindowPlacement.Screen(actual,screens);
+                    // Keep a spanning window in place if its title is reachable.
+                    if(actual.Y<area.Y || actual.Y+24>area.Y+area.Height ||
+                        actual.X+extent.X<area.X+80 || actual.X>area.X+area.Width-80 ||
+                        (screens.Count==1 || size.Compact) && (actual.X<area.X || actual.X+extent.X>area.X+area.Width ||
+                        actual.Y+extent.Y>area.Y+area.Height))
+                    {
+                        var fit=WindowPlacement.Fit(actual,size,scale,area);
+                        ImGui.SetWindowPos(new Vector2(fit.X,fit.Y));
+                        actual=actual with { X=fit.X,Y=fit.Y };
+                    }
+                }
+                running[id]=actual;
+                if(!visible)return;
+                if(first && size.Compact) ImGui.SetScrollY(0);
+                if(initialized && !size.Compact && actual!=saved && WindowPlacement.Valid(actual))
+                {
+                    layout.Geometry[key]=actual;
+                    geometryChanged=true;
+                }
+                ImGui.BeginDisabled(blocked);
+                try
+                {
+                    if(!blocked && notice.Length>0)
+                    {
+                        if(Btn(Word("Dismiss"))) notice="";
+                        Same(); ImGui.TextWrapped(Words.Error(notice,german));
+                    }
+                    body();
+                    if(id.Kind==WindowKind.EditMaterial)
+                    {
+                        // Auto-fit truncates fractional pixels. Round up the content including bottom padding.
+                        var style=ImGui.GetStyle();
+                        materialHeight=MathF.Ceiling(ImGui.GetCursorPosY()-style.ItemSpacing.Y+style.WindowPadding.Y)+1;
+                    }
+                }
+                finally { ImGui.EndDisabled(); }
+            }
+            catch(Exception ex){notice=ex.Message;}
+        }
     }
 }

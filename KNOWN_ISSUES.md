@@ -164,3 +164,5 @@ Window Management B · Die bekannten Fokus- und Größenprobleme sind im Code be
 
 
 Fensterfokus und gemeinsam verwendete Dialoggrößen sind in 0.3.3.4 technisch bearbeitet. Die Bestätigung im Spiel steht aus. Frühere gemeinsame Größen können einzelnen Dialogen nicht eindeutig zugeordnet werden. Siehe [Testmatrix](WINDOW_MANAGEMENT_TESTPLAN.md).
+
+Window Management · WM-08 bleibt fehlgeschlagen (Abbrechen in der Direktwahl) und bis zum geplanten Wegfall in UI Refinement ausdrücklich zurückgestellt. WM-17, WM-21 und Scrollverhalten WM-05/07 technisch korrigiert, Nutzerprüfung ausstehend. Insbesondere das Zusammenspiel mit der Dalamud-Fokusverwaltung und dem Spielmenü ist außerhalb des Spiels nicht belegt. Offene Voraussetzungen und Teilfälle siehe [Testmatrix](WINDOW_MANAGEMENT_TESTPLAN.md).

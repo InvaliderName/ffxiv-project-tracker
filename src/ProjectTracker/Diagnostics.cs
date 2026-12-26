@@ -171,9 +171,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
         DrawEditor();
         if(dialog is {} active)
         {
-            bool show=true;
-            Window(active.Id,active.Title,ref show,active.Body);
-            if(!show && dialog==active)flow.Close();
+            DrawDialog(active);
             if(dialog==null && active.Owner.Kind is WindowKind.ProjectEditor or WindowKind.PresetEditor && editor==null)
                 ReturnFocus(editorOwner);
         }

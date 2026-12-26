@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- WM-21 · Aktive Dialoge nutzen Dalamuds Fensterverwaltung für Escape. Ein zweites Schließsignal kann den übergeordneten Entwurf nicht mit schließen.
+- WM-05/07 · Skalierten Materialinhalt auf volle Pixel aufrunden und neue Materialauswahlen oben beginnen lassen.
 - WM-17 · Bei wenig Resthöhe bleiben Instanzdetails, Baum, Editor und Materialtabelle über den äußeren Scrollbereich erreichbar.
 
 ## 0.3.3.4 – 2026-12-23 (Testversion)

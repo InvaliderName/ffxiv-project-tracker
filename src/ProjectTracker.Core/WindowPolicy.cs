@@ -88,6 +88,11 @@ public sealed class WindowFlow
         if(Current?.Id!=id) Current=new(id,title,body,Current?.Owner??owner,Current);
         Focus(id);
     }
+    // A close hotkey and the ImGui Cancel button can arrive in the same frame.
+    public void Cancel(WindowDialog rendered)
+    {
+        if(ReferenceEquals(Current,rendered)) Close();
+    }
     public void Close(bool all=false)
     {
         if(Current is not {} old)return;

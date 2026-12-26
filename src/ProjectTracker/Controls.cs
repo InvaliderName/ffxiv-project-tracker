@@ -250,8 +250,10 @@ internal sealed partial class Tracker
             hits=options.Where(x=>Search.Match(x.Name,search)||x.Key.Item.ToString()==search).OrderBy(x=>x.Name).ToList();
         }
         Refresh();
+        bool resetResults=true;
         ShowDialog(WindowKind.Materials,Word("Add materials"),()=>
         {
+            if(resetResults) ImGui.SetScrollY(0);
             ScopeChoice(ref individual);
             if(node is Step)
             {
@@ -271,6 +273,7 @@ internal sealed partial class Tracker
             ImGui.BeginChild("results",new System.Numerics.Vector2(0,Math.Max(9*Unit,ImGui.GetContentRegionAvail().Y-(2+chosen.Count)*ImGui.GetFrameHeightWithSpacing())),true);
             try
             {
+                if(resetResults) { ImGui.SetScrollY(0); resetResults=false; }
                 float height=ImGui.GetFrameHeightWithSpacing();
                 int start=Math.Clamp((int)(ImGui.GetScrollY()/height)-2,0,hits.Count);
                 int end=Math.Min(start+Math.Max(32,(int)(ImGui.GetWindowHeight()/height)+5),hits.Count);
