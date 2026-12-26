@@ -37,4 +37,12 @@ Die [Ingame-Matrix](WINDOW_MANAGEMENT_TESTPLAN.md) enthält 29 offene Fälle in 
 
 Nach ausdrücklicher Freigabe wurde [v0.3.3.4](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.3.4) über den bestehenden Kanal bereitgestellt. [Workflow 51193300844](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/51193300844) für 608634d mit unverändertem Plugin-Code gegenüber 6a3ef07, 392 Checks, 0 Warnungen, 0 Fehlern. Öffentliche Downloads von Manifest und ZIP stimmten per SHA-256 mit den Artefakten überein. Der einmalige Auslöser war an Repository, main, vorherigen Commit und Commitnachricht gebunden. Der manuelle Workflow ist wiederhergestellt.
 
-WM-22 ist vor dem Update teilweise geprüft. Der Ingame-Nachvergleich und die drei Testblöcke sind offen. Keine technische oder gestalterische Endabnahme.
+Historischer Stand vom 23.12.2026: WM-22 ist vor dem Update teilweise geprüft. Der Ingame-Nachvergleich und die drei Testblöcke sind offen. Keine technische oder gestalterische Endabnahme.
+
+## Korrekturlauf 26.12.2026 · Ausgangspunkt 9ccb86c
+
+Alle 29 Ergebnisse von 0.3.3.4 ausgewertet, einschließlich WM-22 bestanden. 18 bestanden, 3 fehlgeschlagen, 5 teilweise geprüft, 3 blockiert. WM-08 bleibt fehlgeschlagen und bewusst zurückgestellt bis zur Entfernung der Direktwahl im UI Refinement. Keine Änderung an dieser Variante.
+
+Paket A · WM-17 aus dem Protokoll im Code nachvollzogen. Nach Kopf, Werkzeugleisten und horizontaler Instanzwahl bekamen Detail- und Baum-Child mit Höhe null nur den verbleibenden Rest. Der äußere Scrollbereich kann den kollabierten Child nicht vergrößern. Schmal entfällt der zusätzliche Detail-Child, der Baum behält fünf Textzeilen. Breite geteilte Bereiche bekommen mindestens zehn, der Editor für alle Layouts sechzehn Zeilen mit äußerem Scrollen. Die Materialtabelle erhält ebenfalls eine Untergrenze. Hierarchy und Sections nutzen ansonsten weiter den normalen Inhaltsfluss. Fenstergrenzen, Schlüssel und Datenformate unverändert. Lokal Roslyn mit API 15.0.5.0 und 401 Checks erfolgreich, darunter neun Höhenprüfungen. Ingame offen.
+
+AGENTS.md regelt dauerhaft Nutzerprüfung, gezielte Nachtests und technische Veröffentlichung im Auftrag. Frühere separate Freigabevorgaben ersetzt. Als Nächstes Dialogfokus, Scrollverhalten, Nachtestmatrix, CI und Release. Keine Ingame-Tests durch Work.

@@ -40,7 +40,7 @@ Lokal bestanden mit Roslyn und .NET 10 alle 116 synthetischen Prüfungen (42 bes
 
 SHA-256 von latest.zip für v0.2.0.0: `038E8DC0CF0635A81CDB232F7DAA4F508BE6BFC58900FA552FAE8F8C6A3208C2`.
 
-Die GitHub-Anbindung unterstützte keinen direkten manuellen Workflow-Start. Die ausdrückliche Freigabe wurde deshalb mit einem einmaligen Auslöser auf main umgesetzt, begrenzt auf den geprüften Vorgängercommit, das Repository und die Release-Nachricht für 0.2.0.0. Die reguläre Versions- und Paketprüfung blieb aktiv. Der Abschlusscommit entfernt diesen Auslöser. Weitere Veröffentlichungen erfordern eine eigene Freigabe.
+Die GitHub-Anbindung unterstützte keinen direkten manuellen Workflow-Start. Die ausdrückliche Freigabe wurde deshalb mit einem einmaligen Auslöser auf main umgesetzt, begrenzt auf den geprüften Vorgängercommit, das Repository und die Release-Nachricht für 0.2.0.0. Die reguläre Versions- und Paketprüfung blieb aktiv. Der Abschlusscommit entfernt diesen Auslöser. Die damalige separate Freigabepflicht wurde durch AGENTS.md abgelöst.
 
 Die Tests nutzen temporäre Verzeichnisse und synthetische Daten. Sie prüfen unter anderem das Rechenbeispiel 90 Bedarf, 30 erledigt, 45 angerechnet und 15 fehlend, die Priorisierung von HQ und NQ, unveränderte gespeicherte Stände nach Fehlern, Charaktertrennung, Archivschutz und das tatsächliche Wiedereinlesen von Sicherungen. Die Prüfung von Assemblies und JSON ersetzt keinen Test in einem laufenden Spiel.
 

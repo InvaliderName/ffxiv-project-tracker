@@ -42,6 +42,10 @@ public readonly record struct WindowSize(int Width,int Height,int MinWidth=0,int
 
 public static class WindowPlacement
 {
+    // A zero-sized ImGui child consumes only the remainder, even after the header overflows.
+    public static float BodyHeight(float remaining,float lineHeight,int lines=10)
+        => Math.Max(remaining,lines*lineHeight);
+
     public static bool Valid(Bounds? b)=>b!=null && float.IsFinite(b.X) && float.IsFinite(b.Y)
         && float.IsFinite(b.Width) && float.IsFinite(b.Height) && b.Width>0 && b.Height>0;
 

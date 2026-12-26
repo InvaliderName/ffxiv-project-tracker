@@ -83,7 +83,7 @@ In Phase 1 bleiben Owner-IDs für die Diagnose erhalten. Die Namensauflösung en
 
 Ein InternalName ProjectTracker. Dalamud speichert Settings Version 1 mit SelectedItem. Im selben Plugin-Konfigurationsbereich stehen inventory-{ContentId}.json mit Schema 1, Charakter-ID, UTC-Abrufzeit, Quellen (Owner, Kategorie) und aggregierten Zeilen (Quelle, Item-ID, NQ, HQ). Temporäre Datei im selben Ordner, atomarer Austausch mit .bak. Bei fehlender oder beschädigter Hauptdatei wird eine gültige Sicherung desselben Charakters als Cached geladen. Beschädigte Dateien werden vor Wiederherstellung separat aufbewahrt. Ein Charakterwechsel entfernt sofort die alte Ansicht. Die Diagnose aggregiert nie über mehrere eingeloggte Charaktere hinweg.
 
-Ein Versionswert in Directory.Build.props, ein Paket und ein öffentliches repo.json aus dem aktuellen Release. ZIP-Links enthalten den konkreten Tag. GitHub Actions prüft Build und Paket, nach dem freigegebenen Ersttest erfordern alle Veröffentlichungen einen manuellen Start auf main mit exakt passender Versionsnummer. Keine Konfigurationsdateien im ZIP.
+Ein Versionswert in Directory.Build.props, ein Paket und ein öffentliches repo.json aus dem aktuellen Release. ZIP-Links enthalten den konkreten Tag. GitHub Actions prüft Build und Paket. Veröffentlichung auf main mit exakt passender Versionsnummer gemäß AGENTS.md. Keine Konfigurationsdateien im ZIP.
 
 ## Implementiert in Phase 2
 

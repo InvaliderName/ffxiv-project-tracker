@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- WM-17 · Bei wenig Resthöhe bleiben Instanzdetails, Baum, Editor und Materialtabelle über den äußeren Scrollbereich erreichbar.
+
 ## 0.3.3.4 – 2026-12-23 (Testversion)
 
 - Fensterzustände getrennt, kompakte Dialoge inhaltsabhängig dimensioniert, Öffnen und Rückkehr zum Aufrufer zentralisiert.
@@ -99,7 +101,7 @@
 
 - Leere IPC-Platzhalter ohne Owner werden übersprungen. Getrennte Diagnosen für Owner, Slot, Wertebereich und Mengen. Sechs zusätzliche Regressionstests.
 
-- Einmaligen Auslöser des ersten Testreleases entfernt. Weitere Veröffentlichungen nur nach manueller Freigabe.
+- Einmaligen Auslöser des ersten Testreleases entfernt. Damals galt die inzwischen abgelöste separate Freigabepflicht.
 
 ## 0.1.0.0 – 2026-12-15 (Phase-1-Test)
 

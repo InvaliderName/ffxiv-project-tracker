@@ -4,6 +4,12 @@ internal static class WindowTests
 {
     public static void Run(string root,Action<bool,string> check)
     {
+        foreach(float line in new[]{13f,17f,28f})
+        {
+            check(WindowPlacement.BodyHeight(-80,line,5)==5*line,"tree survives overflowing strip "+line);
+            check(WindowPlacement.BodyHeight(0,line,16)==16*line,"editor below header remains scrollable "+line);
+            check(WindowPlacement.BodyHeight(700,line)==700,"large pane uses available space "+line);
+        }
         var one=new WindowId(WindowKind.Project,Guid.NewGuid());
         var two=new WindowId(WindowKind.Project,Guid.NewGuid());
         var ids=Enum.GetValues<WindowKind>().Select(k=>new WindowId(k,one.Project).Key).ToArray();

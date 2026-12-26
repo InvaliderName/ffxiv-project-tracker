@@ -298,7 +298,7 @@ internal sealed partial class Tracker
                 if (!header()) return;
                 if(node is Instance && mode==ViewMode.Hybrid)
                 {
-                    Lab.Child("tree",0,0,content);
+                    Lab.Child("tree",0,WindowPlacement.BodyHeight(Lab.Height,14,5),content);
                     return;
                 }
                 float pad=mode==ViewMode.Hierarchy?Unit*.82f:node is Step?Unit*2:0;
@@ -385,10 +385,11 @@ internal sealed partial class Tracker
                 }
                 selection[owner]=current.Id;
             }
+            float paneHeight=WindowPlacement.BodyHeight(ImGui.GetContentRegionAvail().Y,Unit);
             if(rail)
             {
                 float railWidth=Unit*Presentation.PaneWidth(settings.InstanceWidth,width/Unit,false);
-                bool showRail=ImGui.BeginChild("rail",new Vector2(railWidth,0),false);
+                bool showRail=ImGui.BeginChild("rail",new Vector2(railWidth,paneHeight),false);
                 try { if(showRail) { Lab.Label(Word("Instances").ToUpperInvariant(),Lab.Violet,12); SelectInstance(false); } } finally { ImGui.EndChild(); }
                 Divider(false,railWidth,width);
             }
@@ -397,8 +398,11 @@ internal sealed partial class Tracker
                 float stripHeight=Lab.Scale*Lab.Size.Item+ImGui.GetStyle().ScrollbarSize+Space;
                 bool showStrip=ImGui.BeginChild("railTop",new Vector2(0,stripHeight),false,ImGuiWindowFlags.HorizontalScrollbar);
                 try { if(showStrip) SelectInstance(true); } finally { ImGui.EndChild(); }
+                // The parent scrolls the strip and heading together on narrow screens.
+                RenderInstance(current);
+                return;
             }
-            bool visible=ImGui.BeginChild("detail"+current.Id,new Vector2(0,0),false);
+            bool visible=ImGui.BeginChild("detail"+current.Id,new Vector2(0,paneHeight),false);
             try { if(visible) RenderInstance(current); } finally { ImGui.EndChild(); }
             return;
         }
@@ -507,7 +511,8 @@ internal sealed partial class Tracker
             finally { ImGui.EndPopup(); }
         }
         Flow(9); if(Btn(Word("Reset"))) { f.Name=""; foreach(var n in f.Numbers) n.Mode=n.Value=0; }
-        if (!ImGui.BeginTable("stock",2,ImGuiTableFlags.Resizable|ImGuiTableFlags.RowBg|ImGuiTableFlags.ScrollY)) return;
+        if (!ImGui.BeginTable("stock",2,ImGuiTableFlags.Resizable|ImGuiTableFlags.RowBg|ImGuiTableFlags.ScrollY,
+            new Vector2(0,WindowPlacement.BodyHeight(ImGui.GetContentRegionAvail().Y,Unit,5)))) return;
         try
         {
             ImGui.TableSetupColumn("Material",ImGuiTableColumnFlags.WidthStretch,1);

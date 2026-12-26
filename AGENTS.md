@@ -6,7 +6,7 @@ Vor jedem Auftrag README.md, CHANGELOG.md, ROADMAP.md, ARCHITECTURE.md, KNOWN_IS
 
 - Nur dieses Repository bearbeiten. Generische Kernlogik ohne projektspezifische Fallunterscheidungen. Zuerst eine allgemeine Fähigkeit prüfen, bevor eine Vorlage erweitert wird.
 - Ausschließlich lesende öffentliche Allagan-Tools-IPC. Keine Reflection auf andere Plugins, keine Manipulation fremder Daten, keine Automatisierung von Spielaktionen. Keine vorsorglichen Hooks für spätere Inhaltsabschlüsse.
-- Genau ein InternalName ProjectTracker, ein Konfigurationsverzeichnis, ein Manifest und ein Release-Kanal. Publikation nur mit Freigabe. Die Ersteinrichtung einschließlich Testbuild in Phase 1 ist freigegeben.
+- Genau ein InternalName ProjectTracker, ein Konfigurationsverzeichnis, ein Manifest und ein Release-Kanal. Veröffentlichung nach den unten stehenden Regeln.
 - Keine Nutzerdaten in Git, CI, Logs oder Pakete übernehmen. Charaktere und Owner trennen. Letzten gültigen Stand bei Fehlern bewahren. Keine unbekannten Mengen als Null darstellen.
 - Vor Datenmigrationen sichern und Wiederherstellung testen. Alte Daten nie bei Updates ungefragt zurücksetzen.
 
@@ -82,10 +82,16 @@ Designwerte zentral pflegen, Komponenten in allen Fenstern und allen drei Layout
 
 ## Manueller Prüfstandard für jede Phase
 
-Vor dem Test einen eigenständig ausführbaren Testplan im Repository ablegen. Pro ID Funktion, Ziel, Voraussetzungen, Testdaten, Ausgangszustand, Schritte, Soll, Abhängigkeiten, Wiederherstellung, Ist, Status, Abweichungen und Hinweise festhalten. Gemeinsame Angaben dürfen referenziert werden. Durchführung durch Auftraggeber, gemeinsam oder mit freigegebenem Computer Use ermöglichen. Nur freigegebene Testdaten, keine Gameplay-Automatisierung.
+Vor dem Test einen eigenständig ausführbaren Testplan im Repository ablegen. Pro ID Funktion, Ziel, Voraussetzungen, Testdaten, Ausgangszustand, Schritte, Soll, Abhängigkeiten, Wiederherstellung, Ist, Status, Abweichungen und Hinweise festhalten. Gemeinsame Angaben dürfen referenziert werden. Die vollständige manuelle Matrix gehört zu jedem relevanten Auftrag. Standardmäßig testet der Nutzer, bei Bedarf gemeinsam mit ChatGPT. Work führt Ingame-Tests ausschließlich auf ausdrücklichen Testauftrag aus. Entwicklungsauftrag und Release erteilen diesen nicht. Rückmeldungen mit Version und Datum als „nutzerseitig geprüft“ in die bestehende Matrix übernehmen. Bestandene Fälle nur bei möglicher Auswirkung erneut prüfen. Automatisierte Tests, Build und Dokumentation bleiben vollständig verpflichtend. Nur freigegebene Testdaten, keine Gameplay-Automatisierung.
 
-Nach jedem Fall Ist-Datenstand, Ergebnis (Bestanden, Fehlgeschlagen, Teilweise geprüft, Nicht begonnen oder Blockiert), funktionale Fehler und UX-Mängel getrennt, Restschritte und nächste ID fortlaufend dokumentieren, committen und pushen. Fehler mit Reproduktion belegen. Prüfung und Korrektur trennen. Nach jedem Block Ergebnisse und offene Punkte berichten und auf Freigabe warten.
+Nach jedem Fall Ist-Datenstand, Ergebnis (Bestanden, Fehlgeschlagen, Teilweise geprüft, Nicht begonnen oder Blockiert), funktionale Fehler und UX-Mängel getrennt, Restschritte und nächste ID fortlaufend dokumentieren, committen und pushen. Fehler mit Reproduktion belegen. Prüfung und Korrektur trennen. Bei Tests durch Work nach jedem Block Ergebnisse und offene Punkte berichten und auf Freigabe warten.
 
 ## Veröffentlichung und Abnahme
 
-Nach erfolgreichem Build, Tests und Paketprüfung die ausdrückliche Freigabe der Testveröffentlichung einholen. Danach über den bestehenden Kanal veröffentlichen und erst dann den regulären Updateweg im Spiel testen. Die Veröffentlichung einer Testversion ist keine Phasenabnahme. Erst die ausdrückliche technische und ergonomische Abnahme durch den Auftraggeber schließt die Phase ab.
+Jeder Entwicklungs- und Korrekturauftrag umfasst die Veröffentlichung seiner abschließenden testfähigen Version im bestehenden Kanal ohne separate Freigabe. Explizite abweichende Anweisungen gehen vor. Zwischenstände sind keine Pflichtreleases.
+
+Ablauf: Auftrag → Implementierung → vollständiger Build und automatisierte Tests → Dokumentation → technische Veröffentlichung → manuelle Ingame-Tests durch den Nutzer → Nutzerabnahme oder Korrekturauftrag.
+
+Vor Veröffentlichung müssen Build, alle automatisierten Tests, Paket- und Manifestprüfung erfolgreich, Version und Changelog aktuell und der Implementierungsstand vollständig dokumentiert sein. Keine bekannten releasekritischen Fehler. Bei begründeten Zweifeln (insbesondere Datenverlust, Sicherheitsrisiken, Regressionen, fehlgeschlagene Prüfungen, inkonsistente oder unvollständige Umsetzung, Paket- oder Manifestfehler) aussetzen, konkrete Bedenken melden und weiteres Vorgehen abstimmen. Ausstehende Ingame-Tests allein blockieren die dafür notwendige Veröffentlichung nicht. Abgestimmt zurückgestellte Fehler und nicht kritische Einschränkungen transparent im Abschlussbericht führen und nach Risiko bewerten.
+
+Anschließend Releaseverfügbarkeit, öffentliches ZIP, Repository-Manifest und Versionsübereinstimmung prüfen und dokumentieren. Veröffentlichung bedeutet ausschließlich technische Installierbarkeit. Auf die abschließende funktionale und gestalterische Ingame-Abnahme durch den Nutzer oder weitere Anweisungen warten. Keine Folgephase eigenständig beginnen.

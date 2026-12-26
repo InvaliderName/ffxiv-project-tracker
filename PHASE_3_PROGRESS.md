@@ -103,7 +103,7 @@ Der [Windows-Build 50131416215](https://github.com/InvaliderName/ffxiv-project-t
 | repo.json | `FB4CBA20E8B9B12396E495479B47FA116EA829A8BB79BE278CD06EFAD0CB3994` |
 | latest.zip | `93529EEEB834FC8EBE7CCA8B1CF2945F67A746A04EF10C60BAC0FAE3DDC17C75` |
 
-Der einmalige Push-Auslöser wurde nach der Veröffentlichung entfernt. Weitere Veröffentlichungen erfordern eine neue Freigabe.
+Der einmalige Push-Auslöser wurde nach der Veröffentlichung entfernt. Die damalige separate Freigabepflicht wurde durch AGENTS.md abgelöst.
 
 Nächster Schritt ist die technische und visuelle Ingame-Abnahme anhand der [32 offenen Szenarien](PHASE_3_TESTS.md). Keine lokale Installation ausgeführt. Phase 4 bleibt gesperrt.
 

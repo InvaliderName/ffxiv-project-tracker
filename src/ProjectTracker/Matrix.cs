@@ -75,7 +75,8 @@ internal sealed partial class Tracker
         bool side=settings.Links==LinkMode.Sidebar && room.X>=53*Unit;
         bool split=side && showLinks && Focus()!=null;
         float panel=Unit*Presentation.PaneWidth(settings.GroupWidth,room.X/Unit,true);
-        bool visible=ImGui.BeginChild("editorBody",new Vector2(split?room.X-panel-Unit:0,0),false);
+        float height=WindowPlacement.BodyHeight(room.Y,Unit,16);
+        bool visible=ImGui.BeginChild("editorBody",new Vector2(split?room.X-panel-Unit:0,height),false,ImGuiWindowFlags.HorizontalScrollbar);
         try { if(visible) Hierarchy(draft.Data,null,null,true); }
         finally { ImGui.EndChild(); }
         if(!showLinks || Focus() is not {} focus) { showLinks=false; return; }
@@ -85,7 +86,7 @@ internal sealed partial class Tracker
             requestPicker=false;
             if(!split)return;
             Divider(true,panel,room.X);
-            bool draw=ImGui.BeginChild("links",new Vector2(0,0),true);
+            bool draw=ImGui.BeginChild("links",new Vector2(0,height),true);
             try { if(draw) LinkPanel(draft,focus); }
             finally { ImGui.EndChild(); }
             return;

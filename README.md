@@ -50,7 +50,7 @@ dotnet build src/ProjectTracker -c Release -o artifacts/bin
 ./build/Package.ps1 -InputDirectory artifacts/bin
 ```
 
-Der Workflow baut bei Push und Pull Request. Nach ausdrücklicher Freigabe auf main „Build and verify“ manuell mit exakter vierteiliger Versionsnummer starten. Ohne Eingabe erfolgt keine Veröffentlichung. Version in Directory.Build.props und Changelog vorher abgleichen. Nur das einmal gebaute und geprüfte Paket wird veröffentlicht. Die letzte reguläre GitHub-Version liefert das Repository-Manifest.
+Der Workflow baut bei Push und Pull Request. Für die abschließende Testversion gemäß AGENTS.md auf main „Build and verify“ manuell mit exakter vierteiliger Versionsnummer starten. Ohne Eingabe erfolgt keine Veröffentlichung. Version in Directory.Build.props und Changelog vorher abgleichen. Nur das einmal gebaute und geprüfte Paket wird veröffentlicht. Die letzte reguläre GitHub-Version liefert das Repository-Manifest.
 
 [Recherche Phase 2.5](PHASE_2_5_RECHERCHE.md) · [Abschlussbericht Phase 2](PHASE_2_ABSCHLUSS.md) · [Abschlussbericht Phase 1](PHASE_1_ABSCHLUSS.md) · [Architektur](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Testmatrix und Grenzen](KNOWN_ISSUES.md) · [Änderungen](CHANGELOG.md) · [Entwicklungsregeln](AGENTS.md)
 
