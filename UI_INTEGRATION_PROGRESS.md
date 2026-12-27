@@ -7,3 +7,14 @@ Ausgang main f5cd842 (0.3.4.0), Lab a8fd5aceaf77c23800db191c3be20b4c4b2395c3 (0.
 [Matrix](UI_INTEGRATION_MATRIX.md) mit 229 Einträgen aus Plugin, Windows, ProjectPanel, Controls, Matrix, Dialogen und Einstellungen. Canvas, Board, Mix und Dialogs liefern Darstellung und Maße. Sample und die Demoaktionen bleiben im Lab. Im Tracker bestehen zusätzliche Datenzustände, Verwaltungsaktionen, Fensterregeln und Fehlerpfade. Alle manuellen Prüfungen offen. Baseline lokal per Roslyn gegen Dalamud, 419 Checks bestanden. Keine Ingame-Tests durch Work.
 
 Checkpoint A ist der Commit mit dieser Inventur. Weiter mit B Zielzuordnung, C Renderer und echte Aktionen, D Rückverfolgung und Testmatrix, E Build und Veröffentlichung. Ziel 0.3.5.0. Nur der Nutzer nimmt im Spiel ab.
+
+## B · Integrationsplan
+
+Inventur 941018b. Matrix vollständig zugeordnet. Dokumentationsprüfung auf eindeutige IDs und Zielorte, keine Laufzeitänderung seit A.
+
+1. Canvas in den Tracker übernehmen und je Widget am ImGui-Cursor verankern. Board mit echten Instanzen, Namen, Beschreibungen, Auswahl, Aufklappzuständen und Fortschritt verbinden. Layout und Fenster bleiben im vorhandenen Host.
+2. Mix-Kopf und Tabs ohne Markenwiederholung übernehmen. Bestehende Navigation, Menüs, Bestandsabruf und Vorlagenvergleich an die gemeinsamen Bedienelemente anschließen.
+3. Requirements aus Balance.Portions speisen. Phasen enthalten freie Mengen. Gesamtsoll im Editor separat zugänglich halten. Gruppen nur im Editor. Dialogs und Materialliste an echte Filter, Auswahl und Speicherdialoge anbinden.
+4. Zugriffspfade anhand der Matrix nachverfolgen. Testen, manuelle Fälle dokumentieren, erst danach Version und Veröffentlichung.
+
+Keine offenen Gestaltungsentscheidungen. Nächster Schritt C mit lokaler Prüfung vor jedem Codecheckpoint.
