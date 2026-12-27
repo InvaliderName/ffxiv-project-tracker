@@ -17,6 +17,48 @@ internal static partial class Lab
         return hit;
     }
 
+    internal static void Band(string text)
+    {
+        Gap(5);
+        var at=ImGui.GetCursorScreenPos();
+        Box(at,Width,26,Raised,0,3);
+        Box(at,3,26,Purple);
+        Text(at,10,6,text,Violet,14,Width-14,true);
+        Gap(26);
+    }
+    internal static void SelectLine(string caption,ref int value,params string[] options)
+    {
+        Label(caption);
+        for(int i=0;i<options.Length;i++)
+        {
+            float w=ImGui.CalcTextSize(options[i]).X/Scale+24;
+            if(i>0 && ImGui.GetItemRectMax().X+w*Scale+8*Scale<ImGui.GetWindowPos().X+ImGui.GetWindowWidth()-22*Scale) Same(4);
+            if(Tab(caption+i,options[i],w,i==value))value=i;
+        }
+    }
+    internal static bool Option(string caption,ref bool value,bool enabled=true)
+    {
+        ImGui.BeginDisabled(!enabled);
+        try
+        {
+            if(ImGui.CalcTextSize(caption).X+ImGui.GetFrameHeightWithSpacing()+8*Scale<=ImGui.GetContentRegionAvail().X)
+                return ImGui.Checkbox(caption,ref value);
+            bool changed=ImGui.Checkbox("##"+caption,ref value);
+            Same();
+            ImGui.TextWrapped(caption);
+            return changed;
+        }
+        finally { ImGui.EndDisabled(); }
+    }
+
+    internal static bool Fold(string id,string name,ref bool open)
+    {
+        float w=Math.Max(1,Width);
+        if(Hit(id,w,Size.PhaseHeight,out var pos,out var hot)) open=!open;
+        Row(pos,w,Size.PhaseHeight,false,hot,true,open,name,"","",w);
+        return open;
+    }
+
     internal static bool PopOut(float h)
     {
         bool hit=Hit("##detach",h,h,out var p,out var hot);

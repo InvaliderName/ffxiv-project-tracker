@@ -213,9 +213,9 @@ internal sealed partial class Tracker
     }
     private void SaveDraft(Draft e)
     {
-        if(e.Template || e.Project?.Standalone==true || e.Project==null && e.Source==null) e.Data.Name=e.Name;
         e.Errors=Issues(e);
         if(e.Errors.Count>0) return;
+        if(e.Template || e.Project?.Standalone==true || e.Project==null && e.Source==null) e.Data.Name=e.Name;
         if(e.Template) SavePreset(e.Data);
         else if(e.Project is {} p)
         {
@@ -250,9 +250,10 @@ internal sealed partial class Tracker
         var original=e;
         e=new Draft(e.Data,e.Name,e.Template,e.Project,e.Source) { Inventory=e.Inventory with { Sources=e.Inventory.Sources.ToHashSet() } };
 
+        bool inventoryOpen=true;
         ShowDialog(e.Template?WindowKind.PresetSettings:WindowKind.ProjectSettings,Word(e.Template?"Preset settings":"Project settings"),()=>
         {
-            if(!e.Template && ImGui.CollapsingHeader(Word("General · Inventory sources"),ImGuiTreeNodeFlags.DefaultOpen))
+            if(!e.Template && Lab.Fold("sources",Word("General · Inventory sources"),ref inventoryOpen))
             {
 
                 bool first=true;
@@ -274,13 +275,15 @@ internal sealed partial class Tracker
         Dictionary<Guid,Guid> choices=[];
         var tree=new Structure(e.Data);
         var plan=tree.Preview(member);
+        bool membersOpen=false;
+        var members=tree.Peers(tree.Nodes.First(x=>x.Id==member)).Select(x=>PathFor(e.Data,x)).ToArray();
         Dictionary<Guid,Fusion> options=[];
         ShowDialog(WindowKind.Merge,Word("Merge preview")+" · "+groupName,()=>
         {
             ImGui.TextWrapped(Word("Individual requirements stay with their owners."));
             Text(Word("Open decisions")+" · "+plan.Conflicts.Count);
-            var members=tree.Peers(tree.Nodes.First(x=>x.Id==member)).Select(x=>PathFor(e.Data,x));
-            ImGui.TextWrapped(string.Join(" ↔ ",members));
+            if(Lab.Fold("members",Word("Members")+" · "+members.Length,ref membersOpen))
+                foreach(var path in members) ImGui.TextWrapped(path);
             foreach(var msg in plan.Changes)
             {
                 var idx=msg.LastIndexOf(": link ",StringComparison.Ordinal);
@@ -325,11 +328,12 @@ internal sealed partial class Tracker
         bool newer=current.Version>p.Definition.Version;
         Migration Preview()=>newer ? store.Preview(p,current.Version,choices:answers) : store.PreviewEdit(p,current);
         var plan=Preview();
+        bool localOpen=false;
         var localChanges=LocalChanges(p.Basis??p.Definition,p.Definition).ToArray();
         ShowDialog(WindowKind.Compare,Word("Compare with ")+current.Name,()=>
         {
             Text($"{p.Name} · v{p.Definition.Version} → v{current.Version}");
-            if(localChanges.Length>0 && ImGui.CollapsingHeader(Word("Local project")+" · "+localChanges.Length))
+            if(localChanges.Length>0 && Lab.Fold("local",Word("Local project")+" · "+localChanges.Length,ref localOpen))
                 foreach(var line in localChanges) ImGui.TextWrapped(line);
             if(plan.Conflicts.FirstOrDefault() is {} conflict)
             {

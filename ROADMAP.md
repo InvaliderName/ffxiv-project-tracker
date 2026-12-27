@@ -169,8 +169,8 @@ Nach dem ersten Durchlauf mit 0.3.3.4 bestätigte der Nutzer am 27.12.2026 die v
 
 Freigegeben am 27.12.2026. [Plan und Zwischenabnahmen](UI_REFINEMENT_PROGRESS.md).
 
-- WM-17 · Bei nebeneinander angeordneten Instanzen mit unterschiedlich umfangreichen aufgeklappten Inhalten entstehen in Sections große Freiflächen. Platznutzung prüfen. Die technische Ursache ist offen.
-- Entwurfsschutz · X und Cancel schließen derzeit ohne Warnung. Für ungespeicherte Änderungen einheitliches Verhalten von X, Cancel und gegebenenfalls Escape sowie eine verständliche Bestätigung vor unbeabsichtigtem Verwerfen konzipieren. Eigenständiger UX-Punkt außerhalb WM-29.
-- WM-08 · Direct Selection vollständig entfernen. Keine vorgeschaltete Korrektur des Abbruchs. Sidebar und Popover beibehalten.
+- WM-17 · Feste Spalten und gegliederte Einstellungen im Lab freigegeben und übernommen.
+- Entwurfsschutz für X, Abbrechen und angenommenes Escape integriert. Nutzerprüfung offen.
+- WM-08 · Direktwahl entfernt. Seitenleiste und Popover bleiben erhalten.
 
 Library Navigation bleibt separat und ungestartet.

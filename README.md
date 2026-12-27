@@ -27,7 +27,7 @@ Ab 0.3.1.1 zeigt Hybrid bei mehreren Instanzen eine Kartenauswahl. Bei einer Ins
 5. Über **Project Settings** die Quellen einstellen. Die FC-Truhe ist zunächst ausgeschlossen. **Apply to draft** und danach **Save** verwenden. Bei einer Gruppierung bleiben alte Inhalte individuell. Erst **Merge Structures** führt sie nach Vorschau zusammen. Hierarchiestufen getrennt gruppieren.
 6. **Progress** zeigt direkte und zugeteilte Mengen getrennt. **Materials** zeigt den Restbedarf. Die Werkzeugleiste bietet Suche, Sortierung und Filter. Ein Fragezeichen steht für unbekannten Bestand. Klick auf den Inventarstatus aktualisiert die Bestände.
 7. Rechtsklick auf einen Projektnamen für Bearbeitung, Duplikat, Ordner, Status, Reset, Löschung und **Save as Preset**. Unter **Presets → Custom** eine Vorlage bearbeiten oder ein Projekt anlegen. Ein gelber Vorlagenname kennzeichnet eine Abweichung. Anklicken öffnet den Vergleich. Vor der Übernahme die Folgen für abgeschlossene Aufgaben prüfen.
-8. **Settings → Appearance** steuert die separate Navigation, Wiederherstellung, Baumzustände, Balken und Icons. **Pop out** öffnet ein eigenes Projektfenster. Geschlossene temporäre Fenster kehren bei erneuter Auswahl ins Hauptfenster zurück. Für die Wiederöffnung beim Start nacheinander **Separate navigation window**, **Always open projects in separate windows** und **Restore open project windows on startup** aktivieren. Jede Option blendet die nächste ein.
+8. **Settings → Appearance** steuert die separate Navigation, Wiederherstellung, Baumzustände, Balken und Icons. **Pop out** öffnet ein eigenes Projektfenster. Geschlossene temporäre Fenster kehren bei erneuter Auswahl ins Hauptfenster zurück. Für die Wiederöffnung beim Start nacheinander **Separate navigation window**, **Always open projects in separate windows** und **Restore open project windows on startup** aktivieren. Die abhängigen Optionen bleiben sichtbar und werden der Reihe nach bedienbar. Beim Ausschalten der Symbole bleiben die vier Detailwerte gespeichert.
 9. **Diagnostics** zeigt einen Bericht ohne Charakter-ID, Projekt- oder Instanznamen. **Refresh** erzeugt ihn neu. Kopie und Export verwenden diesen Stand. Export überschreibt nur `tracker-v3/diagnostics.txt`. Vor dem Teilen prüfen. **Inventory lookup** zeigt die Aufschlüsselung nach Quelle.
 
 [Fortschritt](PHASE_3_PROGRESS.md) · [Testmatrix](PHASE_3_TESTS.md) · [Abschlussbericht 2.6](PHASE_2_6_ABSCHLUSS.md)
@@ -99,6 +99,8 @@ In Hybrid die senkrechte Linie rechts der Instanzen ziehen. Im Editor lässt sic
 
 [Vergleich und Grenzen](UI_LAB_PROGRESS.md) · [Manuelle Prüfungen](UI_LAB_TESTPLAN.md). Der Tracker läuft eigenständig.
 
+
+In Sections stehen ab 960 logischen Pixeln Inhaltsbreite die Instanzen 1, 3, 5 … links und 2, 4, 6 … rechts. Beide Spalten scrollen zusammen. Schmal stehen alle Instanzen in Projektfolge untereinander.
 
 Unter Settings → Appearance → Display density (Einstellungen → Darstellung → Darstellungsdichte) sind Comfortable, Compact (Standard) und Dense global für alle Layouts und Editoren wählbar. Bei wenig Platz rücken Status und Werkzeuge in eine weitere Zeile.
 

@@ -282,9 +282,11 @@ internal sealed partial class Tracker
                 quality=QualityChoice(quality);
                 if(prior!=quality) Refresh();
             }
+            ImGui.SetNextItemWidth(-1);
             if(ImGui.InputTextWithHint("##find",Word("Item name, * or ID"),ref search,120)) Refresh();
+            ImGui.SetNextItemWidth(9*Unit);
             ImGui.InputInt(Word("Quantity"),ref quantity);
-            Same(); if(Btn(Word("Set all"))) foreach(var key in chosen.Keys.ToArray()) chosen[key]=quantity;
+            Flow(10); if(Btn(Word("Set all"))) foreach(var key in chosen.Keys.ToArray()) chosen[key]=quantity;
             ImGui.BeginChild("results",new System.Numerics.Vector2(0,Math.Max(9*Unit,ImGui.GetContentRegionAvail().Y-(2+chosen.Count)*ImGui.GetFrameHeightWithSpacing())),true);
             try
             {
@@ -301,7 +303,7 @@ internal sealed partial class Tracker
                     {
                         if(picked) chosen[key]=quantity; else chosen.Remove(key);
                     }
-                    Same(); Icon(key.Item,settings.EditorIcons); Text($"{ItemName(key.Item)} · {Q(key.Quality)}");
+                    Same(); Icon(key.Item,settings.EditorIcons); ClippedLabel($"{ItemName(key.Item)} · {Q(key.Quality)}");
                 }
                 if(end<hits.Count) ImGui.Dummy(new(1,(hits.Count-end)*height));
             }
@@ -349,6 +351,7 @@ internal sealed partial class Tracker
                     kind=type; row=0; name=""; all=goals.Catalog(kind).ToArray();
                 }
             if(kind==GoalKind.JobLevel) ImGui.InputInt(Word("Level"),ref level);
+            ImGui.SetNextItemWidth(-1);
             ImGui.InputTextWithHint("##goal",Word("Search by name or ID"),ref search,100);
             ImGui.BeginChild("targets",new System.Numerics.Vector2(0,Math.Max(9*Unit,ImGui.GetContentRegionAvail().Y-2*ImGui.GetFrameHeightWithSpacing())),true);
             try
@@ -357,6 +360,7 @@ internal sealed partial class Tracker
                 {
                     Icon(hit.Id,settings.EditorIcons,kind);
                     if(ImGui.Selectable(hit.Name+"##"+hit.Id,hit.Id==row)) { row=hit.Id;name=hit.Name; }
+                    if(LabelWidth(hit.Name)>ImGui.GetItemRectSize().X) Tip(hit.Name);
                 }
             }
             finally { ImGui.EndChild(); }

@@ -7,8 +7,12 @@ internal sealed partial class Tracker
 {
     private static void Card(string title,Action content)
     {
-        ImGui.Separator();
-        ImGui.TextColored(Violet,title);
+        if(LabelWidth(title)+Unit<ImGui.GetContentRegionAvail().X) Lab.Band(title);
+        else
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text,Violet);
+            try { ImGui.TextWrapped(title); } finally { ImGui.PopStyleColor(); }
+        }
         ImGui.Indent(Unit);
         try { content(); } finally { ImGui.Unindent(Unit); }
     }

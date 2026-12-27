@@ -221,3 +221,9 @@ Ab 0.3.3.5 zeichnet ein wiederverwendeter Dalamud-WindowSystem-Host nur den jewe
 DraftStamp vergleicht beim Schließversuch Name, serialisierte Definition mit stabilen IDs und sortierte Inventarmengen (Quellen und ausgeschlossene Besitzer) mit dem Stand beim Öffnen. Keine Kopie pro Frame oder zusätzliche Persistenz. Der Editor verwendet für den aktiven Zustand den Dalamud-Fensterhost mit Fokusprüfung. Bei untergeordneten Dialogen bleibt der Editor gesperrt. Rückfrage und erneuter Aufruf von SaveDraft erfolgen jeweils im nächsten Editorframe, damit Escape nicht zweimal und die Backup-Abfrage im richtigen Fenster verarbeitet wird. Die Datei- und Backupwege bleiben unverändert.
 
 LinkMode 0/1 bleiben Popover/Sidebar. Der Setter behandelt jeden anderen Zahlenwert als Sidebar. Keine Änderung von Gruppenzuordnungen. MatrixRow übergibt den tatsächlichen Instanznamen separat zum Suchpfad, damit Trennzeichen in Benutzernamen erhalten bleiben.
+
+## UI Refinement · Übernahme aus ImGuiLab a308297
+
+Band, SelectLine und Option aus Refinement.cs werden über LabComponents mit den vorhandenen Settings verbunden. Die Dichte verwendet die explizite Lab-Reihenfolge. Deaktivierte Optionen behalten ihren Wert, lange Labels umbrechen. Fold nutzt Hit und Row für Inventarquellen, Diagnose, Mitglieder im Vergleich und lokale Änderungen. Picker behalten Scrollzustand und Trefferlogik.
+
+Sections nutzt wie im Lab eine Tabellenzeile und rendert pro Spalte mit Schrittweite Spaltenzahl. Die nächste Instanz wartet damit nur auf die vorherige derselben Spalte. Presentation.SectionColumns entscheidet anhand der skalierten Inhaltsbreite. Änderungen an Fortschritt oder Höhe beeinflussen die Spaltenwahl nicht. Keine unabhängigen Scrollcontainer pro Spalte.

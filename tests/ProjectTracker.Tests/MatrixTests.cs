@@ -28,6 +28,8 @@ internal static class MatrixTests
         var d=Large();
         var tree=new Structure(d);
         var original=System.Text.Json.JsonSerializer.Serialize(d);
+        check(Presentation.SectionColumns(959,10)==1 && Presentation.SectionColumns(960,10)==2,"sections switch at Lab logical width");
+        check(Presentation.SectionColumns(1400,1)==1 && Presentation.SectionColumns(2400,9)==2,"no empty or extra section columns");
         Dictionary<Guid,int> order=[];
         var steps=new MatrixModel(order);
         var rows=steps.Rows<Step>(d,false);

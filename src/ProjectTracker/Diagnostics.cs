@@ -193,61 +193,48 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
 
     private void Appearance()
     {
-        Text(Word("Appearance"));
-        foreach(var mode in Enum.GetValues<ViewMode>())
+        Lab.Band(Word("Appearance"));
+        int view=(int)Presentation.LayoutOrDefault(settings.View);
+        Lab.SelectLine(Word("Project layout"),ref view,"Hybrid",Word("Hierarchy"),Word("Sections"));
+        if(view!=(int)Presentation.LayoutOrDefault(settings.View)) { settings.View=(ViewMode)view;save(); }
+        DisplayDensity[] choices=[DisplayDensity.Comfortable,DisplayDensity.Compact,DisplayDensity.Dense];
+        int density=Array.IndexOf(choices,settings.Density);
+        Lab.SelectLine(Word("Density"),ref density,Word("Comfortable"),Word("Compact"),Word("Dense"));
+        if(density>=0 && choices[density]!=settings.Density) { settings.Density=choices[density];save(); }
+        int links=(int)settings.Links;
+        Lab.SelectLine(Word("Editor links"),ref links,LinkTitle(LinkMode.Popover),LinkTitle(LinkMode.Sidebar));
+        if(links!=(int)settings.Links) { settings.Links=(LinkMode)links; ResetLinks(); save(); }
+
+        bool Option(string label,ref bool value,bool enabled=true)
         {
-            var label=mode switch { ViewMode.Hierarchy=>Word("Hierarchy"),ViewMode.Sections=>Word("Sections"),_=>"Hybrid" };
-            if(mode!=ViewMode.Hybrid) Same();
-            if(ImGui.RadioButton(label,Presentation.LayoutOrDefault(settings.View)==mode)) { settings.View=mode;save(); }
+            if(!Lab.Option(Word(label),ref value,enabled)) return false;
+            dirty=true; save(); return true;
         }
-        ImGui.TextColored(Violet,Word("Density"));
-        foreach(var density in new[]{DisplayDensity.Comfortable,DisplayDensity.Compact,DisplayDensity.Dense})
+        Lab.Band(Word("Navigation and windows"));
+        if(Option("Separate navigation window",ref settings.Separate))
         {
-            if(density!=DisplayDensity.Comfortable) Flow(9);
-            if(ImGui.RadioButton(Word(density.ToString()),settings.Density==density))
-            {
-                settings.Density=density;
-                save();
-            }
+            if(settings.Separate) ShowNavigation(); else navigator=false;
         }
-        ImGui.TextColored(Violet,Word("Editor links"));
-        foreach(var style in Enum.GetValues<LinkMode>())
-        {
-            if(style!=LinkMode.Popover) Flow(12);
-            if(ImGui.RadioButton(LinkTitle(style),settings.Links==style))
-            {
-                settings.Links=style;
-                ResetLinks();
-                save();
-            }
-        }
-        ImGui.Separator();
-        bool Option(string label,ref bool value)
-        {
-            if (!ImGui.Checkbox(label,ref value)) return false;
-            dirty = true; save(); return true;
-        }
-        if (Option(Word("Separate navigation window"),ref settings.Separate)) { if(settings.Separate) ShowNavigation(); else navigator=false; }
-        if (settings.Separate)
-        {
-            Option(Word("Always open projects in separate windows"),ref settings.Always);
-            if (settings.Always) Option(Word("Restore open project windows on startup"),ref settings.Restore);
-            if (Btn(Word("Open navigation"))) ShowNavigation();
-        }
-        Option(Word("Remember expanded/collapsed states"),ref settings.Remember);
-        Text(Word("Progress bar style")); Same();
-        if (ImGui.RadioButton(Word("Gradient"),settings.Gradient)) { settings.Gradient=true; save(); }
-        Same(); if (ImGui.RadioButton(Word("Solid"),!settings.Gradient)) { settings.Gradient=false; save(); }
-        Option(Word("Show icons"),ref settings.Icons);
-        if (settings.Icons)
-        {
-            ImGui.Indent();
-            Option(Word("In project view"),ref settings.ProjectIcons);
-            Option(Word("In materials view"),ref settings.MaterialIcons);
-            Option(Word("In editors"),ref settings.EditorIcons);
-            Option(Word("In tooltips"),ref settings.TipIcons);
-            ImGui.Unindent();
-        }
+        float indent=15*Lab.Scale;
+        ImGui.Indent(indent);
+        Option("Always open projects in separate windows",ref settings.Always,settings.Separate);
+        Option("Restore open project windows on startup",ref settings.Restore,settings.Separate&&settings.Always);
+        ImGui.Unindent(indent);
+        ImGui.TextWrapped(Word(!settings.Separate?"Needs navigation":!settings.Always?"Needs windows":"Restore hint"));
+        if(settings.Separate && Btn(Word("Open navigation"))) ShowNavigation();
+        Option("Remember expanded/collapsed states",ref settings.Remember);
+
+        Lab.Band(Word("Progress and icons"));
+        int bar=settings.Gradient?0:1;
+        Lab.SelectLine(Word("Progress bar style"),ref bar,Word("Gradient"),Word("Solid"));
+        if(settings.Gradient!=(bar==0)) { settings.Gradient=bar==0; save(); }
+        Option("Show icons",ref settings.Icons);
+        ImGui.Indent(indent);
+        Option("In project view",ref settings.ProjectIcons,settings.Icons);
+        Option("In materials view",ref settings.MaterialIcons,settings.Icons);
+        Option("In editors",ref settings.EditorIcons,settings.Icons);
+        Option("In tooltips",ref settings.TipIcons,settings.Icons);
+        ImGui.Unindent(indent);
     }
     private void Navigation(bool preset,bool vertical)
     {

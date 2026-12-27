@@ -56,6 +56,14 @@ internal sealed partial class Tracker
         finally { ImGui.PopClipRect(); }
     }
 
+    private static void ClippedLabel(string value)
+    {
+        float w=Math.Max(1,ImGui.GetContentRegionAvail().X),h=ImGui.GetFrameHeight();
+        Caption(ImGui.GetCursorScreenPos(),w,h,value,Lab.Color(Lab.White));
+        ImGui.Dummy(new(w,h));
+        if(LabelWidth(value)>w) Tip(value);
+    }
+
     private static void Chip(string label,Vector4 tone,bool dot=false)
     {
         var pos=ImGui.GetCursorScreenPos();

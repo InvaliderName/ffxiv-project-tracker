@@ -57,6 +57,8 @@ public class AppearanceSettings
 
 public static class Presentation
 {
+    public static int SectionColumns(float logicalWidth,int count)=>count>=2 && logicalWidth>=960 ? 2 : 1;
+
     public static (string Title,string Detail) InstanceLabel(string name,string fallback)
     {
         int split=name.LastIndexOf(" (",StringComparison.Ordinal);

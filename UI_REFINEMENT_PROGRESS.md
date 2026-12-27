@@ -27,3 +27,11 @@ B 35c5728 mit CI 52042634655 erfolgreich. Lab-Version 0.1.1.0 aus a308297 über 
 C: Im Tracker wurden Direktwahl und nur dafür benötigte Aktionen, Texte und Renderer entfernt. Historische Lab-Muster bleiben separat. Alte numerische Werte gehen auf Sidebar, Tests zur Gruppenzuordnung prüfen dieselben Mitgliedschaftswechsel über Join. Kompakte Elternangaben bei eindeutigen Instanzen, Suche weiter über den Pfad. Anforderungsaktionen unter …, Mengen direkt am Item. Entwurfsschutz und Editorhost siehe ARCHITECTURE.md. WM-19 war im Gegensatz zu den Dialogen an direkte ImGui-Tastaturabfrage gebunden. Die genaue ursprüngliche Eingabereihenfolge bleibt offen.
 
 Lokale Kompilierung und 417 Checks bestanden, einschließlich großer Entwürfe, geänderter und wiederhergestellter Inhalte, alter Einstellungen und Gruppennamen. Ingame offen, keine Nutzerfreigabe angenommen. Nächster Schritt unabhängige Fenster und Testmatrix vorbereiten, dann Freigaben abwarten.
+
+## Paket D · Zwischenabnahme und Übernahme
+
+C 215c904, [CI 52043067680](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52043067680) mit 417 Checks und fehlerfreiem Build. Am 27.12.2026 hat der Auftraggeber für ImGuiLab 0.1.1.0 beide Varianten ausdrücklich freigegeben („Feste Spalten freigeben“, „Settings freigeben“). Das schließt die offene Entscheidung aus B ein. Die Freigabe betrifft die Gestaltung im Lab. Die Prüfung des produktiven Trackers bleibt separat.
+
+Übernommen wurden die feste Spaltenfolge ab 960 logischen Pixeln, der gemeinsame Scrollbereich und die gegliederten Optionen aus Refinement.cs. Zusätzlich gemeinsame Aufklappzeilen und Überschriften für Einstellungen, Diagnose und Vergleiche, Picker-Suchbreite und Materialbeschriftung mit vollem Namen bei Platzmangel. Validierung vor Namensübernahme verhindert Änderungen am Entwurf durch einen ungültigen Speicheranlauf. Kein Eingriff in Speicherformat, Allokation oder Gruppenregeln.
+
+Lokale Kompilierung und 419 Checks einschließlich Umschaltgrenze und Einzelinstanz erfolgreich. Kein Ingame-Test durch Work. Nächster Schritt E mit Matrix, vollständigem Release-Build und Prüfung des Pakets für 0.3.4.0.

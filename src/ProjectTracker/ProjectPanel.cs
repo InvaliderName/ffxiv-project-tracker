@@ -403,15 +403,20 @@ internal sealed partial class Tracker
             try { if(visible) RenderInstance(current); } finally { ImGui.EndChild(); }
             return;
         }
-        if(mode==ViewMode.Sections && ImGui.BeginTable("cards",Math.Clamp((int)(width/((edit?53:34)*Unit)),1,Math.Min(2,list.Length)),ImGuiTableFlags.BordersInnerV|ImGuiTableFlags.PadOuterX))
+        int columns=Presentation.SectionColumns(width/Lab.Scale,list.Length);
+        if(mode==ViewMode.Sections && ImGui.BeginTable("cards",columns,ImGuiTableFlags.BordersInnerV|ImGuiTableFlags.PadOuterX))
         {
             try
             {
-                foreach(var item in list)
+                // A single table row lets each column stack independently in the same scroll region.
+                for(int col=0;col<columns;col++)
                 {
                     ImGui.TableNextColumn();
                     ImGui.TableSetBgColor(ImGuiTableBgTarget.CellBg,ImGui.GetColorU32(Hex(0x151925)));
-                    ImGui.Spacing(); RenderInstance(item); ImGui.Spacing();
+                    for(int i=col;i<list.Length;i+=columns)
+                    {
+                        ImGui.Spacing(); RenderInstance(list[i]); ImGui.Spacing();
+                    }
                 }
             }
             finally { ImGui.EndTable(); }
@@ -522,7 +527,7 @@ internal sealed partial class Tracker
                 ImGui.TableSetColumnIndex(0);
                 Icon(d.Key.Item,settings.MaterialIcons);
                 var name=ItemName(d.Key.Item)+" · "+Q(d.Key.Quality);
-                ImGui.AlignTextToFramePadding(); Text(name); Tip(name);
+                ClippedLabel(name);
                 var amount=b.Amount(d);
                 ImGui.TableSetColumnIndex(1);
                 var (quantity,missing,progress)=Presentation.Stock(d);
