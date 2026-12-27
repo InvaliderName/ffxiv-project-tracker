@@ -165,9 +165,9 @@ Nach A und B zuerst Ingame-Vergleich und Zwischenabnahme. Danach C Funktionsinte
 
 Nach dem ersten Durchlauf mit 0.3.3.4 bestätigte der Nutzer am 27.12.2026 die vier Korrekturen in 0.3.3.5. [Abnahme und offene Nachweise](WINDOW_MANAGEMENT_TESTPLAN.md#nutzerabnahme-0335). Kein bestätigter Abnahmeblocker.
 
-## Nächster Abschnitt · UI Refinement
+## UI Refinement · in Arbeit
 
-Vorgemerkt, noch nicht beauftragt oder begonnen.
+Freigegeben am 27.12.2026. [Plan und Zwischenabnahmen](UI_REFINEMENT_PROGRESS.md).
 
 - WM-17 · Bei nebeneinander angeordneten Instanzen mit unterschiedlich umfangreichen aufgeklappten Inhalten entstehen in Sections große Freiflächen. Platznutzung prüfen. Die technische Ursache ist offen.
 - Entwurfsschutz · X und Cancel schließen derzeit ohne Warnung. Für ungespeicherte Änderungen einheitliches Verhalten von X, Cancel und gegebenenfalls Escape sowie eine verständliche Bestätigung vor unbeabsichtigtem Verwerfen konzipieren. Eigenständiger UX-Punkt außerhalb WM-29.

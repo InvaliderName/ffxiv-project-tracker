@@ -1,0 +1,15 @@
+# UI Refinement · 27.12.2026
+
+## Paket A · Abgleich und Plan
+
+Tracker e2c10bc, abgenommenes Window Management 0.3.3.5. [ImGuiLab 6722894](https://github.com/InvaliderName/ImGuiLab/tree/6722894) ist die Quelle, nicht das ältere Muster unter src/ProjectTrackerUiLab im Tracker. Project-Tracker-Mix.html im Downloadordner lesend geprüft, SHA-256 FB064DA615CB723090EEB332242551BC840E4B08ADCB4E119CE111EC646C5EF5. HTML zeigt unterstrichene Tabs, kompakte zweizeilige Instanzen, ruhige Step-Zeilen und einen adaptiven Kopf. Auftrag hat Vorrang vor Deko und Gruppen im Lesemodus.
+
+- B · Lab.cs stellt bereits Text, Hit, Box, Line, Button und Child aus Preview bereit. Lab-Tab für Switcher wiederverwenden, Title und InstanceItem in der gemeinsamen Rendererschicht auf Name, Aktionen und Zahlen ausrichten. ProjectPanel behält Zuteilung, Baumzustand, Hybrid-Trenner und Mindesthöhen. Kein Gruppenbezug im Fortschritt. Bei binären Zeilen Zustand statt Bruch.
+- Sections · Die ImGui-Tabelle beginnt die nächste Zeile unter der höchsten Zelle. Im Lab zwei feste Spalten nach geradem/ungeradem Instanzindex mit gemeinsamem Scrollen erproben. Kein höhenabhängiges Umsortieren. Schmal eine Spalte. Vor Übernahme eigene Nutzerentscheidung.
+- C · Gruppenwahl über Badge, Verwaltung im Panel. Sidebar ist bestehender Standard für veraltete Direktwahl. Entwurfsvergleich ab Öffnung, gemeinsamer Ausgang für X, Abbrechen und erlaubtes Escape. Speichern über SaveDraft einschließlich vorhandener Rückfragen.
+- D · Settings im Lab als gegliederte Gruppen mit sichtbaren, bei fehlender Voraussetzung deaktivierten Optionen zeigen. Entscheidung separat von Sections. Erst danach in Appearance integrieren. Gemeinsame Stile, Bestätigungen, Picker, Vergleich und Diagnose prüfen.
+- E · Zielversion 0.3.4.0 als nächster UI-Abschnitt. Vor Veröffentlichung vollständige Matrix, Build, Tests, Paket, Manifest und beide Freigaben. Kein Umbau der Fachlogik, Daten oder Library Navigation. Keine Lab-Laufzeitabhängigkeit.
+
+## Stand A
+
+Referenzen vorhanden und abgeglichen. Ausgangsnachweis 404 Checks aus 0.3.3.5. Nur Dokumentation in A, keine neuen Tests. Beide Gestaltungsentscheidungen offen, keine Ingame-Prüfung durch Work. Nächster Schritt Lab-Vorschau und unabhängige Renderer. Letzter Checkpoint jeweils über git log -1 -- UI_REFINEMENT_PROGRESS.md.
