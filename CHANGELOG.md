@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.3.5.2 – 2026-12-28 (Testversion)
+
+- UI-INT-01 · Bearbeiten hält Name und Beschreibung im Projekt- und Vorlageneditor nach dem Loslassen der Maustaste offen. Titel und Aktionsleiste verarbeiten den Klick getrennt.
+
 ## 0.3.5.1 – 2026-12-27 (Testversion)
 
 - Pop-out, Einstellungen und Bearbeiten folgen der Höhe von Ziele aktualisieren. Bestandsstatus links am Projektfortschritt ausgerichtet.

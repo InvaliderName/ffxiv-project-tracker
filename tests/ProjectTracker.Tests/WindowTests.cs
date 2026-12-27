@@ -10,6 +10,14 @@ internal static class WindowTests
             check(WindowPlacement.BodyHeight(0,line,16)==16*line,"editor below header remains scrollable "+line);
             check(WindowPlacement.BodyHeight(700,line)==700,"large pane uses available space "+line);
         }
+        bool details=Presentation.EditorDetails(false,false,false);
+        check(!details,"editor stays collapsed until an explicit action");
+        details=Presentation.EditorDetails(details,false,true);
+        check(details && Presentation.EditorDetails(details,false,false),"edit release and idle frame keep fields visible");
+        bool pressed=Presentation.EditorDetails(false,true,false);
+        bool held=Presentation.EditorDetails(pressed,false,false);
+        check(pressed && held && Presentation.EditorDetails(held,false,true),"overlapping title press and edit release cannot close fields");
+        check(Presentation.EditorDetails(true,true,false) && Presentation.EditorDetails(true,false,true),"repeat activation keeps draft fields open");
         var def=MatrixTests.Large();
         var inventory=new InventoryOptions();
         DraftStamp Capture()=>DraftStamp.Capture("Demo",def,inventory);

@@ -111,8 +111,8 @@ F104 | Mengen und Prozent | Tabelle | Materialien | Presentation.Stock / Balance
 F105 | Unbekannter Bestand | Tabelle | Materialien | Presentation.Stock / Balance.Lines | Material | Tooltip und Spalten | Material- oder Zielzeile | integriert · Code geprüft | UI-09 offen
 F106 | Überschuss und Herkunftshinweis | Tabelle | Materialien | Presentation.Stock / Balance.Lines | Material | Tooltip und Spalten | Material- oder Zielzeile | integriert · Code geprüft | UI-09 offen
 F107 | Spaltenbreite ändern | Tabelle | Materialien | Presentation.Stock / Balance.Lines | Material | Tooltip und Spalten | Material- oder Zielzeile | integriert · Code geprüft | UI-09 offen
-F108 | Name ändern | DrawEditor | Quellen nur Projekt | Draft / SettingsDialog | Kopf | Metadaten | Kopf / Metadaten | integriert · Code geprüft | UI-10 offen
-F109 | Beschreibung ändern | DrawEditor | Quellen nur Projekt | Draft / SettingsDialog | Kopf | Metadaten | Kopf / Metadaten | integriert · Code geprüft | UI-10 offen
+F108 | Name ändern | DrawEditor | Projekt- oder Vorlagenentwurf | Draft / SettingsDialog | Kopf | Metadaten | Kopf / Metadaten | integriert · Code geprüft | UI-10 · UI-INT-01 korrigiert, 0.3.5.2 Ingame offen
+F109 | Beschreibung ändern | DrawEditor | Projekt- oder Vorlagenentwurf | Draft / SettingsDialog | Kopf | Metadaten | Kopf / Metadaten | integriert · Code geprüft | UI-10 · UI-INT-01 korrigiert, 0.3.5.2 Ingame offen
 F110 | Automatik | DrawEditor | Quellen nur Projekt | Draft / SettingsDialog | Kopf | Metadaten | Kopf / Metadaten | integriert · Code geprüft | UI-10 offen
 F111 | Projektoptionen öffnen | DrawEditor | Quellen nur Projekt | Draft / SettingsDialog | Kopf | Metadaten | Kopf / Metadaten | integriert · Code geprüft | UI-10 offen
 F112 | Quellen wählen | DrawEditor | Quellen nur Projekt | Draft / SettingsDialog | Kopf | Metadaten | Kopf / Metadaten | integriert · Code geprüft | UI-10 offen

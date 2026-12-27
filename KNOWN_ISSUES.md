@@ -191,3 +191,7 @@ Die Zwischenabnahme im Lab umfasst feste Spalten und Settings. Spalten können a
 ## 0.3.5.1 · Korrektur zur Sichtprüfung
 
 Die feste Aktionshöhe und die gemeinsame Breitenbegrenzung für Zähler und Balken aus 0.3.5.0 sind ersetzt. Reicht der Platz für weniger als 48 logische Balkenpixel, bleibt bewusst die Zahlendarstellung. [UI-05a und UI-07a](UI_INTEGRATION_TESTPLAN.md) offen.
+
+## UI-INT-01 · Nachprüfung offen
+
+0.3.5.1 nutzerseitig im Projekteditor beobachtet. Die Titelkarte erfasste auch Klicks auf die eingebetteten Aktionen. 0.3.5.2 trennt den Bereich und hält die Eingaben im gemeinsamen Projekt- und Vorlageneditor offen. [Manuelle Bestätigung](UI_INTEGRATION_TESTPLAN.md) ausstehend.

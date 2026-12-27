@@ -161,14 +161,19 @@ internal sealed partial class Tracker
             var at=ImGui.GetCursorScreenPos();
             bool inline=ImGui.GetContentRegionAvail().X>actions+Unit*15;
             Lab.Title(Word(e.Template?"Preset editor":"Project editor").ToUpperInvariant(),e.Name,summary,inline?actions/Lab.Scale+22:0);
-            Tip(e.Name+"\n"+summary+"\n"+e.Data.Description);
-            if(ImGui.IsItemClicked()) details=!details;
+            // Title reserves the full card. Exclude the inline actions from its press target.
+            float actionsX=ImGui.GetContentRegionAvail().X-actions-Space*2;
+            bool onTitle=!inline || ImGui.GetMousePos().X<at.X+actionsX;
+            bool titlePressed=onTitle && ImGui.IsItemClicked();
+            if(onTitle) Tip(e.Name+"\n"+summary+"\n"+e.Data.Description);
             var below=ImGui.GetCursorScreenPos();
-            if(inline) ImGui.SetCursorScreenPos(at+new Vector2(ImGui.GetContentRegionAvail().X-actions-Space*2,
+            if(inline) ImGui.SetCursorScreenPos(at+new Vector2(actionsX,
                 ((Lab.Width<=850?68:76)*Lab.Scale-ImGui.GetFrameHeight())/2));
             if(Primary(Word("Save"))) { SaveDraft(e); return; }
             Same(); if(Btn(Word("Cancel")) || CanCloseEditor() && KeyPressed(ImGuiKey.Escape)) { cancelled=true; return; }
-            Same(); if(Btn(Word("Edit"))) details=!details;
+            Same();
+            bool editClicked=Btn(Word("Edit"));
+            details=Presentation.EditorDetails(details,titlePressed,editClicked);
             if(inline) ImGui.SetCursorScreenPos(below); else Flow(16);
             Automation(e.Data,null);
             if(details)

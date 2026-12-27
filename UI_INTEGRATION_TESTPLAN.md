@@ -153,3 +153,16 @@ Nutzerbefund 0.3.5.0 per Screenshot zu UI-05 und UI-07. Aktionsflächen wirken z
 
 - UI-05a · Aktives verknüpftes Testprojekt P in Hybrid, kompakt, ca. 1070 Pixel Fensterbreite. Pop-out, Einstellungen und Bearbeiten mit Ziele aktualisieren vergleichen, einzeln öffnen und abbrechen. Bestandsstatus überfahren und anklicken. Auch schmal und mit anderer Dichte prüfen. Gleiche Höhe, seitlicher Innenabstand, Inventarstatus links am Fortschritt, Tooltip und Abruf erhalten. Fenster und Dichte zurückstellen. Nicht begonnen · Ist, Fehler und UX offen.
 - UI-07a · Testprojekt mit zwei Phasen zu 9 und 12 Steps, idealerweise beide vollständig erledigt. Instanzleiste so ziehen, dass der Detailbereich ca. 570 logische Pixel breit ist. Breite und Layout wechseln, Material und numerisches Ziel aufklappen. Gleich lange Balken bei normalen Zählern, vollständige Werte und bei Platzmangel Zahlenvorrang erwarten. Breite und Layout zurückstellen. Nicht begonnen · Ist, Fehler und UX offen.
+
+## UI-INT-01 · Nachtest 0.3.5.2 zu UI-10, F108 und F109
+
+Nutzerseitig geprüft am 28.12.2026 auf 0.3.5.1. Gestaltung freigegeben. Projekteditor funktional fehlgeschlagen. Bei gedrückter linker Maustaste erschienen Name und Beschreibung, beim Loslassen verschwanden sie. Vorlageneditor nach Codeprüfung ebenfalls betroffen, dort keine gemeldete Reproduktion.
+
+Voraussetzung ist ein vorhandenes bearbeitbares Testprojekt und eine eigene Testvorlage, jeweils mit Namen. Nur Testkopien verwenden. Originalwerte notieren. Ohne offenen Dialog beginnen.
+
+1. Beide Editoren nacheinander breit mit Aktionen in der Titelkarte öffnen. Edit normal anklicken und loslassen. Name und Beschreibung müssen geöffnet bleiben. Ohne Änderungen abbrechen und mit länger gehaltenem Klick wiederholen.
+2. Beide Felder ändern, Fokus wechseln, Titel und Edit erneut anklicken. Die Eingaben bleiben im Entwurf. Abbrechen wählen, in der Rückfrage weiterbearbeiten und anschließend über X ausdrücklich verwerfen. Nach erneutem Öffnen gelten die Originalwerte.
+3. Über den Titel öffnen, einen gültigen Namen eingeben, speichern und erneut öffnen. Die gespeicherten Werte müssen vorhanden sein. Schmal mit Aktionen unter dem Titel erneut testen, sofern die Fenstergröße es erlaubt.
+4. Über Punkte und Umbenennen einen Instanz-, Phasen- und Stepdialog öffnen und abbrechen. Die Namen bleiben unverändert. Geänderte Testnamen und Beschreibungen zurücksetzen und ursprüngliche Fenstergröße herstellen.
+
+0.3.5.2 · Nicht begonnen · Ist offen · Fehler offen · UX offen. Die Zustandsprüfungen im Build ersetzen keine Eingabeprüfung im Spiel.

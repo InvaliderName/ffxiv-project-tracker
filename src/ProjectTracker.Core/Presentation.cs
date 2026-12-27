@@ -57,6 +57,10 @@ public class AppearanceSettings
 
 public static class Presentation
 {
+    // Only starting a new draft resets this UI state. Neither input toggles it off.
+    public static bool EditorDetails(bool visible,bool titlePressed,bool editClicked)
+        => visible || titlePressed || editClicked;
+
     public static int SectionColumns(float logicalWidth,int count)=>count>=2 && logicalWidth>=880 ? 2 : 1;
 
     public static (string Title,string Detail) InstanceLabel(string name,string fallback)
