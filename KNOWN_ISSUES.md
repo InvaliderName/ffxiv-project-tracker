@@ -156,13 +156,24 @@ Reale Schrift, Hover, Scrollen und Laufzeit bei vollständig geöffnetem Großpr
 
 0.3.3.3 · Kompakte Bedienflächen und Umbruch des Kopfbereichs bei Spielschrift, langer deutscher Beschriftung und individueller UI-Skalierung ingame prüfen. Sehr lange Namen bleiben per Tooltip lesbar.
 
+## Window Management 0.3.3.5
 
-Window Management A · Gemeinsame Dialog- und Editor-IDs als Ursache geteilter Geometrien identifiziert. [Analyse](WINDOW_MANAGEMENT.md).
+Am 27.12.2026 im geprüften Umfang abgenommen. [Nutzerergebnisse](WINDOW_MANAGEMENT_TESTPLAN.md#nutzerabnahme-0335) · [Codeeinordnung](WINDOW_MANAGEMENT.md#einordnung-der-nutzerabnahme). Die vier Korrekturen sind bestätigt.
 
+- **WM-08** bleibt fehlgeschlagen und bewusst zurückgestellt. Direct Selection entfällt im geplanten UI Refinement. Sidebar und Popover bleiben.
+- **WM-19** · Escape öffnete das Spielmenü bei offenem Preseteditor. Auslöser ungeklärt. Wiederöffnung von Pop-outs ist an drei Einstellungen gebunden. Deren Zustand beim Test ist unbekannt.
+- **WM-26** · Bei „Enable multi-monitor windows“ konnte ein Klick auf X den Fokus und den Mauszeiger zurück ins Spiel versetzen. Nach Abschalten der FFXIV-Mausbegrenzung schloss das externe Fenster auch im Wiederholungstest sofort. Interne Ursache offen, kein Plugin-Defekt nachgewiesen. Monitorwegfall und bei WM-27 der Auflösungswechsel wurden bewusst ausgelassen.
+- **WM-29** · Keine separate Sicherungsfrage beobachtet. Backup-Dateien vorhanden, Prüfung des konkreten Vorzustands anhand von Zeit und Inhalt offen.
+- **UX** · Freiflächen in Sections und fehlende Rückfrage beim Verwerfen ungespeicherter Entwürfe sind für UI Refinement vorgemerkt.
 
-Window Management B · Die bekannten Fokus- und Größenprobleme sind im Code bearbeitet. Ingame offen bleiben insbesondere Popup-Übergänge, DPI, geänderte Bildschirmkonfiguration und Vordergrundverhalten.
+### Einmaliger Absturz während der Nutzerprüfung
 
+Ohne aktive Eingabe trat eine `System.AccessViolationException` auf. Im sichtbaren Stack standen unter anderem folgende Aufrufe.
 
-Fensterfokus und gemeinsam verwendete Dialoggrößen sind in 0.3.3.4 technisch bearbeitet. Die Bestätigung im Spiel steht aus. Frühere gemeinsame Größen können einzelnen Dialogen nicht eindeutig zugeordnet werden. Siehe [Testmatrix](WINDOW_MANAGEMENT_TESTPLAN.md).
+- `Dalamud.Interface.ImGuiBackend.Helpers.ReShadePeeler.BelongsInReShadeDll`
+- `Dalamud.Interface.ImGuiBackend.Helpers.ReShadePeeler.IsReShadedComObject`
+- `Dalamud.Interface.ImGuiBackend.Renderers.Dx11Renderer.ViewportData.CreateDComposition`
+- `Dalamud.Interface.ImGuiBackend.Renderers.Dx11Renderer.ViewportHandler.OnCreateWindow`
+- `ImGui::UpdatePlatformWindows`
 
-Window Management · WM-08 bleibt fehlgeschlagen (Abbrechen in der Direktwahl) und bis zum geplanten Wegfall in UI Refinement ausdrücklich zurückgestellt. WM-17, WM-21 und Scrollverhalten WM-05/07 technisch korrigiert, Nutzerprüfung ausstehend. Insbesondere das Zusammenspiel mit der Dalamud-Fokusverwaltung und dem Spielmenü ist außerhalb des Spiels nicht belegt. Offene Voraussetzungen und Teilfälle siehe [Testmatrix](WINDOW_MANAGEMENT_TESTPLAN.md).
+Project Tracker erschien im sichtbaren Ausschnitt nicht. ReShade blieb installiert und aktiv. Nach dem Neustart konnte der Nutzer die Tests abschließen, ohne einen weiteren Absturz zu melden. Das TSpack liegt gesichert beim Nutzer und wurde nicht analysiert. Ursache ungeklärt, kein Zusammenhang mit Project Tracker oder ReShade nachgewiesen. Kein bestätigter reproduzierbarer Plugin-Fehler. Bei Wiederholung gegebenenfalls gesondert untersuchen.

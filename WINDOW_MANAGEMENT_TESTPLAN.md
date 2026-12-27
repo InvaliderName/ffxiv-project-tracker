@@ -40,11 +40,11 @@ Block 1 beginnt mit WM-22 vor und nach Update sowie WM-01 bis 07. Block 2 prüft
 
 ## Nachtestliste 0.3.3.5 · Nutzerabnahme
 
-Stand 26.12.2026. Verlauf oben unverändert (18 bestanden, 3 fehlgeschlagen, 5 teilweise geprüft, 3 blockiert). **WM-08 bleibt fehlgeschlagen** und bewusst bis zur geplanten Entfernung der Direktwahl im UI Refinement zurückgestellt. Kein Nachtest. Für 0.3.3.5 ist kein Ingame-Ergebnis eingetragen. Durchführung durch den Nutzer, bei Bedarf mit ChatGPT.
+Stand 26.12.2026. Verlauf oben unverändert (18 bestanden, 3 fehlgeschlagen, 5 teilweise geprüft, 3 blockiert). **WM-08 bleibt fehlgeschlagen** und bewusst bis zur geplanten Entfernung der Direktwahl im UI Refinement zurückgestellt. Kein Nachtest. Diese Liste dokumentiert den damaligen Prüfauftrag. Die [Nutzerabnahme](#nutzerabnahme-0335) folgt separat.
 
 **Start für jede Zeile** · Version in Diagnostics prüfen. Nur gesicherte Testkopien verwenden. A = isolierte Materialtest-Kopie mit zwei Instanzen, gruppierten Steps und Onyx Any, T = isolierte Testvorlage (z. B. Kopie von Test 26), B = separates Testprojekt. Falls Voraussetzungen fehlen, Fall blockiert lassen. Keine echten Daten und ausdrücklich kein Zodiac. Ohne offenen Entwurf starten, Größen, Positionen, Layout und Optionen notieren. **Nach jeder Zeile** offene Dialoge schließen, Entwurf verwerfen, ursprüngliche Fenster und Optionen wiederherstellen. Nur ausdrücklich bezeichnete Testkopien verändern. Bei unerwarteten Datenänderungen stoppen.
 
-### Zuerst die vier Korrekturen · implementiert, manuell offen
+### Vier Korrekturen · ursprünglicher Prüfauftrag
 
 | ID | Start und Schritte | Erwartung |
 |---|---|---|
@@ -61,9 +61,9 @@ Stand 26.12.2026. Verlauf oben unverändert (18 bestanden, 3 fehlgeschlagen, 5 t
 | WM-18 | Kurze EN-Dialoge geprüft. Auto-Fit und Dialoghost betroffen. | Je ein deutscher und englischer Spielclient bzw. Sprachwechsel mit Neustart. WM-04 bis 07 mit langen Bezeichnungen wiederholen. Lange Testkopie über Kontextmenü löschen wählen und abbrechen. Texte lesbar oder scrollbar, Aktionen erreichbar. Sprache zurückstellen. |
 | WM-19 | Hauptfenster und Editor A nach Sitzungswechsel stabil. Geometriespeicher unverändert, Dialogübergänge neu. | A, T und Hauptfenster verschieden dimensionieren und schließen. A als Pop-out mit notierter Wiederherstellungsoption offen lassen. Plugin kontrolliert neu laden. Pop-out entsprechend Option, A und T nacheinander wieder öffnen und Maße vergleichen. |
 | WM-25 | Projekt- und Vorlagenmenüs, Sortierung und Filter geprüft. Nur Ordnerdialoge am neuen Host. | Leeren Testordner erstellen, Rename und Delete jeweils abbrechen. An offenem Goal von A per Rechtsklick Regelmenü öffnen und wegklicken. Name, Ordner und Regel unverändert, Oberfläche bedienbar. Nur neu angelegten leeren Testordner aufräumen. |
-| WM-29 | Rename, Reset, Delete an Kopie abgebrochen. Bestätigungshost geändert. | Gesichertes A mit unerfülltem Goal. Step-Abschluss anklicken und Warnung abbrechen, Fortschritt unverändert. In Edit eine Testphase ergänzen, Save, Sicherungsfrage abbrechen. Entwurf erhalten, Projekt unverändert. Erneut Save und nur auf A bestätigen. Neue Phase und neue Sicherungsdatei beim Testprojekt unter projects im Charakterordner anhand Zeitpunkt und Vorzustand prüfen. Testkopie separat zurückstellen. |
+| WM-29 | Rename, Reset, Delete an Kopie abgebrochen. Bestätigungshost geändert. | Gesichertes A mit unerfülltem Goal. Step-Abschluss anklicken und Warnung abbrechen, Fortschritt unverändert. In Edit eine Testphase ergänzen, Save. Falls eine Sicherungsfrage erscheint, abbrechen und Entwurf sowie unverändertes Projekt prüfen. Dann erneut speichern und nur auf A bestätigen. Ohne Rückfrage den direkten Speichervorgang protokollieren. Neue Phase und Sicherung unter `%AppData%\XIVLauncher\pluginConfigs\ProjectTracker\tracker-v3\projects\<Character-ID>\` anhand Erstellungszeit und Dateiinhalt mit dem Vorzustand abgleichen. Testkopie separat zurückstellen. |
 
-### Drei blockierte Fälle · erst bei verfügbarer Voraussetzung
+### Drei unter 0.3.3.4 blockierte Fälle
 
 | ID | Bisher und Einfluss | Voraussetzung, Bedienung und Soll |
 |---|---|---|
@@ -86,6 +86,38 @@ Der gemeinsame Host betrifft Dialoge und Fokus. Die folgenden kurzen Kontrollen 
 
 WM-01 bis 03, 09, 13 bis 15, 20 und 22 benötigen ohne weitere Auffälligkeiten keine Wiederholung. Fensteridentitäten, Persistenz, Navigation und Datenmodell bleiben unverändert.
 
-### Ergebnisfortschreibung
+## Nutzerabnahme 0.3.3.5
 
-Nächste ID WM-17. Neue Zeile je Rückmeldung unterhalb ergänzen, historische Zeilen erhalten. Format: Datum · Version · ID · nutzerseitig geprüft · Ausgangsdaten · Ist · Status · Fehler/Reproduktion · UX · Wiederherstellung · Rest und nächste ID. Fehlende Voraussetzungen als blockiert belassen.
+**Am 27.12.2026 im geprüften Umfang abgenommen.** Nutzerseitig ingame geprüft, gemeinsam mit ChatGPT. Die Tabelle gibt die gemeldeten Ergebnisse wieder. Keine nachträgliche Bestätigung einzelner Schritte, Testdaten oder Wiederherstellungen allein aufgrund des Plans. Keine erneute Durchführung durch Work. Die automatisierten Releaseprüfungen stehen getrennt im [Abschlussprotokoll](WINDOW_MANAGEMENT.md).
+
+| ID | Nutzerseitiges Ergebnis | Bestätigter Umfang und Grenzen |
+|---|---|---|
+| WM-05 | Bestanden | Dialoghöhe und Vermeidung unnötiger Scrollbalken. |
+| WM-07 | Bestanden | Scrollposition der Materialauswahl. |
+| WM-17 | Bestanden mit UX-Hinweis | Kleine Fenster bedienbar. Sections lässt bei unterschiedlich weit aufgeklappten Instanzen teilweise viel Platz frei. Ursache nicht untersucht. |
+| WM-21 | Bestanden | Escape in untergeordneten Dialogen. Der Preseteditor selbst ist gesondert unter WM-19 erfasst. |
+| WM-11 | Bestanden | Dialogabbruch. |
+| WM-18 | Bestanden | Deutsche und englische Clientsprache. |
+| WM-19 | Bestanden mit Anmerkungen | Individuelle Positionen und Größen nach Plugin-Reload erhalten. Option nicht gefunden, Pop-out nicht wieder geöffnet. Escape öffnete das Spielmenü und ließ den Preseteditor offen. |
+| WM-24a | Bestanden | Merge Structures in einem Projekt mit Synchronisierungsgruppen. |
+| WM-24b | Bestanden | Vorlagenvergleich im verknüpften Projekt. Beide Teiltests bestätigen getrennte Fenstergrößen und Abbruchverhalten. Zusammen ein Fall WM-24. |
+| WM-25 | Bestanden | Ordner und Kontextmenüs. |
+| WM-26 | Bestanden im geprüften Umfang | Externe Fenster, Positionspersistenz, Öffnen und Schließen. Wiederholungsprüfung zur Mausbegrenzung siehe unten. Monitor bewusst nicht deaktiviert. |
+| WM-27 | Bestanden im geprüften Umfang | Geänderte Dalamud-UI-Skalierung. Bildschirmauflösung bewusst nicht gewechselt. |
+| WM-29 | Teilweise bestätigt | Warnung bei unerfülltem Goal und Abbruch, Speichern struktureller Änderungen und mehrere Backup-Dateien bestätigt. Separate Sicherungsfrage im Test nicht sichtbar. Zuordnung eines konkreten Backups über Zeitpunkt und Inhalt offen. |
+| WM-04 | Regression bestanden | Instanzdialog. |
+| WM-06 | Regression bestanden | Enter und Abbrechen. |
+| WM-10 | Regression bestanden | Step-Dialog. |
+| WM-12 | Regression bestanden | Materialkonfliktdialog. |
+| WM-16 | Regression bestanden | Spielfokus. |
+| WM-23 | Regression bestanden | Goal-Picker. |
+| WM-28 | Regression bestanden | Projekt- und Einstellungsdialoge. |
+| WM-08 | Bewusst zurückgestellt | Kein neuer Erfolgsnachweis. Historischer Fehlschlag bleibt erhalten. |
+
+**Bilanz der 20 gemeldeten IDs** · 18 bestanden, davon zwei im ausdrücklich eingegrenzten Umfang, eine teilweise bestätigt und eine zurückgestellt. Die übrigen neun IDs aus der ursprünglichen Matrix haben kein neues Ergebnis.
+
+**WM-26** · Mit „Enable multi-monitor windows“ wechselte beim Klick auf X zunächst der Fokus ins FFXIV-Hauptfenster und der Zeiger wurde dort gefangen. Nach Abschalten der FFXIV-Mausbegrenzung schloss X das externe Pop-out auch beim erneuten Versuch sofort. Kompatibilitätshinweis, interne Ursache offen. Kein Monitor wurde deaktiviert, um die Desktopkonfiguration zu erhalten.
+
+**WM-29** · Der ursprüngliche Plan setzte eine separate Rückfrage voraus. Die korrigierte Prüfanleitung oben berücksichtigt beide Speicherwege. Der getestete Ablauf ohne sichtbare Rückfrage belegt weder das Fehlen dieser Funktion noch eine konkrete Sicherung. [Codeeinordnung WM-19 und WM-29](WINDOW_MANAGEMENT.md#einordnung-der-nutzerabnahme).
+
+**Außerhalb der Testfälle** · X und Cancel verwarfen Editorentwürfe ohne Warnung. Dieser UX-Befund ist getrennt von WM-29 vorgemerkt. Der einmalige Absturz ist unter [Bekannte Hinweise](KNOWN_ISSUES.md#window-management-0335) dokumentiert. Keine bestätigten Abnahmeblocker.

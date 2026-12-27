@@ -161,5 +161,16 @@ Nach A und B zuerst Ingame-Vergleich und Zwischenabnahme. Danach C Funktionsinte
 
 0.3.3.3 · Anpassung der Dichte für die Zwischenabnahme B umgesetzt. Keine Freigabe der folgenden Arbeitspakete.
 
+## Window Management · im geprüften Umfang abgenommen
 
-Window Management 0.3.3.4 · Alle drei Blöcke durchgeführt, 18/29 bestanden. Korrekturstand 0.3.3.5 als Testversion veröffentlicht, [Nutzerabnahme](WINDOW_MANAGEMENT_TESTPLAN.md) offen. Die gestalterische Überarbeitung und die Bibliotheksnavigation bleiben separat.
+Nach dem ersten Durchlauf mit 0.3.3.4 bestätigte der Nutzer am 27.12.2026 die vier Korrekturen in 0.3.3.5. [Abnahme und offene Nachweise](WINDOW_MANAGEMENT_TESTPLAN.md#nutzerabnahme-0335). Kein bestätigter Abnahmeblocker.
+
+## Nächster Abschnitt · UI Refinement
+
+Vorgemerkt, noch nicht beauftragt oder begonnen.
+
+- WM-17 · Bei nebeneinander angeordneten Instanzen mit unterschiedlich umfangreichen aufgeklappten Inhalten entstehen in Sections große Freiflächen. Platznutzung prüfen. Die technische Ursache ist offen.
+- Entwurfsschutz · X und Cancel schließen derzeit ohne Warnung. Für ungespeicherte Änderungen einheitliches Verhalten von X, Cancel und gegebenenfalls Escape sowie eine verständliche Bestätigung vor unbeabsichtigtem Verwerfen konzipieren. Eigenständiger UX-Punkt außerhalb WM-29.
+- WM-08 · Direct Selection vollständig entfernen. Keine vorgeschaltete Korrektur des Abbruchs. Sidebar und Popover beibehalten.
+
+Library Navigation bleibt separat und ungestartet.

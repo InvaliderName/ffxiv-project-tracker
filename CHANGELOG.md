@@ -4,6 +4,8 @@
 
 ## 0.3.3.5 – 2026-12-26 (Testversion)
 
+**Abnahme vom 27.12.2026** · Window Management im [geprüften Umfang](WINDOW_MANAGEMENT_TESTPLAN.md#nutzerabnahme-0335) abgenommen. Alle vier Korrekturen nutzerseitig bestätigt. Kein neuer Build.
+
 - WM-21 · Aktive Dialoge nutzen Dalamuds Fensterverwaltung für Escape. Ein zweites Schließsignal kann den übergeordneten Entwurf nicht mit schließen.
 - WM-05/07 · Skalierten Materialinhalt auf volle Pixel aufrunden und neue Materialauswahlen oben beginnen lassen.
 - WM-17 · Bei wenig Resthöhe bleiben Instanzdetails, Baum, Editor und Materialtabelle über den äußeren Scrollbereich erreichbar.

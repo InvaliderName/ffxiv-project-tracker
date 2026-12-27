@@ -27,7 +27,7 @@ Ab 0.3.1.1 zeigt Hybrid bei mehreren Instanzen eine Kartenauswahl. Bei einer Ins
 5. Über **Project Settings** die Quellen einstellen. Die FC-Truhe ist zunächst ausgeschlossen. **Apply to draft** und danach **Save** verwenden. Bei einer Gruppierung bleiben alte Inhalte individuell. Erst **Merge Structures** führt sie nach Vorschau zusammen. Hierarchiestufen getrennt gruppieren.
 6. **Progress** zeigt direkte und zugeteilte Mengen getrennt. **Materials** zeigt den Restbedarf. Die Werkzeugleiste bietet Suche, Sortierung und Filter. Ein Fragezeichen steht für unbekannten Bestand. Klick auf den Inventarstatus aktualisiert die Bestände.
 7. Rechtsklick auf einen Projektnamen für Bearbeitung, Duplikat, Ordner, Status, Reset, Löschung und **Save as Preset**. Unter **Presets → Custom** eine Vorlage bearbeiten oder ein Projekt anlegen. Ein gelber Vorlagenname kennzeichnet eine Abweichung. Anklicken öffnet den Vergleich. Vor der Übernahme die Folgen für abgeschlossene Aufgaben prüfen.
-8. **Settings → Appearance** steuert die separate Navigation, Wiederherstellung, Baumzustände, Balken und Icons. **Pop out** öffnet ein eigenes Projektfenster. Geschlossene temporäre Fenster kehren bei erneuter Auswahl ins Hauptfenster zurück.
+8. **Settings → Appearance** steuert die separate Navigation, Wiederherstellung, Baumzustände, Balken und Icons. **Pop out** öffnet ein eigenes Projektfenster. Geschlossene temporäre Fenster kehren bei erneuter Auswahl ins Hauptfenster zurück. Für die Wiederöffnung beim Start nacheinander **Separate navigation window**, **Always open projects in separate windows** und **Restore open project windows on startup** aktivieren. Jede Option blendet die nächste ein.
 9. **Diagnostics** zeigt einen Bericht ohne Charakter-ID, Projekt- oder Instanznamen. **Refresh** erzeugt ihn neu. Kopie und Export verwenden diesen Stand. Export überschreibt nur `tracker-v3/diagnostics.txt`. Vor dem Teilen prüfen. **Inventory lookup** zeigt die Aufschlüsselung nach Quelle.
 
 [Fortschritt](PHASE_3_PROGRESS.md) · [Testmatrix](PHASE_3_TESTS.md) · [Abschlussbericht 2.6](PHASE_2_6_ABSCHLUSS.md)
@@ -103,10 +103,10 @@ In Hybrid die senkrechte Linie rechts der Instanzen ziehen. Im Editor lässt sic
 Unter Settings → Appearance → Display density (Einstellungen → Darstellung → Darstellungsdichte) sind Comfortable, Compact (Standard) und Dense global für alle Layouts und Editoren wählbar. Bei wenig Platz rücken Status und Werkzeuge in eine weitere Zeile.
 
 
-[Window Management](WINDOW_MANAGEMENT.md) dokumentiert die laufende technische Prüfung der Fenster.
+[Window Management](WINDOW_MANAGEMENT.md) wurde mit 0.3.3.5 im geprüften Umfang abgenommen.
 
 
-Fenster · Das Hauptfenster, beide Editorarten, Projektfenster und umfangreiche Auswahldialoge merken sich Ort und Größe. Ein erneuter Aufruf fokussiert den offenen Entwurf. X im untergeordneten Dialog kehrt zum Aufrufer zurück. Escape gilt für das fokussierte Fenster. Es bleibt bei einem aktiven Entwurf.
+Fenster · Das Hauptfenster, beide Editorarten, Projektfenster und umfangreiche Auswahldialoge merken sich Ort und Größe. Ein erneuter Aufruf fokussiert den offenen Entwurf. X im untergeordneten Dialog kehrt zum Aufrufer zurück. Escape bricht fokussierte untergeordnete Dialoge ab. Im Preseteditor selbst wurde ein abweichendes Verhalten beobachtet. X und Cancel schließen den Editor ohne Warnung bei ungespeicherten Änderungen. Es kann jeweils nur ein Entwurf gleichzeitig geöffnet sein.
 
 
 Die [Fensterverwaltung](WINDOW_MANAGEMENT.md) beschreibt Fensteridentitäten, Größen und Fokus. Die [Testmatrix](WINDOW_MANAGEMENT_TESTPLAN.md) erfasst die Ingame-Abnahme.
