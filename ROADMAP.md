@@ -175,6 +175,6 @@ Freigegeben am 27.12.2026. [Plan und Zwischenabnahmen](UI_REFINEMENT_PROGRESS.md
 
 Library Navigation bleibt separat und ungestartet.
 
-## Finale UI-Integration · 0.3.5.0
+## Finale UI-Integration · 0.3.5.0 veröffentlicht
 
 [Stand und Abnahme](UI_INTEGRATION_PROGRESS.md). Die neue Lab-Referenz löst frühere UI-Zwischenstände ab. Funktionale und visuelle Freigabe des Trackers offen. Library Navigation und weitere Folgeaufträge bleiben zurückgestellt.
