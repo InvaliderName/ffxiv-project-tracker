@@ -165,9 +165,9 @@ Nach A und B zuerst Ingame-Vergleich und Zwischenabnahme. Danach C Funktionsinte
 
 Nach dem ersten Durchlauf mit 0.3.3.4 bestätigte der Nutzer am 27.12.2026 die vier Korrekturen in 0.3.3.5. [Abnahme und offene Nachweise](WINDOW_MANAGEMENT_TESTPLAN.md#nutzerabnahme-0335). Kein bestätigter Abnahmeblocker.
 
-## UI Refinement · in Arbeit
+## UI Refinement · 0.3.4.0 veröffentlicht, Nutzerabnahme offen
 
-Freigegeben am 27.12.2026. [Plan und Zwischenabnahmen](UI_REFINEMENT_PROGRESS.md).
+Freigegeben am 27.12.2026. [Plan und Zwischenabnahmen](UI_REFINEMENT_PROGRESS.md) · [Nutzerabnahme](UI_REFINEMENT_TESTPLAN.md).
 
 - WM-17 · Feste Spalten und gegliederte Einstellungen im Lab freigegeben und übernommen.
 - Entwurfsschutz für X, Abbrechen und angenommenes Escape integriert. Nutzerprüfung offen.
