@@ -18,3 +18,7 @@ Inventur 941018b. Matrix vollständig zugeordnet. Dokumentationsprüfung auf ein
 4. Zugriffspfade anhand der Matrix nachverfolgen. Testen, manuelle Fälle dokumentieren, erst danach Version und Veröffentlichung.
 
 Keine offenen Gestaltungsentscheidungen. Nächster Schritt C mit lokaler Prüfung vor jedem Codecheckpoint.
+
+## C1 · Hauptansicht
+
+Plan a1fa6f8. Canvas als lokales Koordinatensystem, Mix-Tabs, Kopf mit Sky, Rail, Heading, DrawRow, Requirements und Badge übertragen. Echte Markierung, Hold, Goal-Menü, Verteilungsanteile, Status, Bestandsabruf und Vorlagenabgleich angeschlossen. Keine Demo-Daten. Fenster und Splitter bleiben im Host. Lokaler API-Build und 419 Checks erfolgreich, Sichtprüfung offen. Nächster Schritt C2 für Materialtabelle, Editor, Einstellungen und Dialoge.

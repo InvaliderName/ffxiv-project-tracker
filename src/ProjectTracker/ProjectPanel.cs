@@ -12,7 +12,7 @@ internal sealed partial class Tracker
     private readonly Dictionary<Guid, Filters> filters = [];
     private readonly Dictionary<uint,ISharedImmediateTexture?> icons = [];
     private readonly Dictionary<Guid,(Preset Local,Preset Current,bool Different)> comparison = [];
-    private void Icon(uint row,bool enabled,GoalKind? kind = null)
+    private void Icon(uint row,bool enabled,GoalKind? kind = null,float size=14)
     {
         if (!settings.Icons || !enabled) return;
         try
@@ -31,7 +31,7 @@ internal sealed partial class Tracker
             }
             if (texture != null && texture.TryGetWrap(out var wrap,out _))
             {
-                ImGui.Image(wrap.Handle,new Vector2(ImGui.GetTextLineHeight()));
+                ImGui.Image(wrap.Handle,Lab.V(size,size));
                 Same();
             }
         }
@@ -39,65 +39,89 @@ internal sealed partial class Tracker
     }
 
     private static Vector4 Color(double? ratio) => ratio == null ? Gray : ratio <= 0 ? Red : ratio >= 1 ? Green : Gold;
-    private void Bar(string name,long? amount,long total,bool? closed=null,float width=-1,Vector4? accent=null,float scale=1)
+    private void RequirementRow(uint item,string name,string quality,bool step,long? amount,long total,bool preview,GoalKind? kind=null)
     {
-        double? ratio = total > 0 ? (double?)amount / total : closed == true ? 1 : 0;
-        if (closed == false && ratio >= 1) ratio = .99;
-        var pos=ImGui.GetCursorScreenPos();
-        float w=Math.Max(1,width<0?ImGui.GetContentRegionAvail().X:width);
-        float h=ImGui.GetFrameHeight();
-        var tone=Color(ratio);
-        var suffix = name.Length==0 && closed.HasValue && total<=1 ? Word(closed.Value?"Done":"Open") :
-            closed == true ? $"{Word("Done")} · {total}" : amount == null ? $"? / {total}" :
-            $"{amount} / {total}  {(closed == false && amount == total ? Word("Open") : $"{Math.Min(1,ratio ?? 0)*100:0}%")}";
-        float digits=LabelWidth(suffix);
-        var (label,track)=Presentation.MeterSpace(w,Unit,digits,name.Length==0);
-        float x=Math.Max(0,w-digits);
-        Caption(pos,label,h,name,accent??Vector4.One,scale);
-        Caption(pos+new Vector2(x,0),w-x,h,suffix,tone);
-        if(track>0) Gauge(pos+new Vector2(x-Unit*.7f-track,h/2-Unit*.2f),track,Unit*.4f,ratio,tone);
-        ImGui.Dummy(new Vector2(w,h));
-        if(LabelWidth(name)*scale>label || digits>w) Tip(name+" · "+suffix);
+        var c=Canvas.Here();
+        float h=Math.Max(24,Lab.RowHeight-4),cy=h/2;
+        float left=3+(step?(c.Narrow?10:c.Medium?16:30):10)+(preview?0:17+c.Gap);
+        if(step)left+=c.Narrow?21:26;
+        float right=c.width-(c.Medium?6:11);
+        c.Box(0,0,c.width,h,0x131724);
+        if(preview || amount==null || kind==GoalKind.Mount)
+        {
+            string text=preview?(kind==GoalKind.Mount?Word("Unlock"):"× "+total):
+                amount==null?"? / "+total:Word(amount>0?"Done":"Open");
+            float size=c.Length(text)+3;
+            c.Label(right-size,cy,text,preview?Canvas.White:amount==1?Canvas.Good:Canvas.Dim,13,size,true,1);
+            right-=size+c.Gap;
+        }
+        else right-=Meter(c,right,cy,amount,total,right-left-176)+c.Gap;
+        c.Move(left,cy-9);
+        Icon(item,settings.ProjectIcons,kind,18);
+        left=Math.Max(left,(ImGui.GetCursorScreenPos().X-c.origin.X)/Lab.Scale);
+        float room=right-left-(quality.Length==0?0:c.Length(quality,12)+10);
+        c.Label(left,cy,name,Canvas.White,13,room);
+        if(room>0)c.Label(left+Math.Min(room,c.Length(name))+8,cy,quality,Canvas.Dim,12);
+        c.End(h);
+    }
+
+    private uint hoverId;
+    private long hoverSince;
+    private bool Delayed()
+    {
+        uint id=ImGui.GetID("toggle");
+        if(!ImGui.IsItemHovered()){if(hoverId==id)hoverId=0;return false;}
+        if(hoverId!=id){hoverId=id;hoverSince=Environment.TickCount64;}
+        return Environment.TickCount64-hoverSince>=450;
     }
 
     private void ProjectHeader(Project p,bool pop)
     {
         var d=p.Definition;
-        float inner=ImGui.GetContentRegionAvail().X,h=ImGui.GetFrameHeight();
-        bool editable=p.Status!=ProjectStatus.Archived;
-        var origin=ImGui.GetCursorScreenPos();
-        float s=Lab.Scale;
-        var has=session.Data!=null;
+        var c=Canvas.Here();
+        bool editable=p.Status!=ProjectStatus.Archived,has=session.Data!=null;
         string status=Word(p.Status.ToString()),stock=has?Word(session.Status):Word("Unavailable");
-        float buttons=ButtonWidth(Word("Settings"))+(pop?0:Gap+h)+(editable?Gap+ButtonWidth(Word("Edit")):0);
-        float pad=9*s,actions=Math.Max(buttons,160*s);
-        float meter=Math.Max(LabelWidth(stock)+2*Unit,Math.Clamp(inner*.21f,155*s,260*s));
-        bool narrow=inner<actions+meter+225*s;
-        float right=inner-actions-pad;
-        float meterX=narrow?inner-pad-meter:right-meter-pad;
-        float height=2*h+3*Space+(narrow?h+Space:0);
-        Lab.Box(origin,inner/s,height/s,0x242039,0x403556,5);
-        float titleEnd=narrow?right:meterX;
-        Lab.Text(origin,9,Space/s+(h/s-19)/2,p.Name,Lab.White,19,titleEnd/s-14,true);
-        ImGui.Dummy(new Vector2(Math.Max(1,titleEnd),h+Space));
+        float w=c.width,h=c.Narrow?96:c.Medium?68:76,x=c.Medium?9:17,cy=c.Narrow?27:h/2;
+        c.Box(0,0,w,h,0x241f3b,7,0x40375c);
+        c.Sky(w,0,h);
+        float end=w-x,by=c.Narrow?h-38:cy-28;
+        if(editable)
+        {
+            float ew=c.Length(Word("Edit"))+18;
+            if(c.Button(Word("Edit"),end-ew,by,ew,Canvas.Accent))EditProject(p);
+            end-=ew+5;
+        }
+        float sw=c.Length(Word("Settings"))+16;
+        if(c.Button(Word("Settings"),end-sw,by,sw,Canvas.Soft))ProjectSettings(p);
+        end-=sw+5;
+        if(!pop)
+        {
+            c.Move(end-29,by);
+            if(Lab.PopOut(29))OpenProject(p.Id,true);
+            Tip(Word("Pop out"));
+            end-=34;
+        }
+        float bar=c.Narrow?125:Math.Clamp(w*.21f,148,240);
+        float tx=(c.Narrow?w-x:end-10)-bar;
+        int a=p.Done.Count(k=>k.Closed),b=p.Runs().Count();
+        c.Label(tx,cy,$"{a} / {b} {Word("Phases")}",Canvas.Dim,12,bar-42);
+        c.Label(tx,cy,Canvas.Percent(a,b)+" %",Canvas.Tone(a,b),13,bar,true,1);
+        c.Move(tx,cy); ImGui.Dummy(Lab.V(bar,17));
+        Tip($"{Word("Project · phases")} {a} / {b}");
+        Gauge(c.At(tx,cy+13),bar*Lab.Scale,6*Lab.Scale,b>0?(double)a/b:0,Hex(Canvas.Tone(a,b)));
+        if(c.Button(stock,tx,cy-24,bar,0,18,!has?Canvas.Bad:session.Current?Canvas.Good:Canvas.Warn,12))Request=true;
+        Tip($"Allagan Tools · {(Connected ? Word("connected") : Word("offline"))}\n{Word("Last success")}: {session.Data?.Success.LocalDateTime:G}\n{Error}\n{Word("Click to refresh")}");
+        int font=c.Narrow?17:21;
+        float tw=c.Length(status,11)+16,room=tx-x-10;
+        float nameWidth=Math.Max(15,room-tw-10);
+        c.Label(x,cy-9,p.Name,Canvas.White,font,nameWidth,true);
+        float tag=x+Math.Min(nameWidth,c.Length(p.Name,font))+10;
+        c.Box(tag,cy-18,tw,19,0x1f363a,9,0x315054);
+        c.Label(tag,cy-9,status,p.Status==ProjectStatus.Active?Canvas.Good:Canvas.Dim,11,tw,false,.5f);
+        c.Label(x,cy+14,StructureSummary(d),0xc3bbdc,12,room);
+        c.Move(x,cy-22);ImGui.Dummy(Lab.V(room,46));
         Tip(p.Name+"\n"+StructureSummary(d)+"\n"+d.Description);
         if(ImGui.BeginPopupContextItem("project")) { try { Actions(p.Id,false); } finally { ImGui.EndPopup(); } }
-        ImGui.SetCursorScreenPos(origin+new Vector2(inner-buttons-pad,Space));
-        if(!pop) { if(Lab.PopOut(h/s)) OpenProject(p.Id,true); Tip(Word("Pop out")); Same(); }
-        if(Btn(Word("Settings"))) ProjectSettings(p);
-        if(editable) { Same(); if(Primary(Word("Edit"))) EditProject(p); }
-        ImGui.SetCursorScreenPos(origin+new Vector2(pad,2*Space+h));
-        Chip(status,p.Status==ProjectStatus.Active?Green:Gray,true);
-        float stockWidth=LabelWidth(stock)+1.87f*Unit;
-        ImGui.SetCursorScreenPos(origin+new Vector2(meterX+meter-stockWidth,narrow?2*Space+h:Space));
-        Chip(stock,!has?Red:session.Current?Green:Gold,true);
-        Tip($"Allagan Tools · {(Connected ? Word("connected") : Word("offline"))}\n{Word("Last success")}: {session.Data?.Success.LocalDateTime:G}\n{Error}\n{Word("Click to refresh")}");
-        if(ImGui.IsItemClicked()) Request=true;
-        ImGui.SetCursorScreenPos(origin+new Vector2(meterX,height-Space-h));
-        Bar("",p.Done.Count(x=>x.Closed),p.Runs().Count(),width:meter);
-        Tip(Word("Project · phases"));
-        float remaining=narrow?meterX-2*pad:actions;
-        ImGui.SetCursorScreenPos(origin+new Vector2(narrow?pad:right,height-Space-h));
         if(!p.Standalone)
         {
             var current=presets.GetValueOrDefault(d.Id);
@@ -105,23 +129,15 @@ internal sealed partial class Tracker
             if(!comparison.TryGetValue(p.Id,out var prior)||!ReferenceEquals(d,prior.Local)||!ReferenceEquals(basis,prior.Current))
                 comparison[p.Id]=prior=(d,basis,!Structure.Equivalent(d,basis));
             string link=Word("Preset")+" · "+basis.Name;
-            ImGui.PushStyleColor(ImGuiCol.Text,prior.Different?Gold:Gray);
-            bool compare;
-            try { compare=ImGui.Button(link+"###linked",new Vector2(Math.Max(1,Math.Min(ButtonWidth(link),remaining)),h)); }
-            finally { ImGui.PopStyleColor(); }
+            float left=c.Narrow?x:end;
+            float span=Math.Max(1,(c.Narrow?end:w-x)-left);
+            bool compare=c.Hit("linked",left,c.Narrow?by:cy+4,span,25,out var hot);
+            c.Label(left,c.Narrow?by+13:cy+16,link,prior.Different?Canvas.Warn:hot?Canvas.White:Canvas.Dim,12,span,false,c.Narrow?0:1);
             Tip(link+"\n"+(current==null?Word("Preset unavailable"):Word("Compare project and preset")));
             if(compare && current!=null) ComparePreset(p,current);
         }
-        else
-        {
-            var desc=ImGui.GetCursorScreenPos();
-            float room=Math.Max(1,remaining);
-            Caption(desc,room,h,d.Description,Gray);
-            ImGui.Dummy(new Vector2(room,h));
-            if(d.Description.Length>0) Tip(d.Description);
-        }
-        ImGui.SetCursorScreenPos(origin+new Vector2(0,height));
-        ImGui.Dummy(Vector2.Zero);
+        c.End(h);
+        if(p.Standalone && d.Description.Length>0)ImGui.TextWrapped(d.Description);
     }
 
     partial void ProjectView(Project p,bool pop)
@@ -168,6 +184,21 @@ internal sealed partial class Tracker
     }
 
     private readonly Dictionary<Guid,Guid> selection = [];
+    private float Meter(Canvas c,float right,float cy,long? amount,long total,float available,bool? closed=null)
+    {
+        double? ratio=total>0?(double?)amount/total:closed==true?1:0;
+        bool pending=closed==false&&ratio>=1;
+        string percent=pending?Word("Open"):$"{Math.Min(1,ratio??0)*100:0} %";
+        string text=amount==null?$"? / {total}":$"{amount} / {total} · {percent}";
+        float digits=c.Length(text,12)+3;
+        float w=c.Narrow?80:c.Medium?132:Math.Clamp(c.width*.2f,148,236);
+        if(available<w||w<digits+25)w=digits;
+        if(pending)ratio=.99;
+        if(w>digits)Gauge(c.At(right-w,cy-2),(w-digits-8)*Lab.Scale,4*Lab.Scale,ratio,Color(ratio));
+        c.Label(right-digits,cy,text,ratio==null?Canvas.Dim:ratio>=1?Canvas.Good:ratio>0?Canvas.Warn:Canvas.Bad,12,digits,false,1);
+        return w;
+    }
+
     private void Hierarchy(Preset d,Project? p,Balance? balance,bool edit=false)
     {
         var tree = new Structure(d);
@@ -212,77 +243,85 @@ internal sealed partial class Tracker
         {
             if (!expanded.TryGetValue(n.Id,out var open)) expanded[n.Id]=open=initial;
             if(query.Length>0 && n is not Step) open=true;
-            float h=Lab.Size.Row(n);
-            if(n is Phase && Lab.Size.Spacing>1) Lab.Gap(Lab.Size.Spacing==3?4:1);
-            if (key.HasValue && p!=null && done.HasValue)
+            bool instance=n is Instance,phaseRow=n is Phase;
+            if(phaseRow)Lab.Gap(4);
+            var c=Canvas.Here();
+            float w=c.width,h=instance?39:Lab.RowHeight+(phaseRow?4:0),cy=h/2;
+            bool collapse=!instance||mode!=ViewMode.Hybrid;
+            bool hot=ImGui.IsWindowHovered()&&ImGui.IsMouseHoveringRect(c.origin,c.At(w,h));
+            bool selected=edit && showLinks && n.Id==linkFocus;
+            if(!instance||collapse||hot||selected)
+                c.Box(0,0,w,h,selected?Lab.Active:hot?0x2c2942:instance?0x141824:phaseRow?Lab.Raised:Lab.Card,phaseRow||instance?4:0);
+            if(phaseRow)c.Box(0,0,3,h,0x9c7ee0,1);
+            float l=instance?12:3+(phaseRow||c.Narrow?10:c.Medium?16:30),r=w-(c.Medium?6:11);
+            if(p!=null)
             {
-                var start=ImGui.GetCursorScreenPos();
-                float box=(h*Lab.Scale-ImGui.GetFrameHeight())/2;
-                Lab.Box(start,Lab.Width,h,n is Phase?Lab.Raised:Lab.Card);
-                ImGui.SetCursorScreenPos(start+new Vector2(4*Lab.Scale,box));
-                var flag=done.Value;
-                ImGui.BeginDisabled(p.Status==ProjectStatus.Archived);
-                if (ImGui.Checkbox("##done",ref flag)) Mark(p,key.Value,n is Step ? n.Id : null,flag);
-                ImGui.EndDisabled(); Same();
-                ImGui.SetCursorScreenPos(ImGui.GetCursorScreenPos()-new Vector2(0,box));
-                if (p.Mode(key.Value,n.Id)==Rule.Hold)
+                if(key is PhaseKey k && done is bool flag)
                 {
-                    if (Btn(Word("Release hold"))) SetMode(p,key.Value,n.Id,Rule.Automatic);
-                    Same();
+                    ImGui.BeginDisabled(p.Status==ProjectStatus.Archived);
+                    if(c.Hit("check",l,cy-8.5f,17,17,out _))Mark(p,k,n is Step?n.Id:null,!flag);
+                    c.Tick(l,cy,flag);
+                    l+=17+c.Gap;
+                    if(p.Mode(k,n.Id)==Rule.Hold)
+                    {
+                        if(c.Button("!",l,cy-11,19,Lab.Raised,22,Canvas.Warn))SetMode(p,k,n.Id,Rule.Automatic);
+                        Tip(Word("Release hold")); l+=22;
+                    }
+                    ImGui.EndDisabled();
                 }
+                if(n is Step || (phaseRow && total==0))
+                {
+                    string status=Word(done==true?"Done":"Open");
+                    float size=Math.Max(54,c.Length(status,12)+3);
+                    c.Label(r-size,cy,status,done==true?Canvas.Good:Canvas.Dim,12,size,false,1);
+                    r-=size+c.Gap;
+                }
+                else r-=Meter(c,r,cy,count,total,w-188,done)+c.Gap;
             }
-            float w=Lab.Width;
+            float edge=r;
+            if(edit)r-=106+2*c.Gap;
+            if(n is Phase ph&&!c.Narrow&&r-l>205)
+            {
+                var info=$"{ph.Steps.Count} {Word(ph.Steps.Count==1?"Step":"Steps")}";
+                float span=c.Length(info,12)+4;
+                c.Label(r-span,cy,info,Canvas.Dim,12,span,false,1); r-=span+c.Gap;
+            }
+            bool hit=c.Hit("toggle",l,0,r-l,h,out bool over);
+            if(!collapse)open=true;
+            else
+            {
+                if(hit&&dragging==null){expanded[n.Id]=open=!open;dirty|=settings.Remember&&!edit;}
+                c.Chevron(l,cy,open); l+=c.Narrow?18:23;
+            }
             int index=n is Step step && parent is Phase phase ? phase.Steps.IndexOf(step)+1 : 0;
             string name=index==0?n.Name:Presentation.StepLabel(n.Name,index);
             if(n is Step {Manual:true}) name+=" · "+Word("Manual");
-            bool selected=edit && showLinks && n.Id==linkFocus;
-
-            float reserve=edit?129:0;
-            float meter=p==null?0:Math.Clamp(w-reserve-110,0,180);
-            if(meter>=90 && n is Instance)
-                meter=Math.Clamp(w-reserve-LabelWidth(name)/Lab.Scale*16/14-12,90,meter);
-            float end=w-reserve-meter;
-            bool hit=Lab.Hit("##row",w-(edit?129:0),h,out var at,out var hot);
-            if(hit && dragging==null) { expanded[n.Id]=open=!open;dirty|=settings.Remember&&!edit; }
-            if(n is Instance)
+            if(index>0)
             {
-                if(selected||hot) Lab.Box(at,w,h,selected?Lab.Active:Lab.Hover);
-                Lab.Text(at,4,h/2-17,Word("Instance").ToUpperInvariant(),Lab.Violet,11.5f,end-8);
-                Lab.Text(at,4,h/2-1,name,Lab.White,16,end-8,true);
+                c.Label(l,cy,index.ToString("00"),0xa397c2,11);
+                l+=c.Narrow?21:26;
             }
-            else
-                Lab.Row(at,w,h,selected,hot,n is Phase,open,name,index.ToString("00"),
-                    n is Phase ph?$"{ph.Steps.Count} {Word(ph.Steps.Count==1?"Step":"Steps")}":"",end);
-            if(hot)
+            float font=instance?16:13;
+            c.Label(l,cy,name,over?0xdfcafa:Lab.White,font,r-l,instance||phaseRow);
+            float start=l+c.Length(name,font)+(instance?9:14);
+            if(r-start>=20)c.Label(start,cy,n.Description,Canvas.Dim,instance?13:12,r-start);
+            if(Delayed())
             {
-                string info=n.Name+"\n"+n.Description;
-                if(edit) info+="\n"+Word("Drag to another row in this section");
-                Tip(info);
+                ImGui.BeginTooltip();
+                ImGui.PushTextWrapPos(270*Lab.Scale);
+                Text(n.Name+(n.Description.Length>0?"\n"+n.Description:"")+(edit?"\n"+Word("Drag to another row in this section"):""));
+                ImGui.PopTextWrapPos();ImGui.EndTooltip();
             }
             if(edit)
             {
-                EditNode(tree,n,parent);
-                Lab.Same(0);
-                LinkBadge(n,n.Group is Guid group?labels[group]:Word("Free"),n.Group.HasValue?counts[n.Group].Count():0);
-                if(n is Phase ownerPhase && HasAllocation(ownerPhase))
-                {
-                    var status=PhaseDistribution.Calculate(ownerPhase).Status;
-                    Chip(AllocationText(status),AllocationColor(status));
-                }
+                EditNode(tree,n,parent,c,edge-40,cy);
+                LinkBadge(n,n.Group is Guid group?labels[group]:Word("Free"),n.Group.HasValue?counts[n.Group].Count():0,c,edge-106-c.Gap,cy);
             }
-            else
+            c.End(h);
+            if(edit && n is Phase ownerPhase && HasAllocation(ownerPhase))
             {
-                if(p!=null)
-                {
-                    if(meter<90) Bar("",count,total,done);
-                    else
-                    {
-                        var next=ImGui.GetCursorScreenPos();
-                        ImGui.SetCursorScreenPos(at+Lab.V(end,(h-ImGui.GetFrameHeight()/Lab.Scale)/2));
-                        Bar("",count,total,done,meter*Lab.Scale-Space);
-                        ImGui.SetCursorScreenPos(next);
-                    }
-                }
+                var status=PhaseDistribution.Calculate(ownerPhase).Status;
+                Chip(AllocationText(status),AllocationColor(status));
             }
             if(n is Instance && edit && mode==ViewMode.Hybrid) { Search(); Lab.Gap(); }
             return open;
@@ -298,12 +337,7 @@ internal sealed partial class Tracker
                     Lab.Child("tree",0,WindowPlacement.BodyHeight(Lab.Height,14,5),content);
                     return;
                 }
-                float pad=mode==ViewMode.Hierarchy?Unit*.82f:node is Step?Unit*2:0;
-                var start=ImGui.GetCursorScreenPos()+new Vector2(pad*.35f,0);
-                if(pad>0) ImGui.Indent(pad);
-                try { content(); } finally { if(pad>0) ImGui.Unindent(pad); }
-                if(mode==ViewMode.Hierarchy)
-                    ImGui.GetWindowDrawList().AddLine(start,new Vector2(start.X,ImGui.GetCursorScreenPos().Y),ImGui.GetColorU32(Hex(0x453c59)));
+                content();
             }
             finally { ImGui.PopID(); }
         }
@@ -330,20 +364,18 @@ internal sealed partial class Tracker
                             {
                                 foreach(var share in shares.Where(s=>s.Step==(step??Guid.Empty)))
                                 {
-                                    Inset(Space);
-                                    Icon(share.Key.Item,settings.ProjectIcons);
                                     var name=ItemName(share.Key.Item)+" · "+Q(share.Key.Quality);
-                                    Bar(name,share.Completed ? share.Quantity : share.Credit,share.Quantity,share.Completed ? true : null);
+                                    RequirementRow(share.Key.Item,ItemName(share.Key.Item),Q(share.Key.Quality),step!=null,share.Completed?share.Quantity:share.Credit,share.Quantity,false);
                                     Tip($"{name}\n{Word("Assigned")} {share.Quantity} · {(share.Completed ? Word("Completed") : $"{Word("Available")} {share.Credit?.ToString()??"?"}")}");
                                 }
                             }
                             else foreach(var m in Structure.Lines(n))
                             {
                                 long qty=step==null ? dist.Items.First(x=>x.Key==m.Key).Unassigned : m.Quantity;
-                                if(qty>0) Text($"{ItemName(m.Item)} · {Q(m.Quality)} × {qty}");
+                                if(qty>0) { RequirementRow(m.Item,ItemName(m.Item),Q(m.Quality),step!=null,null,qty,true); Tip(ItemName(m.Item)+" × "+qty); }
                             }
                             if (!edit)
-                                foreach(var g in tree.Goals(n)) GoalRow(p,key,g);
+                                foreach(var g in tree.Goals(n)) GoalRow(p,key,g,step!=null);
                         }
                         Requirements(phase,null);
                         foreach(var step in phase.Steps.Where(x=>query.Length==0 || Match(phase) || Match(x)).ToArray())
@@ -371,13 +403,7 @@ internal sealed partial class Tracker
                     var completed=p?.Done.Count(x=>x.Key.Instance==item.Id&&x.Closed);
                     float w=horizontal?168:Lab.Width;
                     var (title,detail)=Presentation.InstanceLabel(item.Name,$"{phases} {Word("Phases")}");
-                    var pos=ImGui.GetCursorScreenPos();
-                    if(Lab.InstanceItem("##pick"+item.Id,w,title,detail,current==item,completed.HasValue?$"{completed}/{phases}":"")) current=item;
-                    if(completed.HasValue)
-                    {
-                        double ratio=phases==0?0:(double)completed.Value/phases;
-                        Gauge(pos+Lab.V(9,Lab.Size.Item-5),(w-18)*Lab.Scale,3*Lab.Scale,ratio,Color(ratio));
-                    }
+                    if(Lab.Rail("pick"+item.Id,w,title,detail,current==item,completed,phases)) current=item;
                     Tip(item.Name+"\n"+item.Description+(completed.HasValue?$"\n{completed}/{phases} {Word("Phases")}":""));
                 }
                 selection[owner]=current.Id;
@@ -392,7 +418,7 @@ internal sealed partial class Tracker
             }
             else
             {
-                float stripHeight=Lab.Scale*Lab.Size.Item+ImGui.GetStyle().ScrollbarSize+Space;
+                float stripHeight=Lab.Scale*57+ImGui.GetStyle().ScrollbarSize+Space;
                 bool showStrip=ImGui.BeginChild("railTop",new Vector2(0,stripHeight),false,ImGuiWindowFlags.HorizontalScrollbar);
                 try { if(showStrip) SelectInstance(true); } finally { ImGui.EndChild(); }
                 // The parent scrolls the strip and heading together on narrow screens.
@@ -403,8 +429,8 @@ internal sealed partial class Tracker
             try { if(visible) RenderInstance(current); } finally { ImGui.EndChild(); }
             return;
         }
-        int columns=Presentation.SectionColumns(width/Lab.Scale,list.Length);
-        if(mode==ViewMode.Sections && ImGui.BeginTable("cards",columns,ImGuiTableFlags.BordersInnerV|ImGuiTableFlags.PadOuterX))
+        int columns=mode==ViewMode.Sections&&width/Lab.Scale>=880&&list.Length>1?2:1;
+        if(mode==ViewMode.Sections && ImGui.BeginTable("cards",columns,ImGuiTableFlags.PadOuterX))
         {
             try
             {
@@ -412,7 +438,6 @@ internal sealed partial class Tracker
                 for(int col=0;col<columns;col++)
                 {
                     ImGui.TableNextColumn();
-                    ImGui.TableSetBgColor(ImGuiTableBgTarget.CellBg,ImGui.GetColorU32(Hex(0x151925)));
                     for(int i=col;i<list.Length;i+=columns)
                     {
                         ImGui.Spacing(); RenderInstance(list[i]); ImGui.Spacing();
@@ -436,7 +461,7 @@ internal sealed partial class Tracker
     {
         Allocation.Overallocated=>Red, Allocation.PartiallyAllocated=>Gold, Allocation.FullyAllocated=>Green, _=>Vector4.One
     };
-    partial void EditNode(Structure tree,Node n,Node parent);
+    partial void EditNode(Structure tree,Node n,Node parent,Canvas canvas,float x,float cy);
     partial void EditLines(Structure tree,Node n,Phase phase,PhaseDistribution dist);
     private void SetMode(Project p,PhaseKey key,Guid node,Rule mode)
     {
@@ -444,11 +469,9 @@ internal sealed partial class Tracker
         next.Override(key,node,mode);
         Keep(store.Save(next));
     }
-    private void GoalRow(Project? p, PhaseKey key, Requirement g)
+    private void GoalRow(Project? p, PhaseKey key, Requirement g,bool step)
     {
-        Inset(Space);
-        Icon(g.Target.Row,settings.ProjectIcons,g.Target.Kind);
-        if (p==null) { Text($"{GoalName(g.Target)} · {g.Target.Minimum?.ToString()??Word("Unlock")}"); return; }
+        if(p==null){RequirementRow(g.Target.Row,GoalName(g.Target),"",step,null,(long)(g.Target.Minimum??1),true,g.Target.Kind);Tip(GoalName(g.Target));return;}
         var o=goals.Values.Get(p,g);
         var mode=p.Mode(key,g.Id);
         var status=mode==Rule.Automatic && p.AutomationSource(key,g)==null ? Word("Manual") : Word(mode.ToString());
@@ -456,8 +479,8 @@ internal sealed partial class Tracker
         var details=$"{label} · {Word(o.Status)} · {Word(o.Compare(g.Target.Minimum).ToString())} · {status}";
         if(Word(o.Status)!=Word("Current")) label+=" · "+Word(o.Status);
         label+=" · "+status;
-        if(g.Target.Minimum is decimal target) Bar(label,o.Value?.Access==false?0:(long?)o.Value?.Number,(long)target);
-        else Bar(label,o.Value==null?null:o.Value.Unlocked==true?1:0,1,o.Value?.Unlocked==true?true:null);
+        long? value=g.Target.Minimum!=null?(o.Value?.Access==false?0:(long?)o.Value?.Number):o.Value==null?null:o.Value.Unlocked==true?1:0;
+        RequirementRow(g.Target.Row,label,"",step,value,(long)(g.Target.Minimum??1),false,g.Target.Kind);
         Tip(details+"\n"+Word("Right-click to override. The actual reading remains unchanged."));
         if(p.Status!=ProjectStatus.Archived && ImGui.BeginPopupContextItem("rule"+g.Id))
         {

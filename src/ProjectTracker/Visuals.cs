@@ -110,9 +110,9 @@ internal sealed partial class Tracker
             for(int i=0;i<items.Length;i++)
             {
                 string name=items[i].Name;
-                float w=LabelWidth(name)+Unit*1.55f;
+                float w=(Canvas.Here().Length(name)+(width<=850*Lab.Scale?18:30))*Lab.Scale;
                 if(used>0 && used+w+Gap<=width) {Same(); used+=Gap;} else used=0;
-                if(Lab.Tab("tab"+i,name,w/Lab.Scale,i==selected)) selected=i;
+                if(Lab.Tab("tab"+i,name,w/Lab.Scale,i==selected,id=="main"?46:32)) selected=i;
                 used+=w;
             }
             activeTabs[key]=selected;

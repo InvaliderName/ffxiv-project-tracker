@@ -41,60 +41,60 @@ F034 | Vorlage löschen | Vorlagenkontext | Vorlage | library.Save / Duplicate /
 F035 | Vorlagenvorschau | PresetView + Kontext | Vorlage | Hierarchy / EditPreset / FromPreset | Kopf | Vorschau | Kopf / Vorschau | geplant | UI-04 offen
 F036 | Vorlage bearbeiten | PresetView + Kontext | Vorlage | Hierarchy / EditPreset / FromPreset | Kopf | Vorschau | Kopf / Vorschau | geplant | UI-04 offen
 F037 | Projekt daraus erstellen | PresetView + Kontext | Vorlage | Hierarchy / EditPreset / FromPreset | Kopf | Vorschau | Kopf / Vorschau | geplant | UI-04 offen
-F038 | Titel und Beschreibung | ProjectHeader | Projekt | StructureSummary / Done / Runs | Kopf | Status | Kopf / Status | geplant | UI-05 offen
-F039 | Projektstatus | ProjectHeader | Projekt | StructureSummary / Done / Runs | Kopf | Status | Kopf / Status | geplant | UI-05 offen
-F040 | Phasenfortschritt | ProjectHeader | Projekt | StructureSummary / Done / Runs | Kopf | Status | Kopf / Status | geplant | UI-05 offen
-F041 | Aktueller Bestand | Bestandschip | je nach Daten | session / Request | Kopf | Abrufchip | Kopf / Abrufchip | geplant | UI-05 offen
-F042 | Cache-Zustand | Bestandschip | je nach Daten | session / Request | Kopf | Abrufchip | Kopf / Abrufchip | geplant | UI-05 offen
-F043 | Kein Bestand | Bestandschip | je nach Daten | session / Request | Kopf | Abrufchip | Kopf / Abrufchip | geplant | UI-05 offen
-F044 | Verbindung und Abrufzeit | Bestandschip | je nach Daten | session / Request | Kopf | Abrufchip | Kopf / Abrufchip | geplant | UI-05 offen
-F045 | Bestand aktualisieren | Bestandschip | je nach Daten | session / Request | Kopf | Abrufchip | Kopf / Abrufchip | geplant | UI-05 offen
-F046 | Auslagern | ProjectHeader | Hauptansicht bzw. nicht archiviert | OpenProject / EditProject / ProjectSettings | Kopf | Aktionen | Kopf / Aktionen | geplant | UI-05 offen
-F047 | Projekt bearbeiten | ProjectHeader | Hauptansicht bzw. nicht archiviert | OpenProject / EditProject / ProjectSettings | Kopf | Aktionen | Kopf / Aktionen | geplant | UI-05 offen
-F048 | Projektoptionen | ProjectHeader | Hauptansicht bzw. nicht archiviert | OpenProject / EditProject / ProjectSettings | Kopf | Aktionen | Kopf / Aktionen | geplant | UI-05 offen
-F049 | Verknüpfung | Vorlagenknopf | verknüpft / Vergleich nur mit Vorlage | Structure.Equivalent / ComparePreset | Kopf | Vorlagenlink | Kopf / Vorlagenlink | geplant | UI-05 offen
-F050 | Abweichungsfarbe | Vorlagenknopf | verknüpft / Vergleich nur mit Vorlage | Structure.Equivalent / ComparePreset | Kopf | Vorlagenlink | Kopf / Vorlagenlink | geplant | UI-05 offen
-F051 | Vorlagenvergleich | Vorlagenknopf | verknüpft / Vergleich nur mit Vorlage | Structure.Equivalent / ComparePreset | Kopf | Vorlagenlink | Kopf / Vorlagenlink | geplant | UI-05 offen
-F052 | Fehlende Vorlage | Vorlagenknopf | verknüpft / Vergleich nur mit Vorlage | Structure.Equivalent / ComparePreset | Kopf | Vorlagenlink | Kopf / Vorlagenlink | geplant | UI-05 offen
-F053 | Fortschritt | ProjectView | Projekt | Balance.Calculate / Switcher | Tab | Produktivdaten | Tab / ProjectView | geplant | UI-06 offen
-F054 | Materialien | ProjectView | Projekt | Balance.Calculate / Switcher | Tab | Produktivdaten | Tab / ProjectView | geplant | UI-06 offen
-F055 | Alles öffnen | Hierarchy | letzte drei nur Projekt | Toggle / goals.Requested | Werkzeuge | Schnellaktionen | Werkzeugleiste / Schnellaktionen | geplant | UI-06 offen
-F056 | Alles schließen | Hierarchy | letzte drei nur Projekt | Toggle / goals.Requested | Werkzeuge | Schnellaktionen | Werkzeugleiste / Schnellaktionen | geplant | UI-06 offen
-F057 | Erledigte Steps einklappen | Hierarchy | letzte drei nur Projekt | Toggle / goals.Requested | Werkzeuge | Schnellaktionen | Werkzeugleiste / Schnellaktionen | geplant | UI-06 offen
-F058 | Erledigte Phasen einklappen | Hierarchy | letzte drei nur Projekt | Toggle / goals.Requested | Werkzeuge | Schnellaktionen | Werkzeugleiste / Schnellaktionen | geplant | UI-06 offen
-F059 | Goals aktualisieren | Hierarchy | letzte drei nur Projekt | Toggle / goals.Requested | Werkzeuge | Schnellaktionen | Werkzeugleiste / Schnellaktionen | geplant | UI-06 offen
-F060 | Instanz wählen | Hybrid | mehrere Instanzen | selection / Divider / PaneWidth | Rail | gespeicherte Breite | Board / Instanzwahl | geplant | UI-06 offen
-F061 | Seitenbreite ziehen | Hybrid | mehrere Instanzen | selection / Divider / PaneWidth | Rail | gespeicherte Breite | Board / Instanzwahl | geplant | UI-06 offen
-F062 | Doppelklick zurücksetzen | Hybrid | mehrere Instanzen | selection / Divider / PaneWidth | Rail | gespeicherte Breite | Board / Instanzwahl | geplant | UI-06 offen
-F063 | Horizontaler Streifen | Hybrid | mehrere Instanzen | selection / Divider / PaneWidth | Rail | gespeicherte Breite | Board / Instanzwahl | geplant | UI-06 offen
-F064 | Hierarchie | Hierarchy | Layout und Remember | Expanded / Structure.Children | Baum | Zustand je Besitzer | Board / Struktur | geplant | UI-06 offen
-F065 | Abschnitte | Hierarchy | Layout und Remember | Expanded / Structure.Children | Baum | Zustand je Besitzer | Board / Struktur | geplant | UI-06 offen
-F066 | Einzelinstanz | Hierarchy | Layout und Remember | Expanded / Structure.Children | Baum | Zustand je Besitzer | Board / Struktur | geplant | UI-06 offen
-F067 | Aufklappen und Merken | Hierarchy | Layout und Remember | Expanded / Structure.Children | Baum | Zustand je Besitzer | Board / Struktur | geplant | UI-06 offen
-F068 | Phasenname und Notiz | Zeilenhinweis | Beschreibung optional | Node.Name / Description | Zeile | inline | Board / Hierarchiezeile | geplant | UI-07 offen
-F069 | Stepname und Notiz | Zeilenhinweis | Beschreibung optional | Node.Name / Description | Zeile | inline | Board / Hierarchiezeile | geplant | UI-07 offen
-F070 | Volltext-Hover | Zeilenhinweis | Beschreibung optional | Node.Name / Description | Zeile | inline | Board / Hierarchiezeile | geplant | UI-07 offen
-F071 | Phase abschließen | Zeile | Projekt außerhalb Archiv / Hold | Mark / NeedsConfirmation / SetMode | Zeile | Warnung und Freigabe | Board / Hierarchiezeile | geplant | UI-07 offen
-F072 | Phase öffnen | Zeile | Projekt außerhalb Archiv / Hold | Mark / NeedsConfirmation / SetMode | Zeile | Warnung und Freigabe | Board / Hierarchiezeile | geplant | UI-07 offen
-F073 | Step abschließen | Zeile | Projekt außerhalb Archiv / Hold | Mark / NeedsConfirmation / SetMode | Zeile | Warnung und Freigabe | Board / Hierarchiezeile | geplant | UI-07 offen
-F074 | Step öffnen | Zeile | Projekt außerhalb Archiv / Hold | Mark / NeedsConfirmation / SetMode | Zeile | Warnung und Freigabe | Board / Hierarchiezeile | geplant | UI-07 offen
-F075 | Warnung offene Ziele | Zeile | Projekt außerhalb Archiv / Hold | Mark / NeedsConfirmation / SetMode | Zeile | Warnung und Freigabe | Board / Hierarchiezeile | geplant | UI-07 offen
-F076 | Sperre aufheben | Zeile | Projekt außerhalb Archiv / Hold | Mark / NeedsConfirmation / SetMode | Zeile | Warnung und Freigabe | Board / Hierarchiezeile | geplant | UI-07 offen
-F077 | Teilfortschritt Phase | Hierarchy.Row | Fortschrittsdaten | Progress / Step.Manual | Zeile | Status | Board / Hierarchiezeile | geplant | UI-07 offen
-F078 | Binärstatus | Hierarchy.Row | Fortschrittsdaten | Progress / Step.Manual | Zeile | Status | Board / Hierarchiezeile | geplant | UI-07 offen
-F079 | Manueller Step | Hierarchy.Row | Fortschrittsdaten | Progress / Step.Manual | Zeile | Status | Board / Hierarchiezeile | geplant | UI-07 offen
-F080 | Freie Phasenmenge | Requirements | Material | Balance.Portions / PhaseDistribution | Material | echte Anteile | Material- oder Zielzeile | geplant | UI-08 offen
-F081 | Stepanteil | Requirements | Material | Balance.Portions / PhaseDistribution | Material | echte Anteile | Material- oder Zielzeile | geplant | UI-08 offen
-F082 | Qualität | Requirements | Material | Balance.Portions / PhaseDistribution | Material | echte Anteile | Material- oder Zielzeile | geplant | UI-08 offen
-F083 | Itemicon | Requirements | Material | Balance.Portions / PhaseDistribution | Material | echte Anteile | Material- oder Zielzeile | geplant | UI-08 offen
-F084 | Mengenhinweis | Requirements | Material | Balance.Portions / PhaseDistribution | Material | echte Anteile | Material- oder Zielzeile | geplant | UI-08 offen
-F085 | Mount | GoalRow | Goal und Messwert | goals.Values / AutomationSource | Material | Zielzeile | Material- oder Zielzeile | geplant | UI-08 offen
-F086 | Joblevel | GoalRow | Goal und Messwert | goals.Values / AutomationSource | Material | Zielzeile | Material- oder Zielzeile | geplant | UI-08 offen
-F087 | Messwertstatus | GoalRow | Goal und Messwert | goals.Values / AutomationSource | Material | Zielzeile | Material- oder Zielzeile | geplant | UI-08 offen
-F088 | Automatikquelle | GoalRow | Goal und Messwert | goals.Values / AutomationSource | Material | Zielzeile | Material- oder Zielzeile | geplant | UI-08 offen
-F089 | Manuell bestätigen | Goal-Kontext | kein Archiv | Override / SetMode | Kontext | Regelmenü | Kontext / Goal-Kontext | geplant | UI-08 offen
-F090 | Offen halten | Goal-Kontext | kein Archiv | Override / SetMode | Kontext | Regelmenü | Kontext / Goal-Kontext | geplant | UI-08 offen
-F091 | Definition verwenden | Goal-Kontext | kein Archiv | Override / SetMode | Kontext | Regelmenü | Kontext / Goal-Kontext | geplant | UI-08 offen
+F038 | Titel und Beschreibung | ProjectHeader | Projekt | StructureSummary / Done / Runs | Kopf | Status | Kopf / Status | angebunden | UI-05 offen
+F039 | Projektstatus | ProjectHeader | Projekt | StructureSummary / Done / Runs | Kopf | Status | Kopf / Status | angebunden | UI-05 offen
+F040 | Phasenfortschritt | ProjectHeader | Projekt | StructureSummary / Done / Runs | Kopf | Status | Kopf / Status | angebunden | UI-05 offen
+F041 | Aktueller Bestand | Bestandschip | je nach Daten | session / Request | Kopf | Abrufchip | Kopf / Abrufchip | angebunden | UI-05 offen
+F042 | Cache-Zustand | Bestandschip | je nach Daten | session / Request | Kopf | Abrufchip | Kopf / Abrufchip | angebunden | UI-05 offen
+F043 | Kein Bestand | Bestandschip | je nach Daten | session / Request | Kopf | Abrufchip | Kopf / Abrufchip | angebunden | UI-05 offen
+F044 | Verbindung und Abrufzeit | Bestandschip | je nach Daten | session / Request | Kopf | Abrufchip | Kopf / Abrufchip | angebunden | UI-05 offen
+F045 | Bestand aktualisieren | Bestandschip | je nach Daten | session / Request | Kopf | Abrufchip | Kopf / Abrufchip | angebunden | UI-05 offen
+F046 | Auslagern | ProjectHeader | Hauptansicht bzw. nicht archiviert | OpenProject / EditProject / ProjectSettings | Kopf | Aktionen | Kopf / Aktionen | angebunden | UI-05 offen
+F047 | Projekt bearbeiten | ProjectHeader | Hauptansicht bzw. nicht archiviert | OpenProject / EditProject / ProjectSettings | Kopf | Aktionen | Kopf / Aktionen | angebunden | UI-05 offen
+F048 | Projektoptionen | ProjectHeader | Hauptansicht bzw. nicht archiviert | OpenProject / EditProject / ProjectSettings | Kopf | Aktionen | Kopf / Aktionen | angebunden | UI-05 offen
+F049 | Verknüpfung | Vorlagenknopf | verknüpft / Vergleich nur mit Vorlage | Structure.Equivalent / ComparePreset | Kopf | Vorlagenlink | Kopf / Vorlagenlink | angebunden | UI-05 offen
+F050 | Abweichungsfarbe | Vorlagenknopf | verknüpft / Vergleich nur mit Vorlage | Structure.Equivalent / ComparePreset | Kopf | Vorlagenlink | Kopf / Vorlagenlink | angebunden | UI-05 offen
+F051 | Vorlagenvergleich | Vorlagenknopf | verknüpft / Vergleich nur mit Vorlage | Structure.Equivalent / ComparePreset | Kopf | Vorlagenlink | Kopf / Vorlagenlink | angebunden | UI-05 offen
+F052 | Fehlende Vorlage | Vorlagenknopf | verknüpft / Vergleich nur mit Vorlage | Structure.Equivalent / ComparePreset | Kopf | Vorlagenlink | Kopf / Vorlagenlink | angebunden | UI-05 offen
+F053 | Fortschritt | ProjectView | Projekt | Balance.Calculate / Switcher | Tab | Produktivdaten | Tab / ProjectView | angebunden | UI-06 offen
+F054 | Materialien | ProjectView | Projekt | Balance.Calculate / Switcher | Tab | Produktivdaten | Tab / ProjectView | angebunden | UI-06 offen
+F055 | Alles öffnen | Hierarchy | letzte drei nur Projekt | Toggle / goals.Requested | Werkzeuge | Schnellaktionen | Werkzeugleiste / Schnellaktionen | angebunden | UI-06 offen
+F056 | Alles schließen | Hierarchy | letzte drei nur Projekt | Toggle / goals.Requested | Werkzeuge | Schnellaktionen | Werkzeugleiste / Schnellaktionen | angebunden | UI-06 offen
+F057 | Erledigte Steps einklappen | Hierarchy | letzte drei nur Projekt | Toggle / goals.Requested | Werkzeuge | Schnellaktionen | Werkzeugleiste / Schnellaktionen | angebunden | UI-06 offen
+F058 | Erledigte Phasen einklappen | Hierarchy | letzte drei nur Projekt | Toggle / goals.Requested | Werkzeuge | Schnellaktionen | Werkzeugleiste / Schnellaktionen | angebunden | UI-06 offen
+F059 | Goals aktualisieren | Hierarchy | letzte drei nur Projekt | Toggle / goals.Requested | Werkzeuge | Schnellaktionen | Werkzeugleiste / Schnellaktionen | angebunden | UI-06 offen
+F060 | Instanz wählen | Hybrid | mehrere Instanzen | selection / Divider / PaneWidth | Rail | gespeicherte Breite | Board / Instanzwahl | angebunden | UI-06 offen
+F061 | Seitenbreite ziehen | Hybrid | mehrere Instanzen | selection / Divider / PaneWidth | Rail | gespeicherte Breite | Board / Instanzwahl | angebunden | UI-06 offen
+F062 | Doppelklick zurücksetzen | Hybrid | mehrere Instanzen | selection / Divider / PaneWidth | Rail | gespeicherte Breite | Board / Instanzwahl | angebunden | UI-06 offen
+F063 | Horizontaler Streifen | Hybrid | mehrere Instanzen | selection / Divider / PaneWidth | Rail | gespeicherte Breite | Board / Instanzwahl | angebunden | UI-06 offen
+F064 | Hierarchie | Hierarchy | Layout und Remember | Expanded / Structure.Children | Baum | Zustand je Besitzer | Board / Struktur | angebunden | UI-06 offen
+F065 | Abschnitte | Hierarchy | Layout und Remember | Expanded / Structure.Children | Baum | Zustand je Besitzer | Board / Struktur | angebunden | UI-06 offen
+F066 | Einzelinstanz | Hierarchy | Layout und Remember | Expanded / Structure.Children | Baum | Zustand je Besitzer | Board / Struktur | angebunden | UI-06 offen
+F067 | Aufklappen und Merken | Hierarchy | Layout und Remember | Expanded / Structure.Children | Baum | Zustand je Besitzer | Board / Struktur | angebunden | UI-06 offen
+F068 | Phasenname und Notiz | Zeilenhinweis | Beschreibung optional | Node.Name / Description | Zeile | inline | Board / Hierarchiezeile | angebunden | UI-07 offen
+F069 | Stepname und Notiz | Zeilenhinweis | Beschreibung optional | Node.Name / Description | Zeile | inline | Board / Hierarchiezeile | angebunden | UI-07 offen
+F070 | Volltext-Hover | Zeilenhinweis | Beschreibung optional | Node.Name / Description | Zeile | inline | Board / Hierarchiezeile | angebunden | UI-07 offen
+F071 | Phase abschließen | Zeile | Projekt außerhalb Archiv / Hold | Mark / NeedsConfirmation / SetMode | Zeile | Warnung und Freigabe | Board / Hierarchiezeile | angebunden | UI-07 offen
+F072 | Phase öffnen | Zeile | Projekt außerhalb Archiv / Hold | Mark / NeedsConfirmation / SetMode | Zeile | Warnung und Freigabe | Board / Hierarchiezeile | angebunden | UI-07 offen
+F073 | Step abschließen | Zeile | Projekt außerhalb Archiv / Hold | Mark / NeedsConfirmation / SetMode | Zeile | Warnung und Freigabe | Board / Hierarchiezeile | angebunden | UI-07 offen
+F074 | Step öffnen | Zeile | Projekt außerhalb Archiv / Hold | Mark / NeedsConfirmation / SetMode | Zeile | Warnung und Freigabe | Board / Hierarchiezeile | angebunden | UI-07 offen
+F075 | Warnung offene Ziele | Zeile | Projekt außerhalb Archiv / Hold | Mark / NeedsConfirmation / SetMode | Zeile | Warnung und Freigabe | Board / Hierarchiezeile | angebunden | UI-07 offen
+F076 | Sperre aufheben | Zeile | Projekt außerhalb Archiv / Hold | Mark / NeedsConfirmation / SetMode | Zeile | Warnung und Freigabe | Board / Hierarchiezeile | angebunden | UI-07 offen
+F077 | Teilfortschritt Phase | Hierarchy.Row | Fortschrittsdaten | Progress / Step.Manual | Zeile | Status | Board / Hierarchiezeile | angebunden | UI-07 offen
+F078 | Binärstatus | Hierarchy.Row | Fortschrittsdaten | Progress / Step.Manual | Zeile | Status | Board / Hierarchiezeile | angebunden | UI-07 offen
+F079 | Manueller Step | Hierarchy.Row | Fortschrittsdaten | Progress / Step.Manual | Zeile | Status | Board / Hierarchiezeile | angebunden | UI-07 offen
+F080 | Freie Phasenmenge | Requirements | Material | Balance.Portions / PhaseDistribution | Material | echte Anteile | Material- oder Zielzeile | angebunden | UI-08 offen
+F081 | Stepanteil | Requirements | Material | Balance.Portions / PhaseDistribution | Material | echte Anteile | Material- oder Zielzeile | angebunden | UI-08 offen
+F082 | Qualität | Requirements | Material | Balance.Portions / PhaseDistribution | Material | echte Anteile | Material- oder Zielzeile | angebunden | UI-08 offen
+F083 | Itemicon | Requirements | Material | Balance.Portions / PhaseDistribution | Material | echte Anteile | Material- oder Zielzeile | angebunden | UI-08 offen
+F084 | Mengenhinweis | Requirements | Material | Balance.Portions / PhaseDistribution | Material | echte Anteile | Material- oder Zielzeile | angebunden | UI-08 offen
+F085 | Mount | GoalRow | Goal und Messwert | goals.Values / AutomationSource | Material | Zielzeile | Material- oder Zielzeile | angebunden | UI-08 offen
+F086 | Joblevel | GoalRow | Goal und Messwert | goals.Values / AutomationSource | Material | Zielzeile | Material- oder Zielzeile | angebunden | UI-08 offen
+F087 | Messwertstatus | GoalRow | Goal und Messwert | goals.Values / AutomationSource | Material | Zielzeile | Material- oder Zielzeile | angebunden | UI-08 offen
+F088 | Automatikquelle | GoalRow | Goal und Messwert | goals.Values / AutomationSource | Material | Zielzeile | Material- oder Zielzeile | angebunden | UI-08 offen
+F089 | Manuell bestätigen | Goal-Kontext | kein Archiv | Override / SetMode | Kontext | Regelmenü | Kontext / Goal-Kontext | angebunden | UI-08 offen
+F090 | Offen halten | Goal-Kontext | kein Archiv | Override / SetMode | Kontext | Regelmenü | Kontext / Goal-Kontext | angebunden | UI-08 offen
+F091 | Definition verwenden | Goal-Kontext | kein Archiv | Override / SetMode | Kontext | Regelmenü | Kontext / Goal-Kontext | angebunden | UI-08 offen
 F092 | Materialsuche | Materials | Projekt | Filters.Apply | Werkzeuge | Sortierung | Werkzeugleiste / Sortierung | geplant | UI-09 offen
 F093 | Name sortieren | Materials | Projekt | Filters.Apply | Werkzeuge | Sortierung | Werkzeugleiste / Sortierung | geplant | UI-09 offen
 F094 | Bedarf sortieren | Materials | Projekt | Filters.Apply | Werkzeuge | Sortierung | Werkzeugleiste / Sortierung | geplant | UI-09 offen

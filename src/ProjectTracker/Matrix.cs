@@ -27,12 +27,17 @@ internal sealed partial class Tracker
         linkFocus=node.Id;
         showLinks=requestPicker=true;
     }
-    private void LinkBadge(Node node,string label,int count)
+    private void LinkBadge(Node node,string label,int count,Canvas c,float x,float cy)
     {
-        float height=Lab.Size.Row(node);
-        if(Lab.Hit("##link",99,height,out var at,out var hot)) Inspect(node);
-        Lab.Badge(at+Lab.V(0,(height-Lab.Size.Badge)/2),91,label,count);
-        if(hot) ImGui.GetWindowDrawList().AddRect(at+Lab.V(0,(height-Lab.Size.Badge)/2),at+Lab.V(91,(height+Lab.Size.Badge)/2),Ink(Violet),Space);
+        if(c.Hit("group",x,cy-11,62,22,out bool hot)) Inspect(node);
+        c.Box(x,cy-11,62,22,hot?Canvas.Hover:0x312849,5,0x554170);
+        if(count==0)c.Label(x,cy,label,Canvas.Violet,12,62,false,.5f);
+        else
+        {
+            c.Label(x+7,cy,label,0xd1bbff,12,28);
+            c.Box(x+35,cy-7,1,14,0x655180);
+            c.Label(x+36,cy,count.ToString(),0xd1bbff,12,25,true,.5f);
+        }
         if(ImGui.IsItemClicked(ImGuiMouseButton.Right)) Inspect(node);
         if(hot) Tip(node.Name+"\n"+label+" · "+LinkTitle(settings.Links)+"\n"+Word("Manage group"));
     }

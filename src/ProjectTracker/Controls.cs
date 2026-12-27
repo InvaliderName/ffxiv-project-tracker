@@ -83,7 +83,7 @@ internal sealed partial class Tracker
 
     private static bool HasAllocation(Node n) => n is Phase ph && (ph.Materials.Any() || ph.Steps.Any(s=>s.Materials.Any()));
 
-    partial void EditNode(Structure tree,Node n,Node parent)
+    partial void EditNode(Structure tree,Node n,Node parent,Canvas canvas,float x,float cy)
     {
         var d=editor!.Data;
         void Move(int offset)
@@ -114,9 +114,7 @@ internal sealed partial class Tracker
                 else tree.Move(parent,tree.Children(parent).ElementAt(origin),dest-origin);
             };
         }
-        Lab.Same(0);
-        if(Lab.Hit("##tools",30,Lab.Size.Row(n),out var pos,out var hot)) ImGui.OpenPopup("node");
-        Lab.Text(pos,4,(Lab.Size.Row(n)-17)/2f,"...",hot?Lab.White:Lab.Muted,15);
+        if(canvas.Button("•••",x,cy-13,40,0,26)) ImGui.OpenPopup("node");
         Tip(Word("Edit, move, duplicate or delete"));
         if(ImGui.BeginPopup("node"))
         {

@@ -1,5 +1,5 @@
-// Adapted from ImGuiLab Preview.Body, InstanceList, Editor, Row, Badge and Entry.
-// Inputs are presentation values. The host owns identifiers, state and actions.
+// ImGuiLab a8fd5ac · Board, Dialogs and navigation
+using static ProjectTracker.Canvas;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 
@@ -7,14 +7,12 @@ namespace ProjectTracker;
 
 internal static partial class Lab
 {
-    // ImGuiLab Refinement.cs, a308297
-    internal static bool Tab(string id,string name,float w,bool active)
+    internal static int RowHeight=>Size.Spacing switch {3=>38,1=>26,_=>32};
+    internal static bool Tab(string id,string name,float w,bool active,float height=32)
     {
-        bool hit=Hit(id,w,27,out var pos,out bool hot);
-        if(hot||active) Box(pos,w,26,hot?Hover:Raised,0,3);
-        if(active) Line(pos,0,26,w,26,Violet,2);
-        Text(pos,Math.Max(3,(w-ImGui.CalcTextSize(name).X/Scale)/2),6,name,active?Violet:hot?White:Muted,14,w-5,active);
-        return hit;
+        ImGui.PushID(id);
+        try { return Canvas.Here().Tab(name,0,0,w,height,active); }
+        finally { ImGui.PopID(); }
     }
 
     internal static void Band(string text)
@@ -55,7 +53,10 @@ internal static partial class Lab
     {
         float w=Math.Max(1,Width);
         if(Hit(id,w,Size.PhaseHeight,out var pos,out var hot)) open=!open;
-        Row(pos,w,Size.PhaseHeight,false,hot,true,open,name,"","",w);
+        var c=new Canvas(pos,w);
+        c.Box(0,0,w,Size.PhaseHeight,hot?Hover:Raised,4);
+        c.Chevron(9,Size.PhaseHeight/2,open);
+        c.Label(30,Size.PhaseHeight/2,name,White,13,w-36,true);
         return open;
     }
 
@@ -83,55 +84,22 @@ internal static partial class Lab
         Gap(h);
     }
 
-    internal static bool InstanceItem(string id,float w,string name,string sub,bool sel,string progress)
+    internal static bool Rail(string id,float w,string name,string note,bool selected,int? count,int total)
     {
-        bool hit=Hit(id,w,Size.Item,out var at,out var hot);
-        Box(at,w,Size.Item,sel?Active:hot?Hover:0x151925,sel?Purple:0);
-        float right=progress.Length==0?0:ImGui.CalcTextSize(progress).X/Scale+10;
-        Text(at,9,(Size.Item-36)/2f,name,White,14,w-15-right,true);
-        if(right>0) Text(at,w-right,(Size.Item-36)/2f,progress,sel?Violet:Muted,14,right);
-        Text(at,9,Size.Item/2f-2,sub,Muted,14,w-16);
-        return hit;
-    }
-
-    internal static void Badge(Vector2 at,float width,string label,int count)
-    {
-        Box(at,width,Size.Badge,count==0?Card:0x2c2343,0x534172);
-        Text(at,9,(Size.Badge-14)/2f,label,Violet,13,count==0?width-14:width-42);
-        if(count==0)return;
-        Line(at,width-32,4,width-32,Size.Badge-4,0x56496a);
-        Text(at,width-25,(Size.Badge-14)/2f,count.ToString(),0xcbbadc,13);
-    }
-
-    internal static void Row(Vector2 at,float w,float h,bool sel,bool hot,bool head,bool open,
-        string name,string number,string meta,float end)
-    {
-        Box(at,w,h,sel?Active:hot?Hover:head?Raised:Card,0,head?5:3);
-        if(head||sel)Box(at,3,h,0x9974e3);
-        if(head)
+        var c=Canvas.Here();
+        float h=count.HasValue?57:54;
+        bool click=c.Hit(id,0,0,w,h,out var hot);
+        if(selected||hot)c.Box(0,0,w,h,selected?Active:Hover,4);
+        if(selected)c.Box(0,0,3,h,0xb89aff,1);
+        float l=c.Medium?9:14,r=w-12;
+        c.Label(l,14,name,White,c.Medium?12:13,r-l-(count.HasValue?36:0),true);
+        c.Label(l,34,note,Dim,12,r-l);
+        if(count is int a)
         {
-            float d=4,cy=h/2;
-            if(open)
-            {
-                Line(at,13,cy-d/2,18,cy+d/2,Violet,1.6f);
-                Line(at,18,cy+d/2,23,cy-d/2,Violet,1.6f);
-            }
-            else
-            {
-                Line(at,16,cy-4,20,cy,Violet,1.6f);
-                Line(at,20,cy,16,cy+4,Violet,1.6f);
-            }
-            float extra=meta.Length>0 && end>260?ImGui.CalcTextSize(meta).X/Scale+14:0;
-            Text(at,33,cy-7.5f,name,White,15,end-extra-38,true);
-            if(extra>0) Text(at,end-extra,cy-7,meta,Muted,12,extra);
+            c.Label(r-35,14,$"{a}/{total}",Tone(a,total),11,35,false,1);
+            c.Track(l,47,r-l,3,a,total);
         }
-        else
-        {
-            Line(at,9,h-1,w-5,h-1,0x232737);
-            Text(at,10,h/2-7,number,Violet,12);
-            Text(at,37,h/2-7,name,White,14,end-41);
-        }
-
+        return click;
     }
 
     internal static bool Entry(string id,string code,string name,string sub,bool sel)
