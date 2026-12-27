@@ -146,3 +146,10 @@ Vor dem Update wenn möglich UI-17 vorbereiten. In Dalamud über den vorhandenen
 - Soll – Geometrie je Identität, Fokus zurück, keine verschluckten Eingaben im Spiel. Keine fremden Charakterdaten, unveränderte gespeicherte Stände. Bei Mausbegrenzung WM-26 berücksichtigen.
 - Rückkehr – Fenster und Skalierung zurück, keine Monitorabschaltung
 - Nicht begonnen · Ist offen · Fehler offen · UX offen
+
+## Nachtest 0.3.5.1 · nur betroffene Ansichten
+
+Nutzerbefund 0.3.5.0 per Screenshot zu UI-05 und UI-07. Aktionsflächen wirken zu hoch, Balken bei 9/9 kurz und bei 12/12 ausgeblendet. Keine vollständige Abnahme daraus abgeleitet.
+
+- UI-05a · Aktives verknüpftes Testprojekt P in Hybrid, kompakt, ca. 1070 Pixel Fensterbreite. Pop-out, Einstellungen und Bearbeiten mit Ziele aktualisieren vergleichen, einzeln öffnen und abbrechen. Bestandsstatus überfahren und anklicken. Auch schmal und mit anderer Dichte prüfen. Gleiche Höhe, seitlicher Innenabstand, Inventarstatus links am Fortschritt, Tooltip und Abruf erhalten. Fenster und Dichte zurückstellen. Nicht begonnen · Ist, Fehler und UX offen.
+- UI-07a · Testprojekt mit zwei Phasen zu 9 und 12 Steps, idealerweise beide vollständig erledigt. Instanzleiste so ziehen, dass der Detailbereich ca. 570 logische Pixel breit ist. Breite und Layout wechseln, Material und numerisches Ziel aufklappen. Gleich lange Balken bei normalen Zählern, vollständige Werte und bei Platzmangel Zahlenvorrang erwarten. Breite und Layout zurückstellen. Nicht begonnen · Ist, Fehler und UX offen.

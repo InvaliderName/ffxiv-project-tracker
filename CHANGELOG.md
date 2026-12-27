@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.3.5.1 – 2026-12-27 (Testversion)
+
+- Pop-out, Einstellungen und Bearbeiten folgen der Höhe von Ziele aktualisieren. Bestandsstatus links am Projektfortschritt ausgerichtet.
+- Instanzen, Phasen und Anforderungen haben getrennten Platz für Balken und Zahlen. Bei sehr schmalen Zeilen bleiben die Zahlen sichtbar.
+
 ## 0.3.5.0 – 2026-12-27 (Testversion)
 
 - Neue native Oberfläche auf Basis der freigegebenen ImGuiLab-Probe mit integrierten Haken, Inline-Notizen und Materialanteilen. Ansicht bündelt das Aufklappen. Phasenbedarf bearbeiten zeigt die Gesamtmengen im Editor.

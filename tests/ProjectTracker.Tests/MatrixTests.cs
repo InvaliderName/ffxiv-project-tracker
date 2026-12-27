@@ -28,6 +28,13 @@ internal static class MatrixTests
         check(Presentation.NoteSpace(133,100,false)==0 && Presentation.NoteSpace(134,100,false)==20,"notes never displace names");
         check(Presentation.NoteSpace(200,100,true)==91 && Presentation.NoteSpace(90,115,false)==0,"heading gap and clipped name");
         check(Words.Get("Phase totals",true)=="Phasenbedarf bearbeiten" && Words.Get("Phase or step",false)=="Search phase or step","Lab control translations");
+        var single=Presentation.RowMeter(570,382,78);
+        var two=Presentation.RowMeter(570,382,92);
+        check(single==two && single.Track>=110,"stable instance and phase tracks at screenshot width");
+        check(Presentation.RowMeter(660,472,90).Track<=Presentation.RowMeter(661,473,90).Track,"no narrow breakpoint collapse");
+        check(Presentation.RowMeter(340,152,90)==(90,0),"narrow rows keep numbers instead of a sliver");
+        var large=Presentation.RowMeter(740,245,162);
+        check(large.Width<=245 && large.Width-large.Track>=170 && large.Track>=48,"long quantities have priority");
         var d=Large();
         var tree=new Structure(d);
         var original=System.Text.Json.JsonSerializer.Serialize(d);

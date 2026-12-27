@@ -187,3 +187,7 @@ Die Zwischenabnahme im Lab umfasst feste Spalten und Settings. Spalten können a
 ## 0.3.5.0 · manuelle Abnahme offen
 
 [17 Prüfgruppen](UI_INTEGRATION_TESTPLAN.md). Keine reale Sicht- oder Eingabeprüfung durch Work. Besonders schmale Spalten, extrem große Zahlen, lange deutsche Texte, Mehrfensterfokus, DPI und Bildrate bei vollständig geöffnetem Großprojekt prüfen. Notizen weichen zuerst, bei zu wenig Platz bleiben Volltexte am Namen. Der schmale Editor nutzt das bestehende Popover. Fehlende Messwerte und optionale Icons hängen von verfügbaren Quellen ab. Keine bekannte kritische Regression aus den technischen Prüfungen.
+
+## 0.3.5.1 · Korrektur zur Sichtprüfung
+
+Die feste Aktionshöhe und die gemeinsame Breitenbegrenzung für Zähler und Balken aus 0.3.5.0 sind ersetzt. Reicht der Platz für weniger als 48 logische Balkenpixel, bleibt bewusst die Zahlendarstellung. [UI-05a und UI-07a](UI_INTEGRATION_TESTPLAN.md) offen.

@@ -84,22 +84,23 @@ internal sealed partial class Tracker
         float w=c.width,h=c.Narrow?96:c.Medium?68:76,x=c.Medium?9:17,cy=c.Narrow?27:h/2;
         c.Box(0,0,w,h,0x241f3b,7,0x40375c);
         c.Sky(w,0,h);
-        float end=w-x,by=c.Narrow?h-38:cy-28;
+        float actionHeight=ImGui.GetFrameHeight()/Lab.Scale;
+        float end=w-x,by=(c.Narrow?h-23:cy-13)-actionHeight/2;
         if(editable)
         {
-            float ew=c.Length(Word("Edit"))+18;
-            if(c.Button(Word("Edit"),end-ew,by,ew,Canvas.Accent))EditProject(p);
+            float ew=c.Length(Word("Edit"))+28;
+            if(c.Button(Word("Edit"),end-ew,by,ew,Canvas.Accent,actionHeight))EditProject(p);
             end-=ew+5;
         }
-        float sw=c.Length(Word("Settings"))+16;
-        if(c.Button(Word("Settings"),end-sw,by,sw,Canvas.Soft))ProjectSettings(p);
+        float sw=c.Length(Word("Settings"))+24;
+        if(c.Button(Word("Settings"),end-sw,by,sw,Canvas.Soft,actionHeight))ProjectSettings(p);
         end-=sw+5;
         if(!pop)
         {
-            c.Move(end-29,by);
-            if(Lab.PopOut(29))OpenProject(p.Id,true);
+            c.Move(end-actionHeight,by);
+            if(Lab.PopOut(actionHeight))OpenProject(p.Id,true);
             Tip(Word("Pop out"));
-            end-=34;
+            end-=actionHeight+5;
         }
         float bar=c.Narrow?125:Math.Clamp(w*.21f,148,240);
         float tx=(c.Narrow?w-x:end-10)-bar;
@@ -109,7 +110,10 @@ internal sealed partial class Tracker
         c.Move(tx,cy); ImGui.Dummy(Lab.V(bar,17));
         Tip($"{Word("Project · phases")} {a} / {b}");
         Gauge(c.At(tx,cy+13),bar*Lab.Scale,6*Lab.Scale,b>0?(double)a/b:0,Hex(Canvas.Tone(a,b)));
-        if(c.Button(stock,tx,cy-24,bar,0,18,!has?Canvas.Bad:session.Current?Canvas.Good:Canvas.Warn,12))Request=true;
+        int tone=!has?Canvas.Bad:session.Current?Canvas.Good:Canvas.Warn;
+        if(c.Hit("inventory",tx,cy-24,bar,18,out bool over))Request=true;
+        ImGui.GetWindowDrawList().AddCircleFilled(c.At(tx+3,cy-15),2.5f*Lab.Scale,Canvas.Ink(tone));
+        c.Label(tx+11,cy-15,stock,over?Canvas.White:tone,12,bar-11);
         Tip($"Allagan Tools · {(Connected ? Word("connected") : Word("offline"))}\n{Word("Last success")}: {session.Data?.Success.LocalDateTime:G}\n{Error}\n{Word("Click to refresh")}");
         int font=c.Narrow?17:21;
         float tw=c.Length(status,11)+16,room=tx-x-10;
@@ -192,11 +196,9 @@ internal sealed partial class Tracker
         string percent=pending?Word("Open"):$"{Math.Min(1,ratio??0)*100:0} %";
         string text=amount==null?$"? / {total}":$"{amount} / {total} · {percent}";
         float digits=c.Length(text,12)+3;
-        float w=c.Narrow?80:c.Medium?132:Math.Clamp(c.width*.2f,148,236);
-        var (_,track)=Presentation.MeterSpace(c.width,14,digits,false);
-        if(available<w||w<digits+25||track==0)w=digits;
+        var (w,track)=Presentation.RowMeter(c.width,available,digits);
         if(pending)ratio=.99;
-        if(w>digits)Gauge(c.At(right-w,cy-2),(w-digits-8)*Lab.Scale,4*Lab.Scale,ratio,Color(ratio));
+        if(track>0)Gauge(c.At(right-w,cy-2),track*Lab.Scale,4*Lab.Scale,ratio,Color(ratio));
         c.Label(right-digits,cy,text,ratio==null?Canvas.Dim:ratio>=1?Canvas.Good:ratio>0?Canvas.Warn:Canvas.Bad,12,digits,false,1);
         return w;
     }

@@ -82,6 +82,15 @@ public static class Presentation
         return Math.Clamp(float.IsFinite(requested) && requested>0?requested:standard,min,Math.Max(min,available-reserve-1));
     }
 
+    // Reserve a common numeric column so one- and two-digit counts share a track.
+    public static (float Width,float Track) RowMeter(float width,float available,float digits)
+    {
+        float column=Math.Max(100,digits);
+        var (_,preferred)=MeterSpace(width,14,column,false);
+        float track=Math.Min(preferred,available-column-8);
+        return track<48 ? (digits,0) : (column+8+track,track);
+    }
+
     // Reserve room for the numeric result first. Drop the track on narrow rows.
     public static (float Label,float Track) MeterSpace(float width,float unit,float digits,bool standalone)
     {
