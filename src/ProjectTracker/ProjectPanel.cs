@@ -47,7 +47,8 @@ internal sealed partial class Tracker
         float w=Math.Max(1,width<0?ImGui.GetContentRegionAvail().X:width);
         float h=ImGui.GetFrameHeight();
         var tone=Color(ratio);
-        var suffix = closed == true ? $"{Word("Done")} · {total}" : amount == null ? $"? / {total}" :
+        var suffix = name.Length==0 && closed.HasValue && total<=1 ? Word(closed.Value?"Done":"Open") :
+            closed == true ? $"{Word("Done")} · {total}" : amount == null ? $"? / {total}" :
             $"{amount} / {total}  {(closed == false && amount == total ? Word("Open") : $"{Math.Min(1,ratio ?? 0)*100:0}%")}";
         float digits=LabelWidth(suffix);
         var (label,track)=Presentation.MeterSpace(w,Unit,digits,name.Length==0);
@@ -68,37 +69,35 @@ internal sealed partial class Tracker
         float s=Lab.Scale;
         var has=session.Data!=null;
         string status=Word(p.Status.ToString()),stock=has?Word(session.Status):Word("No inventory");
-        float buttons=ButtonWidth(Word("Settings"))+(pop?0:Gap+ButtonWidth(Word("Pop out")))+
-            (editable?Gap+ButtonWidth(Word("Edit")):0);
-        float actions=Math.Max(196*s,buttons);
-        float chips=LabelWidth(status)+LabelWidth(stock)+3.74f*Unit+2*Gap;
-        float center=chips+145*s;
-        bool inline=inner>=actions+chips+435*s;
-        float right=inner-actions-10*s;
-        float middle=Math.Max(205*s,right-center-14*s);
-        float reserved=inline?inner-middle+8*s:actions+26*s;
-        bool stack=inner-reserved<250*s;
-        Lab.Title(!stack && inner-reserved>355*s?StructureSummary(d):Word("Projects").ToUpperInvariant(),p.Name,StructureSummary(d),stack?0:reserved/s);
+        float buttons=ButtonWidth(Word("Settings"))+(pop?0:Gap+h)+(editable?Gap+ButtonWidth(Word("Edit")):0);
+        float pad=9*s,actions=Math.Max(buttons,160*s);
+        float meter=Math.Clamp(inner*.21f,155*s,260*s);
+        bool narrow=inner<actions+meter+225*s;
+        float right=inner-actions-pad;
+        float meterX=narrow?inner-pad-meter:right-meter-pad;
+        float height=2*h+3*Space+(narrow?h+Space:0);
+        Lab.Box(origin,inner/s,height/s,0x242039,0x403556,5);
+        float titleEnd=narrow?right:meterX;
+        Lab.Text(origin,9,Space/s+(h/s-19)/2,p.Name,Lab.White,19,titleEnd/s-14,true);
+        ImGui.Dummy(new Vector2(Math.Max(1,titleEnd),h+Space));
         Tip(p.Name+"\n"+StructureSummary(d)+"\n"+d.Description);
-        if (ImGui.BeginPopupContextItem("project")) { try { Actions(p.Id,false); } finally { ImGui.EndPopup(); } }
-        var below=ImGui.GetCursorScreenPos();
-        float y=(Lab.Size.Title*s-2*h)/3;
-        if(!stack) ImGui.SetCursorScreenPos(origin+new Vector2(right+actions-buttons,y));
-        if(!pop) { if(Btn(Word("Pop out"))) OpenProject(p.Id,true); Same(); }
+        if(ImGui.BeginPopupContextItem("project")) { try { Actions(p.Id,false); } finally { ImGui.EndPopup(); } }
+        ImGui.SetCursorScreenPos(origin+new Vector2(inner-buttons-pad,Space));
+        if(!pop) { if(Lab.PopOut(h/s)) OpenProject(p.Id,true); Tip(Word("Pop out")); Same(); }
         if(Btn(Word("Settings"))) ProjectSettings(p);
         if(editable) { Same(); if(Primary(Word("Edit"))) EditProject(p); }
-        if(!stack) ImGui.SetCursorScreenPos(origin+new Vector2(right,2*y+h));
-        Bar("",p.Done.Count(x=>x.Closed),p.Runs().Count(),width:stack?inner:actions);
-        Tip(Word("Project · phases"));
-        if(!stack) ImGui.SetCursorScreenPos(inline?origin+new Vector2(middle,y):below);
+        ImGui.SetCursorScreenPos(origin+new Vector2(pad,2*Space+h));
         Chip(status,p.Status==ProjectStatus.Active?Green:Gray,true);
-        Same();
+        float stockWidth=LabelWidth(stock)+1.87f*Unit;
+        ImGui.SetCursorScreenPos(origin+new Vector2(meterX+meter-stockWidth,narrow?2*Space+h:Space));
         Chip(stock,!has?Red:session.Current?Green:Gold,true);
         Tip($"Allagan Tools · {(Connected ? Word("connected") : Word("offline"))}\n{Word("Last success")}: {session.Data?.Success.LocalDateTime:G}\n{Error}\n{Word("Click to refresh")}");
         if(ImGui.IsItemClicked()) Request=true;
-        if(inline) ImGui.SetCursorScreenPos(origin+new Vector2(middle,2*y+h));
-        else Flow(10);
-        float remaining=inline?right-middle-8*s:ImGui.GetContentRegionAvail().X;
+        ImGui.SetCursorScreenPos(origin+new Vector2(meterX,height-Space-h));
+        Bar("",p.Done.Count(x=>x.Closed),p.Runs().Count(),width:meter);
+        Tip(Word("Project · phases"));
+        float remaining=narrow?meterX-2*pad:actions;
+        ImGui.SetCursorScreenPos(origin+new Vector2(narrow?pad:right,height-Space-h));
         if(!p.Standalone)
         {
             var current=presets.GetValueOrDefault(d.Id);
@@ -106,7 +105,7 @@ internal sealed partial class Tracker
             if(!comparison.TryGetValue(p.Id,out var prior)||!ReferenceEquals(d,prior.Local)||!ReferenceEquals(basis,prior.Current))
                 comparison[p.Id]=prior=(d,basis,!Structure.Equivalent(d,basis));
             string link=Word("Preset")+" · "+basis.Name;
-            ImGui.PushStyleColor(ImGuiCol.Text,prior.Different?Gold:Violet);
+            ImGui.PushStyleColor(ImGuiCol.Text,prior.Different?Gold:Gray);
             bool compare;
             try { compare=ImGui.Button(link+"###linked",new Vector2(Math.Max(1,Math.Min(ButtonWidth(link),remaining)),h)); }
             finally { ImGui.PopStyleColor(); }
@@ -121,7 +120,8 @@ internal sealed partial class Tracker
             ImGui.Dummy(new Vector2(room,h));
             if(d.Description.Length>0) Tip(d.Description);
         }
-        if(inline) ImGui.SetCursorScreenPos(below);
+        ImGui.SetCursorScreenPos(origin+new Vector2(0,height));
+        ImGui.Dummy(Vector2.Zero);
     }
 
     partial void ProjectView(Project p,bool pop)
@@ -236,8 +236,8 @@ internal sealed partial class Tracker
             string name=index==0?n.Name:Presentation.StepLabel(n.Name,index);
             if(n is Step {Manual:true}) name+=" · "+Word("Manual");
             bool selected=edit && (n.Id==directSource || showLinks && n.Id==linkFocus);
-            bool badge=edit || n.Group.HasValue && w>360;
-            float reserve=edit?129:badge?99:0;
+
+            float reserve=edit?129:0;
             float meter=p==null?0:Math.Clamp(w-reserve-110,0,180);
             if(meter>=90 && n is Instance)
                 meter=Math.Clamp(w-reserve-LabelWidth(name)/Lab.Scale*16/14-12,90,meter);
@@ -257,7 +257,6 @@ internal sealed partial class Tracker
             {
                 string info=n.Name+"\n"+n.Description;
                 if(edit) info+="\n"+Word("Drag to another row in this section");
-                if(n.Group is Guid id) info+="\n"+labels[id]+" · "+string.Join(", ",counts[id].Where(x=>x!=n).Select(x=>PathFor(d,x)));
                 Tip(info);
             }
             if(edit)
@@ -273,8 +272,6 @@ internal sealed partial class Tracker
             }
             else
             {
-                if(badge && n.Group is Guid group)
-                    Lab.Badge(at+Lab.V(w-99,(h-Lab.Size.Badge)/2),91,labels[group],counts[group].Count());
                 if(p!=null)
                 {
                     if(meter<90) Bar("",count,total,done);
@@ -375,7 +372,7 @@ internal sealed partial class Tracker
                     float w=horizontal?168:Lab.Width;
                     var (title,detail)=Presentation.InstanceLabel(item.Name,$"{phases} {Word("Phases")}");
                     var pos=ImGui.GetCursorScreenPos();
-                    if(Lab.InstanceItem("##pick"+item.Id,w,title,detail,current==item)) current=item;
+                    if(Lab.InstanceItem("##pick"+item.Id,w,title,detail,current==item,completed.HasValue?$"{completed}/{phases}":"")) current=item;
                     if(completed.HasValue)
                     {
                         double ratio=phases==0?0:(double)completed.Value/phases;

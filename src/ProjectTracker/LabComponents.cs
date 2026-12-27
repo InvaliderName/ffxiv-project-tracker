@@ -7,45 +7,48 @@ namespace ProjectTracker;
 
 internal static partial class Lab
 {
+    // ImGuiLab Refinement.cs, a308297
+    internal static bool Tab(string id,string name,float w,bool active)
+    {
+        bool hit=Hit(id,w,27,out var pos,out bool hot);
+        if(hot||active) Box(pos,w,26,hot?Hover:Raised,0,3);
+        if(active) Line(pos,0,26,w,26,Violet,2);
+        Text(pos,Math.Max(3,(w-ImGui.CalcTextSize(name).X/Scale)/2),6,name,active?Violet:hot?White:Muted,14,w-5,active);
+        return hit;
+    }
+
+    internal static bool PopOut(float h)
+    {
+        bool hit=Hit("##detach",h,h,out var p,out var hot);
+        Box(p,h,h,hot?Hover:Raised,Edge,4);
+        float a=h*.26f,b=h-a,m=h*.5f;
+        Line(p,a,a,m,a,Violet); Line(p,a,a,a,b,Violet);
+        Line(p,a,b,b,b,Violet); Line(p,b,b,b,m,Violet);
+        Line(p,m,m,b,a,White,1.5f); Line(p,b,a,b,a+4,White); Line(p,b,a,b-4,a,White);
+        return hit;
+    }
+
     internal static void Title(string section,string name,string summary,float reserved=0)
     {
-        var pos=ImGui.GetCursorScreenPos();float w=Width;
-        float h=Size.Title;
-        Box(pos,w,h,0x242039,0x403556,10);
-        Vector2 center=pos+V(36,h/2);
-        ImGui.GetWindowDrawList().AddCircle(center,21*Scale,Ink(Purple),32);
-        for(int x=-1;x<=1;x+=2)for(int y=-1;y<=1;y+=2)
-        {
-            Line(center,0,23*y,6*x,6*y,Violet);
-            Line(center,6*x,6*y,17*x,0,Violet);
-            Line(center,4*x,4*y,14*x,14*y,Purple);
-        }
+        var pos=ImGui.GetCursorScreenPos();
+        float w=Width,h=Math.Min(56,Size.Title);
+        Box(pos,w,h,0x242039,0x403556,5);
         float right=reserved>0?reserved:ImGui.CalcTextSize(summary).X/Scale+24;
-        if(w-right<250) right=reserved;
-        float limit=Math.Min(w-right,w>1000?w*.44f:w);
-        Text(pos,69,h/2-20,section,Violet,12,limit-76);
-        Text(pos,68,h/2-3,name,White,h<60?19:22,limit-76,true);
-        if(w>1000 && w-right>w*.44f+190)
-        {
-            float[] points=[50,23,41,12,43,29,60];
-            for(int i=0;i<points.Length;i++)
-            {
-                points[i]*=h/76;
-                float x=w*.44f+i*30;
-                if(i>0)Line(pos,x-30,points[i-1],x,points[i],0x43385d);
-                Box(pos+V(x-2,points[i]-2),4,4,0x81699e);
-            }
-        }
-        if(w-right>=250 && right>reserved) Text(pos,w-right,h/2-7,summary,Muted,13,right-8);
+        if(w-right<245)right=reserved;
+        Text(pos,12,h/2-19,section,Violet,14,w-right-20);
+        Text(pos,12,h/2-3,name,White,19,w-right-20,true);
+        if(right>reserved)Text(pos,w-right,h/2-7,summary,Muted,14,right-8);
         Gap(h);
     }
 
-    internal static bool InstanceItem(string id,float w,string name,string sub,bool sel)
+    internal static bool InstanceItem(string id,float w,string name,string sub,bool sel,string progress)
     {
         bool hit=Hit(id,w,Size.Item,out var at,out var hot);
         Box(at,w,Size.Item,sel?Active:hot?Hover:0x151925,sel?Purple:0);
-        Text(at,10,(Size.Item-36)/2f,name,White,14,w-18,true);
-        Text(at,10,Size.Item/2f,sub,Muted,14,w-18);
+        float right=progress.Length==0?0:ImGui.CalcTextSize(progress).X/Scale+10;
+        Text(at,9,(Size.Item-36)/2f,name,White,14,w-15-right,true);
+        if(right>0) Text(at,w-right,(Size.Item-36)/2f,progress,sel?Violet:Muted,14,right);
+        Text(at,9,Size.Item/2f-2,sub,Muted,14,w-16);
         return hit;
     }
 
@@ -82,8 +85,9 @@ internal static partial class Lab
         }
         else
         {
-            Text(at,17,h/2-7,number,Violet,12);
-            Text(at,47,h/2-7,name,White,14,end-51);
+            Line(at,9,h-1,w-5,h-1,0x232737);
+            Text(at,10,h/2-7,number,Violet,12);
+            Text(at,37,h/2-7,name,White,14,end-41);
         }
 
     }

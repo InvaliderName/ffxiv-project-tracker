@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- UI Refinement · Unterstrichene Lab-Tabs, kompakter Projektkopf, Instanzfortschritt und ruhigere Fortschrittszeilen ohne Gruppenlisten.
+
 ## 0.3.3.5 – 2026-12-26 (Testversion)
 
 **Abnahme vom 27.12.2026** · Window Management im [geprüften Umfang](WINDOW_MANAGEMENT_TESTPLAN.md#nutzerabnahme-0335) abgenommen. Alle vier Korrekturen nutzerseitig bestätigt. Kein neuer Build.

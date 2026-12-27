@@ -13,3 +13,9 @@ Tracker e2c10bc, abgenommenes Window Management 0.3.3.5. [ImGuiLab 6722894](http
 ## Stand A
 
 Referenzen vorhanden und abgeglichen. Ausgangsnachweis 404 Checks aus 0.3.3.5. Nur Dokumentation in A, keine neuen Tests. Beide Gestaltungsentscheidungen offen, keine Ingame-Prüfung durch Work. Nächster Schritt Lab-Vorschau und unabhängige Renderer. Letzter Checkpoint jeweils über git log -1 -- UI_REFINEMENT_PROGRESS.md.
+
+## Paket B · freigegebene Oberfläche
+
+Checkpoint A f9509cf. Lab a308297 liefert Tab auf Basis von Hit, Box, Line und Text. Im Tracker für Hauptnavigation, Presets und Fortschritt eingesetzt. Gemeinsame LabComponents ohne Logos, Instanzkarten mit absolutem Fortschritt und Auswahl, Step-Trennung, vorhandene Phasenindikatoren. Projektkopf mit Pop-out-Icon, Status, Bestandsabruf und Vorlagenvergleich. Schmal zusätzliche Zeile. Keine Mitglieder-Hovers oder Gruppen im Lesemodus. Binäre Struktureinträge zeigen Offen/Erledigt. Bestehende Größenregeln, Checkboxen und Berechnungen bleiben.
+
+Lokal 404 Checks und Kompilierung erfolgreich. Gestaltung ingame offen. Sections-Tabellenwechsel und Settings nur als Lab-Entwurf, kein Tracker-Release. Nächster Schritt C mit Entwurfsschutz und Gruppenverwaltung.
