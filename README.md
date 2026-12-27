@@ -2,7 +2,9 @@
 
 Dalamud-Plugin für eigene FFXIV-Projekte. Das Plugin liest Fortschrittsziele und optionale Inventardaten. Spielaktionen bleiben manuell.
 
-[UI Refinement · Testmatrix 0.3.4.0](UI_REFINEMENT_TESTPLAN.md) · Für UI-01 und UI-02 vor dem Update den Ausgangsstand dokumentieren.
+[Nutzerprüfung 0.3.5.0](UI_INTEGRATION_TESTPLAN.md) · [Funktionsmatrix](UI_INTEGRATION_MATRIX.md) · [Integrationsstand](UI_INTEGRATION_PROGRESS.md)
+
+Vor dem Update wenn möglich den Ausgangsstand für UI-17 festhalten. Aufruf über `/ptracker`. Im Tab Fortschritt stehen Suche und Ansicht für Aufklappaktionen zur Verfügung. Notizen stehen in der Zeile. Im Editor öffnet die Gruppenkennung die Zuordnung, das Punktmenü die Strukturaktionen. „Phasenbedarf bearbeiten“ öffnet die Gesamtmengen. Bei zugeklappter Bearbeitung erscheinen nur unzugeordnete Mengen über den Steps.
 
 ## Installation
 
@@ -97,12 +99,12 @@ Unter Einstellungen → Erscheinungsbild Layout und Bedienart getrennt wählen. 
 In Hybrid die senkrechte Linie rechts der Instanzen ziehen. Im Editor lässt sich die Gruppenleiste über ihre linke Kante anpassen. Doppelklick stellt die jeweilige Standardbreite wieder her. Beide Werte gelten projektübergreifend.
 
 
-## ImGuiLab · Zwischenstand B
+## ImGuiLab · historischer Zwischenstand B
 
 [Vergleich und Grenzen](UI_LAB_PROGRESS.md) · [Manuelle Prüfungen](UI_LAB_TESTPLAN.md). Der Tracker läuft eigenständig.
 
 
-In Sections stehen ab 960 logischen Pixeln Inhaltsbreite die Instanzen 1, 3, 5 … links und 2, 4, 6 … rechts. Beide Spalten scrollen zusammen. Schmal stehen alle Instanzen in Projektfolge untereinander.
+In Sections stehen ab 880 logischen Pixeln Inhaltsbreite die Instanzen 1, 3, 5 … links und 2, 4, 6 … rechts. Beide Spalten scrollen zusammen. Schmal stehen alle Instanzen in Projektfolge untereinander.
 
 Unter Settings → Appearance → Display density (Einstellungen → Darstellung → Darstellungsdichte) sind Comfortable, Compact (Standard) und Dense global für alle Layouts und Editoren wählbar. Bei wenig Platz rücken Status und Werkzeuge in eine weitere Zeile.
 

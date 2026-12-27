@@ -174,3 +174,7 @@ Freigegeben am 27.12.2026. [Plan und Zwischenabnahmen](UI_REFINEMENT_PROGRESS.md
 - WM-08 · Direktwahl entfernt. Seitenleiste und Popover bleiben erhalten.
 
 Library Navigation bleibt separat und ungestartet.
+
+## Finale UI-Integration · 0.3.5.0
+
+[Stand und Abnahme](UI_INTEGRATION_PROGRESS.md). Die neue Lab-Referenz löst frühere UI-Zwischenstände ab. Funktionale und visuelle Freigabe des Trackers offen. Library Navigation und weitere Folgeaufträge bleiben zurückgestellt.

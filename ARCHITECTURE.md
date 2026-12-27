@@ -227,3 +227,9 @@ LinkMode 0/1 bleiben Popover/Sidebar. Der Setter behandelt jeden anderen Zahlenw
 Band, SelectLine und Option aus Refinement.cs werden über LabComponents mit den vorhandenen Settings verbunden. Die Dichte verwendet die explizite Lab-Reihenfolge. Deaktivierte Optionen behalten ihren Wert, lange Labels umbrechen. Fold nutzt Hit und Row für Inventarquellen, Diagnose, Mitglieder im Vergleich und lokale Änderungen. Picker behalten Scrollzustand und Trefferlogik.
 
 Sections nutzt wie im Lab eine Tabellenzeile und rendert pro Spalte mit Schrittweite Spaltenzahl. Die nächste Instanz wartet damit nur auf die vorherige derselben Spalte. Presentation.SectionColumns entscheidet anhand der skalierten Inhaltsbreite. Änderungen an Fortschritt oder Höhe beeinflussen die Spaltenwahl nicht. Keine unabhängigen Scrollcontainer pro Spalte.
+
+## Native Oberfläche 0.3.5.0
+
+Quelle [ImGuiLab a8fd5ac](https://github.com/InvaliderName/ImGuiLab/tree/a8fd5aceaf77c23800db191c3be20b4c4b2395c3). Canvas ist ein Wert pro Zeichenbereich mit Cursorursprung und Skalierung. Mix liefert Palette, Tab und Titelhintergrund. Board liefert Rail, Heading, Zeile, Notizraum, Haken, Pfeile, Anforderungen und Balken. Dialogs liefert Badge, Mitgliederzeilen und Optionsauswahl. Der Tracker hält Fensteridentität, Fokus, Dialog-Stack, Größen, Scrollen und Projektaktionen. Reale Daten kommen aus Structure, Progress und Balance. Kein Lab-Verweis zur Laufzeit. Darstellungszustände zu Suche und Bedarf werden beim Charakterwechsel verworfen.
+
+Die früheren eigenständigen Row-, InstanceItem-, Badge- und Bar-Zeichnungen sind ersetzt. Größenabhängige Sections verwenden die vorhandene ImGui-Tabelle mit zwei unabhängigen Spalten im gemeinsamen Scrollbereich. Die Materialtabelle bleibt für veränderbare Spalten und fixierte Überschriften erhalten. Produktive Dialoge nutzen den gemeinsamen Stil und die vorhandene Eingabe- und Abbruchlogik. Geschäftslogik, Datenformate und Sicherungen bleiben unverändert.

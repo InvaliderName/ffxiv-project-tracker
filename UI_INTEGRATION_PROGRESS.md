@@ -30,3 +30,7 @@ C1 92d922e. Alle 229 Einträge an Bedienelemente angebunden. Lab-Ansichtsauswahl
 ## D · Regression
 
 C2 4be012f, GitHub-Build 52183186465 grün. 229 Funktionen in 17 Prüfgruppen zugeordnet. 427 Checks lokal, davon 419 fortgeführt. Geänderte UI-Sollwerte folgen den Lab-Maßen für Titel, Zeilen, Seitenbreite und Spaltenwechsel 880 statt 960. Acht neue Checks für Notizraum, Texte und Materialprojektion inklusive 120/20/100. Unveränderte Domänen-, Datei- und Fensterlogik. Konkrete Mausziele, Fokus, Skalierung und Last bleiben [Nutzerprüfungen](UI_INTEGRATION_TESTPLAN.md). Keine Ingame-Läufe. Weiter mit E, Version, Build und Paketprüfung.
+
+## E · Kandidat 0.3.5.0
+
+D de705bc. Alle 229 Einträge implementierungsseitig geprüft. Lokaler Release-Vorabcheck mit Roslyn, API 15, 427 Checks und build/Package.ps1 erfolgreich. Zwei Tracker-Assemblies und Innenmanifest, Repo-Eintrag, Versionsgleichheit, Installations- und Update-URL geprüft. Keine neue Abhängigkeit und keine Datenmigration. Vor dem Veröffentlichen den vollständigen GitHub-SDK-Build dieses Kandidaten prüfen. Anschließend vorhandenen Publish-Job einmal für den geprüften Stand auslösen, beide öffentlichen Dateien vergleichen und Auslöser wieder zurücksetzen. Offene Prüfpunkte in KNOWN_ISSUES.md, keine bekannten technischen Blocker.

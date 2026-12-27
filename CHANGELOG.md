@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.5.0 – 2026-12-27 (Testversion)
+
 - Neue native Oberfläche auf Basis der freigegebenen ImGuiLab-Probe mit integrierten Haken, Inline-Notizen und Materialanteilen. Ansicht bündelt das Aufklappen. Phasenbedarf bearbeiten zeigt die Gesamtmengen im Editor.
 - Sections wechselt ab 880 logischen Inhaltspixeln auf zwei feste Spalten. Einstellungen und Gruppen verwenden kompakte Auswahlzeilen.
 
