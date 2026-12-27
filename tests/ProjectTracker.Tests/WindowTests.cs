@@ -10,6 +10,23 @@ internal static class WindowTests
             check(WindowPlacement.BodyHeight(0,line,16)==16*line,"editor below header remains scrollable "+line);
             check(WindowPlacement.BodyHeight(700,line)==700,"large pane uses available space "+line);
         }
+        var def=MatrixTests.Large();
+        var inventory=new InventoryOptions();
+        DraftStamp Capture()=>DraftStamp.Capture("Demo",def,inventory);
+        var baseline=Capture();
+        check(Capture()==baseline,"opening a large editor is clean");
+        check(DraftStamp.Capture("Other",def,inventory)!=baseline,"unsaved project name");
+        inventory.Sources.Add(Source.Company);
+        check(Capture()!=baseline,"inventory source changes need confirmation");
+        inventory.Sources.Remove(Source.Company);
+        inventory=inventory with { Sources=inventory.Sources.Reverse().ToHashSet() };
+        check(Capture()==baseline,"restored choices are clean");
+        var oldName=def.Phases.Last().Steps.Last().Name;
+        def.Phases.Last().Steps.Last().Name="Uncommitted";
+        check(Capture()!=baseline,"deep step edit needs confirmation");
+        def.Phases.Last().Steps.Last().Name=oldName;
+        check(Capture()==baseline,"reverting nested change avoids prompt");
+        check(Words.Get("Discard",true)=="Verwerfen" && Words.Get("Discard",false)=="Discard","localized discard");
         var one=new WindowId(WindowKind.Project,Guid.NewGuid());
         var two=new WindowId(WindowKind.Project,Guid.NewGuid());
         var ids=Enum.GetValues<WindowKind>().Select(k=>new WindowId(k,one.Project).Key).ToArray();

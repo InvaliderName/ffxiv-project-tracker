@@ -86,11 +86,11 @@ Testversion 0.3.2.0. Beim Verbinden abweichende Werte prüfen. Individuelle Ausn
 
 Unter Einstellungen → Erscheinungsbild Layout und Bedienart getrennt wählen. Hybrid, Hierarchie und Abschnitte gelten für Ansicht und Editor. Die Seitenleiste ist voreingestellt. Auf schmalen Flächen öffnet sich die Auswahl als Popover.
 
-- Im Projekt- oder Vorlageneditor das Kettensymbol anklicken. Die Zahl rechts nennt die Mitgliederzahl. Rechtsklick auf Name oder Symbol öffnet die Verwaltung auch bei Direktwahl.
+- Im Projekt- oder Vorlageneditor das Gruppenfeld anklicken. Die Zahl rechts nennt die Mitgliederzahl. Rechtsklick auf den Namen öffnet das Aktionsmenü.
 - Nach Name, Pfad oder exakter G-Nummer suchen. Gruppe öffnen und zuordnen. „Frei“ zeigt ungebundene Elemente der Ebene. „+ Gruppe“ erstellt eine Gruppe mit dem gewählten Element. „Lösen“ entfernt dessen Zuordnung.
-- Direktwahl verbindet zwei Elemente derselben Ebene nach Bestätigung. Die Zielgruppe hat Vorrang. Ein freies Ziel folgt der Quelle. Zwei freie Elemente bilden eine neue Gruppe.
-- Über Mitglieder die Fusion prüfen oder alle Verbindungen der Gruppe löschen. Speichern übernimmt den Entwurf. Abbrechen verwirft ihn.
-- Titel oder Bearbeiten öffnet die Namens- und Beschreibungsfelder. + am Element öffnet die passenden Ergänzungen. … enthält u. a. Automatik, Umbenennen und Sortieren.
+- Im Entwicklungsstand UI Refinement stehen Seitenleiste und Popover zur Wahl. Ältere Werte für die entfernte Direktwahl fallen auf die Seitenleiste zurück.
+- Über Mitglieder die Fusion prüfen oder alle Verbindungen der Gruppe löschen. Speichern übernimmt den Entwurf. Bei Änderungen fragt der neue Editor vor dem Verwerfen nach.
+- Titel oder Bearbeiten öffnet die Namens- und Beschreibungsfelder. … am Element enthält Ergänzungen sowie u. a. Automatik, Umbenennen und Sortieren.
 
 In Hybrid die senkrechte Linie rechts der Instanzen ziehen. Im Editor lässt sich die Gruppenleiste über ihre linke Kante anpassen. Doppelklick stellt die jeweilige Standardbreite wieder her. Beide Werte gelten projektübergreifend.
 
@@ -106,7 +106,7 @@ Unter Settings → Appearance → Display density (Einstellungen → Darstellung
 [Window Management](WINDOW_MANAGEMENT.md) wurde mit 0.3.3.5 im geprüften Umfang abgenommen.
 
 
-Fenster · Das Hauptfenster, beide Editorarten, Projektfenster und umfangreiche Auswahldialoge merken sich Ort und Größe. Ein erneuter Aufruf fokussiert den offenen Entwurf. X im untergeordneten Dialog kehrt zum Aufrufer zurück. Escape bricht fokussierte untergeordnete Dialoge ab. Im Preseteditor selbst wurde ein abweichendes Verhalten beobachtet. X und Cancel schließen den Editor ohne Warnung bei ungespeicherten Änderungen. Es kann jeweils nur ein Entwurf gleichzeitig geöffnet sein.
+Fenster · Das Hauptfenster, beide Editorarten, Projektfenster und umfangreiche Auswahldialoge merken sich Ort und Größe. Ein erneuter Aufruf fokussiert den offenen Entwurf. X im untergeordneten Dialog kehrt zum Aufrufer zurück. Escape bricht fokussierte untergeordnete Dialoge ab. Im Preseteditor selbst wurde ein abweichendes Verhalten beobachtet. In 0.3.3.5 schließen X und Cancel ohne Warnung. Im Entwicklungsstand UI Refinement führen X, Cancel und vom Editor angenommenes Escape bei Änderungen zur Auswahl Speichern, Verwerfen oder Abbrechen. Es kann jeweils nur ein Entwurf gleichzeitig geöffnet sein.
 
 
 Die [Fensterverwaltung](WINDOW_MANAGEMENT.md) beschreibt Fensteridentitäten, Größen und Fokus. Die [Testmatrix](WINDOW_MANAGEMENT_TESTPLAN.md) erfasst die Ingame-Abnahme.

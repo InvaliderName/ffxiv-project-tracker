@@ -19,3 +19,11 @@ Referenzen vorhanden und abgeglichen. Ausgangsnachweis 404 Checks aus 0.3.3.5. N
 Checkpoint A f9509cf. Lab a308297 liefert Tab auf Basis von Hit, Box, Line und Text. Im Tracker für Hauptnavigation, Presets und Fortschritt eingesetzt. Gemeinsame LabComponents ohne Logos, Instanzkarten mit absolutem Fortschritt und Auswahl, Step-Trennung, vorhandene Phasenindikatoren. Projektkopf mit Pop-out-Icon, Status, Bestandsabruf und Vorlagenvergleich. Schmal zusätzliche Zeile. Keine Mitglieder-Hovers oder Gruppen im Lesemodus. Binäre Struktureinträge zeigen Offen/Erledigt. Bestehende Größenregeln, Checkboxen und Berechnungen bleiben.
 
 Lokal 404 Checks und Kompilierung erfolgreich. Gestaltung ingame offen. Sections-Tabellenwechsel und Settings nur als Lab-Entwurf, kein Tracker-Release. Nächster Schritt C mit Entwurfsschutz und Gruppenverwaltung.
+
+## Paket C · Editor und Gruppen
+
+B 35c5728 mit CI 52042634655 erfolgreich. Lab-Version 0.1.1.0 aus a308297 über 41b0223 veröffentlicht, öffentliche Downloads im [Lauf 52042526345](https://github.com/InvaliderName/ImGuiLab/actions/runs/52042526345) bestätigt. Standardworkflow 5df27b5 wiederhergestellt. /ptui → Projects für Spaltenvergleich und Settings für Navigation, Wiederherstellung und Icons. Beide Entscheidungen noch ausstehend.
+
+C: Im Tracker wurden Direktwahl und nur dafür benötigte Aktionen, Texte und Renderer entfernt. Historische Lab-Muster bleiben separat. Alte numerische Werte gehen auf Sidebar, Tests zur Gruppenzuordnung prüfen dieselben Mitgliedschaftswechsel über Join. Kompakte Elternangaben bei eindeutigen Instanzen, Suche weiter über den Pfad. Anforderungsaktionen unter …, Mengen direkt am Item. Entwurfsschutz und Editorhost siehe ARCHITECTURE.md. WM-19 war im Gegensatz zu den Dialogen an direkte ImGui-Tastaturabfrage gebunden. Die genaue ursprüngliche Eingabereihenfolge bleibt offen.
+
+Lokale Kompilierung und 417 Checks bestanden, einschließlich großer Entwürfe, geänderter und wiederhergestellter Inhalte, alter Einstellungen und Gruppennamen. Ingame offen, keine Nutzerfreigabe angenommen. Nächster Schritt unabhängige Fenster und Testmatrix vorbereiten, dann Freigaben abwarten.

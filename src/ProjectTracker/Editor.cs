@@ -15,6 +15,9 @@ internal sealed partial class Tracker
         public Preset? Source = source;
         public InventoryOptions Inventory = project?.SnapshotCopy().Inventory ?? new();
         public List<string> Errors = [];
+        public DraftStamp? Initial;
+        public bool ConfirmClose,SaveRequested;
+        public DraftStamp Snapshot()=>DraftStamp.Capture(Name,Data,Inventory);
     }
     private Draft? editor;
     private bool details;
@@ -31,6 +34,7 @@ internal sealed partial class Tracker
         layout.Expanded.Remove(Guid.Empty);
         ResetLinks(); structureSearch=""; details=draft.Name.Length==0;
         editorOwner=dialog?.Owner??drawing;
+        draft.Initial=draft.Snapshot();
         editor=draft;
         flow.Close(true);
         flow.Focus(EditorId(draft));
@@ -120,21 +124,53 @@ internal sealed partial class Tracker
         });
     }
 
+    private bool CanCloseEditor()=>dialog==null && !showLinks && !ImGui.IsAnyItemActive()
+        && !ImGui.IsPopupOpen("",ImGuiPopupFlags.AnyPopup);
+
+    private void ConfirmDraftClose(Draft e)
+    {
+        ShowDialog(WindowKind.UnsavedDraft,Word("Unsaved changes"),()=>
+        {
+            ImGui.TextWrapped(e.Name);
+            ImGui.TextWrapped(Word("Save changes before closing?"));
+            // Resume on the editor frame so nested backup questions have the editor as owner.
+            if(Primary(Word("Save"))) { e.SaveRequested=true; flow.Close(); return; }
+            Flow(11);
+            if(Btn(Word("Discard"))) { editor=null; ResetLinks(); flow.Close(); return; }
+            Flow(11);
+            if(Cancel()) flow.Close();
+        },EditorId(e));
+    }
+
     partial void DrawEditor()
     {
         if(editor is not {} e) return;
+        // Never feed the initiating Escape into the confirmation drawn later this frame.
+        if(e.ConfirmClose && dialog==null)
+        {
+            e.ConfirmClose=false;
+            ConfirmDraftClose(e);
+        }
         bool show=true;
         bool cancelled=false;
         Window(EditorId(e),e.Template?Word("Preset editor"):Word("Project editor"),ref show,()=>
         {
+            if(e.SaveRequested) { e.SaveRequested=false; SaveDraft(e); return; }
             string summary=StructureSummary(e.Data);
-            Lab.Title(Word(e.Template?"Preset editor":"Project editor").ToUpperInvariant(),e.Name,summary);
-            Tip(e.Name+"\n"+e.Data.Description);
+            float actions=ButtonWidth(Word("Save"))+ButtonWidth(Word("Cancel"))+ButtonWidth(Word("Edit"))+2*Gap;
+            var at=ImGui.GetCursorScreenPos();
+            bool inline=ImGui.GetContentRegionAvail().X>actions+Unit*15;
+            Lab.Title(Word(e.Template?"Preset editor":"Project editor").ToUpperInvariant(),e.Name,summary,inline?actions/Lab.Scale+22:0);
+            Tip(e.Name+"\n"+summary+"\n"+e.Data.Description);
             if(ImGui.IsItemClicked()) details=!details;
+            var below=ImGui.GetCursorScreenPos();
+            if(inline) ImGui.SetCursorScreenPos(at+new Vector2(ImGui.GetContentRegionAvail().X-actions-Space*2,
+                (Math.Min(56,Lab.Size.Title)*Lab.Scale-ImGui.GetFrameHeight())/2));
             if(Primary(Word("Save"))) { SaveDraft(e); return; }
-            Same(); if(Btn(Word("Cancel")) || dialog==null && !showLinks && directSource==null && !ImGui.IsAnyItemActive() && !ImGui.IsPopupOpen("",ImGuiPopupFlags.AnyPopup) && KeyPressed(ImGuiKey.Escape)) { cancelled=true; editor=null; return; }
+            Same(); if(Btn(Word("Cancel")) || CanCloseEditor() && KeyPressed(ImGuiKey.Escape)) { cancelled=true; return; }
             Same(); if(Btn(Word("Edit"))) details=!details;
-            Flow(16); Automation(e.Data,null);
+            if(inline) ImGui.SetCursorScreenPos(below); else Flow(16);
+            Automation(e.Data,null);
             if(details)
             {
                 ImGui.SetNextItemWidth(-1);
@@ -155,7 +191,11 @@ internal sealed partial class Tracker
             deferred?.Invoke(); deferred=null;
             if(!ImGui.IsMouseDown(ImGuiMouseButton.Left)) dragging=null;
         });
-        if(!show) editor=null;
+        if((!show || cancelled) && editor==e && dialog==null)
+        {
+            if(e.Snapshot()!=e.Initial) e.ConfirmClose=true;
+            else editor=null;
+        }
         if(editor==null && dialog==null && (!show || cancelled || e.Template || e.Project!=null))ReturnFocus(editorOwner);
     }
 

@@ -235,7 +235,7 @@ internal sealed partial class Tracker
             int index=n is Step step && parent is Phase phase ? phase.Steps.IndexOf(step)+1 : 0;
             string name=index==0?n.Name:Presentation.StepLabel(n.Name,index);
             if(n is Step {Manual:true}) name+=" · "+Word("Manual");
-            bool selected=edit && (n.Id==directSource || showLinks && n.Id==linkFocus);
+            bool selected=edit && showLinks && n.Id==linkFocus;
 
             float reserve=edit?129:0;
             float meter=p==null?0:Math.Clamp(w-reserve-110,0,180);
@@ -263,7 +263,7 @@ internal sealed partial class Tracker
             {
                 EditNode(tree,n,parent);
                 Lab.Same(0);
-                LinkBadge(n,n.Group is Guid group?labels[group]:Word("Free"),n.Group.HasValue?counts[n.Group].Count():0,editor!);
+                LinkBadge(n,n.Group is Guid group?labels[group]:Word("Free"),n.Group.HasValue?counts[n.Group].Count():0);
                 if(n is Phase ownerPhase && HasAllocation(ownerPhase))
                 {
                     var status=PhaseDistribution.Calculate(ownerPhase).Status;

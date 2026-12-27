@@ -51,15 +51,25 @@ internal static class MatrixTests
         check(steps.Groups.Count==0 && rows.All(x=>x.Element.Group==null) && steps.Label(steps.Add())=="G1","remove all groups and restart");
         var a=rows[0].Element;
         var b=rows[1].Element;
-        LinkPicker.Connect(tree,a,b);
-        check(a.Group!=null && a.Group==b.Group,"direct pair creates a shared group");
+        var shared=Guid.NewGuid();
+        tree.Join(a,shared,true);
+        tree.Join(b,shared);
+        check(a.Group==shared && a.Group==b.Group,"explicit group assignment");
         var c=rows[2].Element;
-        LinkPicker.Connect(tree,a,c);
-        check(c.Group==a.Group,"free target joins source");
+        tree.Join(c,shared);
+        check(c.Group==a.Group,"third member joins selected group");
         var target=Guid.NewGuid();
         tree.Join(c,target,true);
-        LinkPicker.Connect(tree,b,c);
-        check(b.Group==target && a.Group!=target,"grouped target takes precedence");
+        tree.Join(b,target,true);
+        check(b.Group==target && a.Group!=target,"explicit group switch preserves other members");
+        var parents=LinkPicker.Parents([new(a,"A › X › one"){InstanceName="A › X"},new(b,"B › one"){InstanceName="B"},new(c,"B › two"){InstanceName="B"}]);
+        check(parents[a.Id]=="A › X" && parents[b.Id]=="B › one" && parents[c.Id]=="B › two","compact parent paths disambiguate repeated instances");
+        check(Enum.GetValues<LinkMode>().SequenceEqual([LinkMode.Popover,LinkMode.Sidebar]),"supported editor modes");
+        foreach(int legacy in new[]{0,1,2,42})
+        {
+            var oldSettings=System.Text.Json.JsonSerializer.Deserialize<AppearanceSettings>("{\"Links\":"+legacy+",\"GroupWidth\":20}")!;
+            check(oldSettings.Links==(legacy==0?LinkMode.Popover:LinkMode.Sidebar) && oldSettings.GroupWidth==20,"retain widths and normalize link preference "+legacy);
+        }
         check(LinkPicker.Matches("g2","G2",rows) && !LinkPicker.Matches("G2","G20",rows) &&
             LinkPicker.Matches(rows[1].Parent,"G2",rows),"exact group and parent search");
         check(new AppearanceSettings().Links==LinkMode.Sidebar && Words.Get("Unlink",true)=="Lösen","default and localization");
@@ -73,7 +83,7 @@ internal static class MatrixTests
         {
             var sizes=LayoutMetrics.For(density);
             check(sizes.StepHeight>=14+2*sizes.Padding && sizes.Badge<=sizes.StepHeight && sizes.Title>=2*(14+2*sizes.Padding),"density control fit "+density);
-            var saved=new AppearanceSettings{Density=density,InstanceWidth=17,GroupWidth=19,View=ViewMode.Sections,Links=LinkMode.Direct};
+            var saved=new AppearanceSettings{Density=density,InstanceWidth=17,GroupWidth=19,View=ViewMode.Sections,Links=LinkMode.Popover};
             var copy=System.Text.Json.JsonSerializer.Deserialize<AppearanceSettings>(System.Text.Json.JsonSerializer.Serialize(saved))!;
             check(copy.Density==density && copy.InstanceWidth==17 && copy.GroupWidth==19 && copy.View==saved.View && copy.Links==saved.Links,"density and divider persistence "+density);
         }

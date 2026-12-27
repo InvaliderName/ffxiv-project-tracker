@@ -175,9 +175,16 @@ internal sealed partial class Tracker
                 ImGui.SetNextItemWidth(Unit*7);
                 if(ImGui.InputInt("##quantity",ref qty)) tree.MaterialChange(n,m.Key,m with {Quantity=qty});
                 Same();
-                if(Btn("x",Word("Remove from draft"))) tree.MaterialChange(n,m.Key,null);
-                Same();
-                if(Btn("...",Word("Quality, acquisition and notes"))) EditMaterial(tree,n,m);
+                if(Btn("...",Word("Edit")+" / "+Word("Remove from draft"))) ImGui.OpenPopup("itemMenu");
+                if(ImGui.BeginPopup("itemMenu"))
+                {
+                    try
+                    {
+                        if(ImGui.MenuItem(Word("Quality, acquisition and notes"))) EditMaterial(tree,n,m);
+                        if(ImGui.MenuItem(Word("Remove from draft"))) tree.MaterialChange(n,m.Key,null);
+                    }
+                    finally { ImGui.EndPopup(); }
+                }
                 Same();
                 Chip($"{row.Assigned}/{row.Total}",AllocationColor(row.Status));
                 Tip($"Phase {row.Total} · {Word("Assigned")} {row.Assigned} · {Word("Free")} {row.Unassigned} · {Word("Excess")} {row.Excess}\n"+
@@ -192,8 +199,16 @@ internal sealed partial class Tracker
             {
                 ScopeButton(g,()=>tree.PlanGoal(n,g,g with { Individual=!g.Individual }));
                 Automation(g,n); Same();
-                if(Btn(Word("Edit"))) GoalPicker(tree,n,g);
-                Same(); if(Btn("x")) tree.GoalChange(n,g,null);
+                if(Btn("...",Word("Edit")+" / "+Word("Remove from draft"))) ImGui.OpenPopup("goalMenu");
+                if(ImGui.BeginPopup("goalMenu"))
+                {
+                    try
+                    {
+                        if(ImGui.MenuItem(Word("Edit"))) GoalPicker(tree,n,g);
+                        if(ImGui.MenuItem(Word("Remove from draft"))) tree.GoalChange(n,g,null);
+                    }
+                    finally { ImGui.EndPopup(); }
+                }
                 Same(); Icon(g.Target.Row,settings.EditorIcons,g.Target.Kind);
                 Text($"{GoalName(g.Target)} · {g.Target.Minimum?.ToString()??Word("Unlock")}");
             }

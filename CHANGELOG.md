@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Entwurfsschutz für Projekt- und Vorlageneditor, kompakte Anforderungsmenüs und Gruppenpfade. Direktwahl entfällt. Alte numerische Auswahlwerte verwenden die Seitenleiste.
+
 - UI Refinement · Unterstrichene Lab-Tabs, kompakter Projektkopf, Instanzfortschritt und ruhigere Fortschrittszeilen ohne Gruppenlisten.
 
 ## 0.3.3.5 – 2026-12-26 (Testversion)

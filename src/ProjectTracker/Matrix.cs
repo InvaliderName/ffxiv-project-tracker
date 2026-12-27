@@ -6,19 +6,19 @@ namespace ProjectTracker;
 
 internal sealed partial class Tracker
 {
-    private Guid? linkFocus, directSource;
+    private Guid? linkFocus;
     private bool wasSide, requestPicker, showLinks, showFree;
     private string linkSearch="", structureSearch="";
     private Guid? inspectGroup;
     private Vector2 anchor;
     private static string LinkTitle(LinkMode mode)=>Word(mode switch
     {
-        LinkMode.Direct=>"Direct selection", LinkMode.Sidebar=>"Sidebar", _=>"Popover"
+        LinkMode.Sidebar=>"Sidebar", _=>"Popover"
     });
     private void ResetLinks()
     {
         requestPicker=showLinks=showFree=false;
-        linkFocus=directSource=inspectGroup=null;
+        linkFocus=inspectGroup=null;
         linkSearch="";
     }
     private void Inspect(Node node)
@@ -27,49 +27,20 @@ internal sealed partial class Tracker
         linkFocus=node.Id;
         showLinks=requestPicker=true;
     }
-    private void PickLink(Draft draft,Node n)
-    {
-        if(settings.Links!=LinkMode.Direct) { Inspect(n); return; }
-        var tree=new Structure(draft.Data);
-        var source=tree.Nodes.FirstOrDefault(x=>x.Id==directSource);
-        ResetLinks();
-        if(source==null) { directSource=n.Id; return; }
-        if(source.Id==n.Id) return;
-        directSource=source.Id;
-        if(source.GetType()!=n.GetType()) { notice=Word("Pick a target at the same level"); return; }
-        var labels=MatrixModel.Labels(draft.Data,groupOrder);
-        string Describe(Node node)=>PathFor(draft.Data,node)+" · "+(node.Group is Guid id?labels[id]:Word("Free"));
-        var result=n.Group??source.Group;
-        string action=result is Guid group?labels[group]:Word("New shared group");
-        Ask(WindowKind.Connect,Describe(source)+"\n"+Describe(n)+"\n→ "+action+"\n"+Word("Only the link changes. Use Merge structures to align existing content."),null,_=>
-        {
-            LinkPicker.Connect(tree,source,n);
-            ResetLinks();
-        });
-    }
-
-    private void LinkBadge(Node node,string label,int count,Draft draft)
+    private void LinkBadge(Node node,string label,int count)
     {
         float height=Lab.Size.Row(node);
-        if(Lab.Hit("##link",99,height,out var at,out var hot)) PickLink(draft,node);
+        if(Lab.Hit("##link",99,height,out var at,out var hot)) Inspect(node);
         Lab.Badge(at+Lab.V(0,(height-Lab.Size.Badge)/2),91,label,count);
         if(hot) ImGui.GetWindowDrawList().AddRect(at+Lab.V(0,(height-Lab.Size.Badge)/2),at+Lab.V(91,(height+Lab.Size.Badge)/2),Ink(Violet),Space);
         if(ImGui.IsItemClicked(ImGuiMouseButton.Right)) Inspect(node);
-        if(hot) Tip(PathFor(draft.Data,node)+"\n"+label+" · "+LinkTitle(settings.Links)+"\n"+Word("Manage group"));
+        if(hot) Tip(node.Name+"\n"+label+" · "+LinkTitle(settings.Links)+"\n"+Word("Manage group"));
     }
 
     private void LinkWorkspace(Draft draft)
     {
         var nodes=new Structure(draft.Data).Nodes.ToArray();
         Node? Focus()=>nodes.FirstOrDefault(x=>x.Id==linkFocus);
-        if(nodes.FirstOrDefault(x=>x.Id==directSource) is {} src)
-        {
-            ImGui.TextWrapped(PathFor(draft.Data,src)+" · "+Word("Pick a target at the same level"));
-            if(Btn(Word("Cancel"))) ResetLinks();
-            if(src.Group!=null) { Same(); if(Btn(Word("Unlink"))) { new Structure(draft.Data).Join(src,null); ResetLinks(); } }
-            Same(); if(Btn(Word("Groups"))) Inspect(src);
-        }
-        else directSource=null;
         if(dialog==null && KeyPressed(ImGuiKey.Escape) && !ImGui.IsAnyItemActive()) ResetLinks();
         var room=ImGui.GetContentRegionAvail();
         bool side=settings.Links==LinkMode.Sidebar && room.X>=53*Unit;
@@ -172,11 +143,12 @@ internal sealed partial class Tracker
             bool found=false;
             if(showFree || inspectGroup.HasValue)
             {
+                var parents=LinkPicker.Parents(groups[inspectGroup]);
                 foreach(var row in groups[inspectGroup])
                 {
                     if(!LinkPicker.Matches(linkSearch,inspectGroup is Guid id?model.Label(id):"",[row]))continue;
                     found=true;
-                    if(Lab.Entry("##"+row.Element.Id,"",row.Element.Name,row.Parent,row.Element==n))
+                    if(Lab.Entry("##"+row.Element.Id,"",row.Element.Name,parents[row.Element.Id],row.Element==n))
                     { linkFocus=row.Element.Id;inspectGroup=null;showFree=false;linkSearch="";break; }
                 }
             }

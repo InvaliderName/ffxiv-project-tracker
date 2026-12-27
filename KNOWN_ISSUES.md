@@ -177,3 +177,7 @@ Ohne aktive Eingabe trat eine `System.AccessViolationException` auf. Im sichtbar
 - `ImGui::UpdatePlatformWindows`
 
 Project Tracker erschien im sichtbaren Ausschnitt nicht. ReShade blieb installiert und aktiv. Nach dem Neustart konnte der Nutzer die Tests abschließen, ohne einen weiteren Absturz zu melden. Das TSpack liegt gesichert beim Nutzer und wurde nicht analysiert. Ursache ungeklärt, kein Zusammenhang mit Project Tracker oder ReShade nachgewiesen. Kein bestätigter reproduzierbarer Plugin-Fehler. Bei Wiederholung gegebenenfalls gesondert untersuchen.
+
+## UI Refinement · vor Nutzerabnahme
+
+WM-08 bleibt historisch fehlgeschlagen. Die Bedienvariante ist im Entwicklungsstand entfernt, die beiden verbleibenden Varianten und der Rückfall alter Einstellungen benötigen Nutzerprüfung. Der neue Entwurfsschutz einschließlich Escape und der Wechsel zwischen Dialog- und Editorfokus sind ingame offen.

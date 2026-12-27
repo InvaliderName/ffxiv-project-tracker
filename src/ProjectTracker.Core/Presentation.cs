@@ -15,7 +15,7 @@ public readonly record struct LayoutMetrics(int Tab,int Title,int Item,int Insta
 
 public enum ViewMode { Hybrid, Hierarchy, Sections }
 
-public enum LinkMode { Popover, Sidebar, Direct }
+public enum LinkMode { Popover=0, Sidebar=1 }
 
 public static class LinkPicker
 {
@@ -28,13 +28,15 @@ public static class LinkPicker
         return members.Any(x=>x.Path.Contains(query,StringComparison.OrdinalIgnoreCase));
     }
 
-    // Only called after preview and confirmation. A grouped target takes precedence.
-    public static void Connect(Structure tree, Node source, Node target)
+    public static Dictionary<Guid,string> Parents(IEnumerable<MatrixRow> members)
     {
-        if(source.GetType()!=target.GetType() || source.Id==target.Id) throw new ArgumentException();
-        var group=target.Group??source.Group??Guid.NewGuid();
-        tree.Join(source,group,true);
-        tree.Join(target,group);
+        var result=new Dictionary<Guid,string>();
+        foreach(var group in members.GroupBy(r=>r.InstanceName??r.Parent,StringComparer.OrdinalIgnoreCase))
+        {
+            bool unique=group.Count()==1;
+            foreach(var row in group) result[row.Element.Id]=unique?group.Key:row.Parent;
+        }
+        return result;
     }
 }
 
@@ -44,7 +46,12 @@ public class AppearanceSettings
     public DisplayDensity Density { get; set; } = DisplayDensity.Compact;
     public float InstanceWidth { get; set; }
     public float GroupWidth { get; set; }
-    public LinkMode Links { get; set; } = LinkMode.Sidebar;
+    private LinkMode links=LinkMode.Sidebar;
+    public LinkMode Links
+    {
+        get=>links;
+        set=>links=value==LinkMode.Popover?value:LinkMode.Sidebar;
+    }
     public ViewMode View { get; set; } = ViewMode.Hybrid;
 }
 

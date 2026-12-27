@@ -62,17 +62,20 @@ internal sealed partial class Tracker
         public override void Draw()=>Content?.Invoke();
     }
 
-    private readonly Dalamud.Interface.Windowing.WindowSystem dialogSystem=new();
+    private readonly Dalamud.Interface.Windowing.WindowSystem dialogSystem=new(),editorSystem=new();
+    private DialogHost? editorHost;
+    private static DialogHost CreateHost(Dalamud.Interface.Windowing.WindowSystem system)
+    {
+        var window=new DialogHost { DisableWindowSounds=true, DisableFadeInFadeOut=true,
+            AllowPinning=false, AllowClickthrough=false, AllowBackgroundBlur=false };
+        system.AddWindow(window);
+        return window;
+    }
     private DialogHost? host;
     private float materialHeight;
     private void DrawDialog(WindowDialog active)
     {
-        if(host==null)
-        {
-            host=new() { DisableWindowSounds=true, DisableFadeInFadeOut=true,
-                AllowPinning=false, AllowClickthrough=false, AllowBackgroundBlur=false };
-            dialogSystem.AddWindow(host);
-        }
+        host??=CreateHost(dialogSystem);
         bool show=true;
         Window(active.Id,active.Title,ref show,active.Body,host);
         if(!show) flow.Cancel(active);
@@ -130,13 +133,20 @@ internal sealed partial class Tracker
         string label=title.Replace("##","#\u200b#")+"###"+key;
         try
         {
+            bool isEditor=!blocked && id.Kind is WindowKind.ProjectEditor or WindowKind.PresetEditor;
+            if(isEditor)managed=editorHost??=CreateHost(editorSystem);
             if(managed!=null)
             {
                 managed.WindowName=label;
                 managed.Flags=flags;
                 managed.IsOpen=true;
-                managed.Content=()=>Render(true);
-                try { dialogSystem.Draw(); }
+                managed.Content=()=>
+                {
+                    bool allowClose=!isEditor || CanCloseEditor();
+                    Render(true);
+                    managed.RespectCloseHotkey=allowClose && (!isEditor || CanCloseEditor());
+                };
+                try { (isEditor?editorSystem:dialogSystem).Draw(); }
                 finally { managed.Content=null; }
                 show=managed.IsOpen;
                 if(!show){lastFrame.Remove(id);running.Remove(id);}

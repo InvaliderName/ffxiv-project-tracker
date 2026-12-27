@@ -2,6 +2,7 @@ namespace ProjectTracker.Core;
 
 public record MatrixRow(Node Element, string Parent)
 {
+    public string? InstanceName { get; init; }
     public string Path => Parent.Length == 0 ? Element.Name : Parent + " › " + Element.Name;
 }
 
@@ -48,8 +49,8 @@ public sealed class MatrixModel
             if (typeof(T)==typeof(Instance)) { yield return new(i,""); continue; }
             foreach (var p in phases[i.Id])
             {
-                if (typeof(T)==typeof(Phase)) yield return new(p,i.Name);
-                else foreach (var s in p.Steps) yield return new(s,i.Name+" › "+p.Name);
+                if (typeof(T)==typeof(Phase)) yield return new(p,i.Name){InstanceName=i.Name};
+                else foreach (var s in p.Steps) yield return new(s,i.Name+" › "+p.Name){InstanceName=i.Name};
             }
         }
     }
