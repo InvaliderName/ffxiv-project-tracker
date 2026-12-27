@@ -11,13 +11,13 @@ internal sealed partial class Tracker
 
     partial void Report()
     {
-        if (ImGui.Button(Word("Refresh")) || report==null)
+        if (Btn(Word("Refresh")) || report==null)
             report=Core.Report.Create(typeof(Plugin).Assembly.GetName().Version!.ToString(),session,
                 Connected,projects.Values,goals.Values,presets.Count,loadWarning,goals.Warning.Length>0);
         Flow(16);
-        if(ImGui.Button(Word("Copy to Clipboard"))) ImGui.SetClipboardText(report);
+        if(Btn(Word("Copy to Clipboard"))) ImGui.SetClipboardText(report);
         Flow(12);
-        if(ImGui.Button(Word("Export file")))
+        if(Btn(Word("Export file")))
         {
             var path=Path.Combine(root,"diagnostics.txt");
             File.WriteAllText(path,report);

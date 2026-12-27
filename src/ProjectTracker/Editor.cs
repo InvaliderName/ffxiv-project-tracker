@@ -165,7 +165,7 @@ internal sealed partial class Tracker
             if(ImGui.IsItemClicked()) details=!details;
             var below=ImGui.GetCursorScreenPos();
             if(inline) ImGui.SetCursorScreenPos(at+new Vector2(ImGui.GetContentRegionAvail().X-actions-Space*2,
-                (Math.Min(56,Lab.Size.Title)*Lab.Scale-ImGui.GetFrameHeight())/2));
+                ((Lab.Width<=850?68:76)*Lab.Scale-ImGui.GetFrameHeight())/2));
             if(Primary(Word("Save"))) { SaveDraft(e); return; }
             Same(); if(Btn(Word("Cancel")) || CanCloseEditor() && KeyPressed(ImGuiKey.Escape)) { cancelled=true; return; }
             Same(); if(Btn(Word("Edit"))) details=!details;
@@ -263,7 +263,7 @@ internal sealed partial class Tracker
                     string name=source switch { Source.Company=>Word("FC Chest"),Source.Bags=>Word("Character Inventory"),Source.Premium=>Word("Premium Saddlebags"),_=>Word(source.ToString()) };
                     if(!first) Flow(LabelWidth(name)/Unit+3);
                     first=false;
-                    if(ImGui.Checkbox(name,ref use)) { if(use)e.Inventory.Sources.Add(source);else e.Inventory.Sources.Remove(source); }
+                    if(Lab.Option(name,ref use)) { if(use)e.Inventory.Sources.Add(source);else e.Inventory.Sources.Remove(source); }
                 }
             }
             if(Primary(Word("Apply to draft"))) { original.Inventory=e.Inventory; flow.Close();}

@@ -80,10 +80,11 @@ internal sealed partial class Tracker
     {
         if(width<height) return;
         var draw=ImGui.GetWindowDrawList();
-        float r=height*.5f;
+        float r=Math.Min(height*.5f,4*Lab.Scale);
         draw.AddRectFilled(pos,pos+new Vector2(width,height),Ink(Hex(0x34394b)),r);
         if(!(ratio>0)) return;
         float filled=Math.Max(1,width*(float)Math.Min(1,ratio.Value));
+        r=Math.Min(r,filled*.5f);
         var end=pos+new Vector2(filled,height);
         draw.AddRectFilled(pos,end,Ink(tone),r);
         if(settings.Gradient && filled>height*2)
@@ -117,8 +118,8 @@ internal sealed partial class Tracker
             }
             activeTabs[key]=selected;
             ImGui.SetCursorPosX(left);
-            if(id=="project" && selected==0 && width-used>Unit*24) Lab.Same(10);
-            else if(Lab.Size.Spacing==3) Lab.Gap();
+            if(id=="project" && selected==0 && width-used>Unit*34) Lab.Same(10);
+            else if(id=="main"||Lab.Size.Spacing==3) Lab.Gap();
             items[selected].Body();
         }
         finally { ImGui.PopID(); }

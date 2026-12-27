@@ -5,6 +5,9 @@ public static class Words
     private static readonly Dictionary<string,(string En,string De)> Labels=new()
     {
         ["Drag to resize · Double-click to reset"]=("Drag to resize · Double-click to reset","Ziehen zum Anpassen · Doppelklick für Standardbreite"),
+        ["View"]=("View","Ansicht"),
+        ["Phase or step"]=("Search phase or step","Phase oder Step suchen"),
+        ["Phase totals"]=("Phase totals","Phasenbedarf bearbeiten"),
         ["Add"]=("Add","Hinzufügen"),
         ["Editor links"]=("Editor links","Verknüpfungen im Editor"),
         ["Popover"]=("Popover","Auswahlfenster"),

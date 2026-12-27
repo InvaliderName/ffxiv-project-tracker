@@ -22,3 +22,7 @@ Keine offenen Gestaltungsentscheidungen. Nächster Schritt C mit lokaler Prüfun
 ## C1 · Hauptansicht
 
 Plan a1fa6f8. Canvas als lokales Koordinatensystem, Mix-Tabs, Kopf mit Sky, Rail, Heading, DrawRow, Requirements und Badge übertragen. Echte Markierung, Hold, Goal-Menü, Verteilungsanteile, Status, Bestandsabruf und Vorlagenabgleich angeschlossen. Keine Demo-Daten. Fenster und Splitter bleiben im Host. Lokaler API-Build und 419 Checks erfolgreich, Sichtprüfung offen. Nächster Schritt C2 für Materialtabelle, Editor, Einstellungen und Dialoge.
+
+## C2 · Produktive Ergänzungen
+
+C1 92d922e. Alle 229 Einträge an Bedienelemente angebunden. Lab-Ansichtsauswahl bündelt die Aufklappaktionen neben der Suche. Ziele aktualisieren bleibt direkt erreichbar. Die Bearbeitung des gesamten Phasenbedarfs ist explizit aufklappbar, auch bei vollständiger Verteilung. Normalansicht nutzt ausschließlich Balance.Portions. Materialtabelle behält Größenänderung, Filter und Herkunftstooltip. Echte Optionen ersetzen Demo-Schalter. Gruppenliste mit einzeiligen Einträgen und voller Aktionstiefe. Gemeinsame Farben, Rahmen, Checkboxen und Primäraktionen für Picker und Dialoge unter dem bestehenden Fensterhost. Stand lokal 419 Checks und API-Build erfolgreich. Keine Änderung der Persistenz. Weiter mit D, Abgleich, Grenzwerte und Nutzerprüfplan.

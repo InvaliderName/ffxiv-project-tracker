@@ -72,7 +72,7 @@ internal sealed partial class Tracker
         }
         else
         {
-            if(ImGui.Checkbox(parent==null?Word("Automatic Completion"):"Auto##"+node.Id,ref value))
+            if(Lab.Option(parent==null?Word("Automatic Completion"):"Auto##"+node.Id,ref value))
             {
                 if(node is Requirement g && parent!=null) Review([tree.PlanGoal(parent,g,g with { Automatic=value })],false);
                 else node.Automatic=value;
@@ -150,45 +150,70 @@ internal sealed partial class Tracker
         }
     }
 
+    private readonly HashSet<Guid> totalEdits=[];
     partial void EditLines(Structure tree,Node n,Phase phase,PhaseDistribution dist)
     {
-        foreach(var m in Structure.Lines(n).ToArray())
+        bool totals=false;
+        if(n is Phase && HasAllocation(n))
         {
-            var row=dist.Items.Single(r=>r.Key==m.Key);
-            ImGui.PushID(m.Key.ToString());
-            try
+            totals=totalEdits.Contains(n.Id);
+            if(Lab.Fold("##editTotal",Word("Phase totals"),ref totals))
             {
-                int qty=m.Quantity;
-                Inset(Space);
-                ScopeButton(m,()=>tree.PlanMaterial(n,m.Key,m with { Individual=!m.Individual }));
-                Icon(m.Item,settings.EditorIcons);
-                var title=ItemName(m.Item)+" · "+Q(m.Quality);
-                float space=ImGui.GetContentRegionAvail().X;
-                bool wrap=space<24*Unit;
-                float nameWidth=Math.Max(1,wrap?space:space-18*Unit);
-                Caption(ImGui.GetCursorScreenPos(),nameWidth,ImGui.GetFrameHeight(),title,System.Numerics.Vector4.One);
-                ImGui.Dummy(new System.Numerics.Vector2(nameWidth,ImGui.GetFrameHeight()));
-                Tip(title);
-                if(!wrap) Same();
-                ImGui.SetNextItemWidth(Unit*7);
-                if(ImGui.InputInt("##quantity",ref qty)) tree.MaterialChange(n,m.Key,m with {Quantity=qty});
-                Same();
-                if(Btn("...",Word("Edit")+" / "+Word("Remove from draft"))) ImGui.OpenPopup("itemMenu");
-                if(ImGui.BeginPopup("itemMenu"))
-                {
-                    try
-                    {
-                        if(ImGui.MenuItem(Word("Quality, acquisition and notes"))) EditMaterial(tree,n,m);
-                        if(ImGui.MenuItem(Word("Remove from draft"))) tree.MaterialChange(n,m.Key,null);
-                    }
-                    finally { ImGui.EndPopup(); }
-                }
-                Same();
-                Chip($"{row.Assigned}/{row.Total}",AllocationColor(row.Status));
-                Tip($"Phase {row.Total} · {Word("Assigned")} {row.Assigned} · {Word("Free")} {row.Unassigned} · {Word("Excess")} {row.Excess}\n"+
-                    string.Join("\n",row.Steps.Select(x=>$"{x.Name} × {x.Quantity}")));
+                ImGui.PushID("sums");
+                try { MaterialFields(); }
+                finally { ImGui.PopID(); }
             }
-            finally { ImGui.PopID(); }
+            if(totals)totalEdits.Add(n.Id);else totalEdits.Remove(n.Id);
+            if(!totals)
+                foreach(var m in Structure.Lines(n))
+                {
+                    var free=dist.Items.Single(r=>r.Key==m.Key).Unassigned;
+                    if(free<=0)continue;
+                    RequirementRow(m.Item,ItemName(m.Item),Q(m.Quality),false,null,free,true,null,settings.EditorIcons);
+                    Tip($"{ItemName(m.Item)} · {Word("Unassigned")} {free} / {m.Quantity} · {Word("Phase totals")}");
+                }
+        }
+        else MaterialFields();
+        void MaterialFields()
+        {
+            foreach(var m in Structure.Lines(n).ToArray())
+            {
+                var row=dist.Items.Single(r=>r.Key==m.Key);
+                ImGui.PushID(m.Key.ToString());
+                try
+                {
+                    int qty=m.Quantity;
+                    Inset(Space);
+                    ScopeButton(m,()=>tree.PlanMaterial(n,m.Key,m with { Individual=!m.Individual }));
+                    Icon(m.Item,settings.EditorIcons);
+                    var title=ItemName(m.Item)+" · "+Q(m.Quality);
+                    float space=ImGui.GetContentRegionAvail().X;
+                    bool wrap=space<24*Unit;
+                    float nameWidth=Math.Max(1,wrap?space:space-18*Unit);
+                    Caption(ImGui.GetCursorScreenPos(),nameWidth,ImGui.GetFrameHeight(),title,System.Numerics.Vector4.One);
+                    ImGui.Dummy(new System.Numerics.Vector2(nameWidth,ImGui.GetFrameHeight()));
+                    Tip(title);
+                    if(!wrap) Same();
+                    ImGui.SetNextItemWidth(Unit*7);
+                    if(ImGui.InputInt("##quantity",ref qty)) tree.MaterialChange(n,m.Key,m with {Quantity=qty});
+                    Same();
+                    if(Btn("•••",Word("Edit")+" / "+Word("Remove from draft"))) ImGui.OpenPopup("itemMenu");
+                    if(ImGui.BeginPopup("itemMenu"))
+                    {
+                        try
+                        {
+                            if(ImGui.MenuItem(Word("Quality, acquisition and notes"))) EditMaterial(tree,n,m);
+                            if(ImGui.MenuItem(Word("Remove from draft"))) tree.MaterialChange(n,m.Key,null);
+                        }
+                        finally { ImGui.EndPopup(); }
+                    }
+                    Same();
+                    Chip($"{row.Assigned}/{row.Total}",AllocationColor(row.Status));
+                    Tip($"Phase {row.Total} · {Word("Assigned")} {row.Assigned} · {Word("Free")} {row.Unassigned} · {Word("Excess")} {row.Excess}\n"+
+                        string.Join("\n",row.Steps.Select(x=>$"{x.Name} × {x.Quantity}")));
+                }
+                finally { ImGui.PopID(); }
+            }
         }
         foreach(var g in tree.Goals(n))
         {
@@ -197,7 +222,7 @@ internal sealed partial class Tracker
             {
                 ScopeButton(g,()=>tree.PlanGoal(n,g,g with { Individual=!g.Individual }));
                 Automation(g,n); Same();
-                if(Btn("...",Word("Edit")+" / "+Word("Remove from draft"))) ImGui.OpenPopup("goalMenu");
+                if(Btn("•••",Word("Edit")+" / "+Word("Remove from draft"))) ImGui.OpenPopup("goalMenu");
                 if(ImGui.BeginPopup("goalMenu"))
                 {
                     try
@@ -273,7 +298,7 @@ internal sealed partial class Tracker
                 if(ImGui.RadioButton(Word("Phase items"),restricted)) { restricted=true; Refresh(); }
                 Same(); if(ImGui.RadioButton(Word("All items"),!restricted)) { restricted=false; Refresh(); }
             }
-            else ImGui.Checkbox(Word("Create a step for each item"),ref perStep);
+            else Lab.Option(Word("Create a step for each item"),ref perStep);
             if(!restricted)
             {
                 var prior=quality;
@@ -297,7 +322,7 @@ internal sealed partial class Tracker
                 {
                     var (key,name)=hits[i];
                     bool picked=chosen.ContainsKey(key);
-                    if(ImGui.Checkbox("##"+key,ref picked))
+                    if(Lab.Option("##"+key,ref picked))
                     {
                         if(picked) chosen[key]=quantity; else chosen.Remove(key);
                     }

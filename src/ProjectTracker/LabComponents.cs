@@ -17,34 +17,47 @@ internal static partial class Lab
 
     internal static void Band(string text)
     {
-        Gap(5);
-        var at=ImGui.GetCursorScreenPos();
-        Box(at,Width,26,Raised,0,3);
-        Box(at,3,26,Purple);
-        Text(at,10,6,text,Violet,14,Width-14,true);
-        Gap(26);
+        var c=Canvas.Here();
+        c.Box(0,5,c.width,1,Edge);
+        c.Label(0,24,text,Violet,14,c.width,true);
+        c.End(39);
     }
+
     internal static void SelectLine(string caption,ref int value,params string[] options)
     {
-        Label(caption);
-        for(int i=0;i<options.Length;i++)
+        var c=Canvas.Here();
+        c.Label(0,12,caption);
+        c.Move(0,26);
+        ImGui.SetNextItemWidth(Math.Min(420,c.width)*Scale);
+        if(ImGui.BeginCombo("##"+caption,options[Math.Clamp(value,0,options.Length-1)]))
         {
-            float w=ImGui.CalcTextSize(options[i]).X/Scale+24;
-            if(i>0 && ImGui.GetItemRectMax().X+w*Scale+8*Scale<ImGui.GetWindowPos().X+ImGui.GetWindowWidth()-22*Scale) Same(4);
-            if(Tab(caption+i,options[i],w,i==value))value=i;
+            try
+            {
+                for(int i=0;i<options.Length;i++)
+                {
+                    if(ImGui.Selectable(options[i]+"##"+i,i==value))value=i;
+                    if(i==value)ImGui.SetItemDefaultFocus();
+                }
+            }
+            finally { ImGui.EndCombo(); }
         }
+        Gap(3);
     }
+
     internal static bool Option(string caption,ref bool value,bool enabled=true)
     {
         ImGui.BeginDisabled(!enabled);
         try
         {
-            if(ImGui.CalcTextSize(caption).X+ImGui.GetFrameHeightWithSpacing()+8*Scale<=ImGui.GetContentRegionAvail().X)
-                return ImGui.Checkbox(caption,ref value);
-            bool changed=ImGui.Checkbox("##"+caption,ref value);
-            Same();
-            ImGui.TextWrapped(caption);
-            return changed;
+            var c=Canvas.Here();
+            var label=caption.Split("##")[0];
+            float width=Math.Min(c.width,Math.Max(17,26+c.Length(label)));
+            bool hit=c.Hit(caption,0,0,width,26,out bool hot);
+            if(hit)value=!value;
+            c.Tick(0,13,value);
+            c.Label(26,13,label,hot?Violet:White,13,width-25);
+            if(hot&&c.Length(label)>width-25)ImGui.SetTooltip(label);
+            return hit;
         }
         finally { ImGui.EndDisabled(); }
     }
@@ -73,15 +86,14 @@ internal static partial class Lab
 
     internal static void Title(string section,string name,string summary,float reserved=0)
     {
-        var pos=ImGui.GetCursorScreenPos();
-        float w=Width,h=Math.Min(56,Size.Title);
-        Box(pos,w,h,0x242039,0x403556,5);
-        float right=reserved>0?reserved:ImGui.CalcTextSize(summary).X/Scale+24;
-        if(w-right<245)right=reserved;
-        Text(pos,12,h/2-19,section,Violet,14,w-right-20);
-        Text(pos,12,h/2-3,name,White,19,w-right-20,true);
-        if(right>reserved)Text(pos,w-right,h/2-7,summary,Muted,14,right-8);
-        Gap(h);
+        var c=Canvas.Here();
+        float h=c.Medium?68:76;
+        c.Box(0,0,c.width,h,0x241f3b,7,0x40375c);
+        c.Sky(c.width,0,h);
+        float end=c.width-reserved-25;
+        c.Label(12,h/2-9,name,White,c.Narrow?17:21,end,true);
+        c.Label(12,h/2+14,section+" · "+summary,0xc3bbdc,12,end);
+        c.End(h);
     }
 
     internal static bool Rail(string id,float w,string name,string note,bool selected,int? count,int total)
@@ -104,15 +116,15 @@ internal static partial class Lab
 
     internal static bool Entry(string id,string code,string name,string sub,bool sel)
     {
-        float w=Width;
-        bool hit=Hit(id,w,Size.Item,out var at,out var hot);
-        Box(at,w,Size.Item,sel?Active:hot?Hover:0x1e2231,sel?Purple:Edge);
-        float start=code.Length==0?12:50;
-        if(code.Length!=0)Text(at,10,Size.Item/2f-7,code,Violet,13);
-        Text(at,start,(Size.Item-34)/2f,name,White,14,w-start-28,true);
-        Text(at,start,Size.Item/2f+1,sub,Muted,12,w-start-8);
+        var c=Canvas.Here();
+        bool hit=c.Hit(id,0,0,c.width,28,out bool hot);
+        if(sel||hot)c.Box(0,0,c.width,28,sel?Active:Hover,4);
+        float start=code.Length==0?4:43;
+        if(code.Length!=0)c.Label(5,14,code,Violet,12,36,true);
+        float space=c.width-start-7, left=sub.Length==0?space:space*.48f;
+        c.Label(start,14,name,White,13,left,true);
+        c.Label(start+left+4,14,sub,Dim,12,space-left-4,false,1);
         if(hot)ImGui.SetTooltip(name+" / "+sub);
-        if(sel){float y=Size.Item/2f; Line(at,w-23,y-3,w-19,y+1,Mint,2);Line(at,w-19,y+1,w-12,y-7,Mint,2);}
         return hit;
     }
 }

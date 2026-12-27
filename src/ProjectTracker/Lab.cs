@@ -160,12 +160,6 @@ internal static partial class Lab
         if(hot)ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
         return hit;
     }
-    internal static bool Button(string id,string name,float w,bool active=false,int color=White)
-    {
-        ImGui.PushID(id);
-        try { return Canvas.Here().Button(name,0,0,w,active?Accent:Soft,26,color); }
-        finally { ImGui.PopID(); }
-    }
     internal static void Child(string id,float w,float h,Action draw)
     {
         bool show=ImGui.BeginChild(id,V(w,h),false);
