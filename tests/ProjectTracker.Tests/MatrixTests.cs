@@ -25,10 +25,13 @@ internal static class MatrixTests
 
     public static void Run(Action<bool,string> check)
     {
+        check(Presentation.NoteSpace(133,100,false)==0 && Presentation.NoteSpace(134,100,false)==20,"notes never displace names");
+        check(Presentation.NoteSpace(200,100,true)==91 && Presentation.NoteSpace(90,115,false)==0,"heading gap and clipped name");
+        check(Words.Get("Phase totals",true)=="Phasenbedarf bearbeiten" && Words.Get("Phase or step",false)=="Search phase or step","Lab control translations");
         var d=Large();
         var tree=new Structure(d);
         var original=System.Text.Json.JsonSerializer.Serialize(d);
-        check(Presentation.SectionColumns(959,10)==1 && Presentation.SectionColumns(960,10)==2,"sections switch at Lab logical width");
+        check(Presentation.SectionColumns(879,10)==1 && Presentation.SectionColumns(880,10)==2,"sections switch at Lab logical width");
         check(Presentation.SectionColumns(1400,1)==1 && Presentation.SectionColumns(2400,9)==2,"no empty or extra section columns");
         Dictionary<Guid,int> order=[];
         var steps=new MatrixModel(order);
@@ -78,7 +81,7 @@ internal static class MatrixTests
         check(MatrixModel.Heights([80,800,900],680,60).SequenceEqual([80f,300f,300f]),"redistribute short table space");
         check(MatrixModel.Heights([0,0,900],680,60)[2]==680,"collapsed sections free height");
         var metrics=LayoutMetrics.For(DisplayDensity.Compact);
-        check(metrics.PhaseHeight==32 && metrics.StepHeight==28 && metrics.Item==44 && metrics.Title==54,"compact metrics");
+        check(metrics.PhaseHeight==36 && metrics.StepHeight==32 && metrics.Item==57 && metrics.Title==76,"compact metrics");
         check(LayoutMetrics.For((DisplayDensity)999)==metrics,"unknown density falls back to compact");
         check(System.Text.Json.JsonSerializer.Deserialize<AppearanceSettings>("{}")!.Density==DisplayDensity.Compact,"legacy settings default density");
         foreach(var density in Enum.GetValues<DisplayDensity>())
@@ -93,7 +96,7 @@ internal static class MatrixTests
         check(Presentation.InstanceLabel("Lot 5","8")==("Lot 5","8"),"arbitrary name stays intact");
         check(Presentation.StepLabel("1 - Weapon",1)=="Weapon" && Presentation.StepLabel("02 - Oil",2)=="Oil","avoid duplicate ordinal");
         check(Presentation.StepLabel("50 - Oil",2)=="50 - Oil" && Presentation.StepLabel("1 - ",1)=="1 - ","keep nonordinal text");
-        check(Presentation.PaneWidth(0,120,false)==12.5f && Presentation.PaneWidth(0,120,true)==28,"adaptive pane defaults");
+        check(Presentation.PaneWidth(0,120,false)==222f/14 && Presentation.PaneWidth(0,120,true)==28,"adaptive pane defaults");
         check(Presentation.PaneWidth(24,120,false)==24 && Presentation.PaneWidth(36,120,true)==36,"independent custom widths");
         check(Presentation.PaneWidth(100,48,false)==13 && Presentation.PaneWidth(100,53,true)==21,"protect content on resize");
         check(Presentation.PaneWidth(1,120,false)==10 && Presentation.PaneWidth(1,120,true)==19,"side pane minima");

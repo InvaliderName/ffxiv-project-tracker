@@ -7,7 +7,7 @@ namespace ProjectTracker;
 
 internal static partial class Lab
 {
-    internal static int RowHeight=>Size.Spacing switch {3=>38,1=>26,_=>32};
+    internal static int RowHeight=>Size.StepHeight;
     internal static bool Tab(string id,string name,float w,bool active,float height=32)
     {
         ImGui.PushID(id);
@@ -87,7 +87,7 @@ internal static partial class Lab
     internal static void Title(string section,string name,string summary,float reserved=0)
     {
         var c=Canvas.Here();
-        float h=c.Medium?68:76;
+        float h=c.Medium?68:Size.Title;
         c.Box(0,0,c.width,h,0x241f3b,7,0x40375c);
         c.Sky(c.width,0,h);
         float end=c.width-reserved-25;
@@ -99,7 +99,7 @@ internal static partial class Lab
     internal static bool Rail(string id,float w,string name,string note,bool selected,int? count,int total)
     {
         var c=Canvas.Here();
-        float h=count.HasValue?57:54;
+        float h=count.HasValue?Size.Item:54;
         bool click=c.Hit(id,0,0,w,h,out var hot);
         if(selected||hot)c.Box(0,0,w,h,selected?Active:Hover,4);
         if(selected)c.Box(0,0,3,h,0xb89aff,1);

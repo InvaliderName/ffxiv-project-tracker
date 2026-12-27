@@ -6,9 +6,9 @@ public readonly record struct LayoutMetrics(int Tab,int Title,int Item,int Insta
 {
     public static LayoutMetrics For(DisplayDensity density)=>density switch
     {
-        DisplayDensity.Comfortable=>new(31,76,54,45,41,36,25,7,3),
-        DisplayDensity.Dense=>new(23,48,39,34,27,24,19,2,1),
-        _=>new(26,54,44,38,32,28,21,4,2)
+        DisplayDensity.Comfortable=>new(46,76,57,39,42,38,22,7,3),
+        DisplayDensity.Dense=>new(46,76,57,39,30,26,22,2,1),
+        _=>new(46,76,57,39,36,32,22,4,2)
     };
     public int Row(Node n)=>n is Instance?InstanceHeight:n is Phase?PhaseHeight:StepHeight;
 }
@@ -57,7 +57,7 @@ public class AppearanceSettings
 
 public static class Presentation
 {
-    public static int SectionColumns(float logicalWidth,int count)=>count>=2 && logicalWidth>=960 ? 2 : 1;
+    public static int SectionColumns(float logicalWidth,int count)=>count>=2 && logicalWidth>=880 ? 2 : 1;
 
     public static (string Title,string Detail) InstanceLabel(string name,string fallback)
     {
@@ -76,7 +76,7 @@ public static class Presentation
     // Preferences are in text lines. Zero restores the adaptive default.
     public static float PaneWidth(float requested,float available,bool groups)
     {
-        float standard=groups?Math.Clamp(available*.31f,21,28):Math.Min(available*.22f,12.5f);
+        float standard=groups?Math.Clamp(available*.31f,21,28):Math.Min(available*.26f,222f/14);
         float min=groups?19:10;
         float reserve=groups?31:34;
         return Math.Clamp(float.IsFinite(requested) && requested>0?requested:standard,min,Math.Max(min,available-reserve-1));
@@ -90,6 +90,13 @@ public static class Presentation
         if(track<3*unit) track=0;
         return (standalone?0:Math.Max(0,free-track-(track>0?1.5f:.5f)*unit),track);
     }
+    // The title takes priority. The note can disappear entirely without moving the actions.
+    public static float NoteSpace(float room,float name,bool instance)
+    {
+        float remaining=room-name-(instance?9:14);
+        return remaining>=20?remaining:0;
+    }
+
     public static bool German(string client) => client == "German";
     public static string Local(bool german, string english, string deutsch) => german ? deutsch : english;
     public static ViewMode LayoutOrDefault(ViewMode mode) => Enum.IsDefined(mode) ? mode : ViewMode.Hybrid;

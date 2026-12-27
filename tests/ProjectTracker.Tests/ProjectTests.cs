@@ -18,6 +18,25 @@ internal static class ProjectTests
             throw new Exception("Expected error: " + label);
         }
 
+        {
+            var definition=Structure.Empty("Board");
+            var job=definition.Instances.Single();
+            var step=new Step{Name="Part",Materials=[new(42,100)]};
+            var stage=new Phase{Name="Supply",Target=job.Id,Materials=[new(42,120)],Steps=[step]};
+            definition.Phases.Add(stage);
+            var sampleProject=new Project{Character=1,Name="Sample",Selected=[job.Id],Definition=definition};
+            var run=sampleProject.Runs().Single();
+            var progress=sampleProject.State(run.Key);
+            var balance=Balance.Calculate(sampleProject,Stock(60,0),true);
+            var parts=balance.Portions(run,progress).ToArray();
+            check(parts.Length==2 && parts[0].Step==Guid.Empty && parts[0].Quantity==20 && parts[1].Step==step.Id && parts[1].Quantity==100,"free phase share precedes step");
+            check(parts[0].Credit==20 && parts[1].Credit==40 && balance.Total().Single().Total==120,"board and stock count credit once");
+            check(!progress.Closed && parts.All(x=>!x.Completed),"stock does not close consumption");
+            check(Balance.Calculate(sampleProject,null,false).Portions(run,progress).All(x=>x.Credit==null),"unknown credit survives projection");
+            stage.Materials[0]=new(42,100);
+            check(Balance.Calculate(sampleProject,Stock(100,0),true).Portions(run,progress).Single().Step==step.Id,"no duplicate fully assigned phase line");
+        }
+
         var presets = new PresetStore(root, id => id is 42 or 43);
         var projects = new ProjectStore(root, 1);
         var phase = new Phase { Name = "Phase A" };

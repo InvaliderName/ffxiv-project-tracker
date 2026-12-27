@@ -193,7 +193,8 @@ internal sealed partial class Tracker
         string text=amount==null?$"? / {total}":$"{amount} / {total} · {percent}";
         float digits=c.Length(text,12)+3;
         float w=c.Narrow?80:c.Medium?132:Math.Clamp(c.width*.2f,148,236);
-        if(available<w||w<digits+25)w=digits;
+        var (_,track)=Presentation.MeterSpace(c.width,14,digits,false);
+        if(available<w||w<digits+25||track==0)w=digits;
         if(pending)ratio=.99;
         if(w>digits)Gauge(c.At(right-w,cy-2),(w-digits-8)*Lab.Scale,4*Lab.Scale,ratio,Color(ratio));
         c.Label(right-digits,cy,text,ratio==null?Canvas.Dim:ratio>=1?Canvas.Good:ratio>0?Canvas.Warn:Canvas.Bad,12,digits,false,1);
@@ -221,7 +222,7 @@ internal sealed partial class Tracker
         float available=Lab.Width;
         bool refresh=p!=null;
         float refreshWidth=refresh?ButtonWidth(Word("Refresh goals"))/Lab.Scale+6:0;
-        if(available<258+refreshWidth){ImGui.NewLine();available=Lab.Width;}
+        if(available<258+refreshWidth && ImGui.GetCursorPosX()>2*Unit){ImGui.NewLine();available=Lab.Width;}
         bool wrap=available<258+refreshWidth;
         float combo=Math.Clamp(available*.23f,94,150);
         float input=Math.Clamp(available-combo-7-(wrap?0:refreshWidth),60,260);
@@ -263,8 +264,13 @@ internal sealed partial class Tracker
             bool instance=n is Instance,phaseRow=n is Phase;
             if(phaseRow)Lab.Gap(4);
             var c=Canvas.Here();
-            float w=c.width,h=instance?39:Lab.RowHeight+(phaseRow?4:0),cy=h/2;
+            float w=c.width,h=Lab.Size.Row(n),cy=h/2;
             bool collapse=!instance||mode!=ViewMode.Hybrid;
+            if(!edit && !ImGui.IsRectVisible(c.origin,c.At(w,h)))
+            {
+                c.End(h);
+                return !collapse||open;
+            }
             bool hot=ImGui.IsWindowHovered()&&ImGui.IsMouseHoveringRect(c.origin,c.At(w,h));
             bool selected=edit && showLinks && n.Id==linkFocus;
             if(!instance||collapse||hot||selected)
@@ -321,7 +327,8 @@ internal sealed partial class Tracker
             float font=instance?16:13;
             c.Label(l,cy,name,over?0xdfcafa:Lab.White,font,r-l,instance||phaseRow);
             float start=l+c.Length(name,font)+(instance?9:14);
-            if(r-start>=20)c.Label(start,cy,n.Description,Canvas.Dim,instance?13:12,r-start);
+            float noteWidth=Presentation.NoteSpace(r-l,c.Length(name,font),instance);
+            if(noteWidth>0)c.Label(start,cy,n.Description,Canvas.Dim,instance?13:12,noteWidth);
             if(Delayed())
             {
                 ImGui.BeginTooltip();
@@ -427,7 +434,7 @@ internal sealed partial class Tracker
             float paneHeight=WindowPlacement.BodyHeight(ImGui.GetContentRegionAvail().Y,Unit);
             if(rail)
             {
-                float railWidth=Unit*Presentation.PaneWidth(settings.InstanceWidth>0?settings.InstanceWidth:Math.Min(222,width/Lab.Scale*.26f)/14,width/Unit,false);
+                float railWidth=Unit*Presentation.PaneWidth(settings.InstanceWidth,width/Unit,false);
                 bool showRail=ImGui.BeginChild("rail",new Vector2(railWidth,paneHeight),false);
                 try { if(showRail) { Lab.Label(Word("Instances").ToUpperInvariant()+" · "+list.Length,0xbba8e6,11); SelectInstance(false); } } finally { ImGui.EndChild(); }
                 Divider(false,railWidth,width);
@@ -445,7 +452,7 @@ internal sealed partial class Tracker
             try { if(visible) RenderInstance(current); } finally { ImGui.EndChild(); }
             return;
         }
-        int columns=mode==ViewMode.Sections&&width/Lab.Scale>=880&&list.Length>1?2:1;
+        int columns=Presentation.SectionColumns(width/Lab.Scale,list.Length);
         if(mode==ViewMode.Sections && ImGui.BeginTable("cards",columns,ImGuiTableFlags.PadOuterX))
         {
             try

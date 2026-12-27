@@ -92,6 +92,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     public void ClearProjects()
     {
         projects.Clear(); presets.Clear(); detached.Clear();
+        boardQueries.Clear(); totalEdits.Clear(); hoverId=0;
         selected = template = default;
         flow.Clear(); lastFrame.Clear(); running.Clear(); geometryChanged=false;
         initialized = dirty = navigator = false;
@@ -246,7 +247,17 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             ImGui.PushID(id.ToString());
             try
             {
-                if ((preset?template:selected)==id ? Primary(Name(id)) : Btn(Name(id)))
+                var title=Name(id);
+                float natural=Canvas.Here().Length(title)+20;
+                float span=Math.Min(natural,vertical?Lab.Width:260);
+                var c=Canvas.Here();
+                bool chosen=(preset?template:selected)==id;
+                bool click=c.Hit("pick",0,0,span,ImGui.GetFrameHeight()/Lab.Scale,out bool over);
+                float h=ImGui.GetFrameHeight()/Lab.Scale;
+                if(chosen||over)c.Box(0,0,span,h,chosen?Lab.Active:Lab.Hover,4);
+                c.Label(8,h/2,title,chosen?Lab.White:Lab.Muted,13,span-16,chosen);
+                if(natural>span)Tip(title);
+                if(click)
                 {
                     if (preset) template=id; else OpenProject(id);
                     if (map.InFolder.ContainsKey(id)) ImGui.CloseCurrentPopup();

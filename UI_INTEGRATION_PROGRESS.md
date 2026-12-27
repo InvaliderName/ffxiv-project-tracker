@@ -26,3 +26,7 @@ Plan a1fa6f8. Canvas als lokales Koordinatensystem, Mix-Tabs, Kopf mit Sky, Rail
 ## C2 · Produktive Ergänzungen
 
 C1 92d922e. Alle 229 Einträge an Bedienelemente angebunden. Lab-Ansichtsauswahl bündelt die Aufklappaktionen neben der Suche. Ziele aktualisieren bleibt direkt erreichbar. Die Bearbeitung des gesamten Phasenbedarfs ist explizit aufklappbar, auch bei vollständiger Verteilung. Normalansicht nutzt ausschließlich Balance.Portions. Materialtabelle behält Größenänderung, Filter und Herkunftstooltip. Echte Optionen ersetzen Demo-Schalter. Gruppenliste mit einzeiligen Einträgen und voller Aktionstiefe. Gemeinsame Farben, Rahmen, Checkboxen und Primäraktionen für Picker und Dialoge unter dem bestehenden Fensterhost. Stand lokal 419 Checks und API-Build erfolgreich. Keine Änderung der Persistenz. Weiter mit D, Abgleich, Grenzwerte und Nutzerprüfplan.
+
+## D · Regression
+
+C2 4be012f, GitHub-Build 52183186465 grün. 229 Funktionen in 17 Prüfgruppen zugeordnet. 427 Checks lokal, davon 419 fortgeführt. Geänderte UI-Sollwerte folgen den Lab-Maßen für Titel, Zeilen, Seitenbreite und Spaltenwechsel 880 statt 960. Acht neue Checks für Notizraum, Texte und Materialprojektion inklusive 120/20/100. Unveränderte Domänen-, Datei- und Fensterlogik. Konkrete Mausziele, Fokus, Skalierung und Last bleiben [Nutzerprüfungen](UI_INTEGRATION_TESTPLAN.md). Keine Ingame-Läufe. Weiter mit E, Version, Build und Paketprüfung.
