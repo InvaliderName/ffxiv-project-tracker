@@ -35,3 +35,9 @@ C 215c904, [CI 52043067680](https://github.com/InvaliderName/ffxiv-project-track
 Übernommen wurden die feste Spaltenfolge ab 960 logischen Pixeln, der gemeinsame Scrollbereich und die gegliederten Optionen aus Refinement.cs. Zusätzlich gemeinsame Aufklappzeilen und Überschriften für Einstellungen, Diagnose und Vergleiche, Picker-Suchbreite und Materialbeschriftung mit vollem Namen bei Platzmangel. Validierung vor Namensübernahme verhindert Änderungen am Entwurf durch einen ungültigen Speicheranlauf. Kein Eingriff in Speicherformat, Allokation oder Gruppenregeln.
 
 Lokale Kompilierung und 419 Checks einschließlich Umschaltgrenze und Einzelinstanz erfolgreich. Kein Ingame-Test durch Work. Nächster Schritt E mit Matrix, vollständigem Release-Build und Prüfung des Pakets für 0.3.4.0.
+
+## Paket E · Kandidat 0.3.4.0
+
+D 02e6c75, [Build 52043586834](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52043586834) mit 419 Checks, 0 Warnungen und 0 Fehlern. Beide benötigten Zwischenabnahmen liegen vor. Versionswechsel für den UI-Abschnitt. Bestandsstatus ohne Daten als Nicht verfügbar, lange Goal-Titel mit Hover und weniger Messungen beim Kürzen langer Texte. Keine neue Konfigurationsdatei oder Datenmigration.
+
+Lokaler Roslyn-Lauf gegen API 15 erfolgreich, 419 Checks (404 Ausgangsfälle inklusive angepasster Gruppenfälle und 15 zusätzliche Prüfungen), beide Assemblyversionen, ZIP und Repository-Manifest für 0.3.4.0 durch Package.ps1 geprüft. Keine bekannte releasekritische Regression. [28 manuelle Fälle](UI_REFINEMENT_TESTPLAN.md) für den Nutzer vorbereitet, keiner durch Work ingame ausgeführt. Tatsächliche Leistung, Skalierung und Escape noch offen. Nächster Schritt vollständiger GitHub-Build, bei Erfolg einmalige Veröffentlichung im bestehenden Kanal, öffentliche Hashprüfung und Rückstellung des Auslösers. Keine Library Navigation.

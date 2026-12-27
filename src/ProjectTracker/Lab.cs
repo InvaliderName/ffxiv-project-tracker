@@ -37,9 +37,16 @@ internal static partial class Lab
         float Measure(string s)=>ImGui.CalcTextSize(s).X/Scale*size/14;
         if(Measure(text)>width)
         {
-            while(text.Length>0 && Measure(text+"...")>width) text=text[..^1];
-            if(text.Length==0)return;
-            text+="...";
+            int low=0,high=text.Length;
+            while(low<high)
+            {
+                int middle=(low+high+1)/2;
+                if(Measure(text[..middle]+"...")<=width) low=middle;
+                else high=middle-1;
+            }
+            if(low>0 && char.IsHighSurrogate(text[low-1]))low--;
+            if(low==0)return;
+            text=text[..low]+"...";
         }
         var d=ImGui.GetWindowDrawList();
         d.AddText(ImGui.GetFont(),size*Scale,p+V(x,y),Ink(color),text);

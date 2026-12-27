@@ -210,7 +210,7 @@ internal sealed partial class Tracker
                     finally { ImGui.EndPopup(); }
                 }
                 Same(); Icon(g.Target.Row,settings.EditorIcons,g.Target.Kind);
-                Text($"{GoalName(g.Target)} · {g.Target.Minimum?.ToString()??Word("Unlock")}");
+                ClippedLabel($"{GoalName(g.Target)} · {g.Target.Minimum?.ToString()??Word("Unlock")}");
             }
             finally { ImGui.PopID(); }
         }

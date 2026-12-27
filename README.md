@@ -2,6 +2,8 @@
 
 Dalamud-Plugin für eigene FFXIV-Projekte. Das Plugin liest Fortschrittsziele und optionale Inventardaten. Spielaktionen bleiben manuell.
 
+[UI Refinement · Testmatrix 0.3.4.0](UI_REFINEMENT_TESTPLAN.md) · Für UI-01 und UI-02 vor dem Update den Ausgangsstand dokumentieren.
+
 ## Installation
 
 Voraussetzungen sind XIVLauncher mit Dalamud API 15 und optional Allagan Tools (Referenz 1.15.1.1). Für die erste Bestandsabfrage muss Allagan Tools aktiv sein.
@@ -88,7 +90,7 @@ Unter Einstellungen → Erscheinungsbild Layout und Bedienart getrennt wählen. 
 
 - Im Projekt- oder Vorlageneditor das Gruppenfeld anklicken. Die Zahl rechts nennt die Mitgliederzahl. Rechtsklick auf den Namen öffnet das Aktionsmenü.
 - Nach Name, Pfad oder exakter G-Nummer suchen. Gruppe öffnen und zuordnen. „Frei“ zeigt ungebundene Elemente der Ebene. „+ Gruppe“ erstellt eine Gruppe mit dem gewählten Element. „Lösen“ entfernt dessen Zuordnung.
-- Im Entwicklungsstand UI Refinement stehen Seitenleiste und Popover zur Wahl. Ältere Werte für die entfernte Direktwahl fallen auf die Seitenleiste zurück.
+- Ab 0.3.4.0 stehen Seitenleiste und Popover zur Wahl. Ältere Werte für die entfernte Direktwahl fallen auf die Seitenleiste zurück.
 - Über Mitglieder die Fusion prüfen oder alle Verbindungen der Gruppe löschen. Speichern übernimmt den Entwurf. Bei Änderungen fragt der neue Editor vor dem Verwerfen nach.
 - Titel oder Bearbeiten öffnet die Namens- und Beschreibungsfelder. … am Element enthält Ergänzungen sowie u. a. Automatik, Umbenennen und Sortieren.
 

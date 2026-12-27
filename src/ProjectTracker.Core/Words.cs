@@ -113,7 +113,7 @@ public static class Words
         ["Unknown"]=("Unknown","Unbekannt"),
         ["Open"]=("Open","Offen"),
         ["Pop out"]=("Pop out","Abkoppeln"),
-        ["No inventory"]=("No inventory","Bestand unbekannt"),
+        ["Unavailable"]=("Unavailable","Nicht verfügbar"),
         ["Preset"]=("Preset","Vorlage"),
         ["Preset unavailable"]=("Preset unavailable","Vorlage nicht verfügbar"),
         ["Compare project and preset"]=("Compare project and preset","Projekt und Vorlage vergleichen"),

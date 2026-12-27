@@ -2,10 +2,10 @@
 
 ## Unreleased
 
+## 0.3.4.0 – 2026-12-27 (Testversion)
+
 - Sections mit festen Spalten, gruppierte Einstellungen mit sichtbaren Abhängigkeiten, gemeinsame Dialogüberschriften, breitere Suche und lesbare lange Materialnamen per Hover.
-
 - Entwurfsschutz für Projekt- und Vorlageneditor, kompakte Anforderungsmenüs und Gruppenpfade. Direktwahl entfällt. Alte numerische Auswahlwerte verwenden die Seitenleiste.
-
 - UI Refinement · Unterstrichene Lab-Tabs, kompakter Projektkopf, Instanzfortschritt und ruhigere Fortschrittszeilen ohne Gruppenlisten.
 
 ## 0.3.3.5 – 2026-12-26 (Testversion)

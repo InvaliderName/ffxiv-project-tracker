@@ -68,10 +68,10 @@ internal sealed partial class Tracker
         var origin=ImGui.GetCursorScreenPos();
         float s=Lab.Scale;
         var has=session.Data!=null;
-        string status=Word(p.Status.ToString()),stock=has?Word(session.Status):Word("No inventory");
+        string status=Word(p.Status.ToString()),stock=has?Word(session.Status):Word("Unavailable");
         float buttons=ButtonWidth(Word("Settings"))+(pop?0:Gap+h)+(editable?Gap+ButtonWidth(Word("Edit")):0);
         float pad=9*s,actions=Math.Max(buttons,160*s);
-        float meter=Math.Clamp(inner*.21f,155*s,260*s);
+        float meter=Math.Max(LabelWidth(stock)+2*Unit,Math.Clamp(inner*.21f,155*s,260*s));
         bool narrow=inner<actions+meter+225*s;
         float right=inner-actions-pad;
         float meterX=narrow?inner-pad-meter:right-meter-pad;

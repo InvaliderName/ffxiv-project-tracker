@@ -181,3 +181,5 @@ Project Tracker erschien im sichtbaren Ausschnitt nicht. ReShade blieb installie
 ## UI Refinement · vor Nutzerabnahme
 
 WM-08 bleibt historisch fehlgeschlagen. Die Bedienvariante ist im Entwicklungsstand entfernt, die beiden verbleibenden Varianten und der Rückfall alter Einstellungen benötigen Nutzerprüfung. Der neue Entwurfsschutz einschließlich Escape und der Wechsel zwischen Dialog- und Editorfokus sind ingame offen.
+
+Die Zwischenabnahme im Lab umfasst feste Spalten und Settings. Spalten können am Ende unterschiedlich lang sein. Bei schmalem Editor bleibt das Popover die Ausweichdarstellung der Seitenleiste. Reale Eingabefolge, Skalierung und Leistung sind im [Testplan 0.3.4.0](UI_REFINEMENT_TESTPLAN.md) offen. Keine belegte neue releasekritische Störung.
