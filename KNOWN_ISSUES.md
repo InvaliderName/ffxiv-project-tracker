@@ -184,14 +184,6 @@ WM-08 bleibt historisch fehlgeschlagen. Die Bedienvariante ist im Entwicklungsst
 
 Die Zwischenabnahme im Lab umfasst feste Spalten und Settings. Spalten können am Ende unterschiedlich lang sein. Bei schmalem Editor bleibt das Popover die Ausweichdarstellung der Seitenleiste. Reale Eingabefolge, Skalierung und Leistung sind im [Testplan 0.3.4.0](UI_REFINEMENT_TESTPLAN.md) offen. Keine belegte neue releasekritische Störung.
 
-## 0.3.5.0 · manuelle Abnahme offen
+## UI-Integration bis 0.3.5.2 · Abnahme abgeschlossen
 
-[17 Prüfgruppen](UI_INTEGRATION_TESTPLAN.md). Keine reale Sicht- oder Eingabeprüfung durch Work. Besonders schmale Spalten, extrem große Zahlen, lange deutsche Texte, Mehrfensterfokus, DPI und Bildrate bei vollständig geöffnetem Großprojekt prüfen. Notizen weichen zuerst, bei zu wenig Platz bleiben Volltexte am Namen. Der schmale Editor nutzt das bestehende Popover. Fehlende Messwerte und optionale Icons hängen von verfügbaren Quellen ab. Keine bekannte kritische Regression aus den technischen Prüfungen.
-
-## 0.3.5.1 · Korrektur zur Sichtprüfung
-
-Die feste Aktionshöhe und die gemeinsame Breitenbegrenzung für Zähler und Balken aus 0.3.5.0 sind ersetzt. Reicht der Platz für weniger als 48 logische Balkenpixel, bleibt bewusst die Zahlendarstellung. [UI-05a und UI-07a](UI_INTEGRATION_TESTPLAN.md) offen.
-
-## UI-INT-01 · Nachprüfung offen
-
-0.3.5.1 nutzerseitig im Projekteditor beobachtet. Die Titelkarte erfasste auch Klicks auf die eingebetteten Aktionen. 0.3.5.2 trennt den Bereich und hält die Eingaben im gemeinsamen Projekt- und Vorlageneditor offen. [Manuelle Bestätigung](UI_INTEGRATION_TESTPLAN.md) ausstehend.
+[Historische Ergebnisse](UI_INTEGRATION_TESTPLAN.md) einschließlich UI-05a, UI-07a und UI-INT-01. Drei gemeldete Befunde für den Hotfix sind die fehlende Wildcard-Suche in Materialien, die Reihenfolge und der Fokus von Unterdialogen sowie Escape bei fehlendem Dialogfokus.

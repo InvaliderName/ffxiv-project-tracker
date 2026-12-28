@@ -2,9 +2,9 @@
 
 Dalamud-Plugin für eigene FFXIV-Projekte. Das Plugin liest Fortschrittsziele und optionale Inventardaten. Spielaktionen bleiben manuell.
 
-[Nutzerprüfung 0.3.5.0](UI_INTEGRATION_TESTPLAN.md) · [Funktionsmatrix](UI_INTEGRATION_MATRIX.md) · [Integrationsstand](UI_INTEGRATION_PROGRESS.md)
+[Abgeschlossene UI-Abnahme](UI_INTEGRATION_TESTPLAN.md) · [Funktionsmatrix](UI_INTEGRATION_MATRIX.md) · [Integrationsstand](UI_INTEGRATION_PROGRESS.md)
 
-Vor dem Update wenn möglich den Ausgangsstand für UI-17 festhalten. Aufruf über `/ptracker`. Im Tab Fortschritt stehen Suche und Ansicht für Aufklappaktionen zur Verfügung. Notizen stehen in der Zeile. Im Editor öffnet die Gruppenkennung die Zuordnung, das Punktmenü die Strukturaktionen. „Phasenbedarf bearbeiten“ öffnet die Gesamtmengen. Bei zugeklappter Bearbeitung erscheinen nur unzugeordnete Mengen über den Steps.
+Aufruf über `/ptracker`. Im Tab Fortschritt stehen Suche und Ansicht für Aufklappaktionen zur Verfügung. Notizen stehen in der Zeile. Im Editor öffnet die Gruppenkennung die Zuordnung, das Punktmenü die Strukturaktionen. „Phasenbedarf bearbeiten“ öffnet die Gesamtmengen. Bei zugeklappter Bearbeitung erscheinen nur unzugeordnete Mengen über den Steps.
 
 ## Installation
 

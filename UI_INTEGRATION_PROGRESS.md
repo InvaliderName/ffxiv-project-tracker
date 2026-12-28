@@ -54,3 +54,7 @@ Gestaltung auf 0.3.5.1 nutzerseitig freigegeben. Ausgang ceb9437. Lab.Title erze
 0.3.5.2 lokal mit API-Build, 435 Checks einschließlich vier neuen Zustandsprüfungen und Paket-/Manifestprüfung erfolgreich. F108 und F109 aktualisiert. Anschließend SDK-Prüfung, Veröffentlichung und nutzerseitiger Nachtest UI-INT-01.
 
 [Release 0.3.5.2](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.5.2) · Korrektur 816fa88, Veröffentlichung 22473bb. [GitHub-Lauf](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52190382024) erfolgreich mit 435 Checks, 0 Fehlern und 0 Warnungen. Paket und Manifest validiert, öffentliche Dateien per SHA-256 abgeglichen. ZIP `D6D7F3675AB8395E60B490A0DB24E965A79D8DE48E118A6851191461D478BD0B`. Einmaliger Auslöser zurückgesetzt. UI-INT-01 bleibt bis zum nutzerseitigen Nachtest offen.
+
+## 28.12.2026 · Abschluss vor Hotfix
+
+Ausgang f1c154f. [Alle bisherigen UI-Prüfgruppen und Ergänzungen](UI_INTEGRATION_TESTPLAN.md) im kombinierten Ablauf nutzerseitig abgeschlossen. Frühere offene Statusangaben sind historisch. Keine Wiederholung. Gestaltung freigegeben. AGENTS.md dauerhaft auf abhängige Abläufe mit wiederverwendbaren Daten umgestellt. Erst nach diesem Dokumentationscheckpoint folgen Materialsuche, Dialogfokus und Escape. Nur die beiden gezielten Hotfix-Abläufe werden zur Prüfung vorgelegt.
