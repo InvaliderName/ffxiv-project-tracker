@@ -190,7 +190,7 @@ Die Zwischenabnahme im Lab umfasst feste Spalten und Settings. Spalten können a
 
 ## 0.3.5.4
 
-[D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) abgeschlossen. Der gewünschte Umbruch ist in 0.3.5.5 umgesetzt, Sichtprüfung [D-02](UI_INTEGRATION_DETAILS_TESTPLAN.md#d-02) offen.
+[D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) abgeschlossen. Der gewünschte Umbruch ist in 0.3.5.5 umgesetzt, [D-02](UI_INTEGRATION_DETAILS_TESTPLAN.md#d-02) nutzerseitig bestanden.
 
 ### Sporadischer Fokusverlust bei mehreren Fenstern · Nutzerbefund vom 28.12.2026
 

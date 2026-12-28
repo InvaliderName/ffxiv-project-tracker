@@ -94,3 +94,5 @@ Projekt und Vorlage teilen die vorhandene Restbreite und Kopfhöhe. Bis zu drei 
 Lokal 477 Checks erfolgreich, darunter neun neue Umbruchprüfungen. API-Build, Paket und Manifest erfolgreich. Fokus nur untersucht, Ergebnis in [KNOWN_ISSUES](KNOWN_ISSUES.md). Nach SDK-Prüfung und Veröffentlichung nur [D-02](UI_INTEGRATION_DETAILS_TESTPLAN.md#d-02) durch den Nutzer.
 
 [Release 0.3.5.5](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.5.5) am 28.12.2026 · Kandidat 1c3d2de, Veröffentlichung daf4cc4. [GitHub-Lauf](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52207498890) mit 477 bestandenen Checks, 0 Fehlern und 0 Warnungen. Paket und Manifest validiert. Öffentliche Downloads von repo.json und latest.zip per SHA-256 bestätigt. ZIP `447B5D7F766EDBCFED5FC5157AA7FED469FB4E8864ADF88E567A23BCCCB0B3DE`. Einmaliger Auslöser zurückgesetzt. Keine Ingame-Tests durch Work.
+
+28.12.2026 · Nutzer bestätigt 0.3.5.5 einschließlich D-02. UI-Integration vollständig abgenommen. Keine offenen Testabläufe. Sporadischer Fokusverlust separat ungeklärt.

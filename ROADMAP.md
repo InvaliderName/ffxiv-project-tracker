@@ -183,4 +183,8 @@ Library Navigation bleibt separat und ungestartet.
 
 Direkte Eingabefelder und Beschreibungen im Kopf umgesetzt. [D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) am 28.12.2026 mit UX-Anmerkung zum Zeilenumbruch abgenommen. Keine Folgephase begonnen.
 
-0.3.5.5 · Umbruch im Kopf umgesetzt. Offen ist nur [D-02](UI_INTEGRATION_DETAILS_TESTPLAN.md#d-02). Der sporadische Fensterfokus bleibt separat in KNOWN_ISSUES erfasst.
+0.3.5.5 · Umbruch im Kopf umgesetzt. [D-02](UI_INTEGRATION_DETAILS_TESTPLAN.md#d-02) bestanden. Der sporadische Fensterfokus bleibt separat in KNOWN_ISSUES erfasst.
+
+## Integrated Edit Mode und Library Navigation
+
+Freigegeben, [Arbeitsstand](WORKSPACE_PROGRESS.md). Frühere Planungen zur optionalen Navigation sind abgelöst. Die Library benötigt vor Integration die visuelle Freigabe.
