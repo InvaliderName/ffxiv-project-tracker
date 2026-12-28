@@ -47,6 +47,11 @@ internal sealed partial class Tracker
         ImGui.BeginDisabled(p?.Status==ProjectStatus.Archived);
         try
         {
+            float input=Math.Max(35,c.Length(limit.ToString())+22);
+            string suffix="/ "+limit;
+            float suffixWidth=c.Length(suffix)+6;
+            bool stack=p!=null && limit>1 && c.width<x+150+input+suffixWidth;
+            if(stack)h+=Math.Max(26,ImGui.GetFrameHeight()/Lab.Scale);
             c.Box(0,0,c.width,h,0x131724);
             float right=c.width-6;
             if(p==null)
@@ -64,22 +69,21 @@ internal sealed partial class Tracker
                 x+=22;
                 if(limit>1)
                 {
-                    float input=Math.Max(35,c.Length(limit.ToString())+22);
-                    string suffix="/ "+limit;
-                    float suffixWidth=c.Length(suffix)+6;
+                    float my=stack?h-cy:cy;
                     float start=right-50-input-suffixWidth;
-                    if(c.Button("-",start,cy-11,21,Lab.Raised,22) && value>0)next=value-1;
-                    c.Move(start+24,cy-ImGui.GetFrameHeight()/(2*Lab.Scale));
+                    if(c.Button("-",start,my-11,21,Lab.Raised,22) && value>0)next=value-1;
+                    c.Move(start+24,my-ImGui.GetFrameHeight()/(2*Lab.Scale));
                     ImGui.SetNextItemWidth(input*Lab.Scale);
                     string count=value.ToString();
                     if(ImGui.InputText("##count",ref count,16,ImGuiInputTextFlags.CharsDecimal|ImGuiInputTextFlags.EnterReturnsTrue)
                         && int.TryParse(count,out var entered))next=Math.Clamp(entered,0,limit);
                     Tip(Word("Enter count"));
-                    c.Label(start+input+28,cy,suffix,Canvas.Dim,13,suffixWidth);
-                    if(c.Button("+",right-21,cy-11,21,Lab.Raised,22) && value<limit)next=value+1;
-                    float track=Math.Clamp(start-x-95,0,110);
-                    if(track>=42)Gauge(c.At(start-track-6,cy-2),track*Lab.Scale,4*Lab.Scale,(double)value/limit,Color((double)value/limit));
-                    right=start-(track>=42?track+6:0);
+                    c.Label(start+input+28,my,suffix,Canvas.Dim,13,suffixWidth);
+                    if(c.Button("+",right-21,my-11,21,Lab.Raised,22) && value<limit)next=value+1;
+                    float track=Math.Clamp(stack?start-14:start-x-95,0,110);
+                    if(track>=42)Gauge(c.At(start-track-6,my-2),track*Lab.Scale,4*Lab.Scale,(double)value/limit,Color((double)value/limit));
+                    if(!stack)right=start-(track>=42?track+6:0);
+                    if(track<42)Gauge(c.At(x,2*cy-3),Math.Max(1,right-x-4)*Lab.Scale,2*Lab.Scale,(double)value/limit,Color((double)value/limit));
                 }
                 if(next!=value && p.Status!=ProjectStatus.Archived)
                 {

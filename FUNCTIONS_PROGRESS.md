@@ -15,3 +15,7 @@ A b3808a6. Aufgaben in Phasen und Steps über die vorhandenen Menüs, gruppenfä
 ## C · Manueller Bestand
 
 B 45c3dbb. Projektmodus und manuelle NQ/HQ-Paare umgesetzt. Leere Erfassung bleibt unbekannt, explizite Null ist bekannt. Bestehende Zuteilung teilt einen Bestand über alle Instanzen. Änderungen unter Materialien, keine parallele Progress-Eingabe. 576 lokale Prüfungen inklusive 21 neuer Fälle bestanden, API-Build erfolgreich. Weiter mit D, Integration beider Funktionen, Nutzerablauf und Release.
+
+## D · Gesamtprüfung
+
+Paket C f133f8e im [SDK-Lauf](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52332244034) mit 576 Prüfungen bestätigt. Zehn zusätzliche Integrationsfälle, schmale Zähler und ausdrücklicher Hinweis vor dem Füllen offener Aufgaben. Lokaler API-Build für 0.3.7.0, 586 Prüfungen, ZIP und Manifest erfolgreich. [Nutzerablauf](FUNCTIONS_TESTPLAN.md) vorbereitet. Als Nächstes SDK-Prüfung, Veröffentlichung und öffentlicher Downloadabgleich.

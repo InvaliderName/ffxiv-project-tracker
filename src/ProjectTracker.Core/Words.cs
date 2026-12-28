@@ -15,6 +15,7 @@ public static class Words
         ["+ Task"]=("+ Custom task","+ Eigene Aufgabe"),
         ["Task"]=("Custom task","Eigene Aufgabe"),
         ["Target count"]=("Target count","Zielmenge"),
+        ["Finish tasks"]=("Complete despite open goals? This also fills all unfinished custom tasks in this section.","Trotz offener Ziele abschließen? Damit werden auch alle offenen eigenen Aufgaben dieses Abschnitts vollständig erfüllt."),
         ["Task validation"]=("Enter a name and a positive whole number.","Name und positive ganze Zielmenge eingeben."),
         ["Enter count"]=("Enter progress and press Enter to apply.","Fortschritt eingeben und mit Enter übernehmen."),
         ["Lower target"]=("Counts above the new target will be capped.","Höhere Fortschrittswerte werden auf das neue Ziel begrenzt."),

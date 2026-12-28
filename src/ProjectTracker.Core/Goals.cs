@@ -8,12 +8,14 @@ public sealed record Role : Node;
 public record Binding(Guid Role, ulong Owner, string ObjectKey, bool Orphaned = false);
 public record GoalTarget(GoalKind Kind, uint Row, decimal? Minimum = null, Guid? Role = null)
 {
-    internal bool Valid => Kind==GoalKind.CustomTask ? Row==0 && Role==null && Minimum is >=1 and <=int.MaxValue && decimal.Truncate(Minimum.Value)==Minimum : Row > 0 && (Kind switch
+    internal bool Valid => Kind switch
     {
-        GoalKind.Mount => Minimum == null,
-        GoalKind.JobLevel => Minimum is decimal n && n > 0 && decimal.Truncate(n) == n,
+        GoalKind.CustomTask => Row==0 && Role==null && Minimum is >=1 and <=int.MaxValue &&
+            decimal.Truncate(Minimum.Value)==Minimum,
+        GoalKind.Mount => Row>0 && Minimum == null,
+        GoalKind.JobLevel => Row>0 && Minimum is decimal n && n > 0 && decimal.Truncate(n) == n,
         _ => false
-    });
+    };
 }
 public sealed record Requirement : Node, IScopedRequirement
 {

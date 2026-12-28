@@ -184,7 +184,12 @@ internal sealed partial class Tracker
             next.SetProgress(key,complete,step,goals.Values,true);
             Keep(store.Save(next));
         }
-        if (complete && p.NeedsConfirmation(key,step,goals.Values)) Ask(WindowKind.Complete,Word("Complete despite open goals?"),null,_=>Apply());
+        if (complete && p.NeedsConfirmation(key,step,goals.Values))
+        {
+            bool fills=p.Definition.Phases.Single(x=>x.Id==key.Phase).Goals.Any(g=>
+                g.IsTask && (step==null || g.Step==step) && p.TaskCount(key,g.Id)<g.TaskLimit);
+            Ask(WindowKind.Complete,Word(fills?"Finish tasks":"Complete despite open goals?"),null,_=>Apply());
+        }
         else Apply();
     }
 
@@ -532,8 +537,8 @@ internal sealed partial class Tracker
             ImGui.InputText("NQ",ref nq,16,ImGuiInputTextFlags.CharsDecimal);
             ImGui.SetNextItemWidth(Unit*9);
             ImGui.InputText("HQ",ref hq,16,ImGuiInputTextFlags.CharsDecimal);
-            bool valid=int.TryParse(nq,out int normal) & int.TryParse(hq,out int high);
-            valid=valid && normal>=0 && high>=0;
+            bool nqValid=int.TryParse(nq,out int normal) && normal>=0;
+            bool valid=int.TryParse(hq,out int high) && high>=0 && nqValid;
             void Apply(StockPair? pair)
             {
                 Keep(store.SetStock(projects[project.Id],item,pair));

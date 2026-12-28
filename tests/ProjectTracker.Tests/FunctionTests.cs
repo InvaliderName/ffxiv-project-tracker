@@ -11,6 +11,7 @@ internal static class FunctionTests
     public static void Run(string root,Action<bool,string> check)
     {
         Inventory(Path.Combine(root,"inventory"),check);
+        Combined(Path.Combine(root,"combined"),check);
         var templates=new PresetStore(root);
         var store=new ProjectStore(root,55);
         var d=Structure.Empty("Example");
@@ -179,5 +180,55 @@ internal static class FunctionTests
         check(Iron().Missing==null && p.Counts![99].Hq==5,"forget just one item");
         p=store.ChangeStatus(p,ProjectStatus.Archived);
         check(Throws<InvalidOperationException>(()=>store.SetStock(p,99,null)) && store.Load(p.Id).Counts![99].Hq==5,"archived is read-only");
+    }
+
+    private static void Combined(string root,Action<bool,string> check)
+    {
+        var templates=new PresetStore(root);
+        var store=new ProjectStore(root,55);
+        var d=Structure.Empty("Mixed");
+        d.Automatic=true;
+        var tree=new Structure(d);
+        var phase=(Phase)tree.Add(d.Instances.Single(),"Phase");
+        var step=(Step)tree.Add(phase,"Deliver");
+        tree.MaterialChange(step,new MaterialKey(42,Quality.Any),new Material(42,60));
+        tree.GoalChange(step,null,Task("Repeat",7));
+        tree.GoalChange(phase,null,Task("Talk"));
+        var run=tree.Goals(step).Single();
+        var talk=tree.Goals(phase).Single();
+        var version=templates.Save(d).Saved!;
+        var p=store.Create(version.Id,"Working");
+        var key=p.Runs().Single().Key;
+        p=store.Edit(p,p.Draft(),p.Name,inventory:p.Inventory with {ManualStock=true});
+        p=store.SetStock(p,42,new(60,0));
+        p.SetTask(key,run.Id,3);
+        p.SetTask(key,talk.Id,1);
+        p=store.Save(p);
+        var obs=new Observations(55);
+        check(!p.Evaluate(obs) && p.TaskCount(key,run.Id)==3 && Balance.Calculate(p,null,false).Total().Single().Missing==0,"full stock never advances mixed task");
+        check(Throws<InvalidOperationException>(()=>p.SetProgress(key,true)) && p.TaskCount(key,run.Id)==3,"open tasks require confirmation");
+        p.SetTask(key,run.Id,7);
+        check(!p.Evaluate(obs) && !p.State(key).Steps.Contains(step.Id),"material step stays manual with complete tasks");
+        p.SetProgress(key,true,step.Id);
+        check(p.Evaluate(obs) && p.State(key).Closed && p.Counts![42].Nq==60,"completed mixed project keeps stock");
+        p=store.Save(p);
+        var draft=p.Draft();
+        var local=draft.Phases[0];
+        local.Goals[0]=local.Goals[0] with {Target=new(GoalKind.CustomTask,0,6)};
+        p=store.Edit(p,draft,p.Name);
+        check(p.State(key).Closed && p.TaskCount(key,run.Id)==6,"smaller target keeps compatible closure");
+        version.Phases[0].Goals[0]=version.Phases[0].Goals[0] with {Target=new(GoalKind.CustomTask,0,10)};
+        version=templates.Save(version).Saved!;
+        var plan=store.Preview(p,version.Version);
+        check(plan.Conflicts.Count==1 && store.Load(p.Id).TaskCount(key,run.Id)==6,"three-way target conflict is not silently applied");
+        p=store.Upgrade(p,version.Version,choices:new Dictionary<string,Choice>{{plan.Conflicts.Single().Path,Choice.Incoming}});
+        check(!p.State(key).Closed && p.TaskCount(key,run.Id)==6 && p.Counts![42].Nq==60 && p.TaskCount(key,talk.Id)==1,"chosen larger target preserves compatible counters and stock");
+        p.SetProgress(key,true,confirmed:true);
+        p=store.Save(p);
+        p.SetTask(key,run.Id,0);
+        check(!p.State(key).Closed && !p.State(key).Steps.Contains(step.Id) && p.TaskCount(key,talk.Id)==1,"zero reopens only affected ancestors");
+        p=store.Reset(store.Save(p));
+        check(p.Counts![42].Nq==60 && p.Inventory.ManualStock && p.TaskCount(key,talk.Id)==0 && !p.Evaluate(obs),"combined reset and automatic evaluation");
+        check(new[]{"Task","Target count","Manual inventory","Stock source","Forget stock","Finish tasks"}.All(x=>Words.Get(x,false)!=Words.Get(x,true)),"localized task and inventory controls");
     }
 }
