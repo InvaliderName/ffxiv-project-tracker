@@ -186,7 +186,7 @@ public sealed partial class Structure(Preset draft)
             {
                 if (!includeLocal && goal.Individual) continue;
                 if (locals.Any(g=>SameGoal(g,goal) || goal.Link.HasValue && goal.Link==g.Link)) continue;
-                var same = prior.Find(g => goal.Link.HasValue && g.Link==goal.Link) ?? prior.Find(g => g.Target == goal.Target);
+                var same = prior.Find(g => goal.Link.HasValue && g.Link==goal.Link) ?? (goal.IsTask ? null : prior.Find(g => g.Target == goal.Target));
                 if (same != null) prior.Remove(same);
                 phase.Goals.Add(goal with { Id = same?.Id ?? Guid.NewGuid(), Step = dest is Step ? dest.Id : null });
             }

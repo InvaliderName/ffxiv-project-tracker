@@ -1,6 +1,6 @@
 namespace ProjectTracker.Core;
 
-public enum GoalKind { Mount, JobLevel }
+public enum GoalKind { Mount, JobLevel, CustomTask }
 public enum Rule { Automatic, Confirmed, Hold }
 public enum Verdict { Unknown, Unmet, Met }
 
@@ -8,7 +8,7 @@ public sealed record Role : Node;
 public record Binding(Guid Role, ulong Owner, string ObjectKey, bool Orphaned = false);
 public record GoalTarget(GoalKind Kind, uint Row, decimal? Minimum = null, Guid? Role = null)
 {
-    internal bool Valid => Row > 0 && (Kind switch
+    internal bool Valid => Kind==GoalKind.CustomTask ? Row==0 && Role==null && Minimum is >=1 and <=int.MaxValue && decimal.Truncate(Minimum.Value)==Minimum : Row > 0 && (Kind switch
     {
         GoalKind.Mount => Minimum == null,
         GoalKind.JobLevel => Minimum is decimal n && n > 0 && decimal.Truncate(n) == n,
@@ -19,6 +19,10 @@ public sealed record Requirement : Node, IScopedRequirement
 {
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
     public bool Individual { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsTask => Target.Kind==GoalKind.CustomTask;
+    [System.Text.Json.Serialization.JsonIgnore]
+    public int TaskLimit => IsTask && Target.Valid ? (int)Target.Minimum!.Value : throw new InvalidOperationException();
     public required GoalTarget Target { get; init; }
     public Guid? Step { get; set; }
 }
@@ -95,6 +99,7 @@ public sealed partial record Project
     public Preset Draft() => Copies.Of(Definition);
     public Query? Resolve(Requirement goal)
     {
+        if(goal.IsTask)return null;
         var t = goal.Target;
         var binding = Bindings.SingleOrDefault(x => x.Role == t.Role);
         if (t.Role != null && (binding == null || binding.Orphaned)) return null;
@@ -108,7 +113,7 @@ public sealed partial record Project
     {
         Editable();
         var phase = Runs().Single(x => x.Key == key).Definition;
-        if (!Enum.IsDefined(mode) || !(phase.Goals.Any(g => g.Id == node) ||
+        if (!Enum.IsDefined(mode) || !(phase.Goals.Any(g => !g.IsTask && g.Id == node) ||
             mode != Rule.Confirmed && (phase.Id == node || phase.Steps.Any(s => s.Id == node))))
             throw new ArgumentException("Ungültige Ausnahme.");
         Rules.RemoveAll(r => r.Key == key && r.Node == node);
@@ -117,13 +122,16 @@ public sealed partial record Project
 
     public Node? AutomationSource(PhaseKey key, Requirement goal)
     {
+        if(goal.IsTask)return null;
         var phase = Definition.Phases.Single(x => x.Id == key.Phase);
         Node?[] chain = [Definition, Definition.Instances.Find(i => i.Id == key.Instance), phase,
             phase.Steps.Find(s => s.Id == goal.Step), goal];
         return chain.FirstOrDefault(x => x?.Automatic == true);
     }
 
-    private bool Ready(PhaseKey key, Requirement goal, Observations? values) => Mode(key, goal.Id) switch
+    private bool Ready(PhaseKey key, Requirement goal, Observations? values) => goal.IsTask
+        ? TaskCount(key,goal.Id)==goal.TaskLimit
+        : Mode(key, goal.Id) switch
     {
         Rule.Confirmed => true,
         Rule.Hold => false,
@@ -156,7 +164,7 @@ public sealed partial record Project
                 phase.Goals.All(g => Ready(key, g, values));
             if (!close && completed.SetEquals(state.Steps)) continue;
             Done.RemoveAll(x => x.Key == key);
-            Done.Add(new(key, close, completed));
+            Done.Add(state with { Closed=close, Steps=completed });
             changed = true;
         }
         return changed;

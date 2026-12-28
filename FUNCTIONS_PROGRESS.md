@@ -7,3 +7,7 @@ Basis 4b0d4f9, API-Build und 530 lokale Prüfungen erfolgreich. Step.Manual verh
 B verwendet Requirement, Link und Individual, die vorhandenen Editor- und Vergleichspfade sowie getrennte Zähler je PhaseKey und Anforderungs-ID. Zieländerungen behalten höchstens die neue Zielmenge. Keine Spielabfrage. C ergänzt einen optionalen Projektmodus und NQ/HQ-Paare je Item vor der gemeinsamen Zuteilung in Balance. Ohne Eintrag unbekannt. Kopien erhalten einen unabhängigen Stand. Keine Bestände in Presets. D prüft Zusammenspiel, Altstände, Paket und Veröffentlichung.
 
 Vorhandene Widgets, Mengenfelder, Menüs und Dialoge reichen aus. Keine neue Lab-Probe. Nächster Schritt B, danach C und D. Keine Ingame-Tests durch Work.
+
+## B · Custom Tasks
+
+A b3808a6. Aufgaben in Phasen und Steps über die vorhandenen Menüs, gruppenfähig oder individuell. Eigene IDs je Kopie, stabiler Link statt Zuordnung über identische Namen oder Mengen. Keine Messabfrage, kein Materialbedarf. Zähler direkt oder per ±, Checkbox für Abschluss und Rücksetzung auf null. Bestehende Sicherungen und Versionsvergleiche greifen weiter. 555 lokale Prüfungen inklusive 25 neuer Fälle bestanden, API-Build erfolgreich. Keine visuelle Abnahme. Weiter mit C.

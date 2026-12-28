@@ -36,6 +36,7 @@ public static class Report
                 sb.AppendLine($"Phase {++phase} · closed={state.Closed} · steps {state.Steps.Count}/{r.Definition.Steps.Count}");
                 foreach(var g in r.Definition.Goals)
                 {
+                    if(g.IsTask){sb.AppendLine($"  Task {p.TaskCount(r.Key,g.Id)}/{g.TaskLimit}");continue;}
                     var o=values.Get(p,g);
                     sb.AppendLine($"  {g.Target.Kind} {g.Target.Row} · threshold {g.Target.Minimum} · {o.Status} · {o.Compare(g.Target.Minimum)} · auto={p.AutomationSource(r.Key,g)!=null} · {p.Mode(r.Key,g.Id)}");
                 }

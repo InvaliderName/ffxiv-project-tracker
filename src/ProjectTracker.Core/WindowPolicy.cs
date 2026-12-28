@@ -7,7 +7,7 @@ public enum WindowKind
     CreateProject, ProjectSettings, PresetSettings, EditMaterial, NewInstance, NewPhase, NewStep,
     Rename, Description, NewFolder, RenameFolder, DeleteFolder, RenamePreset, DeletePreset,
     RenameProject, ResetProject, DeleteProject, DeleteNode, ReviewRequirements, SaveChanges,
-    ApplyPreset, Complete, SwitchGroup, DeleteGroup, UnsavedDraft
+    ApplyPreset, Complete, SwitchGroup, DeleteGroup, UnsavedDraft, CustomTask
 }
 
 public readonly record struct WindowId(WindowKind Kind, Guid Project=default)

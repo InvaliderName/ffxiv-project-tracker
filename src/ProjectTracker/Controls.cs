@@ -126,6 +126,7 @@ internal sealed partial class Tracker
                 {
                     if(ImGui.MenuItem(Word("+ Item"))) ItemPicker(tree,n);
                     if(ImGui.MenuItem(Word("+ Goal"))) GoalPicker(tree,n);
+                    if(ImGui.MenuItem(Word("+ Task"))) TaskDialog(tree,n);
                 }
                 ImGui.Separator();
                 if(ImGui.MenuItem(Word("Manage group"))) Inspect(n);
@@ -221,18 +222,32 @@ internal sealed partial class Tracker
             try
             {
                 ScopeButton(g,()=>tree.PlanGoal(n,g,g with { Individual=!g.Individual }));
-                Automation(g,n); Same();
+                if(!g.IsTask){Automation(g,n); Same();}
                 if(Btn("•••",Word("Edit")+" / "+Word("Remove from draft"))) ImGui.OpenPopup("goalMenu");
                 if(ImGui.BeginPopup("goalMenu"))
                 {
                     try
                     {
-                        if(ImGui.MenuItem(Word("Edit"))) GoalPicker(tree,n,g);
+                        if(g.IsTask)
+                        {
+                            if(ImGui.MenuItem(Word("Edit")))TaskDialog(tree,n,g);
+                            if(ImGui.MenuItem(Word("Duplicate")))Review([tree.PlanGoal(n,null,g with {Name=g.Name+Word(" (copy)")})],false);
+                            if(ImGui.MenuItem(Word("Move up")))tree.MoveTask(n,g,-1);
+                            if(ImGui.MenuItem(Word("Move down")))tree.MoveTask(n,g,1);
+                        }
+                        else if(ImGui.MenuItem(Word("Edit"))) GoalPicker(tree,n,g);
                         if(ImGui.MenuItem(Word("Remove from draft"))) tree.GoalChange(n,g,null);
                     }
                     finally { ImGui.EndPopup(); }
                 }
-                Same(); Icon(g.Target.Row,settings.EditorIcons,g.Target.Kind);
+                Same();
+                if(g.IsTask)
+                {
+                    ClippedLabel($"{g.Name} × {g.TaskLimit}");
+                    Tip(Summary(g));
+                    continue;
+                }
+                Icon(g.Target.Row,settings.EditorIcons,g.Target.Kind);
                 ClippedLabel($"{GoalName(g.Target)} · {g.Target.Minimum?.ToString()??Word("Unlock")}");
             }
             finally { ImGui.PopID(); }
@@ -368,7 +383,7 @@ internal sealed partial class Tracker
         ShowDialog(WindowKind.Goals,Word("Requirement"),()=>
         {
             if(old==null) ScopeChoice(ref individual);
-            foreach(var type in Enum.GetValues<GoalKind>())
+            foreach(var type in new[]{GoalKind.Mount,GoalKind.JobLevel})
                 if(ImGui.RadioButton(Word(type.ToString()),type==kind) && kind!=type)
                 {
                     kind=type; row=0; name=""; all=goals.Catalog(kind).ToArray();

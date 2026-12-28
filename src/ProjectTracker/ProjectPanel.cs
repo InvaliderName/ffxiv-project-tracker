@@ -496,6 +496,7 @@ internal sealed partial class Tracker
     }
     private void GoalRow(Project? p, PhaseKey key, Requirement g,bool step)
     {
+        if(g.IsTask){TaskRow(p,key,g,step);return;}
         if(p==null){RequirementRow(g.Target.Row,GoalName(g.Target),"",step,null,(long)(g.Target.Minimum??1),true,g.Target.Kind);Tip(GoalName(g.Target));return;}
         var o=goals.Values.Get(p,g);
         var mode=p.Mode(key,g.Id);

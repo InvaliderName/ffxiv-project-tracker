@@ -67,7 +67,26 @@ public sealed partial class Structure
     }
 
     private static bool SameGoal(Requirement a, Requirement b) =>
+        a.IsTask ? b.IsTask && a.Link.HasValue && a.Link==b.Link :
         a.Target.Kind==b.Target.Kind && a.Target.Row==b.Target.Row && a.Target.Role==b.Target.Role;
+
+    public void MoveTask(Node node,Requirement task,int direction)
+    {
+        if(!task.IsTask || direction is not (-1 or 1))throw new ArgumentException();
+        var rows=Goals(node).Where(g=>g.IsTask).ToList();
+        int i=rows.FindIndex(g=>g.Id==task.Id);
+        if(i<0 || i+direction<0 || i+direction>=rows.Count)return;
+        var other=rows[i+direction];
+        IEnumerable<Node> targets=task.Individual || other.Individual ? [node] : Peers(node);
+        foreach(var peer in targets)
+        {
+            var list=(peer as Phase??Owner((Step)peer)).Goals;
+            var local=Goals(peer);
+            int Index(Requirement row)=>local.Find(g=>peer.Id==node.Id?g.Id==row.Id:!g.Individual && SameGoal(g,row)) is {} match?list.IndexOf(match):-1;
+            int a=Index(task),b=Index(other);
+            if(a>=0 && b>=0 && Math.Sign(b-a)==direction)(list[a],list[b])=(list[b],list[a]);
+        }
+    }
 
     public void GoalChange(Node n, Requirement? old, Requirement? value) => PlanGoal(n,old,value).Apply();
 
@@ -82,7 +101,7 @@ public sealed partial class Structure
         {
             var goals=Goals(peer);
             var prior=peer.Id==n.Id ? old : goals.SingleOrDefault(g=>g.Link==link);
-            if (peer.Id!=n.Id && prior==null && old!=null)
+            if (peer.Id!=n.Id && prior==null && old!=null && !old.IsTask)
             {
                 var candidates=goals.Where(g=>g.Target==old.Target ||
                     reconnect && SameGoal(g,old)).ToArray();

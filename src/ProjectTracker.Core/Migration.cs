@@ -108,6 +108,11 @@ public record Migration(Project Result, List<Difference> Changes)
                 var right = b.Goals.Find(x => x.Id == g.Id);
                 if (left?.Target == right?.Target && left?.Step == right?.Step &&
                     !(g.Target.Role is Guid role && changedRoles.Contains(role))) continue;
+                if(left is {IsTask:true} && right is {IsTask:true} && left.Step==right.Step && right.TaskLimit<left.TaskLimit)
+                {
+                    changes.Add(new(ChangeType.Structure,g.Id,$"{right.Name}: {left.TaskLimit} → {right.TaskLimit}"));
+                    continue;
+                }
                 reopen.Add(b.Id);
                 reset.Add(g.Id);
                 if (left?.Step is Guid x) reset.Add(x);
@@ -145,7 +150,10 @@ public record Migration(Project Result, List<Difference> Changes)
                 if (rule.Node == run.Key.Phase || run.Definition.Steps.Any(s => s.Id == rule.Node) ||
                     run.Definition.Goals.Any(g => g.Id == rule.Node)) result.Rules.Add(rule);
             bool closed = state.Closed && !reopen.Contains(run.Key.Phase);
-            if (closed || kept.Count != 0) result.Done.Add(new(run.Key, closed, kept));
+            var counts=run.Definition.Goals.Where(g=>g.IsTask && state.Tasks?.ContainsKey(g.Id)==true)
+                .ToDictionary(g=>g.Id,g=>Math.Min(g.TaskLimit,state.Tasks![g.Id]));
+            if (closed || kept.Count != 0 || counts.Count!=0)
+                result.Done.Add(new(run.Key, closed, kept){Tasks=counts.Count==0?null:counts});
         }
         result.Validate(old.Character);
         foreach (var prior in old.Done)

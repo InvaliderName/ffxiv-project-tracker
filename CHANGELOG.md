@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Eigene Aufgaben mit Checkbox oder manuellem Zähler in Phasen und Steps. Synchronisierung teilt die Definition, jede Instanz behält ihren Fortschritt.
+
 ## 0.3.6.1 – 2026-12-28
 
 [HF-01 und HF-02](WORKSPACE_HOTFIX_TESTPLAN.md) am 28.12.2026 nutzerseitig bestanden. Die Korrekturen an Navigation und Titelleiste sind abgenommen.

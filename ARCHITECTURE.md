@@ -253,3 +253,9 @@ Für benachbarte native Buttons setzt Windows.cs nur während der Fensterhülle 
 ### Hauptnavigation 0.3.6.1
 
 MainNavigation hält die aktuelle Ansicht getrennt von Dokumentart und ID im Speicher. Die Bibliothek ist eine Aktion außerhalb der drei Ansichten. Ihr Bereich und ihre Markierungen sind unabhängig vom Arbeitsdokument. Visit wechselt erst über Leave und DraftExit die Seite. Weder das Öffnen der Bibliothek noch die Rückkehr über Arbeitsbereich lädt Dokumente neu. Ein ausgelagertes Projekt belegt keinen zweiten Platz im Hauptfenster. Bei leerem oder gelöschtem Dokument bleibt dort der Bibliotheksaufruf. Keine neuen gespeicherten Felder oder geänderten Fenster-IDs.
+
+## 0.3.7.0 · Manuelle Aufgaben
+
+GoalKind.CustomTask ergänzt die bestehenden Enum-Werte. Row 0 bedeutet kein Spieldatensatz. Minimum ist eine positive Ganzzahl bis Int32.MaxValue. Requirement besitzt Name, Beschreibung, ID und optionalen Step. PlanGoal verknüpft Aufgaben ausschließlich über Link. Individual schützt die lokale Definition. Bei Duplikaten entstehen neue IDs. Resolve liefert keine Abfrage. Ready prüft ausschließlich den Projektzähler. Der bisherige Schalter Step.Manual sperrt den automatischen Step-Abschluss unabhängig von Aufgaben und bleibt unverändert.
+
+Progress.Tasks speichert positive Mengen je PhaseKey und Anforderungs-ID. Kein Feld bedeutet null Fortschritt. Der explizite Elternabschluss füllt betroffene Aufgaben nach bestehender Bestätigung. Wiederöffnen des Elternteils erhält Mengen. Reduktion der Aufgabe öffnet ihre abgeschlossenen Eltern. Migration übernimmt passende IDs, begrenzt beim Senken und öffnet beim Erhöhen. Reset und Projektkopie starten ohne Fortschritt. Kein Umschreiben beim Laden alter Daten. Speicherung über den bisherigen validierten Dateiaustausch und Sicherungen.

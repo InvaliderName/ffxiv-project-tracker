@@ -24,7 +24,7 @@ internal sealed partial class Tracker
         if(!goalNames.TryGetValue(t.Kind,out var items)) goalNames[t.Kind]=items=goals.Catalog(t.Kind).ToDictionary(x=>x.Id,x=>x.Name);
         return items.GetValueOrDefault(t.Row,Word("Unknown goal"));
     }
-    private string GoalInfo(GoalTarget t)=>GoalName(t)+(t.Minimum is {} value?" · "+Word("Level")+" " +value:"");
+    private string GoalInfo(GoalTarget t)=>t.Kind==GoalKind.CustomTask?Word("Task")+" × "+t.Minimum:GoalName(t)+(t.Minimum is {} value?" · "+Word("Level")+" " +value:"");
     private string Line(Material m)=>$"{ItemName(m.Item)} · {Q(m.Quality)} × {m.Quantity} · {Scope(m.Individual)} {m.Acquisition} {m.Notes}";
     private IEnumerable<Node> Members(Preset d)=>new Structure(d).Nodes.Append(d).Concat(d.Phases.SelectMany(x=>x.Goals)).Concat(d.Roles);
     private string Summary(Node n)
@@ -83,7 +83,9 @@ internal sealed partial class Tracker
             var b=Members(d).FirstOrDefault(n=>n.Id==c.Id);
             string label=b==null?a==null?p.Name:PathFor(p.Definition,a):PathFor(d,b);
             var msg=c.Message;
-            if(msg=="Scope" && a is Requirement previous && b is Requirement current)
+            if(a is Requirement {IsTask:true} before && b is Requirement {IsTask:true} after && before.TaskLimit>after.TaskLimit && c.Type==ChangeType.Structure)
+                yield return $"{label} · {before.TaskLimit} → {after.TaskLimit} · "+Word("Lower target");
+            else if(msg=="Scope" && a is Requirement previous && b is Requirement current)
                 yield return label+" · "+Scope(previous.Individual)+" → "+Scope(current.Individual);
             else if(c.Type==ChangeType.Description && !msg.Contains("Hinweise für") && a!=null && b!=null)
                 yield return $"{a.Name} {a.Description} → {b.Name} {b.Description}";

@@ -13,7 +13,11 @@ public sealed record InventoryOptions
 // null means project-wide. Guid.Empty denotes the default instance of an unparameterised preset.
 public readonly record struct PhaseKey(Guid? Instance, Guid Phase);
 public sealed record PhaseRun(PhaseKey Key, Phase Definition);
-public sealed record Progress(PhaseKey Key, bool Closed, HashSet<Guid> Steps);
+public sealed record Progress(PhaseKey Key, bool Closed, HashSet<Guid> Steps)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<Guid,int>? Tasks { get; init; }
+}
 
 public sealed partial record Project
 {
@@ -54,6 +58,24 @@ public sealed partial record Project
         if (Status == ProjectStatus.Archived) throw new InvalidOperationException("Archiviertes Projekt zuerst wiederherstellen.");
     }
 
+    public int TaskCount(PhaseKey key,Guid id)=>State(key).Tasks?.GetValueOrDefault(id)??0;
+
+    public void SetTask(PhaseKey key,Guid id,int amount)
+    {
+        Editable();
+        var task=Runs().Single(r=>r.Key==key).Definition.Goals.Single(g=>g.Id==id && g.IsTask);
+        if(amount<0 || amount>task.TaskLimit)throw new ArgumentOutOfRangeException(nameof(amount));
+        var state=State(key);
+        if(amount==TaskCount(key,id))return;
+        var counts=new Dictionary<Guid,int>(state.Tasks??[]);
+        if(amount==0)counts.Remove(id); else counts[id]=amount;
+        var steps=state.Steps.ToHashSet();
+        if(amount<task.TaskLimit && task.Step is Guid step)steps.Remove(step);
+        Done.RemoveAll(x=>x.Key==key);
+        if(counts.Count>0 || steps.Count>0)
+            Done.Add(new(key,state.Closed && amount==task.TaskLimit,steps){Tasks=counts.Count==0?null:counts});
+    }
+
     public void SetProgress(PhaseKey key, bool complete, Guid? step = null, Observations? values = null, bool confirmed = false)
     {
         Editable();
@@ -80,8 +102,12 @@ public sealed partial record Project
             if (closed) completed.UnionWith(phase.Steps.Select(s => s.Id));
             // An explicit reopen keeps all steps. Only a subsequent step transition can auto-close.
         }
+        var tasks=State(key).Tasks;
+        if(complete)
+            foreach(var task in phase.Goals.Where(g=>g.IsTask && (step==null || g.Step==step)))
+                (tasks??=[])[task.Id]=task.TaskLimit;
         Done.RemoveAll(x => x.Key == key);
-        if (closed || completed.Count > 0) Done.Add(new(key, closed, completed));
+        if (closed || completed.Count > 0 || tasks!=null) Done.Add(new(key, closed, completed){Tasks=tasks});
     }
 
     internal void Validate(ulong owner)
@@ -105,12 +131,15 @@ public sealed partial record Project
             throw new InvalidDataException("Ungültige Bindung.");
         if (Rules.DistinctBy(r => (r.Key, r.Node)).Count() != Rules.Count ||
             Rules.Any(r => !runs.TryGetValue(r.Key, out var ph) || !Enum.IsDefined(r.Mode) ||
-                !(ph.Goals.Any(g => g.Id == r.Node) || r.Mode == Rule.Hold &&
+                !(ph.Goals.Any(g => !g.IsTask && g.Id == r.Node) || r.Mode == Rule.Hold &&
                   (ph.Id == r.Node || ph.Steps.Any(s => s.Id == r.Node)))))
             throw new InvalidDataException("Ungültige Ausnahme.");
         foreach (var p in Done)
             if (!runs.TryGetValue(p.Key, out var phase) || p.Steps.Except(phase.Steps.Select(s => s.Id)).Any() ||
-                (p.Closed && p.Steps.Count != phase.Steps.Count))
+                (p.Closed && p.Steps.Count != phase.Steps.Count) ||
+                p.Tasks?.Any(t=>t.Value<=0 || !phase.Goals.Any(g=>g.IsTask && g.Id==t.Key && t.Value<=g.TaskLimit))==true ||
+                phase.Goals.Any(g=>g.IsTask && (p.Closed || g.Step is Guid id && p.Steps.Contains(id)) &&
+                    p.Tasks?.GetValueOrDefault(g.Id)!=g.TaskLimit))
                 throw new InvalidDataException("Ungültige Fortschrittsreferenz.");
     }
 }
