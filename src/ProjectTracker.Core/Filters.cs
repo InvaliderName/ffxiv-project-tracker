@@ -18,7 +18,7 @@ public sealed class Filters
     public bool Descending;
     public IEnumerable<Demand> Apply(Balance b,Func<uint,string> names)
     {
-        var rows = b.Total().Where(d => names(d.Key.Item).Contains(Name,StringComparison.OrdinalIgnoreCase) &&
+        var rows = b.Total().Where(d => Search.Match(names(d.Key.Item),Name) &&
             Numbers[0].Matches(d.Remaining) && Numbers[1].Matches(b.Amount(d)) && Numbers[2].Matches(d.Missing));
         IComparable? Value(Demand d) => Column switch { 1=>d.Remaining,2=>b.Amount(d),3=>d.Missing,_=>names(d.Key.Item) };
         return Descending ? rows.OrderByDescending(Value) : rows.OrderBy(Value);

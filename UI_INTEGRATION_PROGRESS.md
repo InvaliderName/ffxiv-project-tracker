@@ -58,3 +58,7 @@ Gestaltung auf 0.3.5.1 nutzerseitig freigegeben. Ausgang ceb9437. Lab.Title erze
 ## 28.12.2026 · Abschluss vor Hotfix
 
 Ausgang f1c154f. [Alle bisherigen UI-Prüfgruppen und Ergänzungen](UI_INTEGRATION_TESTPLAN.md) im kombinierten Ablauf nutzerseitig abgeschlossen. Frühere offene Statusangaben sind historisch. Keine Wiederholung. Gestaltung freigegeben. AGENTS.md dauerhaft auf abhängige Abläufe mit wiederverwendbaren Daten umgestellt. Erst nach diesem Dokumentationscheckpoint folgen Materialsuche, Dialogfokus und Escape. Nur die beiden gezielten Hotfix-Abläufe werden zur Prüfung vorgelegt.
+
+## Hotfix · Materialsuche
+
+Abnahme vor Änderungen abgeschlossen in 7bd8aab und 057b38d. Filters.Apply behandelte Sterne über Contains wörtlich. Jetzt wird Search.Match wie im Picker für Materialnamen verwendet. Mengenfilter, Spalten und Sortierung bleiben unverändert. Lokaler API-Build mit 442 bestandenen Checks inklusive sieben neuen Suchprüfungen. Nächster Schritt ist der gemeinsame Dialogpfad für Reihenfolge und Escape. Nur die beiden Hotfix-Abläufe werden neu geplant.

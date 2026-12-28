@@ -139,6 +139,16 @@ try
     Check(!filters.Apply(view,x=>"Test").Any(),"unknown not zero");
     filters=new(){Column=1,Descending=true,Name="es"};
     Check(filters.Apply(view,x=>"TEST").First().Key.Item==2,"descending substring");
+    string Gear(uint item)=>item==1?"Ring of Fending":"Band of Fending";
+    foreach(string pattern in new[]{"* of Fending","rINg*","B* OF Fending","of fen","* of Casting"})
+    {
+        var result=new Filters{Name=pattern}.Apply(view,Gear).Select(d=>d.Key.Item);
+        Check(result.SequenceEqual(new uint[]{1,2}.Where(i=>Search.Match(Gear(i),pattern)).OrderBy(Gear)),"material list matches picker "+pattern);
+    }
+    var gearFilter=new Filters{Name="* of Fending",Column=1,Descending=true};
+    Check(gearFilter.Apply(view,Gear).Select(d=>d.Key.Item).SequenceEqual(new uint[]{2,1}),"wildcard keeps descending demand");
+    gearFilter.Numbers[2].Mode=2;
+    Check(gearFilter.Apply(view,Gear).Single().Key.Item==1,"wildcard retains numeric filter and unknown handling");
     var phase3 = new Phase { Id=id, Name="p", Materials=[new(1,10)], Steps=[new(){Name="s",Materials=[new(1,8)]}] };
     var portions=view.Portions(new(new(null,id),phase3),new(new(null,id),false,[])).ToList();
     Check(portions.Count==2 && portions.Sum(x=>x.Quantity)==10 && portions.Sum(x=>x.Credit)==4,"phase shares without reuse");
