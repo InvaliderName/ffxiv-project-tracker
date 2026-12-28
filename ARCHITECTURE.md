@@ -134,7 +134,7 @@ Pro Instanz, Phase, konkreter Item-ID und Qualitätsregel (HQ, NQ, beliebig) bes
 
 Offene Phase = Gesamtbedarf minus Zuordnungen abgeschlossener Steps. Geschlossene Phase = null Rest und alle Steps geschlossen. Nur bei vorhandenen, vollständig erledigten Steps mit vollständiger Abdeckung ist ein automatischer Phasenabschluss möglich. Unverteilter Rest bleibt sonst offen. Phasen und Steps jederzeit wieder öffnen und korrigieren können. Inventarbewegungen ändern niemals Fortschritt. Bei der Bestandszuweisung exklusive Qualitätsanforderungen zuerst bedienen und denselben Bestand innerhalb der Berechnung nur einmal verwenden.
 
-### Einzelnes Projekt bearbeiten (Kern ab 2.6, vollständige Oberfläche geplant)
+### Einzelnes Projekt bearbeiten (Kern ab 2.6)
 
 Änderungen an Name, Phasen, Steps und Mengen eines Projekts sollen nur für dieses Projekt gelten. Das ursprüngliche Preset und weitere Projekte bleiben unverändert. Die referenzierte Vorlagenversion bleibt als Vergleichsbasis erhalten. Bei späteren Preset-Updates müssen lokale Anpassungen erkennbar bleiben. Konflikte dürfen erst nach einer ausdrücklichen Entscheidung aufgelöst werden. Der Kern ist in 2.6 umgesetzt.
 
@@ -248,7 +248,7 @@ In layout-0.json (Vorlagen) bzw. dem Charakterlayout bleiben Folders und InFolde
 
 Windows.cs ruft Begin direkt oder über [Dalamud 15.0.5.0 WindowHost](https://github.com/goatcorp/Dalamud/blob/15.0.5.0/Dalamud/Interface/Windowing/WindowHost.cs) auf. Beide verwenden die native ImGui-Titelleiste. Die Submodule führen über gc-cimgui ecd32e5 zu gc-imgui 33d28f5 (1.88). [Anordnung](https://github.com/goatcorp/gc-imgui/blob/33d28f5aa3a8e81aac1fd5843c6476c6175856c0/imgui.cpp) und [Trefferflächen](https://github.com/goatcorp/gc-imgui/blob/33d28f5aa3a8e81aac1fd5843c6476c6175856c0/imgui_widgets.cpp) sind verschieden. Rechts liegen die Symbolzentren eine Schriftgröße auseinander. Die normalen Rechtecke sind je eine Schriftgröße plus zweimal FramePadding.X breit. Bei 9 × Skalierung ergibt das 18 × Skalierung Überschneidung. Einklappen wird zuerst verarbeitet. Der Hover-Kreis ist kleiner als die bisherige Trefferfläche. Extrem beschnittene Fenster können eine verkleinerte X-Fläche besitzen.
 
-Für benachbarte native Buttons setzt Windows.cs nur während der Fensterhülle das horizontale FramePadding auf null. Damit grenzen die normalen Rechtecke direkt aneinander. Der native Titel und die Symbole rücken an den Rand. Vertikale Abstände und der Inhalt behalten ihre bisherigen Werte. Kein eigener Hit-Test, keine Änderung an ImGui oder Dalamud. Lokaler API-Build mit 518 erfolgreichen Prüfungen. Die tatsächliche Mausinteraktion bleibt manuell zu prüfen.
+Für benachbarte native Buttons setzt Windows.cs nur während der Fensterhülle das horizontale FramePadding auf null. Damit grenzen die normalen Rechtecke direkt aneinander. Der native Titel und die Symbole rücken an den Rand. Vertikale Abstände und der Inhalt behalten ihre bisherigen Werte. Kein eigener Hit-Test, keine Änderung an ImGui oder Dalamud. Lokaler API-Build mit 518 erfolgreichen Prüfungen. Der Nutzer bestätigte die Mausinteraktion am 28.12.2026 in [HF-02](WORKSPACE_HOTFIX_TESTPLAN.md).
 
 ### Hauptnavigation 0.3.6.1
 

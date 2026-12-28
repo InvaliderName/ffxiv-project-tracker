@@ -2,7 +2,7 @@
 
 Dalamud-Plugin für eigene FFXIV-Projekte. Das Plugin liest Fortschrittsziele und optionale Inventardaten. Spielaktionen bleiben manuell.
 
-[Hotfix-Prüfung 0.3.6.1](WORKSPACE_HOTFIX_TESTPLAN.md) · [Abnahme 0.3.6.0](WORKSPACE_TESTPLAN.md) · [Umsetzung](WORKSPACE_PROGRESS.md)
+[Roadmap](ROADMAP.md) · [Nutzerabnahme 0.3.6.1 bestanden](WORKSPACE_HOTFIX_TESTPLAN.md) · [Abnahme 0.3.6.0](WORKSPACE_TESTPLAN.md) · [Umsetzung](WORKSPACE_PROGRESS.md)
 
 [Hotfix 0.3.5.3 · abgenommen](UI_INTEGRATION_HOTFIX_TESTPLAN.md) · [Abgeschlossene UI-Abnahme](UI_INTEGRATION_TESTPLAN.md) · [Funktionsmatrix](UI_INTEGRATION_MATRIX.md) · [Integrationsstand](UI_INTEGRATION_PROGRESS.md)
 
@@ -64,7 +64,7 @@ Lizenz AGPL-3.0-only. Der Quellstand gehört zum jeweiligen Release-Tag. Keine �
 
 ## Entwicklung 3.1
 
-[Verbindlicher Entwurf](docs/design/Project-Tracker-Design.html) · [Entwicklungsstand](PHASE_3_1_PROGRESS.md). Die HTML-Datei lässt sich offline öffnen. Das Plugin zeichnet nativ über ImGui. Die Testversion ist veröffentlicht. Die Ingame-Abnahme steht aus.
+[Historischer Entwurf 3.1](docs/design/Project-Tracker-Design.html) · [Entwicklungsstand](PHASE_3_1_PROGRESS.md). Die HTML-Datei lässt sich offline öffnen. Das Plugin zeichnet nativ über ImGui. Die aktuelle Oberfläche ist mit 0.3.6.1 abgenommen.
 
 Unter Einstellungen → Darstellung schaltet die globale Wahl Hybrid (Standard), Hierarchie oder Abschnitte sofort zwischen Instanzdetail, Baum und Karten um. Sie gilt auch für Entwürfe. Im schmalen Hybridfenster öffnet die Auswahl oben die Instanzliste.
 

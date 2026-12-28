@@ -2,6 +2,8 @@
 
 ## 0.3.6.1 – 2026-12-28
 
+[HF-01 und HF-02](WORKSPACE_HOTFIX_TESTPLAN.md) am 28.12.2026 nutzerseitig bestanden. Die Korrekturen an Navigation und Titelleiste sind abgenommen.
+
 - Bibliothek öffnet den zuletzt verwendeten Bereich ohne Ansichtswechsel. Arbeitsbereich kehrt aus Einstellungen und Diagnose zum aktuellen Projekt oder zur Vorlage zurück.
 - Bei rechts nebeneinander angeordneten Titelleistenbuttons überlappen sich die regulären Trefferflächen von Einklappen und Schließen nicht mehr.
 

@@ -1,6 +1,8 @@
 # Prüfstand und bekannte Einschränkungen
 
-**0.3.1.1 · Sichtprüfung offen.** In 0.3.1.0 fehlte bei einer abgeschlossenen Instanz die visuelle Trennung der Ebenen. Korrektur in Ansicht und Editor im Spiel gegen die HTML-Referenz prüfen, auch mit langen Namen und UI-Skalierung.
+**Stand 28.12.2026 · 0.3.6.1.** UI-Integration und Arbeitsbereich einschließlich der Korrekturen sind [abgenommen](WORKSPACE_HOTFIX_TESTPLAN.md). Frühere Prüfanweisungen und Statusangaben zu abgelösten Oberflächen dokumentieren den damaligen Stand. Sie sind keine aktuellen Abnahmeaufgaben. Unabhängige Befunde bleiben dokumentiert.
+
+**0.3.1.1 · Historische Sichtprüfung.** In 0.3.1.0 fehlte bei einer abgeschlossenen Instanz die visuelle Trennung der Ebenen. Korrektur in Ansicht und Editor im Spiel gegen die HTML-Referenz prüfen, auch mit langen Namen und UI-Skalierung.
 
 ## Phase 3 · technische Testversion
 
@@ -160,7 +162,7 @@ Reale Schrift, Hover, Scrollen und Laufzeit bei vollständig geöffnetem Großpr
 
 Am 27.12.2026 im geprüften Umfang abgenommen. [Nutzerergebnisse](WINDOW_MANAGEMENT_TESTPLAN.md#nutzerabnahme-0335) · [Codeeinordnung](WINDOW_MANAGEMENT.md#einordnung-der-nutzerabnahme). Die vier Korrekturen sind bestätigt.
 
-- **WM-08** bleibt fehlgeschlagen und bewusst zurückgestellt. Direct Selection entfällt im geplanten UI Refinement. Sidebar und Popover bleiben.
+- **WM-08** bleibt fehlgeschlagen und bewusst zurückgestellt. Direct Selection wurde im UI Refinement entfernt. Sidebar und Popover bleiben.
 - **WM-19** · Escape öffnete das Spielmenü bei offenem Preseteditor. Auslöser ungeklärt. Wiederöffnung von Pop-outs ist an drei Einstellungen gebunden. Deren Zustand beim Test ist unbekannt.
 - **WM-26** · Bei „Enable multi-monitor windows“ konnte ein Klick auf X den Fokus und den Mauszeiger zurück ins Spiel versetzen. Nach Abschalten der FFXIV-Mausbegrenzung schloss das externe Fenster auch im Wiederholungstest sofort. Interne Ursache offen, kein Plugin-Defekt nachgewiesen. Monitorwegfall und bei WM-27 der Auflösungswechsel wurden bewusst ausgelassen.
 - **WM-29** · Keine separate Sicherungsfrage beobachtet. Backup-Dateien vorhanden, Prüfung des konkreten Vorzustands anhand von Zeit und Inhalt offen.
@@ -178,7 +180,7 @@ Ohne aktive Eingabe trat eine `System.AccessViolationException` auf. Im sichtbar
 
 Project Tracker erschien im sichtbaren Ausschnitt nicht. ReShade blieb installiert und aktiv. Nach dem Neustart konnte der Nutzer die Tests abschließen, ohne einen weiteren Absturz zu melden. Das TSpack liegt gesichert beim Nutzer und wurde nicht analysiert. Ursache ungeklärt, kein Zusammenhang mit Project Tracker oder ReShade nachgewiesen. Kein bestätigter reproduzierbarer Plugin-Fehler. Bei Wiederholung gegebenenfalls gesondert untersuchen.
 
-## UI Refinement · vor Nutzerabnahme
+## UI Refinement · historischer Prüfstand vor der UI-Integration
 
 WM-08 bleibt historisch fehlgeschlagen. Die Bedienvariante ist im Entwicklungsstand entfernt, die beiden verbleibenden Varianten und der Rückfall alter Einstellungen benötigen Nutzerprüfung. Der neue Entwurfsschutz einschließlich Escape und der Wechsel zwischen Dialog- und Editorfokus sind ingame offen.
 
@@ -201,9 +203,3 @@ Beim Beispiel „Create Project“ rufen der Button und das Vorlagen-Kontextmen�
 Untersuchung 28.12.2026 · WindowFlow.Take verbraucht eine Anforderung vor Begin. Hauptfenster, Navigation und Pop-outs verwenden SetNextWindowFocus. Für aktive Editoren und Dialoge verwendet Windows.cs BringToFront. In der lokal geprüften Dalamud-Version 15.0.5.0 setzt Window.BringToFront bei geöffnetem Fenster RequestFocus. WindowHost.DrawInternal gibt dies einmal an SetNextWindowFocus weiter und löscht die Anforderung. Der Tracker prüft bei verwalteten Fenstern im selben Frame zusätzlich IsWindowFocused und setzt ggf. SetWindowFocus. ObserveOwner reagiert auf einen erneut fokussierten gesperrten Aufrufer eines Dialogs.
 
 Ein späterer Fokuswechsel wäre bei frei bedienbaren Fenstern damit nicht von einem absichtlichen Wechsel unterscheidbar. Weder ein solcher Ablauf noch ein allgemeiner Dalamud-Fehler ist nachgewiesen. Keine Änderung der Fokussteuerung. Beim nächsten zufälligen Auftreten wären Aufrufer, Zielfenster, Zeitpunkt (Öffnen oder Speichern), Monitor und Reaktion auf Tastatureingabe hilfreich.
-
-## WS-03 · Titelleiste
-
-Nutzerbeobachtung in 0.3.6.0 beim Bewegen zwischen X und Einklappen. Gelegentlich wirkt die jeweils benachbarte Schaltfläche aktiv. [Workspace-Abnahme](WORKSPACE_TESTPLAN.md) abgeschlossen. Überlappung im Code bestätigt und lokal korrigiert, tatsächliches Hover- und Klickverhalten in beiden Richtungen noch nutzerseitig zu prüfen. Die Reihenfolge bevorzugt Einklappen und erklärt für sich allein keine umgekehrte Priorität.
-
-[HF-01 und HF-02](WORKSPACE_HOTFIX_TESTPLAN.md) für 0.3.6.1 sind die einzigen offenen Nutzerprüfungen dieses Auftrags.

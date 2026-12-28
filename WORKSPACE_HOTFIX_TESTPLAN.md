@@ -1,5 +1,7 @@
 # Project Tracker 0.3.6.1 · Navigation und Titelleiste
 
+**Abgeschlossen am 28.12.2026.** Beide Abläufe wurden vom Nutzer ingame mit 0.3.6.1 geprüft und bestanden. Die folgenden Schritte dokumentieren die durchgeführte Abnahme. Keine Nachtests offen.
+
 Ein Nutzerablauf nach dem Update. WS-01 bis WS-03 bleiben abgeschlossen. Mit /ptracker starten, ohne laufende Bearbeitung. Ein vorhandenes, nicht archiviertes Testprojekt und eine eigene Testvorlage genügen. Für die Rückkehr ins Hauptfenster ein noch nicht ausgelagertes Projekt nehmen. „Projekte immer in eigenen Fenstern öffnen“ bei Bedarf vorübergehend ausschalten und den alten Wert merken.
 
 ## HF-01 · Kontext und Entwurf behalten
@@ -17,5 +19,5 @@ Ursprüngliche Fensteroption wiederherstellen und bei Bedarf das Projekt erneut 
 
 | ID | Status Nutzerprüfung | Datum und Ist | Abweichungen und Hinweise |
 |---|---|---|---|
-| HF-01 | Nicht begonnen | offen | offen |
-| HF-02 | Nicht begonnen | offen | offen |
+| HF-01 | Bestanden | 28.12.2026 · Navigation und Entwurfsschutz bestätigt. Die Rückfrage verhinderte den direkten Wechsel zur Diagnose bei ungespeicherten Änderungen. | Erwartetes Schutzverhalten. |
+| HF-02 | Bestanden | 28.12.2026 · Schließen und Einklappen reagierten entsprechend der sichtbaren Mausposition. | Auffälligkeit aus WS-03 behoben. |
