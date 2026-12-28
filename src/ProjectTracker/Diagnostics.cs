@@ -18,7 +18,8 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     private Layout layout = null!, catalog = null!;
     private readonly HashSet<Guid> detached = [];
     private Guid selected, template;
-    private bool selectProjects,geometryChanged,loadWarning;
+    private int mainPage;
+    private bool geometryChanged,loadWarning;
     private bool navigator, initialized, dirty;
     private string notice = "";
     private Dictionary<uint,string>? names;
@@ -80,7 +81,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             flow.Focus(new(WindowKind.Project,id));
             dirty = true;
         }
-        else { selected = id; ShowMain(); selectProjects=true; }
+        else { selected = id; ShowMain(); mainPage=0; }
         if (!settings.Remember) layout.Expanded.Remove(id);
     }
 
@@ -93,7 +94,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     {
         projects.Clear(); presets.Clear(); detached.Clear();
         boardQueries.Clear(); totalEdits.Clear(); hoverId=0;
-        selected = template = default;
+        selected = template = default; mainPage=0;
         flow.Clear(); lastFrame.Clear(); running.Clear(); geometryChanged=false;
         initialized = dirty = navigator = false;
         notice = "";
@@ -139,7 +140,8 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
         }
         if (!initialized) Load();
         if (!Open && !settings.Remember && selected!=Guid.Empty) layout.Expanded.Remove(selected);
-        if (Open) Window(new(WindowKind.Main),"Project Tracker",ref Open, () =>
+        var main=new WindowId(WindowKind.Main);
+        if (Open) Window(main,"Project Tracker",ref Open, () =>
             Switcher("main",
                 (Word("Projects"), () =>
                 {
@@ -160,21 +162,42 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
                     (Word("Built-in"), () => Text(Word("No built-in presets in this version."))))),
                 (Word("Settings"), Appearance),
                 (Word("Diagnostics"), () => Report())));
+        if(!Open && Editing(main))
+        {
+            Open=true;
+            Leave(()=>Open=false);
+        }
         if (settings.Separate && navigator)
             Window(new(WindowKind.Navigation),Word("Project navigation"),ref navigator, () => Navigation(false,true));
         foreach (var id in detached.ToArray())
         {
             if (!projects.TryGetValue(id,out var p)) continue;
             bool show = true;
-            Window(new(WindowKind.Project,id),p.Name, ref show, () => ProjectView(p,true));
-            if (!show) { detached.Remove(id); dirty = true; }
+            var window=new WindowId(WindowKind.Project,id);
+            Window(window,p.Name,ref show,()=>
+            {
+                if(Editing(window))DrawEditor(editor!);
+                else ProjectView(p,true);
+            });
+            if(!show)
+            {
+                void CloseProject(){detached.Remove(id);dirty=true;}
+                if(Editing(window))Leave(CloseProject);
+                else CloseProject();
+            }
         }
-        DrawEditor();
-        if(dialog is {} active)
+        if(dialog is {} active)DrawDialog(active);
+        // Open on the next frame so the original Escape cannot cancel this prompt.
+        if(dialog==null && editor is { ConfirmClose: {} decision } draft)
         {
-            DrawDialog(active);
-            if(dialog==null && active.Owner.Kind is WindowKind.ProjectEditor or WindowKind.PresetEditor && editor==null)
-                ReturnFocus(editorOwner);
+            draft.ConfirmClose=null;
+            ConfirmDraftClose(draft,decision);
+        }
+        if(dialog==null && resume is {} continuation)
+        {
+            resume=null;
+            try { continuation(); }
+            catch(Exception ex){notice=ex.Message;}
         }
         if(geometryChanged && !ImGui.IsMouseDown(ImGuiMouseButton.Left)) { dirty=true; geometryChanged=false; }
         if (dirty)
@@ -259,7 +282,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
                 if(natural>span)Tip(title);
                 if(click)
                 {
-                    if (preset) template=id; else OpenProject(id);
+                    Leave(()=>{if (preset) template=id; else OpenProject(id);});
                     if (map.InFolder.ContainsKey(id)) ImGui.CloseCurrentPopup();
                 }
                 if (!ImGui.BeginPopupContextItem("operations")) return;
@@ -281,7 +304,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
         if (!vertical) ImGui.BeginChild("strip",new Vector2(0,ImGui.GetFrameHeightWithSpacing()+ImGui.GetStyle().ScrollbarSize),false,ImGuiWindowFlags.HorizontalScrollbar);
         try
         {
-            if (Btn(preset ? Word("+ Preset") : Word("+ Project"))) NewDocument(preset);
+            if (Btn(preset ? Word("+ Preset") : Word("+ Project"))) Leave(()=>NewDocument(preset));
             if (!vertical) Same();
             if (Btn(Word("+ Folder"))) Ask(WindowKind.NewFolder,Word("Folder name"),"",name => { map.Folders.Add(new(Guid.NewGuid(),name)); dirty=true; });
             foreach (var f in map.Folders.ToArray())
@@ -313,6 +336,5 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     partial void Actions(Guid id,bool preset);
     partial void ProjectView(Project p,bool pop);
     partial void PresetView(Preset d);
-    partial void DrawEditor();
     partial void Report();
 }

@@ -51,11 +51,22 @@ internal static class WindowTests
         var ids=Enum.GetValues<WindowKind>().Select(k=>new WindowId(k,one.Project).Key).ToArray();
         check(ids.Distinct().Count()==ids.Length,"unique window keys across roles");
         check(one.Key=="PT"+one.Project.ToString("N") && one.Key!=two.Key && new WindowId(WindowKind.Navigation).Key=="PTnav","legacy popout and navigation keys");
-        var editor=new WindowId(WindowKind.ProjectEditor);
-        var preset=new WindowId(WindowKind.PresetEditor);
+        var editor=EditWorkspace.Owner(one.Project,false);
+        var preset=EditWorkspace.Owner(null,false);
+        check(editor==preset && editor.Kind==WindowKind.Main,"preset and docked project edit in main workspace");
+        check(EditWorkspace.Owner(one.Project,true)==one,"edit stays in original pop-out");
+        check(EditWorkspace.Owner(null,true)==preset,"new documents use main workspace");
+        check(!EditWorkspace.NeedsDecision(baseline,Capture()),"unchanged draft needs no prompt");
+        check(EditWorkspace.NeedsDecision(baseline,DraftStamp.Capture("changed",def,inventory)),"guard navigation on dirty draft");
+        int switches=0;
+        var leave=new DraftExit(()=>switches++);
+        check(switches==0,"pending navigation waits for save or discard");
+        leave.Complete()?.Invoke();
+        leave.Complete()?.Invoke();
+        check(switches==1,"navigation consumed once including backup confirmation");
         var picker=new WindowId(WindowKind.Materials);
         check(!editor.Size.Compact && !picker.Size.Compact && new WindowId(WindowKind.EditMaterial).Size.Compact && new WindowId(WindowKind.NewInstance).Size.Compact,"compact dialogs vs workspaces");
-        foreach(var owner in new[]{editor,preset,one})
+        foreach(var owner in new[]{editor,new WindowId(WindowKind.Navigation),one})
         {
             var route=new WindowFlow();
             route.Open(WindowKind.Merge,"Merge",()=>{},owner);
@@ -117,7 +128,7 @@ internal static class WindowTests
         Bounds main=new(0,0,1280,720),second=new(-1920,0,1920,1080),valid=new(-1550,70,900,520);
         check(WindowPlacement.Screen(valid,[main,second])==second && WindowPlacement.Fit(valid,editor.Size,1,second)==valid,"negative monitor coordinates preserved");
         check(WindowPlacement.Fit(valid,editor.Size,1,main).X==0,"removed monitor");
-        check(WindowPlacement.Fit(new(5,5,1,1),editor.Size,2,main)==new Bounds(5,5,1080,680),"scaled minimum");
+        check(WindowPlacement.Fit(new(5,5,1,1),editor.Size,2,main)==new Bounds(5,5,880,580),"scaled minimum");
         check(WindowPlacement.Fit(null,editor.Size,2,new(0,0,400,240))==new Bounds(0,0,400,240),"small display limits");
         check(!WindowPlacement.Valid(new(float.NaN,2,4,5))&&!WindowPlacement.Valid(new(1,2,-1,10)),"invalid bounds ignored");
         var l=new Layout();
@@ -125,11 +136,11 @@ internal static class WindowTests
         l.Windows.Add(one.Project);l.Expanded[one.Project]=new(){{two.Project,true}};
         l.Save(root,42);
         var restored=Layout.Load(root,42);
-        restored.Geometry[two.Key]=main;restored.Geometry[editor.Key]=valid;restored.Geometry[preset.Key]=second;
+        restored.Geometry[two.Key]=main;restored.Geometry[editor.Key]=valid;restored.Geometry["PT.PresetEditor"]=second;
         restored.Save(root,42);
         var next=Layout.Load(root,42);
         check(next.Geometry[one.Key]==valid&&next.Geometry[two.Key]==main&&next.Geometry["PTnav"].Width==300,"preserve existing geometry when adding keys");
-        check(next.Geometry[editor.Key]!=next.Geometry[preset.Key] && next.Windows.Single()==one.Project && next.Expanded[one.Project][two.Project],"independent editors and preserved UI state");
+        check(next.Geometry[editor.Key]==valid && next.Geometry["PT.PresetEditor"]==second && next.Windows.Single()==one.Project && next.Expanded[one.Project][two.Project],"legacy bounds inert and workspace state preserved");
         check(File.Exists(Path.Combine(root,"layout-42.json.bak")),"verified layout write retains backup");
     }
 }

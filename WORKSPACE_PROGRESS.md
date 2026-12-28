@@ -13,3 +13,9 @@
 1. A · Integrierten Modus, Wechsel- und Entwurfsschutz implementieren und automatisiert prüfen.
 2. B · Native Library im ImGuiLab ab a8fd5ac bereitstellen. Vor produktiver Übernahme visuelle Freigabe einholen. Danach eine Library, Baum, Drag & Drop, Keep Library Open und Pop-out-Anbindung, alte Navigation entfernen.
 3. C · Kompakte Abnahme entlang eines Testdatenbestands, Gesamtbuild, Paket und Kanal prüfen, veröffentlichen. Keine separaten Tracker-Zwischenreleases.
+
+## A · auf Basis 05730a8
+
+Editor direkt im Arbeitsbereich umgesetzt. Ein Draft mit SaveDraft, Issues und vorhandenen Sicherungen. Bei X, Cancel, angenommenem Escape, Tabwechsel oder konkurrierender Bearbeitung bleibt der Entwurf bis zur Entscheidung erhalten. Picker, Gruppen und Vergleiche nutzen den Arbeitsbereich als Besitzer. Alte Fensteridentitäten für beide Editoren entfernt. Inaktive gespeicherte Geometrien werden ignoriert. Scrollpositionen verschiedener Baumcontainer werden nicht erzwungen. Keine Änderung der Fachmodelle.
+
+Lokal gegen API 15 gebaut, alle 484 Checks erfolgreich. Geänderte Fensterprüfungen und sieben zusätzliche Prüfungen für Besitzer, Änderungsprüfung und einmalige Fortsetzung. Kein Ingame-Nachweis. Bisherige Navigation nur bis Paket B im Quellstand. Kein Tracker-Release. Nächster Schritt native Library-Vorschau in ImGuiLab und gezielte Freigabe.

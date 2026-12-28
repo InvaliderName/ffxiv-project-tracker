@@ -101,8 +101,7 @@ internal sealed partial class Tracker
     private void Switcher(string id,params (string Name,Action Body)[] items)
     {
         uint key=ImGui.GetID(id);
-        int selected=activeTabs.GetValueOrDefault(key);
-        if(id=="main" && selectProjects) {selected=0;selectProjects=false;}
+        int selected=id=="main"?mainPage:activeTabs.GetValueOrDefault(key);
         ImGui.PushID(id);
         try
         {
@@ -113,14 +112,24 @@ internal sealed partial class Tracker
                 string name=items[i].Name;
                 float w=(Canvas.Here().Length(name)+(width<=850*Lab.Scale?18:30))*Lab.Scale;
                 if(used>0 && used+w+Gap<=width) {Same(); used+=Gap;} else used=0;
-                if(Lab.Tab("tab"+i,name,w/Lab.Scale,i==selected,id=="main"?Lab.Size.Tab:32)) selected=i;
+                if(Lab.Tab("tab"+i,name,w/Lab.Scale,i==selected,id=="main"?Lab.Size.Tab:32))
+                {
+                    if(id=="main")
+                    {
+                        int target=i;
+                        if(target!=mainPage)Leave(()=>mainPage=target);
+                        selected=mainPage;
+                    }
+                    else selected=i;
+                }
                 used+=w;
             }
             activeTabs[key]=selected;
             ImGui.SetCursorPosX(left);
             if(id=="project" && selected==0 && width-used>Unit*34) Lab.Same(10);
             else if(id=="main"||Lab.Size.Spacing==3) Lab.Gap();
-            items[selected].Body();
+            if(id=="main" && Editing(drawing))DrawEditor(editor!);
+            else items[selected].Body();
         }
         finally { ImGui.PopID(); }
     }

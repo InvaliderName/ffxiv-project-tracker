@@ -12,7 +12,6 @@ internal sealed partial class Tracker
     private readonly Dictionary<WindowId,int> lastFrame=[];
     private readonly List<Bounds> screens=[];
     private readonly Dictionary<WindowId,Bounds> running=[];
-    private static WindowId EditorId(Draft d)=>new(d.Template?WindowKind.PresetEditor:WindowKind.ProjectEditor);
     private void ShowDialog(WindowKind kind,string title,Action body,WindowId? owner=null)
         =>flow.Open(kind,title,body,owner??drawing);
     public void ShowMain(){Open=true;flow.Focus(new(WindowKind.Main));}
@@ -30,7 +29,6 @@ internal sealed partial class Tracker
         WindowKind.Main=>Open,
         WindowKind.Project=>detached.Contains(id.Project),
         WindowKind.Navigation=>navigator && settings.Separate,
-        WindowKind.ProjectEditor or WindowKind.PresetEditor=>editor!=null && id==EditorId(editor),
         _=>false
     };
 
@@ -55,15 +53,15 @@ internal sealed partial class Tracker
         }
     }
 
-    // Only the active dialog participates in Dalamud's close-hotkey arbitration.
+    // The editing workspace and dialogs participate in close-hotkey arbitration.
     private sealed class DialogHost() : Dalamud.Interface.Windowing.Window("Project Tracker")
     {
         public Action? Content;
         public override void Draw()=>Content?.Invoke();
     }
 
-    private readonly Dalamud.Interface.Windowing.WindowSystem dialogSystem=new(),editorSystem=new();
-    private DialogHost? editorHost;
+    private readonly Dalamud.Interface.Windowing.WindowSystem dialogSystem=new(),workspaceSystem=new();
+    private DialogHost? workspaceHost;
     private static DialogHost CreateHost(Dalamud.Interface.Windowing.WindowSystem system)
     {
         var window=new DialogHost { DisableWindowSounds=true, DisableFadeInFadeOut=true,
@@ -124,8 +122,8 @@ internal sealed partial class Tracker
             else if(first) ImGui.SetNextWindowSize(new Vector2(fit.Width,fit.Height),ImGuiCond.FirstUseEver);
         }
         bool blocked=dialog!=null && dialog.Id!=id;
-        bool isEditor=!blocked && id.Kind is WindowKind.ProjectEditor or WindowKind.PresetEditor;
-        if(isEditor)managed=editorHost??=CreateHost(editorSystem);
+        bool isEditor=!blocked && Editing(id);
+        if(isEditor)managed=workspaceHost??=CreateHost(workspaceSystem);
         if(request)
         {
             ImGui.SetNextWindowCollapsed(false);
@@ -153,9 +151,15 @@ internal sealed partial class Tracker
                     Render(true);
                     managed.RespectCloseHotkey=allowClose && (!isEditor || CanCloseEditor());
                 };
-                try { (isEditor?editorSystem:dialogSystem).Draw(); }
+                try { (isEditor?workspaceSystem:dialogSystem).Draw(); }
                 finally { managed.Content=null; }
                 show=managed.IsOpen;
+                if(isEditor && !show && ImGui.IsKeyPressed(ImGuiKey.Escape,false))
+                {
+                    // Escape exits edit mode only. X may also close the workspace.
+                    show=true;
+                    if(Editing(id) && dialog==null && editor!.ConfirmClose==null && CanCloseEditor())Leave();
+                }
                 if(!show){lastFrame.Remove(id);running.Remove(id);}
                 return;
             }

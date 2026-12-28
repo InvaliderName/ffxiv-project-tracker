@@ -16,31 +16,84 @@ internal sealed partial class Tracker
         public InventoryOptions Inventory = project?.SnapshotCopy().Inventory ?? new();
         public List<string> Errors = [];
         public DraftStamp? Initial;
-        public bool ConfirmClose,SaveRequested;
+        public DraftExit? ConfirmClose,SaveRequested;
+        public int PreviousPage;
         public DraftStamp Snapshot()=>DraftStamp.Capture(Name,Data,Inventory);
     }
     private Draft? editor;
     private Action? deferred;
-    private void Start(Draft draft)
+    private Action? resume;
+    private bool Editing(WindowId id)=>editor!=null && editorOwner==id;
+    private void Change(Action next)
     {
-        if(editor!=null)
+        var owner=drawing;
+        Leave(()=>
         {
-            flow.Focus(EditorId(editor));
-            if(draft.Project?.Id==editor.Project?.Id && draft.Template==editor.Template &&
-                (draft.Project!=null || draft.Data.Id==editor.Data.Id)) return;
-            throw new InvalidOperationException(Word("Save or cancel the open draft first."));
+            var previous=drawing;
+            drawing=owner;
+            try { next(); }
+            finally { drawing=previous; }
+        });
+    }
+    private void Leave(Action? next=null)
+    {
+        if(editor is not {} e){next?.Invoke();return;}
+        var exit=new DraftExit(next);
+        if(EditWorkspace.NeedsDecision(e.Initial,e.Snapshot()))e.ConfirmClose=exit;
+        else Finish(e,exit);
+    }
+    private void Finish(Draft e,DraftExit? exit=null,bool saved=false)
+    {
+        if(editor!=e)return;
+        if(!saved && editorOwner.Kind==WindowKind.Main && e.Project==null && (!e.Template || !presets.ContainsKey(e.Data.Id)))
+            mainPage=e.PreviousPage;
+        var id=e.Project?.Id??e.Data.Id;
+        if(e.Project!=null || e.Template && presets.ContainsKey(id))
+        {
+            var state=e.Template?catalog:layout;
+            var data=e.Template?presets[id]:projects[id].Definition;
+            if(selection.TryGetValue(Guid.Empty,out var instance) && data.Instances.Any(x=>x.Id==instance))
+                selection[id]=instance;
+            if(layout.Expanded.TryGetValue(Guid.Empty,out var expanded))
+            {
+                var valid=new Structure(data).Nodes.Select(x=>x.Id).ToHashSet();
+                state.Expanded[id]=expanded.Where(x=>valid.Contains(x.Key)).ToDictionary();
+                dirty|=settings.Remember;
+            }
         }
         layout.Expanded.Remove(Guid.Empty);
+        selection.Remove(Guid.Empty);
+        editor=null;
+        ResetLinks();
+        dragging=null;
+        resume=exit?.Complete();
+        if(resume==null && (!saved || e.Template || e.Project!=null))ReturnFocus(editorOwner);
+    }
+    private void Start(Draft draft)
+    {
+        if(editor!=null)throw new InvalidOperationException(Word("Save or cancel the open draft first."));
+        draft.PreviousPage=mainPage;
+        var id=draft.Project?.Id??draft.Data.Id;
+        editorOwner=EditWorkspace.Owner(draft.Project?.Id,detached.Contains(id));
+        if(editorOwner.Kind==WindowKind.Main)
+        {
+            Open=true;
+            mainPage=draft.Template?1:0;
+            if(draft.Project!=null)selected=id;
+            if(draft.Template && presets.ContainsKey(id))template=id;
+        }
+        var state=draft.Template?catalog:layout;
+        layout.Expanded[Guid.Empty]=new(state.Expanded.GetValueOrDefault(id)??[]);
+        selection[Guid.Empty]=selection.GetValueOrDefault(id);
         ResetLinks(); structureSearch="";
-        editorOwner=dialog?.Owner??drawing;
         draft.Initial=draft.Snapshot();
         editor=draft;
         flow.Close(true);
-        flow.Focus(EditorId(draft));
+        flow.Focus(editorOwner);
     }
     partial void ClearSession()
     {
-        editor=null; deferred=null; selection.Clear(); filters.Clear(); comparison.Clear();
+        editor=null; resume=null; deferred=null; selection.Clear(); filters.Clear(); comparison.Clear();
         groupOrder.Clear();
         ClearReport();
     }
@@ -84,77 +137,81 @@ internal sealed partial class Tracker
     }
     partial void Actions(Guid id,bool preset)
     {
-        if (preset)
+        if(preset)
         {
-            var d=presets[id];
-            if (ImGui.MenuItem(Word("Create Project"))) FromPreset(d);
-            if (ImGui.MenuItem(Word("Edit"))) EditPreset(d);
-            if (ImGui.MenuItem(Word("Rename"))) Ask(WindowKind.RenamePreset,Word("Preset name"),d.Name,name=>SavePreset(d with { Name=name }));
-            if (ImGui.MenuItem(Word("Duplicate"))) EditPreset(d.Duplicate(d.Name+Word(" (copy)")));
-            if (ImGui.MenuItem(Word("Delete"))) Ask(WindowKind.DeletePreset,Word("Delete preset ")+d.Name+Word("? Existing projects will remain available."),null,_=>
+            void PresetAction(string label,Action<Preset> apply)
+            {
+                if(ImGui.MenuItem(Word(label)))Change(()=>apply(presets[id]));
+            }
+            PresetAction("Create Project",FromPreset);
+            PresetAction("Edit",EditPreset);
+            PresetAction("Rename",d=>Ask(WindowKind.RenamePreset,Word("Preset name"),d.Name,name=>SavePreset(d with { Name=name })));
+            PresetAction("Duplicate",d=>EditPreset(d.Duplicate(d.Name+Word(" (copy)"))));
+            PresetAction("Delete",d=>Ask(WindowKind.DeletePreset,Word("Delete preset ")+d.Name+Word("? Existing projects will remain available."),null,_=>
             {
                 library.Delete(id,d.Version); presets.Remove(id); catalog.InFolder.Remove(id); dirty=true;
-            });
+            }));
             return;
         }
-        var p=projects[id];
-        if(p.Status!=ProjectStatus.Archived)
+        void ProjectAction(string label,Action<Project> apply)
         {
-            if(ImGui.MenuItem(Word("Edit Project"))) EditProject(p);
-            if(ImGui.MenuItem(Word("Rename"))) Ask(WindowKind.RenameProject,Word("Project name"),p.Name,name=>Keep(store.Save(p with { Name=name })));
-            if(ImGui.MenuItem(Word("Project Settings"))) ProjectSettings(p);
-            if(ImGui.MenuItem(Word("Reset Project"))) Ask(WindowKind.ResetProject,Word("Reset all progress and overrides for ")+p.Name+Word("? Current goals may complete again."),null,_=>Keep(store.Reset(p)));
+            if(ImGui.MenuItem(Word(label)))Change(()=>apply(projects[id]));
         }
-        if(ImGui.MenuItem(Word("Duplicate Project"))) { var copy=store.Duplicate(p); Keep(copy); OpenProject(copy.Id); }
-        if(ImGui.MenuItem(Word("Save as Preset"))) EditPreset(p.Definition.Duplicate(p.Name));
+        var current=projects[id];
+        if(current.Status!=ProjectStatus.Archived)
+        {
+            ProjectAction("Edit Project",EditProject);
+            ProjectAction("Rename",p=>Ask(WindowKind.RenameProject,Word("Project name"),p.Name,name=>Keep(store.Save(p with { Name=name }))));
+            ProjectAction("Project Settings",ProjectSettings);
+            ProjectAction("Reset Project",p=>Ask(WindowKind.ResetProject,Word("Reset all progress and overrides for ")+p.Name+Word("? Current goals may complete again."),null,_=>Keep(store.Reset(p))));
+        }
+        ProjectAction("Duplicate Project",p=>{var copy=store.Duplicate(p); Keep(copy); OpenProject(copy.Id);});
+        ProjectAction("Save as Preset",p=>EditPreset(p.Definition.Duplicate(p.Name)));
         if(ImGui.BeginMenu(Word("Set Status")))
         {
             try
             {
                 foreach(var status in Enum.GetValues<ProjectStatus>())
-                    if(status!=p.Status && ImGui.MenuItem(Word(status.ToString()))) Keep(store.ChangeStatus(p,status));
+                    if(status!=current.Status)ProjectAction(status.ToString(),p=>Keep(store.ChangeStatus(p,status)));
             }
             finally { ImGui.EndMenu(); }
         }
-        if(ImGui.MenuItem(Word("Delete Project"))) Ask(WindowKind.DeleteProject,Word("Delete project ")+p.Name+Word(" and its progress?"),null,_=>
+        ProjectAction("Delete Project",p=>Ask(WindowKind.DeleteProject,Word("Delete project ")+p.Name+Word(" and its progress?"),null,_=>
         {
             store.Delete(p); goals.Forget(id); projects.Remove(id); detached.Remove(id);
             layout.InFolder.Remove(id); layout.Expanded.Remove(id); dirty=true;
-        });
+        }));
     }
 
     private bool CanCloseEditor()=>dialog==null && !showLinks && !ImGui.IsAnyItemActive()
         && !ImGui.IsPopupOpen("",ImGuiPopupFlags.AnyPopup);
 
-    private void ConfirmDraftClose(Draft e)
+    private void ConfirmDraftClose(Draft e,DraftExit exit)
     {
         ShowDialog(WindowKind.UnsavedDraft,Word("Unsaved changes"),()=>
         {
             ImGui.TextWrapped(e.Name);
             ImGui.TextWrapped(Word("Save changes before closing?"));
             // Resume on the editor frame so nested backup questions have the editor as owner.
-            if(Primary(Word("Save"))) { e.SaveRequested=true; flow.Close(); return; }
+            if(Primary(Word("Save"))) { e.SaveRequested=exit; flow.Close(); return; }
             Flow(11);
-            if(Btn(Word("Discard"))) { editor=null; ResetLinks(); flow.Close(); return; }
+            if(Btn(Word("Discard"))) { flow.Close(); Finish(e,exit); return; }
             Flow(11);
             if(Cancel()) flow.Close();
-        },EditorId(e));
+        },editorOwner);
     }
 
-    partial void DrawEditor()
+    private void DrawEditor(Draft e)
     {
-        if(editor is not {} e) return;
-        // Never feed the initiating Escape into the confirmation drawn later this frame.
-        if(e.ConfirmClose && dialog==null)
+        if(e.SaveRequested is {} exit && dialog==null)
         {
-            e.ConfirmClose=false;
-            ConfirmDraftClose(e);
+            e.SaveRequested=null;
+            SaveDraft(e,exit);
+            return;
         }
-        bool show=true;
-        bool cancelled=false;
-        Window(EditorId(e),e.Template?Word("Preset editor"):Word("Project editor"),ref show,()=>
+        ImGui.PushID("editMode");
+        try
         {
-            if(e.SaveRequested) { e.SaveRequested=false; SaveDraft(e); return; }
             string summary=StructureSummary(e.Data);
             float actions=ButtonWidth(Word("Save"))+ButtonWidth(Word("Cancel"))+Gap;
             var at=ImGui.GetCursorScreenPos();
@@ -167,7 +224,7 @@ internal sealed partial class Tracker
             if(inline) ImGui.SetCursorScreenPos(at+new Vector2(actionsX,
                 ((Lab.Width<=850?68:76)*Lab.Scale-ImGui.GetFrameHeight())/2));
             if(Primary(Word("Save"))) { SaveDraft(e); return; }
-            Same(); if(Btn(Word("Cancel")) || CanCloseEditor() && KeyPressed(ImGuiKey.Escape)) { cancelled=true; return; }
+            Same(); if(Btn(Word("Cancel")) || CanCloseEditor() && KeyPressed(ImGuiKey.Escape)) { Leave(); return; }
             if(inline) ImGui.SetCursorScreenPos(below); else Flow(16);
             Automation(e.Data,null);
             ImGui.SetNextItemWidth(-1);
@@ -186,13 +243,8 @@ internal sealed partial class Tracker
             LinkWorkspace(e);
             deferred?.Invoke(); deferred=null;
             if(!ImGui.IsMouseDown(ImGuiMouseButton.Left)) dragging=null;
-        });
-        if((!show || cancelled) && editor==e && dialog==null)
-        {
-            if(e.Snapshot()!=e.Initial) e.ConfirmClose=true;
-            else editor=null;
         }
-        if(editor==null && dialog==null && (!show || cancelled || e.Template || e.Project!=null))ReturnFocus(editorOwner);
+        finally { ImGui.PopID(); }
     }
 
     private void Warning(string error)
@@ -207,7 +259,7 @@ internal sealed partial class Tracker
         if(string.IsNullOrWhiteSpace(e.Name)) issues.Add(Word("Name required"));
         return issues;
     }
-    private void SaveDraft(Draft e)
+    private void SaveDraft(Draft e,DraftExit? exit=null)
     {
         e.Errors=Issues(e);
         if(e.Errors.Count>0) return;
@@ -223,7 +275,7 @@ internal sealed partial class Tracker
             void Commit()
             {
                 Keep(store.Edit(latest,e.Data,e.Name,inventory:e.Inventory));
-                editor=null;
+                Finish(e,exit,true);
             }
             if(migration.Changes.Any(x=>x.Type==ChangeType.Structure || x.Type==ChangeType.Materials))
             {
@@ -231,13 +283,14 @@ internal sealed partial class Tracker
                 return;
             }
             Commit();
+            return;
         }
         else
         {
             var added=store.Start(e.Data,e.Name,e.Source,e.Inventory);
             Keep(added); OpenProject(added.Id);
         }
-        editor=null;
+        Finish(e,exit,true);
     }
 
     private void SettingsDialog(Draft e)
@@ -264,7 +317,7 @@ internal sealed partial class Tracker
             }
             if(Primary(Word("Apply to draft"))) { original.Inventory=e.Inventory; flow.Close();}
             Same(); if(Cancel()) flow.Close();
-        },EditorId(original));
+        },editorOwner);
     }
     private void FusionDialog(Draft e,Guid member,string groupName)
     {

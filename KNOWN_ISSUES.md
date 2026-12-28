@@ -201,3 +201,7 @@ Beim Beispiel „Create Project“ rufen der Button und das Vorlagen-Kontextmen�
 Untersuchung 28.12.2026 · WindowFlow.Take verbraucht eine Anforderung vor Begin. Hauptfenster, Navigation und Pop-outs verwenden SetNextWindowFocus. Für aktive Editoren und Dialoge verwendet Windows.cs BringToFront. In der lokal geprüften Dalamud-Version 15.0.5.0 setzt Window.BringToFront bei geöffnetem Fenster RequestFocus. WindowHost.DrawInternal gibt dies einmal an SetNextWindowFocus weiter und löscht die Anforderung. Der Tracker prüft bei verwalteten Fenstern im selben Frame zusätzlich IsWindowFocused und setzt ggf. SetWindowFocus. ObserveOwner reagiert auf einen erneut fokussierten gesperrten Aufrufer eines Dialogs.
 
 Ein späterer Fokuswechsel wäre bei frei bedienbaren Fenstern damit nicht von einem absichtlichen Wechsel unterscheidbar. Weder ein solcher Ablauf noch ein allgemeiner Dalamud-Fehler ist nachgewiesen. Keine Änderung der Fokussteuerung. Beim nächsten zufälligen Auftreten wären Aufrufer, Zielfenster, Zeitpunkt (Öffnen oder Speichern), Monitor und Reaktion auf Tastatureingabe hilfreich.
+
+## Arbeitsbereich · Entwicklung
+
+Die neuen Arbeitsfensterpfade sind automatisiert nur in Teilaspekten prüfbar. Fokus, Escape, Wechsel mit Sicherungsabfrage und kleinere Fenster in die neue gemeinsame Nutzerprüfung aufnehmen. Keine erneute Abnahme historischer Fälle.

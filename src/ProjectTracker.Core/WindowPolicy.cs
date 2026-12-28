@@ -3,7 +3,7 @@ namespace ProjectTracker.Core;
 // Stable names are storage keys. Do not derive identity from translated labels.
 public enum WindowKind
 {
-    Main, Navigation, Project, ProjectEditor, PresetEditor, Materials, Goals, Merge, Compare,
+    Main, Navigation, Project, Materials, Goals, Merge, Compare,
     CreateProject, ProjectSettings, PresetSettings, EditMaterial, NewInstance, NewPhase, NewStep,
     Rename, Description, NewFolder, RenameFolder, DeleteFolder, RenamePreset, DeletePreset,
     RenameProject, ResetProject, DeleteProject, DeleteNode, ReviewRequirements, SaveChanges,
@@ -25,7 +25,6 @@ public readonly record struct WindowId(WindowKind Kind, Guid Project=default)
     {
         WindowKind.Main or WindowKind.Project=>new(960,640,440,290),
         WindowKind.Navigation=>new(290,540,210,160),
-        WindowKind.ProjectEditor or WindowKind.PresetEditor=>new(1160,720,540,340),
         WindowKind.Materials=>new(680,560,420,310),
         WindowKind.Goals=>new(560,550,360,260),
         WindowKind.Compare or WindowKind.Merge=>new(790,560,430,270),
@@ -113,6 +112,27 @@ public sealed class WindowFlow
         Focus(old.Owner);
     }
     public void Clear(){Current=null;pending=null;focusedOwnerOf=null;}
+}
+
+public static class EditWorkspace
+{
+    public static WindowId Owner(Guid? project,bool detached) =>
+        detached && project is Guid id ? new(WindowKind.Project,id) : new(WindowKind.Main);
+
+    public static bool NeedsDecision(DraftStamp? initial,DraftStamp current)=>initial!=current;
+}
+
+// Capture the requested navigation in the decision, never in the saved document.
+// Only an actual commit (including backup) or discard can release it.
+public sealed class DraftExit(Action? next)
+{
+    private Action? pending=next;
+    public Action? Complete()
+    {
+        var result=pending;
+        pending=null;
+        return result;
+    }
 }
 
 public sealed record DraftStamp(string Name,string Definition,string Inventory)

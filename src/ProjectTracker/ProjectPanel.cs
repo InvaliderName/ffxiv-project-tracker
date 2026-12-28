@@ -89,16 +89,16 @@ internal sealed partial class Tracker
         if(editable)
         {
             float ew=c.Length(Word("Edit"))+28;
-            if(c.Button(Word("Edit"),end-ew,by,ew,Canvas.Accent,actionHeight))EditProject(p);
+            if(c.Button(Word("Edit"),end-ew,by,ew,Canvas.Accent,actionHeight))Change(()=>EditProject(projects[p.Id]));
             end-=ew+5;
         }
         float sw=c.Length(Word("Settings"))+24;
-        if(c.Button(Word("Settings"),end-sw,by,sw,Canvas.Soft,actionHeight))ProjectSettings(p);
+        if(c.Button(Word("Settings"),end-sw,by,sw,Canvas.Soft,actionHeight))Change(()=>ProjectSettings(projects[p.Id]));
         end-=sw+5;
         if(!pop)
         {
             c.Move(end-actionHeight,by);
-            if(Lab.PopOut(actionHeight))OpenProject(p.Id,true);
+            if(Lab.PopOut(actionHeight))Change(()=>OpenProject(p.Id,true));
             Tip(Word("Pop out"));
             end-=actionHeight+5;
         }
@@ -165,8 +165,8 @@ internal sealed partial class Tracker
     {
         Lab.Title(Word("Presets").ToUpperInvariant(),d.Name,StructureSummary(d),description:d.Description);
         Lab.HeaderTip(d.Name,d.Description);
-        if (Btn(Word("Edit"))) EditPreset(d);
-        Same(); if (Btn(Word("Create Project"))) FromPreset(d);
+        if (Btn(Word("Edit"))) Change(()=>EditPreset(presets[d.Id]));
+        Same(); if (Btn(Word("Create Project"))) Change(()=>FromPreset(presets[d.Id]));
         Hierarchy(d,null,null);
     }
 

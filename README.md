@@ -112,7 +112,7 @@ Unter Settings → Appearance → Display density (Einstellungen → Darstellung
 [Window Management](WINDOW_MANAGEMENT.md) wurde mit 0.3.3.5 im geprüften Umfang abgenommen.
 
 
-Fenster · Das Hauptfenster, beide Editorarten, Projektfenster und umfangreiche Auswahldialoge merken sich Ort und Größe. Ein erneuter Aufruf fokussiert den offenen Entwurf. X im untergeordneten Dialog kehrt zum Aufrufer zurück. Escape bricht fokussierte untergeordnete Dialoge ab. Im Preseteditor selbst wurde ein abweichendes Verhalten beobachtet. In 0.3.3.5 schließen X und Cancel ohne Warnung. Im Entwicklungsstand UI Refinement führen X, Cancel und vom Editor angenommenes Escape bei Änderungen zur Auswahl Speichern, Verwerfen oder Abbrechen. Es kann jeweils nur ein Entwurf gleichzeitig geöffnet sein.
+Fenster · Im Entwicklungsstand wird direkt im Hauptfenster oder im ausgelagerten Projekt bearbeitet. Es gibt einen Entwurf. Unterdialoge bleiben separat. Bei Änderungen schützen Speichern, Verwerfen und Abbrechen den Entwurf auch vor einem Wechsel. Die veröffentlichte 0.3.5.5 nutzt noch eigene Editorfenster.
 
 
 Die [Fensterverwaltung](WINDOW_MANAGEMENT.md) beschreibt Fensteridentitäten, Größen und Fokus. Die [Testmatrix](WINDOW_MANAGEMENT_TESTPLAN.md) erfasst die Ingame-Abnahme.
