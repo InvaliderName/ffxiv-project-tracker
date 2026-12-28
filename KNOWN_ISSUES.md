@@ -191,3 +191,9 @@ Die Zwischenabnahme im Lab umfasst feste Spalten und Settings. Spalten können a
 ## 0.3.5.4
 
 Nur [D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) offen. Bei sehr wenig Platz ist die Beschreibung über dem Titel per Tooltip erreichbar. Die tatsächliche Darstellung im Spiel prüft der Nutzer.
+
+### Create Project aus einer Vorlage · Nutzerbefund vom 28.12.2026
+
+Im Abnahmekontext 0.3.5.4 meldet der Nutzer, dass das erwartete Fenster bei „Create Project“ aus einem Preset nicht in den Vordergrund kam. Erwartet wird beim Aufruf der Projekteditor mit dem neuen Entwurf. Ob der Editor hinter dem Hauptfenster lag oder erst das Projektfenster nach Save betroffen war, ist noch zu klären. Keine Aussage über Escape oder Datenverlust.
+
+Der Button und das Vorlagen-Kontextmenü rufen FromPreset und Start auf. Start fordert Editorfokus an. Die Fokuskorrektur HF-02 für blockierende Unterdialoge greift bei einem eigenständigen Editor nicht. Ursache offen, keine Korrektur oder eigene Ingame-Prüfung. Getrennt von HF-02 und D-01 verfolgen.

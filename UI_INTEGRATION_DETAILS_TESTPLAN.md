@@ -10,3 +10,5 @@
 Fensterbreite wiederherstellen. Der gespeicherte Teststand darf bleiben. Falls erforderlich die notierten Texte regulär zurückspeichern. Keine weiteren Prüfblöcke.
 
 Ist, Datum, Fehler und UX-Abweichungen nach Nutzerrückmeldung ergänzen.
+
+Begleitbefund vom 28.12.2026 zu „Create Project“ aus einer Vorlage siehe [KNOWN_ISSUES](KNOWN_ISSUES.md). Daraus folgt kein Ergebnis für die Eingabefelder oder Beschreibungen. D-01 bleibt bis zur Rückmeldung offen.
