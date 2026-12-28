@@ -191,4 +191,4 @@ Freigegeben, [Arbeitsstand](WORKSPACE_PROGRESS.md). Frühere Planungen zur optio
 
 Paket B umgesetzt. Gemeinsame Bibliothek, vertikale Ordner, Drag & Drop, Keep Library Open und bestehende Pop-outs. Paket C technisch geprüft und [0.3.6.0 veröffentlicht](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.6.0). [Gemeinsamer Nutzerablauf](WORKSPACE_TESTPLAN.md) für 0.3.6.0 abgeschlossen. Integrated Edit Mode und Library Navigation am 28.12.2026 nutzerseitig abgenommen.
 
-0.3.6.1 · Bibliotheksaktion, Rückkehr zum Arbeitsbereich und native Titelleistenflächen umgesetzt. [Hotfix-Nutzerprüfung](WORKSPACE_HOTFIX_TESTPLAN.md) offen.
+[0.3.6.1 veröffentlicht](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.6.1) · Bibliotheksaktion, Rückkehr zum Arbeitsbereich und native Titelleistenflächen umgesetzt. [Hotfix-Nutzerprüfung](WORKSPACE_HOTFIX_TESTPLAN.md) offen.
