@@ -5,6 +5,7 @@ internal static class LibraryTests
 {
     public static void Run(string root,Action<bool,string> check)
     {
+        CheckNavigation(check);
         CheckWorkspace(Path.Combine(root,"workspace"),check);
         var path=Path.Combine(root,"library");
         Directory.CreateDirectory(path);
@@ -59,6 +60,32 @@ internal static class LibraryTests
         check(EditWorkspace.SameDraft(true,a,null,a)&&EditWorkspace.SameDraft(false,b,b,null),"reactivate same draft");
         check(!EditWorkspace.SameDraft(false,a,null,a)&&!EditWorkspace.SameDraft(true,a,b,null),"guard different selection");
         check(new[]{"Library","Keep Library Open","Open Library","Unfiled","Copy as custom preset"}.All(k=>Words.Get(k,true)!=Words.Get(k,false)),"localized library actions");
+    }
+
+    private static void CheckNavigation(Action<bool,string> check)
+    {
+        MainNavigation empty=default;
+        var a=Guid.NewGuid();
+        var b=Guid.NewGuid();
+        var project=empty.ShowProject(EditWorkspace.ProjectTarget(a,false,false,false),a);
+        var settings=project.Visit(MainView.Settings);
+        var preset=settings.Select(true,b);
+        check(empty.View==MainView.Workspace && empty.Document==Guid.Empty,"empty workspace on start");
+        check(project.Document==a && !project.Preset && settings.Visit(MainView.Workspace)==project,"settings round trip to project");
+        check(preset.View==MainView.Workspace && preset.Preset && preset.Document==b,"select preset from settings");
+        var diagnostics=preset.Visit(MainView.Diagnostics);
+        check(diagnostics.Visit(MainView.Workspace)==preset,"diagnostics round trip to preset");
+        check(diagnostics.ShowProject(EditWorkspace.ProjectTarget(a,false,false,false),a)==project,"project replaces preset in workspace");
+        check(diagnostics.ShowProject(EditWorkspace.ProjectTarget(a,true,false,false),a)==diagnostics,"existing pop-out preserves diagnostics and preset");
+        check(settings.ShowProject(EditWorkspace.ProjectTarget(b,false,true,false),b)==settings,"automatic pop-out preserves settings and project");
+        check(project.ShowProject(EditWorkspace.ProjectTarget(a,false,false,true),a)==empty,"manual pop-out clears main copy");
+        check(preset.ShowProject(EditWorkspace.ProjectTarget(b,true,false,false),b)==preset,"same guid in other catalog does not clear preset");
+        var current=preset;
+        var request=new DraftExit(()=>current=current.Visit(MainView.Settings));
+        check(current==preset,"unconfirmed view switch is inert");
+        request.Complete()?.Invoke();
+        check(current.View==MainView.Settings && current.Visit(MainView.Workspace)==preset && request.Complete()==null,"confirmed view transition releases once");
+        check(Words.Get("Workspace",true)=="Arbeitsbereich" && Words.Get("Workspace",false)=="Workspace","workspace localized");
     }
 
     private static void CheckWorkspace(string root,Action<bool,string> check)

@@ -101,31 +101,34 @@ internal sealed partial class Tracker
     private void Switcher(string id,params (string Name,Action Body)[] items)
     {
         uint key=ImGui.GetID(id);
-        int selected=id=="main"?mainPage:activeTabs.GetValueOrDefault(key);
+        int selected=id=="main"?(int)navigation.View:activeTabs.GetValueOrDefault(key);
         ImGui.PushID(id);
         try
         {
             float left=ImGui.GetCursorPosX(), width=ImGui.GetContentRegionAvail().X;
             float used=0;
-            for(int i=0;i<items.Length;i++)
+            for(int i=id=="main"?-1:0;i<items.Length;i++)
             {
-                string name=items[i].Name;
+                string name=i<0?Word("Library"):items[i].Name;
                 float w=(Canvas.Here().Length(name)+(width<=850*Lab.Scale?18:30))*Lab.Scale;
                 if(used>0 && used+w+Gap<=width) {Same(); used+=Gap;} else used=0;
                 if(Lab.Tab("tab"+i,name,w/Lab.Scale,i==selected,id=="main"?Lab.Size.Tab:32))
                 {
                     if(id=="main")
                     {
-                        int target=i;
-                        if(target<2)ShowLibrary(target==1);
-                        else if(target!=mainPage)Leave(()=>mainPage=target);
-                        selected=mainPage;
+                        if(i<0)ShowLibrary();
+                        else if(i!=selected)
+                        {
+                            var target=(MainView)i;
+                            Leave(()=>navigation=navigation.Visit(target));
+                        }
+                        selected=(int)navigation.View;
                     }
                     else selected=i;
                 }
                 used+=w;
             }
-            activeTabs[key]=selected;
+            if(id!="main")activeTabs[key]=selected;
             ImGui.SetCursorPosX(left);
             if(id=="project" && selected==0 && width-used>Unit*34) Lab.Same(10);
             else if(id=="main"||Lab.Size.Spacing==3) Lab.Gap();

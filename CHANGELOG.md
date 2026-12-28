@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.3.6.1 – 2026-12-28
 
+- Bibliothek öffnet den zuletzt verwendeten Bereich ohne Ansichtswechsel. Arbeitsbereich kehrt aus Einstellungen und Diagnose zum aktuellen Projekt oder zur Vorlage zurück.
 - Bei rechts nebeneinander angeordneten Titelleistenbuttons überlappen sich die regulären Trefferflächen von Einklappen und Schließen nicht mehr.
 
 ## 0.3.6.0 – 2026-12-28

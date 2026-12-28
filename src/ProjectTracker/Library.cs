@@ -9,15 +9,18 @@ namespace ProjectTracker;
 internal sealed partial class Tracker
 {
     private bool libraryOpen,libraryPresets,builtIn;
-    private Guid libraryProject;
+    private Guid libraryProject,libraryTemplate;
     private sealed record DragEntry(Guid Id,bool Folder,string Name);
     private DragEntry? moving;
 
-    private void ShowLibrary(bool preset)
+    private void ShowLibrary(bool? preset=null)
     {
         libraryOpen=true;
-        libraryPresets=preset;
-        builtIn=false;
+        if(preset is bool area && area!=libraryPresets)
+        {
+            libraryPresets=area;
+            builtIn=false;
+        }
         moving=null;
         flow.Focus(new(WindowKind.Library));
     }
@@ -32,7 +35,7 @@ internal sealed partial class Tracker
         }
         Change(()=>
         {
-            if(preset){template=id; mainPage=1; ShowMain();}
+            if(preset){libraryTemplate=id; navigation=navigation.Select(true,id); ShowMain();}
             else OpenProject(id);
             libraryOpen=settings.KeepLibraryOpen;
         });
@@ -119,7 +122,7 @@ internal sealed partial class Tracker
         void Row(Guid id,string title,Folder? group=null,bool child=false)
         {
             bool folder=group!=null,root=id==Guid.Empty;
-            bool active=!root && !folder && (preset?template:libraryProject)==id;
+            bool active=!root && !folder && (preset?libraryTemplate:libraryProject)==id;
             int count=folder?children[id].Count():0;
             float h=folder?31:27,indent=child?29:9;
             ImGui.PushID(id.ToString());

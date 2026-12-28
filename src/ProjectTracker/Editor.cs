@@ -17,7 +17,7 @@ internal sealed partial class Tracker
         public List<string> Errors = [];
         public DraftStamp? Initial;
         public DraftExit? ConfirmClose,SaveRequested;
-        public int PreviousPage;
+        public MainNavigation PreviousNavigation;
         public DraftStamp Snapshot()=>DraftStamp.Capture(Name,Data,Inventory);
     }
     private Draft? editor;
@@ -46,7 +46,7 @@ internal sealed partial class Tracker
     {
         if(editor!=e)return;
         if(!saved && editorOwner.Kind==WindowKind.Main && e.Project==null && (!e.Template || !presets.ContainsKey(e.Data.Id)))
-            mainPage=e.PreviousPage;
+            navigation=e.PreviousNavigation;
         var id=e.Project?.Id??e.Data.Id;
         if(e.Project!=null || e.Template && presets.ContainsKey(id))
         {
@@ -72,15 +72,14 @@ internal sealed partial class Tracker
     private void Start(Draft draft)
     {
         if(editor!=null)throw new InvalidOperationException(Word("Save or cancel the open draft first."));
-        draft.PreviousPage=mainPage;
+        draft.PreviousNavigation=navigation;
         var id=draft.Project?.Id??draft.Data.Id;
         editorOwner=EditWorkspace.Owner(draft.Project?.Id,detached.Contains(id));
         if(editorOwner.Kind==WindowKind.Main)
         {
             Open=true;
-            mainPage=draft.Template?1:0;
-            if(draft.Project!=null)selected=id;
-            if(draft.Template && presets.ContainsKey(id))template=id;
+            navigation=navigation.Select(draft.Template,id);
+            if(draft.Template && presets.ContainsKey(id))libraryTemplate=id;
         }
         if(draft.Project!=null)libraryProject=id;
         if(!settings.KeepLibraryOpen)libraryOpen=false;
@@ -135,7 +134,7 @@ internal sealed partial class Tracker
         var result=library.Save(d);
         if(result.Saved is not { } saved) throw new InvalidOperationException(string.Join("\n",result.Errors));
         presets[saved.Id]=saved;
-        template=saved.Id;
+        libraryTemplate=saved.Id;
     }
     partial void Actions(Guid id,bool preset)
     {
@@ -290,7 +289,9 @@ internal sealed partial class Tracker
         else
         {
             var added=store.Start(e.Data,e.Name,e.Source,e.Inventory);
-            Keep(added); OpenProject(added.Id);
+            Keep(added);
+            navigation=e.PreviousNavigation;
+            OpenProject(added.Id);
         }
         Finish(e,exit,true);
     }

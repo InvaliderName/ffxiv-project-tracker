@@ -2,11 +2,11 @@
 
 Dalamud-Plugin für eigene FFXIV-Projekte. Das Plugin liest Fortschrittsziele und optionale Inventardaten. Spielaktionen bleiben manuell.
 
-[Nutzerprüfung 0.3.6.0](WORKSPACE_TESTPLAN.md) · [Umsetzung](WORKSPACE_PROGRESS.md)
+[Hotfix-Prüfung 0.3.6.1](WORKSPACE_HOTFIX_TESTPLAN.md) · [Abnahme 0.3.6.0](WORKSPACE_TESTPLAN.md) · [Umsetzung](WORKSPACE_PROGRESS.md)
 
 [Hotfix 0.3.5.3 · abgenommen](UI_INTEGRATION_HOTFIX_TESTPLAN.md) · [Abgeschlossene UI-Abnahme](UI_INTEGRATION_TESTPLAN.md) · [Funktionsmatrix](UI_INTEGRATION_MATRIX.md) · [Integrationsstand](UI_INTEGRATION_PROGRESS.md)
 
-Aufruf über `/ptracker`. **Projekte** und **Vorlagen** öffnen die Bibliothek. Erst die Wahl eines Eintrags ändert den Arbeitsbereich. Rechtsklick öffnet das jeweilige Menü. Einträge auf Ordner oder „Ohne Ordner“ ziehen. Zum Sortieren oberhalb oder unterhalb der Mitte einer Zielzeile ablegen. Ordner bleiben auf einer Ebene. Im Tab Fortschritt stehen Suche und Ansicht für Aufklappaktionen zur Verfügung. Notizen stehen in der Zeile. Im Editor öffnet die Gruppenkennung die Zuordnung, das Punktmenü die Strukturaktionen. „Phasenbedarf bearbeiten“ öffnet die Gesamtmengen. Bei zugeklappter Bearbeitung erscheinen nur unzugeordnete Mengen über den Steps.
+Aufruf über `/ptracker`. **Bibliothek** öffnet den letzten Bibliotheksbereich, ohne die Ansicht zu wechseln. **Arbeitsbereich** führt aus Einstellungen oder Diagnose direkt zum letzten Projekt oder zur letzten Vorlage im Hauptfenster zurück. Rechtsklick öffnet das jeweilige Menü. Einträge auf Ordner oder „Ohne Ordner“ ziehen. Zum Sortieren oberhalb oder unterhalb der Mitte einer Zielzeile ablegen. Ordner bleiben auf einer Ebene. Im Tab Fortschritt stehen Suche und Ansicht für Aufklappaktionen zur Verfügung. Notizen stehen in der Zeile. Im Editor öffnet die Gruppenkennung die Zuordnung, das Punktmenü die Strukturaktionen. „Phasenbedarf bearbeiten“ öffnet die Gesamtmengen. Bei zugeklappter Bearbeitung erscheinen nur unzugeordnete Mengen über den Steps.
 
 ## Installation
 
@@ -26,13 +26,13 @@ Ab 0.3.1.1 zeigt Hybrid bei mehreren Instanzen eine Kartenauswahl. Bei einer Ins
 
 Öffne `/ptracker`. Die erste Nutzung legt im vorhandenen Konfigurationsverzeichnis einen aktiven Bestand unter `tracker-v3` an. Die alten Testprojekte und Vorlagen erscheinen dort absichtlich nicht. Vorhandene Originale bleiben zusätzlich zur geprüften Sicherung unter `backups/pre-v3-…` bestehen. Itemauswahl und Allagan-Tools-Cache werden weiterverwendet.
 
-1. Unter **Projects → + Project → Empty Project** einen Namen eingeben. Die erste Instanz heißt Default. Über **… → Rename** ändern. Über **+ Phase** eine Phase anlegen.
+1. Unter **Library → Projects → + Project → Empty Project** einen Namen eingeben. Die erste Instanz heißt Default. Über **… → Rename** ändern. Über **+ Phase** eine Phase anlegen.
 2. **+ Item** öffnet die Suche. Teilstrings, IDs und Sternmuster wie `* Ingot` funktionieren. Mengen vor der Auswahl eingeben oder mit **Set all** auf die Auswahl anwenden. Einzelmengen sind bearbeitbar. Pro Item ist ein neuer Step möglich.
 3. **+ Step** legt einen leeren Schritt an. Die Step-Zuordnung teilt den Phasenbedarf auf. Weiß, Gelb, Grün und Rot bedeuten unverteilt, teilweise, vollständig und überverteilt. Der Tooltip zeigt die Mengen. Erst **Save** schreibt die vollständige gültige Definition.
 4. Über **+ Goal** einen Job mit Mindestlevel oder ein Mount wählen. **Auto** gilt auch für spätere Kinder. Rechtsklick auf das Ziel erlaubt manuelle Ausnahmen. Inventarbesitz erledigt keinen Materialverbrauch. Ein einmaliger Bedarf gehört in eine Phase genau einer Instanz.
 5. Über **Project Settings** die Quellen einstellen. Die FC-Truhe ist zunächst ausgeschlossen. **Apply to draft** und danach **Save** verwenden. Bei einer Gruppierung bleiben alte Inhalte individuell. Erst **Merge Structures** führt sie nach Vorschau zusammen. Hierarchiestufen getrennt gruppieren.
 6. **Progress** zeigt direkte und zugeteilte Mengen getrennt. **Materials** zeigt den Restbedarf. Die Werkzeugleiste bietet Suche, Sortierung und Filter. Ein Fragezeichen steht für unbekannten Bestand. Klick auf den Inventarstatus aktualisiert die Bestände.
-7. Rechtsklick auf einen Projektnamen für Bearbeitung, Duplikat, Ordner, Status, Reset, Löschung und **Save as Preset**. Unter **Presets → Custom** eine Vorlage bearbeiten oder ein Projekt anlegen. Ein gelber Vorlagenname kennzeichnet eine Abweichung. Anklicken öffnet den Vergleich. Vor der Übernahme die Folgen für abgeschlossene Aufgaben prüfen.
+7. Rechtsklick auf einen Projektnamen für Bearbeitung, Duplikat, Ordner, Status, Reset, Löschung und **Save as Preset**. Unter **Library → Presets → Custom** eine Vorlage bearbeiten oder ein Projekt anlegen. Ein gelber Vorlagenname kennzeichnet eine Abweichung. Anklicken öffnet den Vergleich. Vor der Übernahme die Folgen für abgeschlossene Aufgaben prüfen.
 8. **Keep Library Open** in der Bibliothek oder unter **Settings → Appearance** lässt das Fenster nach der Auswahl offen. Standardmäßig schließt es sich. **Pop out** öffnet ein eigenes Projektfenster. Eine erneute Auswahl fokussiert dieses Fenster. Für die Wiederherstellung beim Start **Always open projects in separate windows** und danach **Restore open project windows on startup** einschalten.
 9. **Diagnostics** zeigt einen Bericht ohne Charakter-ID, Projekt- oder Instanznamen. **Refresh** erzeugt ihn neu. Kopie und Export verwenden diesen Stand. Export überschreibt nur `tracker-v3/diagnostics.txt`. Vor dem Teilen prüfen. **Inventory lookup** zeigt die Aufschlüsselung nach Quelle.
 

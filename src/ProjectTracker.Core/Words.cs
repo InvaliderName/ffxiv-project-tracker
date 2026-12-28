@@ -233,6 +233,7 @@ public static class Words
         ["Dense"]=("Dense","Dicht"),
         ["Project layout"]=("Project layout","Projektansicht"),
         ["Copy as custom preset"]=("Copy as custom preset","Als eigene Vorlage kopieren"),
+        ["Workspace"]=("Workspace","Arbeitsbereich"),
         ["Library"]=("Library","Bibliothek"),
         ["Keep Library Open"]=("Keep Library Open","Bibliothek offen lassen"),
         ["Unfiled"]=("No folder","Ohne Ordner"),

@@ -114,6 +114,18 @@ public sealed class WindowFlow
     public void Clear(){Current=null;pending=null;focusedOwnerOf=null;}
 }
 
+// Library is an action. Only real pages can become the active main view.
+public enum MainView { Workspace, Settings, Diagnostics }
+
+public readonly record struct MainNavigation(MainView View,bool Preset,Guid Document)
+{
+    public MainNavigation Visit(MainView view)=>this with { View=view };
+    public MainNavigation Select(bool preset,Guid id)=>new(MainView.Workspace,preset,id);
+    public MainNavigation ShowProject(WindowId target,Guid id)=>
+        target.Kind==WindowKind.Main ? Select(false,id) :
+        !Preset && Document==id ? this with { Document=Guid.Empty } : this;
+}
+
 public static class EditWorkspace
 {
     public static WindowId Owner(Guid? project,bool detached) =>

@@ -47,3 +47,7 @@ Für den einmaligen Start des Publish-Jobs war der Push auf main an Vorgänger u
 ## Nutzerabnahme 28.12.2026
 
 Integrated Edit Mode und Library Navigation in 0.3.6.0 abgenommen. [WS-01 bis WS-03](WORKSPACE_TESTPLAN.md) abgeschlossen. Frühere Validierung akzeptiert. Titelleistenbefund separat untersuchen und anschließend die freigegebene Navigationskorrektur umsetzen.
+
+## 0.3.6.1 · 28.12.2026
+
+Abnahme d9c8a8e, Korrektur der horizontalen Titelleistenpolsterung 1c7e40e. Ursache und Grenzen siehe ARCHITECTURE. Projekte und Vorlagen sind nur noch innerhalb der Bibliothek auswählbar. Die Hauptleiste trennt die Bibliotheksaktion vom Arbeitsbereich, Einstellungen und Diagnose. Vorhandener Entwurfsschutz und Fensterzuordnung bleiben maßgeblich. Keine Änderung der Datenformate. Lokaler API-Build, 530 Prüfungen einschließlich zwölf neuer Navigationsfälle sowie Paket- und Manifestprüfung erfolgreich. Kein Ingame-Test durch Work. Nächster Schritt SDK-Build und Veröffentlichung, danach nur [HF-01 und HF-02](WORKSPACE_HOTFIX_TESTPLAN.md).

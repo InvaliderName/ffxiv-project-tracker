@@ -17,8 +17,7 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     private PresetStore library = null!;
     private Layout layout = null!, catalog = null!;
     private readonly HashSet<Guid> detached = [];
-    private Guid selected, template;
-    private int mainPage;
+    private MainNavigation navigation;
     private bool geometryChanged,loadWarning;
     private bool initialized, dirty;
     private string notice = "";
@@ -75,15 +74,15 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     {
         libraryProject=id;
         var target=EditWorkspace.ProjectTarget(id,detached.Contains(id),settings.Always,pop);
+        navigation=navigation.ShowProject(target,id);
         if(detached.Contains(id)){flow.Focus(target);return;}
         if(target.Kind==WindowKind.Project)
         {
             detached.Add(id);
-            if (selected == id) selected = default;
             flow.Focus(target);
             dirty = true;
         }
-        else { selected = id; ShowMain(); mainPage=0; }
+        else ShowMain();
         if (!settings.Remember) layout.Expanded.Remove(id);
     }
 
@@ -96,11 +95,11 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
     {
         projects.Clear(); presets.Clear(); detached.Clear();
         boardQueries.Clear(); totalEdits.Clear(); hoverId=0;
-        selected = template = default; mainPage=0;
+        navigation=default;
         flow.Clear(); lastFrame.Clear(); running.Clear(); geometryChanged=false;
         initialized = dirty = libraryOpen = libraryPresets = builtIn = false;
         moving=null;
-        libraryProject=default;
+        libraryProject=libraryTemplate=default;
         notice = "";
         ClearSession();
     }
@@ -142,19 +141,16 @@ internal sealed partial class Tracker(InventorySession session, IDataManager dat
             return;
         }
         if (!initialized) Load();
-        if (!Open && !settings.Remember && selected!=Guid.Empty) layout.Expanded.Remove(selected);
+        if (!Open && !settings.Remember && !navigation.Preset && navigation.Document!=Guid.Empty) layout.Expanded.Remove(navigation.Document);
         var main=new WindowId(WindowKind.Main);
         if (Open) Window(main,"Project Tracker",ref Open, () =>
             Switcher("main",
-                (Word("Projects"), () =>
+                (Word("Workspace"), () =>
                 {
-                    if(projects.TryGetValue(selected,out var p) && !detached.Contains(selected))ProjectView(p,false);
-                    else if(Btn(Word("Open Library")))ShowLibrary(false);
-                }),
-                (Word("Presets"), () =>
-                {
-                    if(presets.TryGetValue(template,out var d))PresetView(d);
-                    else if(Btn(Word("Open Library")))ShowLibrary(true);
+                    var id=navigation.Document;
+                    if(navigation.Preset && presets.TryGetValue(id,out var d))PresetView(d);
+                    else if(!navigation.Preset && projects.TryGetValue(id,out var p) && !detached.Contains(id))ProjectView(p,false);
+                    else if(Btn(Word("Open Library")))ShowLibrary();
                 }),
                 (Word("Settings"), Appearance),
                 (Word("Diagnostics"), () => Report())));
