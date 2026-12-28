@@ -99,6 +99,10 @@ Jeder Entwicklungs- und Korrekturauftrag umfasst die Veröffentlichung seiner ab
 
 Ablauf: Auftrag → Implementierung → vollständiger Build und automatisierte Tests → Dokumentation → technische Veröffentlichung → manuelle Ingame-Tests durch den Nutzer → Nutzerabnahme oder Korrekturauftrag.
 
-Vor Veröffentlichung müssen Build, alle automatisierten Tests, Paket- und Manifestprüfung erfolgreich, Version und Changelog aktuell und der Implementierungsstand vollständig dokumentiert sein. Keine bekannten releasekritischen Fehler. Bei begründeten Zweifeln (insbesondere Datenverlust, Sicherheitsrisiken, Regressionen, fehlgeschlagene Prüfungen, inkonsistente oder unvollständige Umsetzung, Paket- oder Manifestfehler) aussetzen, konkrete Bedenken melden und weiteres Vorgehen abstimmen. Ausstehende Ingame-Tests allein blockieren die dafür notwendige Veröffentlichung nicht. Abgestimmt zurückgestellte Fehler und nicht kritische Einschränkungen transparent im Abschlussbericht führen und nach Risiko bewerten.
+Vor Veröffentlichung müssen Build, alle automatisierten Tests, Paket- und Manifestprüfung erfolgreich, Version und Changelog aktuell und der Implementierungsstand vollständig dokumentiert sein. Keine bekannten releasekritischen Fehler. Bei begründeten Zweifeln (insbesondere Datenverlust, Sicherheitsrisiken, Regressionen, fehlgeschlagene Prüfungen, inkonsistente oder unvollständige Umsetzung, Paket- oder Manifestfehler) aussetzen, konkrete Bedenken melden und weiteres Vorgehen abstimmen. Ausstehende Ingame-Tests allein blockieren die dafür notwendige Veröffentlichung nicht. Zurückgestellte Fehler und nicht kritische Einschränkungen weiterhin nach Risiko bewerten und dokumentieren.
+
+### Zwischen- und Abschlussberichte
+
+Unveränderte Befunde aus KNOWN_ISSUES.md nur erneut erwähnen, wenn neue Erkenntnisse vorliegen, sich der Status geändert hat oder der Befund die aktuelle Umsetzung unmittelbar beeinträchtigt. Die Pflicht zur vollständigen Pflege der Projektdokumentation bleibt bestehen.
 
 Anschließend Releaseverfügbarkeit, öffentliches ZIP, Repository-Manifest und Versionsübereinstimmung prüfen und dokumentieren. Veröffentlichung bedeutet ausschließlich technische Installierbarkeit. Auf die abschließende funktionale und gestalterische Ingame-Abnahme durch den Nutzer oder weitere Anweisungen warten. Keine Folgephase eigenständig beginnen.
