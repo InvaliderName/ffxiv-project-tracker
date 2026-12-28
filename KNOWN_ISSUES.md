@@ -202,6 +202,6 @@ Untersuchung 28.12.2026 · WindowFlow.Take verbraucht eine Anforderung vor Begin
 
 Ein späterer Fokuswechsel wäre bei frei bedienbaren Fenstern damit nicht von einem absichtlichen Wechsel unterscheidbar. Weder ein solcher Ablauf noch ein allgemeiner Dalamud-Fehler ist nachgewiesen. Keine Änderung der Fokussteuerung. Beim nächsten zufälligen Auftreten wären Aufrufer, Zielfenster, Zeitpunkt (Öffnen oder Speichern), Monitor und Reaktion auf Tastatureingabe hilfreich.
 
-## Arbeitsbereich · Entwicklung
+## Arbeitsbereich · Nutzerprüfung
 
-Die neuen Arbeitsfensterpfade sind automatisiert nur in Teilaspekten prüfbar. Fokus, Escape, Wechsel mit Sicherungsabfrage und kleinere Fenster in die neue gemeinsame Nutzerprüfung aufnehmen. Keine erneute Abnahme historischer Fälle.
+Die neuen Arbeitsfensterpfade sind automatisiert nur in Teilaspekten prüfbar. Die [Nutzerprüfung](WORKSPACE_TESTPLAN.md) deckt die Integration der Bibliothek und Entwurfswechsel in Haupt- und Projektfenster ab. Keine erneute Abnahme historischer Fälle.

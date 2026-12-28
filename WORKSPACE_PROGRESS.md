@@ -33,3 +33,7 @@ B und C freigegeben. Den Lab-Renderer in die produktive Library übernehmen. Die
 Library.cs nutzt den freigegebenen Renderer aus ee84ef9 für Katalog und Charakter. Ohne Beispielinhalte, mit den bisherigen Verwaltungsaktionen. Separate, alte Projekt-, Vorlagen- und Ordnerleisten sowie zugehörige Texte entfallen. Kein weiterer Navigationsmodus. Fenster, Wiederherstellung und Offenhalten siehe ARCHITECTURE. Integrierte Vorlagen bleiben leer. Der Kopierpfad lässt die Quelle unverändert.
 
 API-Build lokal und 510 Checks erfolgreich, darunter 26 neue Prüfungen mit isoliertem Altformat, Einstellungen, Ordnern, Reihenfolge, Wiederherstellung, Übersetzungen und Auswahl. Keine Ingame-Prüfung. Nächster Schritt C mit Wechselprüfung, kompaktem Testplan, Gesamtbuild und Release.
+
+## C · Integration und Releasevorbereitung 0.3.6.0
+
+[B 3475965](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52261229826) im SDK mit 510 Prüfungen erfolgreich. Acht weitere Prüfungen für Entwurfszustand, Wechsel und gespeicherte Testdaten ergänzt. Lokal 518 Prüfungen erfolgreich, Plugin gegen API 15 gebaut, Paket und Manifest für 0.3.6.0 validiert. Isolierte Testdaten, kein Ingame-Lauf. Die echte Fensterinteraktion bleibt Gegenstand der [Nutzerprüfung](WORKSPACE_TESTPLAN.md). Keine Wiederholung der Lab-Abnahme. Nächster Schritt ist der SDK-Lauf mit anschließender Veröffentlichung und Downloadprüfung.

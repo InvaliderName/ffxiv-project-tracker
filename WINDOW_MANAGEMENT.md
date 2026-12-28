@@ -1,5 +1,7 @@
 # Window Management · Entwicklungsstand und Abschlussprotokoll
 
+Historischer Stand. Seit 0.3.6.0 läuft der Editor im Arbeitsfenster. Die Bibliothek übernimmt die Geometrie der früheren Navigation. Siehe [Arbeitsbereich](WORKSPACE_PROGRESS.md).
+
 ## A · Bestandsaufnahme und technische Grundlage
 
 Basis bf67fa5, 0.3.3.3. KNOWN_ISSUES und PHASE_3_TESTS führen den im Hintergrund geöffneten Projekteditor. Diagnostics.Window ermittelte die Identität aus dem Titel. Alle Dialoge nutzten PTdialog mit FirstUseEver 900 × 540, beide Editoren PTeditor. Damit teilte ImGui Größen, Positionen und Widgetzustände trotz unterschiedlicher Titel. Nur PTnav und PT plus Projekt-GUID wurden in Layout.Geometry erfasst. Vier Fokusflags und eine separate Projekt-ID ohne gemeinsame Priorität, keine Rückgabe beim Schließen, globales Escape und das Verwerfen des Dialogdelegaten über X erklären Risiken. Die tatsächliche Vordergrundreihenfolge in Dalamud bleibt zu prüfen.

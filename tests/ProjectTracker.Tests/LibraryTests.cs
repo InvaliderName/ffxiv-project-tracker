@@ -5,6 +5,7 @@ internal static class LibraryTests
 {
     public static void Run(string root,Action<bool,string> check)
     {
+        CheckWorkspace(Path.Combine(root,"workspace"),check);
         var path=Path.Combine(root,"library");
         Directory.CreateDirectory(path);
         var a=Guid.NewGuid();var b=Guid.NewGuid();var c=Guid.NewGuid();
@@ -58,5 +59,45 @@ internal static class LibraryTests
         check(EditWorkspace.SameDraft(true,a,null,a)&&EditWorkspace.SameDraft(false,b,b,null),"reactivate same draft");
         check(!EditWorkspace.SameDraft(false,a,null,a)&&!EditWorkspace.SameDraft(true,a,b,null),"guard different selection");
         check(new[]{"Library","Keep Library Open","Open Library","Unfiled","Copy as custom preset"}.All(k=>Words.Get(k,true)!=Words.Get(k,false)),"localized library actions");
+    }
+
+    private static void CheckWorkspace(string root,Action<bool,string> check)
+    {
+        var presetStore=new PresetStore(root);
+        var projects=new ProjectStore(root,55);
+        var definition=Structure.Empty("Library sample");
+        var instance=definition.Instances.Single();
+        definition.Phases.Add(new Phase{Name="Scope",Target=instance.Id,Steps=[new(){Name="Check"}]});
+        var preset=presetStore.Save(definition).Saved!;
+        var project=projects.Start(preset,"Working copy",preset);
+        var draft=project.Draft();
+        var initial=DraftStamp.Capture(project.Name,draft,project.Inventory);
+        draft.Description="local";
+        check(EditWorkspace.NeedsDecision(initial,DraftStamp.Capture(project.Name,draft,project.Inventory)) &&
+            projects.Load(project.Id).Definition.Description!="local","changes isolated before library switch");
+
+        var flow=new WindowFlow();
+        var owner=EditWorkspace.Owner(project.Id,true);
+        var library=new WindowId(WindowKind.Library);
+        flow.Focus(library);
+        check(flow.Take(library)&&flow.Current==null,"library focus is not a close decision");
+        flow.Open(WindowKind.UnsavedDraft,"decision",()=>{},owner);
+        flow.Cancel(flow.Current!);
+        check(flow.Take(owner)&&draft.Description=="local","dismiss prompt returns to detached draft");
+        int navigations=0;
+        var request=new DraftExit(()=>navigations++);
+        draft.Phases[0].Name="";
+        check(Validation.Errors(draft).Count>0 && navigations==0,"invalid draft has no automatic continuation");
+        draft.Phases[0].Name="Revised";
+        var preview=projects.PreviewEdit(project,draft);
+        check(preview.Changes.Count>0 && projects.Load(project.Id).Definition.Phases[0].Name=="Scope","preview does not mutate prior state");
+        var saved=projects.Edit(project,draft,project.Name);
+        request.Complete()?.Invoke();
+        check(navigations==1 && saved.Definition.Description=="local","release switch after store commit");
+        var extra=saved.Draft();
+        extra.Description="discard";
+        var reload=new ProjectStore(root,55).Load(project.Id);
+        check(reload.Definition.Description=="local" && reload.Definition.Phases.Single().Name=="Revised","discard leaves saved state intact");
+        check(presetStore.Load(preset.Id).Phases.Single().Name=="Scope" && reload.Basis?.Id==preset.Id,"linked source unaffected");
     }
 }
