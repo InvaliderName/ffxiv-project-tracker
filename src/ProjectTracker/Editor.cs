@@ -82,6 +82,8 @@ internal sealed partial class Tracker
             if(draft.Project!=null)selected=id;
             if(draft.Template && presets.ContainsKey(id))template=id;
         }
+        if(draft.Project!=null)libraryProject=id;
+        if(!settings.KeepLibraryOpen)libraryOpen=false;
         var state=draft.Template?catalog:layout;
         layout.Expanded[Guid.Empty]=new(state.Expanded.GetValueOrDefault(id)??[]);
         selection[Guid.Empty]=selection.GetValueOrDefault(id);
@@ -149,7 +151,7 @@ internal sealed partial class Tracker
             PresetAction("Duplicate",d=>EditPreset(d.Duplicate(d.Name+Word(" (copy)"))));
             PresetAction("Delete",d=>Ask(WindowKind.DeletePreset,Word("Delete preset ")+d.Name+Word("? Existing projects will remain available."),null,_=>
             {
-                library.Delete(id,d.Version); presets.Remove(id); catalog.InFolder.Remove(id); dirty=true;
+                library.Delete(id,d.Version); presets.Remove(id); catalog.Forget(id); dirty=true;
             }));
             return;
         }
@@ -179,7 +181,7 @@ internal sealed partial class Tracker
         ProjectAction("Delete Project",p=>Ask(WindowKind.DeleteProject,Word("Delete project ")+p.Name+Word(" and its progress?"),null,_=>
         {
             store.Delete(p); goals.Forget(id); projects.Remove(id); detached.Remove(id);
-            layout.InFolder.Remove(id); layout.Expanded.Remove(id); dirty=true;
+            layout.Forget(id); dirty=true;
         }));
     }
 

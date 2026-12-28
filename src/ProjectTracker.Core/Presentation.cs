@@ -43,6 +43,7 @@ public static class LinkPicker
 [Serializable]
 public class AppearanceSettings
 {
+    public bool KeepLibraryOpen, Always, Restore, Remember;
     public DisplayDensity Density { get; set; } = DisplayDensity.Compact;
     public float InstanceWidth { get; set; }
     public float GroupWidth { get; set; }

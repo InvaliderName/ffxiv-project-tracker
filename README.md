@@ -4,7 +4,7 @@ Dalamud-Plugin für eigene FFXIV-Projekte. Das Plugin liest Fortschrittsziele un
 
 [Hotfix 0.3.5.3 · abgenommen](UI_INTEGRATION_HOTFIX_TESTPLAN.md) · [Abgeschlossene UI-Abnahme](UI_INTEGRATION_TESTPLAN.md) · [Funktionsmatrix](UI_INTEGRATION_MATRIX.md) · [Integrationsstand](UI_INTEGRATION_PROGRESS.md)
 
-Aufruf über `/ptracker`. Im Tab Fortschritt stehen Suche und Ansicht für Aufklappaktionen zur Verfügung. Notizen stehen in der Zeile. Im Editor öffnet die Gruppenkennung die Zuordnung, das Punktmenü die Strukturaktionen. „Phasenbedarf bearbeiten“ öffnet die Gesamtmengen. Bei zugeklappter Bearbeitung erscheinen nur unzugeordnete Mengen über den Steps.
+Aufruf über `/ptracker`. **Projekte** und **Vorlagen** öffnen die Bibliothek. Erst die Wahl eines Eintrags ändert den Arbeitsbereich. Rechtsklick öffnet das jeweilige Menü. Einträge auf Ordner oder „Ohne Ordner“ ziehen. Zum Sortieren oberhalb oder unterhalb der Mitte einer Zielzeile ablegen. Ordner bleiben auf einer Ebene. Im Tab Fortschritt stehen Suche und Ansicht für Aufklappaktionen zur Verfügung. Notizen stehen in der Zeile. Im Editor öffnet die Gruppenkennung die Zuordnung, das Punktmenü die Strukturaktionen. „Phasenbedarf bearbeiten“ öffnet die Gesamtmengen. Bei zugeklappter Bearbeitung erscheinen nur unzugeordnete Mengen über den Steps.
 
 ## Installation
 
@@ -31,7 +31,7 @@ Ab 0.3.1.1 zeigt Hybrid bei mehreren Instanzen eine Kartenauswahl. Bei einer Ins
 5. Über **Project Settings** die Quellen einstellen. Die FC-Truhe ist zunächst ausgeschlossen. **Apply to draft** und danach **Save** verwenden. Bei einer Gruppierung bleiben alte Inhalte individuell. Erst **Merge Structures** führt sie nach Vorschau zusammen. Hierarchiestufen getrennt gruppieren.
 6. **Progress** zeigt direkte und zugeteilte Mengen getrennt. **Materials** zeigt den Restbedarf. Die Werkzeugleiste bietet Suche, Sortierung und Filter. Ein Fragezeichen steht für unbekannten Bestand. Klick auf den Inventarstatus aktualisiert die Bestände.
 7. Rechtsklick auf einen Projektnamen für Bearbeitung, Duplikat, Ordner, Status, Reset, Löschung und **Save as Preset**. Unter **Presets → Custom** eine Vorlage bearbeiten oder ein Projekt anlegen. Ein gelber Vorlagenname kennzeichnet eine Abweichung. Anklicken öffnet den Vergleich. Vor der Übernahme die Folgen für abgeschlossene Aufgaben prüfen.
-8. **Settings → Appearance** steuert die separate Navigation, Wiederherstellung, Baumzustände, Balken und Icons. **Pop out** öffnet ein eigenes Projektfenster. Geschlossene temporäre Fenster kehren bei erneuter Auswahl ins Hauptfenster zurück. Für die Wiederöffnung beim Start nacheinander **Separate navigation window**, **Always open projects in separate windows** und **Restore open project windows on startup** aktivieren. Die abhängigen Optionen bleiben sichtbar und werden der Reihe nach bedienbar. Beim Ausschalten der Symbole bleiben die vier Detailwerte gespeichert.
+8. **Keep Library Open** in der Bibliothek oder unter **Settings → Appearance** lässt das Fenster nach der Auswahl offen. Standardmäßig schließt es sich. **Pop out** öffnet ein eigenes Projektfenster. Eine erneute Auswahl fokussiert dieses Fenster. Für die Wiederherstellung beim Start **Always open projects in separate windows** und danach **Restore open project windows on startup** einschalten.
 9. **Diagnostics** zeigt einen Bericht ohne Charakter-ID, Projekt- oder Instanznamen. **Refresh** erzeugt ihn neu. Kopie und Export verwenden diesen Stand. Export überschreibt nur `tracker-v3/diagnostics.txt`. Vor dem Teilen prüfen. **Inventory lookup** zeigt die Aufschlüsselung nach Quelle.
 
 [Fortschritt](PHASE_3_PROGRESS.md) · [Testmatrix](PHASE_3_TESTS.md) · [Abschlussbericht 2.6](PHASE_2_6_ABSCHLUSS.md)
@@ -112,7 +112,7 @@ Unter Settings → Appearance → Display density (Einstellungen → Darstellung
 [Window Management](WINDOW_MANAGEMENT.md) wurde mit 0.3.3.5 im geprüften Umfang abgenommen.
 
 
-Fenster · Im Entwicklungsstand wird direkt im Hauptfenster oder im ausgelagerten Projekt bearbeitet. Es gibt einen Entwurf. Unterdialoge bleiben separat. Bei Änderungen schützen Speichern, Verwerfen und Abbrechen den Entwurf auch vor einem Wechsel. Die veröffentlichte 0.3.5.5 nutzt noch eigene Editorfenster.
+Fenster · Es wird direkt im Hauptfenster oder im ausgelagerten Projekt bearbeitet. Es gibt einen Entwurf. Unterdialoge bleiben separat. Bei Änderungen schützen Speichern, Verwerfen und Abbrechen den Entwurf auch vor einem Wechsel.
 
 
 Die [Fensterverwaltung](WINDOW_MANAGEMENT.md) beschreibt Fensteridentitäten, Größen und Fokus. Die [Testmatrix](WINDOW_MANAGEMENT_TESTPLAN.md) erfasst die Ingame-Abnahme.

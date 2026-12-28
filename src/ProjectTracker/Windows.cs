@@ -15,20 +15,19 @@ internal sealed partial class Tracker
     private void ShowDialog(WindowKind kind,string title,Action body,WindowId? owner=null)
         =>flow.Open(kind,title,body,owner??drawing);
     public void ShowMain(){Open=true;flow.Focus(new(WindowKind.Main));}
-    private void ShowNavigation(){navigator=true;flow.Focus(new(WindowKind.Navigation));}
 
     private void ReturnFocus(WindowId owner)
     {
         if(OpenWindow(owner)) flow.Focus(owner);
         else if(Open) flow.Focus(new(WindowKind.Main));
-        else if(navigator && settings.Separate) ShowNavigation();
+        else if(libraryOpen)flow.Focus(new(WindowKind.Library));
     }
 
     private bool OpenWindow(WindowId id)=>id.Kind switch
     {
         WindowKind.Main=>Open,
         WindowKind.Project=>detached.Contains(id.Project),
-        WindowKind.Navigation=>navigator && settings.Separate,
+        WindowKind.Library=>libraryOpen,
         _=>false
     };
 

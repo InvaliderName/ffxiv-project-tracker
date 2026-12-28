@@ -117,7 +117,8 @@ internal sealed partial class Tracker
                     if(id=="main")
                     {
                         int target=i;
-                        if(target!=mainPage)Leave(()=>mainPage=target);
+                        if(target<2)ShowLibrary(target==1);
+                        else if(target!=mainPage)Leave(()=>mainPage=target);
                         selected=mainPage;
                     }
                     else selected=i;

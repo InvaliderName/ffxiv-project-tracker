@@ -188,3 +188,5 @@ Direkte Eingabefelder und Beschreibungen im Kopf umgesetzt. [D-01](UI_INTEGRATIO
 ## Integrated Edit Mode und Library Navigation
 
 Freigegeben, [Arbeitsstand](WORKSPACE_PROGRESS.md). Frühere Planungen zur optionalen Navigation sind abgelöst. Die native Library aus ImGuiLab 0.2.1.0 wurde am 28.12.2026 vollständig freigegeben.
+
+Paket B umgesetzt. Gemeinsame Bibliothek, vertikale Ordner, Drag & Drop, Keep Library Open und bestehende Pop-outs. Weiter mit Integrationsprüfung und Bereitstellung.

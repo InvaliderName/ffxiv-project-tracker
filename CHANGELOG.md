@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Projekte und Vorlagen öffnen eine gemeinsame Bibliothek. Einträge und Ordner lassen sich ziehen. „Bibliothek offen lassen“ ersetzt die optionale Navigation. Separate Projektfenster und Wiederherstellung bleiben verfügbar.
+
 - Bearbeiten nutzt das aktuelle Haupt- oder Projektfenster. Wechsel mit geändertem Entwurf warten auf Speichern oder Verwerfen.
 
 ## 0.3.5.5 – 2026-12-28

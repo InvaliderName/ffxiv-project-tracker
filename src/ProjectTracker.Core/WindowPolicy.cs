@@ -3,7 +3,7 @@ namespace ProjectTracker.Core;
 // Stable names are storage keys. Do not derive identity from translated labels.
 public enum WindowKind
 {
-    Main, Navigation, Project, Materials, Goals, Merge, Compare,
+    Main, Library, Project, Materials, Goals, Merge, Compare,
     CreateProject, ProjectSettings, PresetSettings, EditMaterial, NewInstance, NewPhase, NewStep,
     Rename, Description, NewFolder, RenameFolder, DeleteFolder, RenamePreset, DeletePreset,
     RenameProject, ResetProject, DeleteProject, DeleteNode, ReviewRequirements, SaveChanges,
@@ -15,7 +15,7 @@ public readonly record struct WindowId(WindowKind Kind, Guid Project=default)
     public string Key=>Kind switch
     {
         WindowKind.Main=>"ProjectTracker",
-        WindowKind.Navigation=>"PTnav",
+        WindowKind.Library=>"PTnav",
         WindowKind.Project when Project!=Guid.Empty=>$"PT{Project:N}",
         WindowKind.Project=>throw new ArgumentException("Missing project"),
         _=>"PT."+Kind
@@ -24,7 +24,7 @@ public readonly record struct WindowId(WindowKind Kind, Guid Project=default)
     public WindowSize Size=>Kind switch
     {
         WindowKind.Main or WindowKind.Project=>new(960,640,440,290),
-        WindowKind.Navigation=>new(290,540,210,160),
+        WindowKind.Library=>new(320,530,236,245),
         WindowKind.Materials=>new(680,560,420,310),
         WindowKind.Goals=>new(560,550,360,260),
         WindowKind.Compare or WindowKind.Merge=>new(790,560,430,270),
@@ -118,6 +118,12 @@ public static class EditWorkspace
 {
     public static WindowId Owner(Guid? project,bool detached) =>
         detached && project is Guid id ? new(WindowKind.Project,id) : new(WindowKind.Main);
+
+    public static WindowId ProjectTarget(Guid id,bool detached,bool always,bool pop)=>
+        detached || always || pop ? new(WindowKind.Project,id) : new(WindowKind.Main);
+
+    public static bool SameDraft(bool preset,Guid id,Guid? project,Guid? template)=>
+        id!=Guid.Empty && (preset?template:project)==id;
 
     public static bool NeedsDecision(DraftStamp? initial,DraftStamp current)=>initial!=current;
 }

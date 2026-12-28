@@ -4,6 +4,7 @@ internal static class WindowTests
 {
     public static void Run(string root,Action<bool,string> check)
     {
+        LibraryTests.Run(root,check);
         foreach(float line in new[]{13f,17f,28f})
         {
             check(WindowPlacement.BodyHeight(-80,line,5)==5*line,"tree survives overflowing strip "+line);
@@ -50,7 +51,7 @@ internal static class WindowTests
         var two=new WindowId(WindowKind.Project,Guid.NewGuid());
         var ids=Enum.GetValues<WindowKind>().Select(k=>new WindowId(k,one.Project).Key).ToArray();
         check(ids.Distinct().Count()==ids.Length,"unique window keys across roles");
-        check(one.Key=="PT"+one.Project.ToString("N") && one.Key!=two.Key && new WindowId(WindowKind.Navigation).Key=="PTnav","legacy popout and navigation keys");
+        check(one.Key=="PT"+one.Project.ToString("N") && one.Key!=two.Key && new WindowId(WindowKind.Library).Key=="PTnav","library reuses saved navigation bounds");
         var editor=EditWorkspace.Owner(one.Project,false);
         var preset=EditWorkspace.Owner(null,false);
         check(editor==preset && editor.Kind==WindowKind.Main,"preset and docked project edit in main workspace");
@@ -66,7 +67,7 @@ internal static class WindowTests
         check(switches==1,"navigation consumed once including backup confirmation");
         var picker=new WindowId(WindowKind.Materials);
         check(!editor.Size.Compact && !picker.Size.Compact && new WindowId(WindowKind.EditMaterial).Size.Compact && new WindowId(WindowKind.NewInstance).Size.Compact,"compact dialogs vs workspaces");
-        foreach(var owner in new[]{editor,new WindowId(WindowKind.Navigation),one})
+        foreach(var owner in new[]{editor,new WindowId(WindowKind.Library),one})
         {
             var route=new WindowFlow();
             route.Open(WindowKind.Merge,"Merge",()=>{},owner);

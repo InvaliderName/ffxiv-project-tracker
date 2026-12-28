@@ -14,7 +14,7 @@ Unabhängige Instanzen, Gruppen, Fusionsvorschau und vererbbare Zielauswertung s
 
 ### P3-B Navigation und Fenster
 
-Projects, Presets, Settings und Diagnostics teilen die Fenstersteuerung. Ordner und gespeicherte Fensterlisten liegen pro Charakter in layout-ID.json, die Preset-Navigation in layout-0.json. ImGui speichert Position und Größe unter stabilen Fenstertiteln. Die Wiederherstellung setzt separate Navigation, permanenten Fenstermodus und explizite Zustimmung voraus. Die Ansicht und Editoraktionen folgen in C und D.
+Projects, Presets, Settings und Diagnostics teilen die Fenstersteuerung. Ordner und gespeicherte Fensterlisten liegen pro Charakter in layout-ID.json, die Preset-Navigation in layout-0.json. ImGui speichert Position und Größe unter stabilen Fenstertiteln. Seit der Library setzt die Wiederherstellung nur den permanenten Fenstermodus und explizite Zustimmung voraus. Die Ansicht und Editoraktionen folgen in C und D.
 
 ### P3-C Projektansichten und Materialfilter
 
@@ -237,3 +237,9 @@ Die früheren eigenständigen Row-, InstanceItem-, Badge- und Bar-Zeichnungen si
 ## Integrated Edit Mode · Entwicklungsstand nach 0.3.5.5
 
 EditWorkspace.Owner weist dem einzigen Draft Main oder das konkrete Projekt zu. Der Renderer läuft mit eigener Widget-ID im gleichen Fenster. Die bisherige Editorregistrierung entfällt. Alte Geometrieschlüssel bleiben ungenutzt. Nur der aktive Arbeitsbereich verwendet beim Bearbeiten den Dalamud-Host zur Escape-Behandlung, ein Unterdialog hat Vorrang. DraftExit gibt eine wartende Aktion erst bei Abschluss frei. SaveDraft erhält sie auch über die Sicherungsabfrage. Abbruch und Validierungsfehler beenden diesen Wechsel. Nach dem Dialog läuft die Aktion mit aktuellem Datenstand. Instanz und gültige Aufklappzustände werden übertragen. Scrollbereiche der strukturell unterschiedlichen Ansichten bleiben unabhängig.
+
+### Library · ImGuiLab ee84ef9
+
+Library.cs übernimmt DrawLibrary und PaintTree mit dem vorhandenen Canvas. Native Größe, Abstand und Auswahl kommen aus dem Lab. Die Identität PTnav übernimmt vorhandene Geometrie, auch wenn Separate entfällt. KeepLibraryOpen ist standardmäßig aus. Always, Restore und Remember behalten ihre Namen und Werte. Die Auswahl eines ausgelagerten Projekts verwendet dessen bisherige ID. Der Wechsel wird erst nach der Entwurfsentscheidung wirksam.
+
+In layout-0.json (Vorlagen) bzw. dem Charakterlayout bleiben Folders und InFolder maßgeblich. EntryOrder und Collapsed sind optionale Layoutfelder mit leeren Standardwerten. Vor der ersten Umsortierung gilt die bisherige alphabetische Reihenfolge. Unbekannte Eintrags-IDs bleiben beim Umsortieren erhalten. Die Speicherung verwendet den bisherigen geprüften Austausch mit .bak. Keine Änderungen an Projekten oder Vorlagen durch das Verschieben. Wegen strikter JSON-Prüfung sollten ältere Versionen keine neu geschriebenen Layouts laden.
