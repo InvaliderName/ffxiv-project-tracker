@@ -189,4 +189,4 @@ Direkte Eingabefelder und Beschreibungen im Kopf umgesetzt. [D-01](UI_INTEGRATIO
 
 Freigegeben, [Arbeitsstand](WORKSPACE_PROGRESS.md). Frühere Planungen zur optionalen Navigation sind abgelöst. Die native Library aus ImGuiLab 0.2.1.0 wurde am 28.12.2026 vollständig freigegeben.
 
-Paket B umgesetzt. Gemeinsame Bibliothek, vertikale Ordner, Drag & Drop, Keep Library Open und bestehende Pop-outs. Paket C technisch geprüft und [0.3.6.0 veröffentlicht](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.6.0). [Gemeinsamer Nutzerablauf](WORKSPACE_TESTPLAN.md) für 0.3.6.0 offen.
+Paket B umgesetzt. Gemeinsame Bibliothek, vertikale Ordner, Drag & Drop, Keep Library Open und bestehende Pop-outs. Paket C technisch geprüft und [0.3.6.0 veröffentlicht](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.6.0). [Gemeinsamer Nutzerablauf](WORKSPACE_TESTPLAN.md) für 0.3.6.0 abgeschlossen. Integrated Edit Mode und Library Navigation am 28.12.2026 nutzerseitig abgenommen.

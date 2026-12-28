@@ -23,6 +23,8 @@ Ein Nutzerablauf nach dem Update. Mit demselben Charakter und ohne offenen Entwu
 
 | ID | Status Nutzerprüfung | Datum und Ist | Abweichungen und Hinweise |
 |---|---|---|---|
-| WS-01 | Nicht begonnen | offen | offen |
-| WS-02 | Nicht begonnen | offen | offen |
-| WS-03 | Nicht begonnen | offen | offen |
+| WS-01 | Bestanden | 28.12.2026 · Testdaten und integrierter Editor erfolgreich | Keine gemeldet |
+| WS-02 | Bestanden mit Abweichung | 28.12.2026 · Entwurf erhalten, Name korrigiert und gespeichert | Bei leerem Namen erschien die Validierung bereits beim Zielwechsel. Abbruch möglich, kein Korrekturbedarf. |
+| WS-03 | Abgeschlossen mit Auffälligkeit | 28.12.2026 · Library und Fenster abgenommen | An der Grenze von X und Einklappen wurde in beiden Richtungen gelegentlich der Nachbar hervorgehoben. Separater Untersuchungsbefund. |
+
+0.3.6.0 nutzerseitig ingame geprüft und abgenommen. Historischer Ablauf ohne offene Nachtests.

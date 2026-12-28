@@ -42,4 +42,8 @@ API-Build lokal und 510 Checks erfolgreich, darunter 26 neue Prüfungen mit isol
 
 [0cb17b9 · SDK-Prüfung](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52261866062) und [5f3b48b · Veröffentlichung](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52262041536) erfolgreich. Beide Läufe mit 518 bestandenen Prüfungen, null Warnungen und null Fehlern. [Release v0.3.6.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.6.0) über den bestehenden Kanal. Die öffentliche repo.json und die darin verlinkte latest.zip stimmen jeweils per SHA-256 mit dem geprüften Release-Build überein. ZIP-SHA-256 8BC2BFF20530155A5FA34AD332D1754DD3C1F4ECCDC3E221E186189324DBC3DF.
 
-Für den einmaligen Start des Publish-Jobs war der Push auf main an Vorgänger und Committext gebunden. Der reguläre manuelle Auslöser ist wiederhergestellt. Ausschließlich WS-01 bis WS-03 für die Nutzerabnahme offen.
+Für den einmaligen Start des Publish-Jobs war der Push auf main an Vorgänger und Committext gebunden. Der reguläre manuelle Auslöser ist wiederhergestellt.
+
+## Nutzerabnahme 28.12.2026
+
+Integrated Edit Mode und Library Navigation in 0.3.6.0 abgenommen. [WS-01 bis WS-03](WORKSPACE_TESTPLAN.md) abgeschlossen. Frühere Validierung akzeptiert. Titelleistenbefund separat untersuchen und anschließend die freigegebene Navigationskorrektur umsetzen.
