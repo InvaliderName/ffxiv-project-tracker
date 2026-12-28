@@ -1,8 +1,8 @@
 # Prüfstand und bekannte Einschränkungen
 
-## 0.3.7.0 · Nutzerabnahme offen
+## 0.3.7.0 · Bedienung und Kompatibilität
 
-[Gemeinsamer Ablauf F-01 bis F-03](FUNCTIONS_TESTPLAN.md). Technische Prüfungen belegen keine echte ImGui-Eingabe. Die Mengen sind ganze Zahlen bis 2.147.483.647 je Feld. Bei sehr schmalen Zeilen rücken die Zähler unter den Namen. NQ und HQ werden gemeinsam bestätigt. Keine Rückwärtskompatibilität älterer Plugin-Versionen mit neu gespeicherten Aufgaben oder manuellen Beständen.
+Die Mengen sind ganze Zahlen bis 2.147.483.647 je Feld. Bei sehr schmalen Zeilen rücken die Zähler unter den Namen. NQ und HQ werden gemeinsam bestätigt. Keine Rückwärtskompatibilität älterer Plugin-Versionen mit neu gespeicherten Aufgaben oder manuellen Beständen.
 
 **Stand 28.12.2026 · 0.3.6.1.** UI-Integration und Arbeitsbereich einschließlich der Korrekturen sind [abgenommen](WORKSPACE_HOTFIX_TESTPLAN.md). Frühere Prüfanweisungen und Statusangaben zu abgelösten Oberflächen dokumentieren den damaligen Stand. Sie sind keine aktuellen Abnahmeaufgaben. Unabhängige Befunde bleiben dokumentiert.
 

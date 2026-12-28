@@ -1,24 +1,27 @@
 # Project Tracker · Roadmap
 
-**Stand 28.12.2026 · [Version 0.3.7.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.7.0) veröffentlicht.** [Nutzerabnahme](FUNCTIONS_TESTPLAN.md) offen. Die UI-Integration einschließlich Workspace und Hotfixes bis 0.3.6.1 bleibt abgenommen.
+**Stand 28.12.2026 · [Version 0.3.7.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.7.0) veröffentlicht und [nutzerseitig abgenommen](FUNCTIONS_TESTPLAN.md).** Die UI-Integration einschließlich Workspace und Hotfixes bis 0.3.6.1 bleibt abgenommen.
 
-## Implementiert · 0.3.7.0
+## Abgeschlossen · 0.3.7.0
 
 - **Custom Tasks** auf Phasen und Steps mit Name, Beschreibung, Checkbox oder Zähler. Die bisherige Pflicht zum bewussten Step-Abschluss bleibt eine eigenständige Einstellung.
 - **Manuelle Materialerfassung** als Alternative zu Allagan Tools. Pro Projekt und Item werden NQ und HQ gemeinsam für alle Instanzen erfasst. Eine Bestandsangabe ist kein Abschluss.
 
-[Plan und Fortschritt](FUNCTIONS_PROGRESS.md) · [Technischer Abschluss](FUNCTIONS_ABSCHLUSS.md)
+[Plan und Fortschritt](FUNCTIONS_PROGRESS.md) · [Abschlussbericht](FUNCTIONS_ABSCHLUSS.md)
 
-## Weitere geplante Entwicklungsabschnitte
+## Nächster geplanter Abschnitt · Erweiterte Materialübersicht und Herkunftsnachweise
+
+Die Umsetzung erfordert einen gesonderten Auftrag. Gesamtbedarf, erfüllte Mengen, angerechneten Bestand und Fehlmenge nachvollziehbar darstellen. Erfüllte Mengen nach Instanz, Phase und Step aufschlüsseln, ohne sie doppelt anzurechnen. Suche, Filter und Sortierung berücksichtigen. Das [Onyx-Beispiel](PHASE_3_ABSCHLUSS.md) erläutert die Mengen. Die genaue Darstellung bleibt offen.
+
+## Danach geplante Entwicklungsabschnitte
 
 Die Reihenfolge ist vorläufig. Die einzelnen Abschnitte sind noch nicht zur Umsetzung freigegeben.
 
-1. **Erweiterte Materialübersicht und Herkunftsnachweise.** Gesamtbedarf, erfüllte Mengen, angerechneten Bestand und Fehlmenge nachvollziehbar darstellen. Erfüllte Mengen nach Instanz, Phase und Step aufschlüsseln, ohne sie doppelt anzurechnen. Suche, Filter und Sortierung berücksichtigen. Das [Onyx-Beispiel](PHASE_3_ABSCHLUSS.md) erläutert die Mengen. Die genaue Darstellung bleibt offen.
-2. **Weitere automatische Anforderungstypen und Datenprovider.** Mindestbestand, Erwerb und Abschlusszähler sind vorgemerkt. Die [Machbarkeitsstudie](PHASE_2_5_RECHERCHE.md) bewertet unter anderem Sammlungen, Quests, Dungeons, Erfolge, Desynthese, Retainer, FC-Werkstatt und Währungen. Welche Quellen zuverlässig nutzbar sind und zuerst folgen, ist je Typ zu entscheiden.
-3. **Compact Tracker.** Eine platzsparende Fortschrittsansicht für den Spielbetrieb.
-4. **Import und Export.** Eigene Vorlagen austauschen, einschließlich Import aus der Zwischenablage mit Vorschau.
-5. **Praxiserprobung und gezielte Verbesserungen.** Selbst erstellte Vorlagen in typischen Spielabläufen einsetzen und daraus funktionalen Verbesserungsbedarf ableiten.
-6. **Built-in Presets.** Integrierte Vorlagen auf Grundlage der erprobten Editor- und Exportfunktionen bereitstellen. Zodiac ist als Beispiel vorgesehen. Fehlende allgemeine Funktionen vorher klären.
+1. **Weitere automatische Anforderungstypen und Datenprovider.** Mindestbestand, Erwerb und Abschlusszähler sind vorgemerkt. Die [Machbarkeitsstudie](PHASE_2_5_RECHERCHE.md) bewertet unter anderem Sammlungen, Quests, Dungeons, Erfolge, Desynthese, Retainer, FC-Werkstatt und Währungen. Welche Quellen zuverlässig nutzbar sind und zuerst folgen, ist je Typ zu entscheiden.
+2. **Compact Tracker.** Eine platzsparende Fortschrittsansicht für den Spielbetrieb.
+3. **Import und Export.** Eigene Vorlagen austauschen, einschließlich Import aus der Zwischenablage mit Vorschau.
+4. **Praxiserprobung und gezielte Verbesserungen.** Selbst erstellte Vorlagen in typischen Spielabläufen einsetzen und daraus funktionalen Verbesserungsbedarf ableiten.
+5. **Built-in Presets.** Integrierte Vorlagen auf Grundlage der erprobten Editor- und Exportfunktionen bereitstellen. Zodiac ist als Beispiel vorgesehen. Fehlende allgemeine Funktionen vorher klären.
 
 ## Langfristige Optionen
 

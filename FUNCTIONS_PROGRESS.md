@@ -22,4 +22,8 @@ Paket C f133f8e im [SDK-Lauf](https://github.com/InvaliderName/ffxiv-project-tra
 
 ## Release
 
-[SDK-Kandidat 11c73d2](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52333162810) und [Veröffentlichung 4daeb82](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52333457015) erfolgreich mit jeweils 586 Prüfungen, null Fehlern und null Warnungen. Paket und Manifest öffentlich geladen und mit den Release-Artefakten abgeglichen. Einmaligen Push-Auslöser mit festem Vorgänger und Committext entfernt und Standardworkflow wiederhergestellt. Nächster Schritt ist die Nutzerabnahme F-01 bis F-03.
+[SDK-Kandidat 11c73d2](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52333162810) und [Veröffentlichung 4daeb82](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52333457015) erfolgreich mit jeweils 586 Prüfungen, null Fehlern und null Warnungen. Paket und Manifest öffentlich geladen und mit den Release-Artefakten abgeglichen. Einmaligen Push-Auslöser mit festem Vorgänger und Committext entfernt und Standardworkflow wiederhergestellt.
+
+## Abgeschlossen am 28.12.2026
+
+Der Nutzer hat [F-01 bis F-03](FUNCTIONS_TESTPLAN.md) ohne Abweichungen bestanden. Damit ist der [Entwicklungsabschnitt](FUNCTIONS_ABSCHLUSS.md) vollständig abgenommen.

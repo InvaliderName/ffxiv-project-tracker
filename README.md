@@ -1,6 +1,6 @@
 # Project Tracker
 
-[0.3.7.0 · Eigene Aufgaben und manueller Bestand](FUNCTIONS_ABSCHLUSS.md) · [Nutzerablauf](FUNCTIONS_TESTPLAN.md)
+[0.3.7.0 · Eigene Aufgaben und manueller Bestand](FUNCTIONS_ABSCHLUSS.md) · [Nutzerabnahme bestanden](FUNCTIONS_TESTPLAN.md)
 
 Dalamud-Plugin für eigene FFXIV-Projekte. Das Plugin liest Fortschrittsziele und optionale Inventardaten. Spielaktionen bleiben manuell.
 

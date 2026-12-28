@@ -1,5 +1,7 @@
 # Project Tracker 0.3.7.0 · Nutzerabnahme
 
+**Abgeschlossen am 28.12.2026.** Der Nutzer hat alle vorgesehenen Schritte ingame erfolgreich durchgeführt. Keine Fehler oder Abweichungen gemeldet. Der folgende Ablauf dient der Dokumentation.
+
 Ein Ablauf mit einer neuen Testvorlage und einem daraus erstellten Projekt. Keine echten Projektstände verwenden. Mit /ptracker starten. Für den Test ohne Anbieter den ursprünglichen Zustand von Allagan Tools notieren und das Plugin, falls aktiv, vor F-02 vorübergehend deaktivieren. Den vorhandenen Cache behalten. Bei fehlender Möglichkeit diesen Teil als ungeprüft melden.
 
 ## F-01 · Gemeinsame Definition, eigener Fortschritt
@@ -22,6 +24,6 @@ Ein Ablauf mit einer neuen Testvorlage und einem daraus erstellten Projekt. Kein
 
 | ID | Status Nutzerprüfung | Datum und Ist | Abweichungen und Hinweise |
 |---|---|---|---|
-| F-01 | Nicht begonnen | offen | offen |
-| F-02 | Nicht begonnen | offen | offen |
-| F-03 | Nicht begonnen | offen | offen |
+| F-01 | Bestanden | 28.12.2026 · Gemeinsame Aufgabendefinitionen und getrennter Fortschritt je Instanz bestätigt. | Keine Abweichung. |
+| F-02 | Bestanden | 28.12.2026 · Unbekannter Bestand, Nullbestand, NQ/HQ, Deckung und Quellenwechsel ohne Vermischung bestätigt. | Keine Abweichung. |
+| F-03 | Bestanden | 28.12.2026 · Daten nach dem Neuladen erhalten. Reset setzte die Aufgaben zurück und behielt den Bestand. | Keine Abweichung. |
