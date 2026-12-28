@@ -155,6 +155,18 @@ public record Demand(MaterialKey Key, long Total, long Completed, long? Nq, long
     public long Remaining => Total - Completed;
     public long? Credited => Nq + Hq;
     public long? Missing => Remaining - Credited;
+
+    // A closed requirement needs no stock observation. Preserve the raw nullable inventory fields.
+    public long? Allocated => Remaining == 0 ? 0 : Credited;
+    public long? Covered => Completed + Allocated;
+    public long? Shortfall => Remaining - Allocated;
+    public decimal? CoveragePercent => Total > 0 ? Covered * 100m / Total : null;
+}
+
+public sealed record MaterialOrigin(PhaseKey Phase, Share Part)
+{
+    public long Completed => Part.Completed ? Part.Quantity : 0;
+    public long? Missing => Part.Quantity - Completed - Part.Credit;
 }
 
 public record Line(PhaseKey Phase, Demand Demand);
@@ -166,10 +178,27 @@ public record Balance(string Freshness, Line[] Lines)
     // Divide a single phase credit once, in display order. Closed rows no longer compete.
     public IEnumerable<Share> Portions(PhaseRun run, Progress state)
     {
-        var balances = ByPhase(run.Key).ToDictionary(d => d.Key);
+        return Divide(run, state, ByPhase(run.Key).ToDictionary(d => d.Key));
+    }
+
+    // Expand only the hovered material from the same project revision used for Calculate.
+    public IEnumerable<MaterialOrigin> Origins(Project project, MaterialKey key)
+    {
+        var credits = Lines.Where(l => l.Demand.Key == key).ToDictionary(l => l.Phase, l => l.Demand);
+        foreach (var run in project.Runs())
+        {
+            if (!credits.TryGetValue(run.Key, out var demand)) continue;
+            foreach (var part in Divide(run, project.State(run.Key), new() { [key] = demand }))
+                yield return new(run.Key, part);
+        }
+    }
+
+    private static IEnumerable<Share> Divide(PhaseRun run, Progress state, Dictionary<MaterialKey,Demand> balances)
+    {
         foreach (var item in PhaseDistribution.Calculate(run.Definition).Items)
         {
-            long? pool = balances[item.Key].Credited;
+            if (!balances.TryGetValue(item.Key, out var demand)) continue;
+            long? pool = demand.Credited;
             IEnumerable<Portion> parts = item.Steps;
             if (item.Unassigned > 0) parts = parts.Prepend(new(Guid.Empty,run.Definition.Name,item.Unassigned));
             foreach (var part in parts)

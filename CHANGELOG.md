@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Gemeinsame Berechnungsgrundlage für Gesamtdeckung und Herkunft bis zum einzelnen Step. Die bisherige Oberfläche bleibt bis zur Designfreigabe unverändert.
+
 ## 0.3.7.0 – 2026-12-28
 
 Der Nutzer hat [F-01 bis F-03](FUNCTIONS_TESTPLAN.md) am 28.12.2026 ohne Abweichungen bestanden.

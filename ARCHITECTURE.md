@@ -265,3 +265,9 @@ Progress.Tasks speichert positive Mengen je PhaseKey und Anforderungs-ID. Kein F
 InventoryOptions.ManualStock gehört zum Projektentwurf, fehlt standardmäßig und ist dann falsch. Project.Counts enthält je Item-ID ein optionales Paar nicht negativer Int32-Mengen. SetStock schreibt beide Qualitäten atomar nach Status- und Revisionsprüfung. Kein Eintrag bedeutet unbekannt, 0/0 ist ein bestätigter Bestand. Balance.Calculate ignoriert im manuellen Modus den Snapshot vor jeder Validierung und verwendet denselben exklusiven Qualitätspool wie im automatischen Modus. Erfassung oder Moduswechsel schreiben keinen Inventarcache. Die unabhängige Aktualisierung durch Allagan Tools bleibt bestehen.
 
 Projektkopie übernimmt die vom Datenträger neu gelesenen Werte. Weder die Objekte noch spätere Änderungen werden geteilt. Reset und Vorlagenaktualisierung erhalten die Werte, auch für vorübergehend nicht benötigte Items. Ältere Clients können neu verwendete Felder wegen strikter JSON-Prüfung nicht lesen. Kein Downgrade mit neuen Dateien.
+
+## 0.3.8.0 · Herkunft der Materialdeckung
+
+Balance.Calculate bleibt die einzige Quelle der Zuteilung. Demand.Allocated zählt ausschließlich angerechnete Bestände, Covered addiert Completed, Shortfall zieht die Zuteilung vom Rest ab. CoveragePercent liefert den ungerundeten Prozentwert. Nur bei Rest null sind auch ohne Inventarnachweis null Zuteilung, null Fehlmenge und volle Deckung bekannt. Nq, Hq, Credited und Missing behalten ihre bisherige Semantik.
+
+Balance.Origins erhält dasselbe Projekt im selben Zustand wie Calculate und einen MaterialKey einschließlich Qualität. Es zerlegt nur passende Phasen über dieselbe Divide-Funktion wie Portions. Der unverteilte Anteil (Guid.Empty) kommt zuerst, danach die Steps in ihrer Reihenfolge. Geschlossene Anteile beanspruchen keinen Bestand. PhaseKey unterscheidet Instanzen und Phasen auch bei identischen Namen. Keine persistierten Felder oder Migration.
