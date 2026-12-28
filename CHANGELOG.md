@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- Gemeinsame Berechnungsgrundlage für Gesamtdeckung und Herkunft bis zum einzelnen Step. Die bisherige Oberfläche bleibt bis zur Designfreigabe unverändert.
+- Materialien zeigen den Gesamtbedarf einschließlich abgeschlossener Anteile. Grün markiert Abschlüsse, Gelb zugeteilten Bestand, Rot Fehlmengen und Grau unbekannten Bestand.
+- Herkunft nach Instanz, Phase und Step beim Überfahren des Balkens. Lange Listen mit Bild auf/ab durchblättern.
+- Gesamtbedarf, Deckung und Deckung in Prozent filtern und sortieren. Die manuelle Erfassung bleibt direkt in der Materialspalte erreichbar.
 
 ## 0.3.7.0 – 2026-12-28
 

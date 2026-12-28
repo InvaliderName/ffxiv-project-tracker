@@ -557,7 +557,7 @@ internal sealed partial class Tracker
     private void Materials(Project p,Balance b)
     {
         if (!filters.TryGetValue(p.Id,out var f)) filters[p.Id]=f=new();
-        var labels=new[]{"Name",Word("Required"),Word("Amount"),Word("Missing")};
+        var labels=new[]{"Name",Word("Remaining"),Word("Amount"),Word("Missing"),Word("Total demand"),Word("Coverage"),Word("Coverage %")};
         var wide=ImGui.GetContentRegionAvail().X>Unit*43;
         ImGui.SetNextItemWidth(wide?ImGui.GetContentRegionAvail().X-Unit*31:-1);
         ImGui.InputTextWithHint("##search",Word("Search materials"),ref f.Name,100);
@@ -565,7 +565,7 @@ internal sealed partial class Tracker
         ImGui.SetNextItemWidth(Unit*9);
         if(ImGui.BeginCombo("##sort",labels[f.Column]))
         {
-            try { for(int i=0;i<4;i++) if(ImGui.Selectable(labels[i],i==f.Column)) f.Column=i; }
+            try { for(int i=0;i<labels.Length;i++) if(ImGui.Selectable(labels[i],i==f.Column)) f.Column=i; }
             finally { ImGui.EndCombo(); }
         }
         Same();
@@ -578,7 +578,7 @@ internal sealed partial class Tracker
             try
             {
                 string[] options=[Word("All"),"= 0","> 0","= X","< X","> X"];
-                for(int i=0;i<3;i++)
+                for(int i=0;i<f.Numbers.Length;i++)
                 {
                     ImGui.PushID(i);
                     var n=f.Numbers[i];
@@ -596,14 +596,24 @@ internal sealed partial class Tracker
             finally { ImGui.EndPopup(); }
         }
         Flow(9); if(Btn(Word("Reset"))) { f.Name=""; foreach(var n in f.Numbers) n.Mode=n.Value=0; }
-        if (!ImGui.BeginTable("stock",2,ImGuiTableFlags.Resizable|ImGuiTableFlags.ScrollY,
+        bool traceVisible=false;
+        if (!ImGui.BeginTable("stock-coverage",3,ImGuiTableFlags.Resizable|ImGuiTableFlags.ScrollY,
             new Vector2(0,WindowPlacement.BodyHeight(ImGui.GetContentRegionAvail().Y,Unit,5)))) return;
         try
         {
-            ImGui.TableSetupColumn("Material",ImGuiTableColumnFlags.WidthStretch,1);
-            ImGui.TableSetupColumn(Word("Progress"),ImGuiTableColumnFlags.WidthStretch,1.8f);
+            ImGui.TableSetupColumn("Material",ImGuiTableColumnFlags.WidthStretch,p.Inventory.ManualStock?1.1f:.75f);
+            ImGui.TableSetupColumn(Word("Progress"),ImGuiTableColumnFlags.WidthStretch,1);
+            ImGui.TableSetupColumn(Word("Missing column"),ImGuiTableColumnFlags.WidthFixed|ImGuiTableColumnFlags.NoResize,
+                Math.Max(62*Lab.Scale,ImGui.CalcTextSize(Word("Missing column")).X+8*Lab.Scale));
             ImGui.TableSetupScrollFreeze(0,1);
-            ImGui.TableHeadersRow();
+            ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
+            for(int col=0;col<3;col++)
+            {
+                ImGui.TableSetColumnIndex(col);
+                var header=Canvas.Here();
+                header.Label(0,17,col==0?"Material":Word(col==1?"Progress":"Missing column"),Canvas.White,13,header.width,true,col*.5f);
+                header.End(34);
+            }
             foreach(var d in f.Apply(b,ItemName))
             {
                 ImGui.TableNextRow();
@@ -625,47 +635,42 @@ internal sealed partial class Tracker
                         ImGui.PushID($"{d.Key.Item}-{d.Key.Quality}");
                         try
                         {
-                            float w=material.Length(Word("Edit"))+16;
+                            string edit=Word("Edit");
+                            if(room<material.Length(edit)+64)edit="…";
+                            float w=material.Length(edit)+16;
                             room-=w+6;
-                            if(material.Button(Word("Edit"),Math.Max(0,material.width-w-2),cy-11,w,Lab.Raised,22))
+                            if(material.Button(edit,Math.Max(0,material.width-w-2),cy-11,w,Lab.Raised,22))
                                 StockDialog(p,d.Key.Item);
-                            Tip(name);
+                            Tip(Word("Edit")+" · "+name);
                         }
                         finally { ImGui.PopID(); }
                     }
                 }
                 material.Label(left,cy,ItemName(d.Key.Item)+" · "+Q(d.Key.Quality),Canvas.White,13,Math.Max(0,room));
                 material.End(Lab.RowHeight);
-                Tip(name);
-                var amount=b.Amount(d);
+                if(ImGui.IsItemHovered())
+                    Tip(name+"\n"+Word("Remaining")+" "+d.Remaining+" · "+Word("Surplus")+" "+
+                        (b.Amount(d)==null?"?":b.Surplus.GetValueOrDefault(d.Key).ToString()));
                 ImGui.TableSetColumnIndex(1);
-                var (quantity,missing,progress)=Presentation.Stock(d);
                 var c=Canvas.Here();
-                float qw=c.Length(quantity)+5,mw=c.Length(missing)+5,used=qw+mw+6;
-                bool stack=c.width<used+60;
-                float bar=stack?c.width:c.width-used,x=stack?0:used;
-                float center=stack?cy+21:cy;
-                c.Label(0,cy,quantity,Canvas.White,13,Math.Min(qw,c.width));
-                c.Label(qw,cy,missing,d.Missing==null?Canvas.Dim:d.Missing==0?Canvas.Good:Canvas.Bad,13,c.width-qw);
-                c.Box(x,center-9,bar,18,0x373850,4);
-                if(progress>0)Gauge(c.At(x,center-9),bar*Lab.Scale,18*Lab.Scale,progress,Hex(progress>=1?0x4c8382:0x90806b));
-                string percent=progress==null?Word("Unknown"):$"{progress*100:0} %";
-                c.Label(x,center,percent,Canvas.White,13,bar,true,.5f);
-                c.End(Lab.RowHeight+(stack?21:0));
-                if (ImGui.IsItemHovered())
+                CoverageBar(c,cy,d);
+                c.Move(0,cy-10);
+                ImGui.Dummy(c.Size(Math.Max(1,c.width),20));
+                if(ImGui.IsItemHovered())
                 {
-                    ImGui.BeginTooltip();
-                    Icon(d.Key.Item,settings.TipIcons);
-                    Text(name);
-                    Text($"{Word("Total")} {d.Total} · {Word("Done")} {d.Completed} · {Word("Remaining")} {d.Remaining} · {Word("Surplus")} {(amount==null?"?":b.Surplus.GetValueOrDefault(d.Key))}");
-                    foreach(var line in b.Lines.Where(l=>l.Demand.Key==d.Key))
-                    {
-                        var def=p.Definition;
-                        Text($"{def.Instances.Find(x=>x.Id==line.Phase.Instance)?.Name} / {def.Phases.Find(x=>x.Id==line.Phase.Phase)?.Name} · {line.Demand.Remaining}");
-                    }
-                    ImGui.EndTooltip();
+                    traceVisible=true;
+                    if(hoveredMaterial!=(p.Id,d.Key))tracePage=0;
+                    hoveredMaterial=(p.Id,d.Key);
+                    TraceTooltip(p,b,d,ItemName(d.Key.Item)+" · "+Q(d.Key.Quality));
                 }
+                c.End(Lab.RowHeight);
+                ImGui.TableSetColumnIndex(2);
+                var lack=Canvas.Here();
+                lack.Label(0,cy,Coverage.CountText(d.Shortfall),d.Shortfall switch
+                    {null=>Canvas.Dim,0=>Canvas.Good,_=>Canvas.Bad},13,lack.width,true,1);
+                lack.End(Lab.RowHeight);
             }
+            if(!traceVisible && hoveredMaterial?.Project==p.Id)hoveredMaterial=null;
         }
         finally { ImGui.EndTable(); }
     }

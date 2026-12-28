@@ -8,16 +8,20 @@ Demand ergänzt die Deckung und ihre Bestandteile. Balance.Origins liefert die t
 
 Lokaler API-Build und [SDK-Lauf für 01cf301](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52355058185) erfolgreich. 616 Prüfungen bestanden, darunter 30 neue in CoverageTests. Beispiele umfassen 114 von 300, Current, Cached, Manual, Qualitätsvorrang, unbekannten Bestand, explizite Null, Wiederöffnen, Reset und Summenabgleich.
 
-## B · Entwurf zur Zwischenabnahme
+## B · Entwurf
 
 Nur in ImGuiLab. Drei Spalten mit einer Beschriftung im Balken. Für unbekannte Bestände zeigt die Probe „? (100) / 300 · ? %“. Längere Belege bleiben im selben Tooltip. Vorschlag zur Freigabe ist eine begrenzte Anzahl Zeilen mit wiederholtem Instanz- und Phasenkontext bei Seitenwechsel per Bild auf/ab. Keine zweite Ansicht und keine Datenbearbeitung. Die Zusammenfassung bleibt sichtbar.
 
 ## B · Native Probe bereitgestellt
 
-[ImGuiLab 0.2.2.0](https://github.com/InvaliderName/ImGuiLab/releases/tag/v0.2.2.0) mit [Materials.cs](https://github.com/InvaliderName/ImGuiLab/blob/ac79beb/src/ProjectTrackerUiLab/Materials.cs) aus ac79beb. Lokale Prüfung aller acht Mengenbeschriftungen und bekannten Fehlmengensummen. [SDK und Veröffentlichung 9d2eada](https://github.com/InvaliderName/ImGuiLab/actions/runs/52355869348) ohne Fehler oder Warnungen, öffentliches ZIP und Manifest per SHA-256 bestätigt. Nur die Veröffentlichung der Lab-Probe wurde freigegeben. Der Tracker bleibt auf 0.3.7.0.
+[ImGuiLab 0.2.2.0](https://github.com/InvaliderName/ImGuiLab/releases/tag/v0.2.2.0) mit [Materials.cs](https://github.com/InvaliderName/ImGuiLab/blob/ac79beb/src/ProjectTrackerUiLab/Materials.cs) aus ac79beb. Lokale Prüfung aller acht Mengenbeschriftungen und bekannten Fehlmengensummen. [SDK und Veröffentlichung 9d2eada](https://github.com/InvaliderName/ImGuiLab/actions/runs/52355869348) ohne Fehler oder Warnungen, öffentliches ZIP und Manifest per SHA-256 bestätigt. Die Probe wurde getrennt vom produktiven Tracker bereitgestellt.
 
-[Prüfablauf im Lab](https://github.com/InvaliderName/ImGuiLab/blob/main/README.md) mit /ptui unter Materialien. Onyx überfahren, Silver und Darksteel vergleichen, bei Alumina Salts den unbekannten Rest prüfen. Fenster schmaler ziehen und bei Thavnairian Mist mit Bild auf/ab blättern. Entscheidung zu Balken, Beschriftung und gruppiertem Tooltip einschließlich Seitenwechsel offen.
+## B · Nutzerfreigabe am 28.12.2026
 
-## Noch ausstehend
+Der Nutzer hat die native Materialdarstellung visuell freigegeben und C und D beauftragt. Übernommen werden nur die drei Spalten, segmentierten Balken mit Mengen im Balken und gruppierten Herkunftsnachweise aus ac79beb. Keine Änderungen an Navigation oder Header. Die Freigabe der Probe ist keine Abnahme der produktiven Integration.
 
-Zuerst Nutzerentscheidung zu B abwarten und dokumentieren. Erst danach C mit Produktivansicht, Filterung, Sortierung, manueller Bestandsbearbeitung, bestehender Einstellung für Farbverläufe und DE/EN. D umfasst Regressionen, kompakten Nutzerablauf, Dokumentation, Paket und Veröffentlichung. Kein Ingame-Test durch Work.
+## C · Produktive Integration
+
+Die Materialtabelle verwendet den freigegebenen Balken und den Herkunftstooltip aus ImGuiLab ac79beb mit Tracker-Canvas und realen Anteilen. Der manuelle Dialog bleibt erhalten. Labels sind auf Deutsch und Englisch verfügbar. Der Filter für Fehlmengen verwendet Shortfall, zusätzlich sind Gesamtbedarf, Deckung und Deckung in Prozent filter- und sortierbar. Der erste Testlauf erkannte eine geänderte Reihenfolge unbekannter Bestände. Die bisherige Sortierregel wurde wiederhergestellt.
+
+Lokaler API-Build erfolgreich, 641 Prüfungen bestanden. 25 neue Fälle prüfen unter anderem Beschriftungen, Herkunft, kombinierte Filter und beide Sortierrichtungen. Als Nächstes folgen D mit Gesamtprüfung, Nutzerablauf und Veröffentlichung. Keine Ingame-Tests durch Work.

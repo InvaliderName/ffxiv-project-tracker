@@ -45,7 +45,7 @@ Ab 0.3.1.1 zeigt Hybrid bei mehreren Instanzen eine Kartenauswahl. Bei einer Ins
 3. **+ Step** legt einen leeren Schritt an. Die Step-Zuordnung teilt den Phasenbedarf auf. Weiß, Gelb, Grün und Rot bedeuten unverteilt, teilweise, vollständig und überverteilt. Der Tooltip zeigt die Mengen. Erst **Save** schreibt die vollständige gültige Definition.
 4. Über **+ Goal** einen Job mit Mindestlevel oder ein Mount wählen. **Auto** gilt auch für spätere Kinder. Rechtsklick auf das Ziel erlaubt manuelle Ausnahmen. Inventarbesitz erledigt keinen Materialverbrauch. Ein einmaliger Bedarf gehört in eine Phase genau einer Instanz.
 5. Über **Project Settings** die Quellen einstellen. Die FC-Truhe ist zunächst ausgeschlossen. **Apply to draft** und danach **Save** verwenden. Bei einer Gruppierung bleiben alte Inhalte individuell. Erst **Merge Structures** führt sie nach Vorschau zusammen. Hierarchiestufen getrennt gruppieren.
-6. **Progress** zeigt direkte und zugeteilte Mengen getrennt. **Materials** zeigt den Restbedarf. Die Werkzeugleiste bietet Suche, Sortierung und Filter. Ein Fragezeichen steht für unbekannten Bestand. Klick auf den Inventarstatus aktualisiert die Bestände.
+6. **Progress** zeigt direkte und zugeteilte Mengen getrennt. **Materials** zeigt den Gesamtbedarf einschließlich abgeschlossener Mengen. Die Werkzeugleiste bietet Suche, Sortierung und Filter. Ein Fragezeichen steht für unbekannten Bestand. Klick auf den Inventarstatus aktualisiert die Bestände.
 7. Rechtsklick auf einen Projektnamen für Bearbeitung, Duplikat, Ordner, Status, Reset, Löschung und **Save as Preset**. Unter **Library → Presets → Custom** eine Vorlage bearbeiten oder ein Projekt anlegen. Ein gelber Vorlagenname kennzeichnet eine Abweichung. Anklicken öffnet den Vergleich. Vor der Übernahme die Folgen für abgeschlossene Aufgaben prüfen.
 8. **Keep Library Open** in der Bibliothek oder unter **Settings → Appearance** lässt das Fenster nach der Auswahl offen. Standardmäßig schließt es sich. **Pop out** öffnet ein eigenes Projektfenster. Eine erneute Auswahl fokussiert dieses Fenster. Für die Wiederherstellung beim Start **Always open projects in separate windows** und danach **Restore open project windows on startup** einschalten.
 9. **Diagnostics** zeigt einen Bericht ohne Charakter-ID, Projekt- oder Instanznamen. **Refresh** erzeugt ihn neu. Kopie und Export verwenden diesen Stand. Export überschreibt nur `tracker-v3/diagnostics.txt`. Vor dem Teilen prüfen. **Inventory lookup** zeigt die Aufschlüsselung nach Quelle.
@@ -82,7 +82,11 @@ Lizenz AGPL-3.0-only. Der Quellstand gehört zum jeweiligen Release-Tag. Keine �
 
 Unter Einstellungen → Darstellung schaltet die globale Wahl Hybrid (Standard), Hierarchie oder Abschnitte sofort zwischen Instanzdetail, Baum und Karten um. Sie gilt auch für Entwürfe. Im schmalen Hybridfenster öffnet die Auswahl oben die Instanzliste.
 
-In 3.1 zeigt Materialien angerechnete Menge / Restbedarf (Fehlmenge). Ein Fragezeichen kennzeichnet fehlende Daten. Der Tooltip nennt auch Überschuss. Suche, Sortierfeld und Richtung stehen über der Tabelle. Filter enthält alle drei numerischen Bedingungen. Zurücksetzen löscht Suche und Bedingungen.
+**Materialien** zeigt im Balken zum Beispiel **114 (100) / 300 · 38 %**. Von 300 sind 100 abgeschlossen (grün) und weitere 14 durch Bestand gedeckt (gelb). Rechts fehlen 186 (rot). Grau und „?“ kennzeichnen unbekannten Bestand. Vollständige Deckung schließt keinen Step ab.
+
+Den Balken überfahren, um alle Zahlen und die Zuteilung je Instanz, Phase und Step zu sehen. Bei langen Listen mit Bild auf/ab blättern. Der Materialname zeigt beim Überfahren Restbedarf und Überschuss. Bei wenig Platz öffnet „…“ die manuelle Mengeneingabe.
+
+Suche und Filter wirken gemeinsam. **Fehlmenge > 0** zeigt nur bestätigte Fehlmengen. Gesamtbedarf, Deckung, Deckung %, Restbedarf, Bestand und Fehlmenge lassen sich filtern und in beide Richtungen sortieren. Der Prozentfilter nutzt den gerundeten Anzeigewert. Zurücksetzen löscht Suche und Bedingungen.
 
 Die Projekteinstellungen enthalten die Inventarquellen. Für den Vorlagenvergleich die verknüpfte Vorlage anklicken.
 

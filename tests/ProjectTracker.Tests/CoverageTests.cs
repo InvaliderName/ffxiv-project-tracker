@@ -4,6 +4,7 @@ internal static class CoverageTests
 {
     public static void Run(string root, Action<bool,string> check)
     {
+        FiltersAndLabels(check);
         var d = Structure.Empty("Coverage");
         var tree = new Structure(d);
         var i = d.Instances.Single();
@@ -51,6 +52,7 @@ internal static class CoverageTests
         var parts = current.Origins(p,key).ToArray();
         check(current.Freshness=="Current" && Total(current) is {Total:300,Completed:100,Remaining:200,
             Allocated:14,Covered:114,Shortfall:186,CoveragePercent:38},"Onyx");
+        check(Coverage.Trace(current,p,key).SequenceEqual(parts),"trace grouped by stable instance");
         check(parts.Length==3 && parts[0].Part.Step==first.Id && parts[0].Part.Credit==0 &&
             parts[1].Part.Step==second.Id && parts[1].Part.Credit==14 && parts[1].Missing==86 &&
             parts[2].Phase==other && parts[2].Part.Step==Guid.Empty && parts[2].Missing==100,"actual origins");
@@ -76,5 +78,52 @@ internal static class CoverageTests
         p=store.Reset(p);
         check(Total(Unknown()) is {Completed:0,Covered:14,Shortfall:286},"reset retains stock");
         Reconcile(Unknown(),"manual after reset");
+    }
+
+    private static void FiltersAndLabels(Action<bool,string> check)
+    {
+        Demand Row(uint id,long total,long done,long? assigned) =>
+            new(new(id,Quality.Any),total,done,assigned,assigned.HasValue?0:null);
+        Demand[] examples=[Row(1,300,100,14),Row(2,90,30,40),Row(3,120,0,120),Row(4,60,60,null),
+            Row(5,300,100,null),Row(6,10,0,null),Row(7,2,0,0)];
+        string[] labels=["114 (100) / 300 · 38 %","70 (30) / 90 · 78 %","120 (0) / 120 · 100 %",
+            "60 (60) / 60 · 100 %","? (100) / 300 · ? %","? (0) / 10 · ? %","0 (0) / 2 · 0 %"];
+        for(int i=0;i<examples.Length;i++)
+            check(Coverage.Caption(examples[i])==labels[i],"Lab caption "+i);
+        var b=new Balance("Manual",examples.Select(d=>new Line(new(null,Guid.NewGuid()),d)).ToArray());
+        var filter=new Filters();
+        string Names(uint id) => id switch {1=>"Onyx",2=>"Cobalt Ingot",3=>"Silver Ingot",4=>"Darksteel Ingot",_=>"Other "+id};
+        uint[] Result()=>filter.Apply(b,Names).Select(t=>t.Key.Item).ToArray();
+        check(Result().Length==7,"all includes closed and unknown");
+        filter.Numbers[2].Mode=2;
+        check(Result().Order().SequenceEqual(new uint[]{1,2,7}),"missing positive excludes unknown and closed");
+        filter.Name="* iNGot";
+        filter.Numbers[3]=new(){Mode=3,Value=90};
+        filter.Numbers[4]=new(){Mode=5,Value=69};
+        filter.Numbers[5]=new(){Mode=3,Value=78};
+        check(Result().Single()==2,"combined wildcard and rounded percent");
+        filter.Numbers[5]=new(){Mode=4,Value=78};
+        check(Result().Length==0,"percent strictly below");
+        foreach(int n in new[]{4,5})
+        {
+            filter=new();
+            filter.Numbers[n].Mode=1;
+            check(Result().Single()==7,"unknown excluded from zero "+n);
+        }
+        filter=new();
+        filter.Numbers[2].Mode=1;
+        check(Result().Order().SequenceEqual(new uint[]{3,4}),"closed without provider has no shortfall");
+        uint[][] expected=[[2,4,1,5,6,7,3],[5,6,3,4,7,2,1],[7,6,4,2,3,1,5],
+            [5,6,7,4,2,1,3],[5,6,7,1,2,3,4]];
+        int[] columns=[0,3,4,5,6];
+        for(int i=0;i<columns.Length;i++)
+        {
+            filter=new(){Column=columns[i]};
+            check(Result().SequenceEqual(expected[i]),"ascending "+columns[i]);
+            filter.Descending=true;
+            uint[][] reversed=[[3,7,6,5,1,4,2],[1,2,7,3,4,5,6],[1,5,3,2,4,6,7],
+                [3,1,2,4,7,5,6],[3,4,2,1,7,5,6]];
+            check(Result().SequenceEqual(reversed[i]),"descending "+columns[i]);
+        }
     }
 }
