@@ -1,6 +1,6 @@
 # D-01 · Name und Beschreibung · 0.3.5.4
 
-**Ein Durchlauf, offen für die Nutzerabnahme.** In /ptracker ein vorhandenes bearbeitbares Testprojekt und ein eigenes Testpreset verwenden. Nur entbehrliche Testdaten verwenden. Ursprungswerte bei Bedarf vorher notieren.
+**Nutzerseitig geprüft am 28.12.2026 · bestanden mit UX-Anmerkung.** In /ptracker ein vorhandenes bearbeitbares Testprojekt und ein eigenes Testpreset verwenden. Nur entbehrliche Testdaten verwenden. Ursprungswerte bei Bedarf vorher notieren.
 
 1. Projekt mit Bearbeiten öffnen. Name und Beschreibung müssen sofort editierbar sein. Einen kurzen Namen und einen längeren Satz mit markantem Schlusswort eingeben und speichern.
 2. Im Kopf Namen und mittige Beschreibung prüfen. Fenster schmaler ziehen. Der Text darf sich verkürzen oder bei Platzmangel entfallen. Beim Überfahren des Titels muss der vollständige Satz lesbar sein. Status und Aktionen behalten ihren Platz, die Beschreibung erzeugt keine zusätzliche Zeile.
@@ -9,6 +9,6 @@
 
 Fensterbreite wiederherstellen. Der gespeicherte Teststand darf bleiben. Falls erforderlich die notierten Texte regulär zurückspeichern. Keine weiteren Prüfblöcke.
 
-Ist, Datum, Fehler und UX-Abweichungen nach Nutzerrückmeldung ergänzen.
+Gesamtrückmeldung für 0.3.5.4 positiv. Der Screenshot zeigt die gekürzte Beschreibung mit vollständigem Tooltip. Wunsch für lange Texte ist ein automatischer Umbruch innerhalb der bestehenden Kopfhöhe. Keine gesonderte Aussage zu optionalen Einzelvarianten.
 
-Begleitbefund vom 28.12.2026 zu „Create Project“ aus einer Vorlage siehe [KNOWN_ISSUES](KNOWN_ISSUES.md). Daraus folgt kein Ergebnis für die Eingabefelder oder Beschreibungen. D-01 bleibt bis zur Rückmeldung offen.
+Der sporadische Fokusverlust bei „Create Project“ aus einer Vorlage und weiteren Fenstern wurde gemeldet und bleibt [separat offen](KNOWN_ISSUES.md).

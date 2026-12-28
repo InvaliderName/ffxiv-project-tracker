@@ -181,4 +181,4 @@ Library Navigation bleibt separat und ungestartet.
 
 ### Detailanpassungen 0.3.5.4
 
-Direkte Eingabefelder und Beschreibungen im Kopf umgesetzt. Nur [D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) zur Nutzerprüfung. Keine Folgephase begonnen.
+Direkte Eingabefelder und Beschreibungen im Kopf umgesetzt. [D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) am 28.12.2026 mit UX-Anmerkung zum Zeilenumbruch abgenommen. Keine Folgephase begonnen.
