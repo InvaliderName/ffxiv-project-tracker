@@ -29,3 +29,7 @@ Lokaler API-Build erfolgreich, 641 Prüfungen bestanden. 25 neue Fälle prüfen 
 ## D · Releasevorbereitung
 
 [SDK-Prüfung C](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52359098718) mit 641 erfolgreichen Prüfungen. Zielversion 0.3.8.0. Fünf zusätzliche Prüfungen für 640 Herkunftszeilen. Lokal insgesamt 646 bestanden und Paket mit beiden Assemblies und Manifest validiert. [Abschlussbericht](MATERIALS_ABSCHLUSS.md) und [Nutzerablauf](MATERIALS_TESTPLAN.md) vorbereitet. Nächster Schritt ist der SDK-Build des Release-Kandidaten, danach Veröffentlichung und öffentlicher Downloadabgleich.
+
+## D · Veröffentlicht
+
+[Release-Kandidat e772172](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52359460758) und [Veröffentlichung 77d7a5d](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52359689296) erfolgreich. Beide Läufe bestätigten 646 Prüfungen, null Fehler und null Warnungen. Öffentliche Downloads von ZIP und Manifest stimmen mit den geprüften Artefakten überein. Regulärer Workflow nach einmaligem Auslöser wiederhergestellt. Es folgt nur noch die Nutzerabnahme M-01 und M-02.

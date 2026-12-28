@@ -1,6 +1,6 @@
 # Project Tracker · Roadmap
 
-**Stand 28.12.2026 · [Version 0.3.7.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.7.0) veröffentlicht und [nutzerseitig abgenommen](FUNCTIONS_TESTPLAN.md).** Die UI-Integration einschließlich Workspace und Hotfixes bis 0.3.6.1 bleibt abgenommen.
+**Stand 28.12.2026 · [Version 0.3.8.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.8.0) veröffentlicht.** [Nutzerabnahme der Materialübersicht](MATERIALS_TESTPLAN.md) offen. Bis einschließlich [0.3.7.0](FUNCTIONS_TESTPLAN.md) nutzerseitig abgenommen.
 
 ## Abgeschlossen · 0.3.7.0
 
@@ -9,9 +9,9 @@
 
 [Plan und Fortschritt](FUNCTIONS_PROGRESS.md) · [Abschlussbericht](FUNCTIONS_ABSCHLUSS.md)
 
-## In Entwicklung · 0.3.8.0 · Erweiterte Materialübersicht und Herkunftsnachweise
+## Veröffentlicht · 0.3.8.0 · Erweiterte Materialübersicht und Herkunftsnachweise
 
-Gesamtbedarf, erfüllte Mengen, angerechneten Bestand und Fehlmenge nachvollziehbar darstellen. Erfüllte Mengen nach Instanz, Phase und Step aufschlüsseln, ohne sie doppelt anzurechnen. Suche, Filter und Sortierung berücksichtigen. Das [Onyx-Beispiel](PHASE_3_ABSCHLUSS.md) erläutert die Mengen. Die Lab-Probe ist freigegeben, die Integration ist implementiert. [Nutzerabnahme](MATERIALS_TESTPLAN.md) offen. [Entwicklungsstand](MATERIALS_PROGRESS.md).
+Gesamtbedarf, erfüllte Mengen, angerechneten Bestand und Fehlmenge nachvollziehbar darstellen. Erfüllte Mengen nach Instanz, Phase und Step aufschlüsseln, ohne sie doppelt anzurechnen. Suche, Filter und Sortierung berücksichtigen. Das [Onyx-Beispiel](PHASE_3_ABSCHLUSS.md) erläutert die Mengen. Die Lab-Probe ist freigegeben, die Integration ist implementiert. [Nutzerabnahme](MATERIALS_TESTPLAN.md) offen. [Entwicklungsstand](MATERIALS_PROGRESS.md) · [Abschlussbericht](MATERIALS_ABSCHLUSS.md).
 
 ## Danach geplante Entwicklungsabschnitte
 
