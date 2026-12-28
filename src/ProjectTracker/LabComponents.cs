@@ -84,7 +84,24 @@ internal static partial class Lab
         return hit;
     }
 
-    internal static void Title(string section,string name,string summary,float reserved=0)
+    internal static void HeaderDescription(Canvas c,float x,float cy,float available,float title,float summary,string description)
+    {
+        float width=Core.Presentation.DescriptionWidth(available,title,summary,description);
+        if(width>0)c.Label(x+available-width,cy,description,Dim,13,width,false,.5f);
+    }
+
+    internal static void HeaderTip(string info,string description)
+    {
+        if(!ImGui.IsItemHovered())return;
+        ImGui.BeginTooltip();
+        ImGui.PushTextWrapPos(360*Scale);
+        ImGui.TextUnformatted(info);
+        if(!string.IsNullOrWhiteSpace(description))ImGui.TextUnformatted(description);
+        ImGui.PopTextWrapPos();
+        ImGui.EndTooltip();
+    }
+
+    internal static void Title(string section,string name,string summary,float reserved=0,string description="")
     {
         var c=Canvas.Here();
         float h=c.Medium?68:Size.Title;
@@ -93,6 +110,8 @@ internal static partial class Lab
         float end=c.width-reserved-25;
         c.Label(12,h/2-9,name,White,c.Narrow?17:21,end,true);
         c.Label(12,h/2+14,section+" · "+summary,0xc3bbdc,12,end);
+        if(!string.IsNullOrWhiteSpace(description))
+            HeaderDescription(c,12,h/2,end,c.Length(name,c.Narrow?17:21),c.Length(section+" · "+summary,12),description);
         c.End(h);
     }
 

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.3.5.4 – 2026-12-28
+
+- Name und Beschreibung sind in beiden Editoren sofort bearbeitbar. Speichern und Verwerfen gelten weiterhin für den gesamten Entwurf.
+- Projekt- und Vorlagenkopf zeigen die Beschreibung im freien Bereich mit vollständigem Text im Tooltip. Die bisherige eigene Zeile entfällt.
+
 ## 0.3.5.3 – 2026-12-28 (Hotfix)
 
 - Unterdialoge erhalten beim Öffnen und bei Fokuswechsel zum blockierten Elternfenster gezielt den Fokus. Damit greift die bestehende Escape-Behandlung im Dialog.

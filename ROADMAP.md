@@ -178,3 +178,7 @@ Library Navigation bleibt separat und ungestartet.
 ## Finale UI-Integration · 0.3.5.0 veröffentlicht
 
 [Stand und Abnahme](UI_INTEGRATION_PROGRESS.md). Die neue Lab-Referenz löst frühere UI-Zwischenstände ab. Kombinierte Abnahme bis 0.3.5.2 abgeschlossen, Gestaltung freigegeben. Drei Befunde in 0.3.5.3 korrigiert, [Hotfix und UI-Integration](UI_INTEGRATION_HOTFIX_TESTPLAN.md) am 28.12.2026 nutzerseitig abgenommen. Library Navigation und weitere Folgeaufträge bleiben zurückgestellt.
+
+### Detailanpassungen 0.3.5.4
+
+Direkte Eingabefelder und Beschreibungen im Kopf umgesetzt. Nur [D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) zur Nutzerprüfung. Keine Folgephase begonnen.

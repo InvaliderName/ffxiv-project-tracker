@@ -122,9 +122,11 @@ internal sealed partial class Tracker
         float tag=x+Math.Min(nameWidth,c.Length(p.Name,font))+10;
         c.Box(tag,cy-18,tw,19,0x1f363a,9,0x315054);
         c.Label(tag,cy-9,status,p.Status==ProjectStatus.Active?Canvas.Good:Canvas.Dim,11,tw,false,.5f);
-        c.Label(x,cy+14,StructureSummary(d),0xc3bbdc,12,room);
+        string summary=StructureSummary(d);
+        c.Label(x,cy+14,summary,0xc3bbdc,12,room);
+        Lab.HeaderDescription(c,x,cy,room,tag+tw-x,c.Length(summary,12),d.Description);
         c.Move(x,cy-22);ImGui.Dummy(Lab.V(room,46));
-        Tip(p.Name+"\n"+StructureSummary(d)+"\n"+d.Description);
+        Lab.HeaderTip(p.Name+"\n"+summary,d.Description);
         if(ImGui.BeginPopupContextItem("project")) { try { Actions(p.Id,false); } finally { ImGui.EndPopup(); } }
         if(!p.Standalone)
         {
@@ -141,7 +143,6 @@ internal sealed partial class Tracker
             if(compare && current!=null) ComparePreset(p,current);
         }
         c.End(h);
-        if(p.Standalone && d.Description.Length>0)ImGui.TextWrapped(d.Description);
     }
 
     partial void ProjectView(Project p,bool pop)
@@ -162,8 +163,8 @@ internal sealed partial class Tracker
 
     partial void PresetView(Preset d)
     {
-        Lab.Title(Word("Presets").ToUpperInvariant(),d.Name,StructureSummary(d));
-        Tip(d.Name);
+        Lab.Title(Word("Presets").ToUpperInvariant(),d.Name,StructureSummary(d),description:d.Description);
+        Lab.HeaderTip(d.Name,d.Description);
         if (Btn(Word("Edit"))) EditPreset(d);
         Same(); if (Btn(Word("Create Project"))) FromPreset(d);
         Hierarchy(d,null,null);
@@ -257,7 +258,6 @@ internal sealed partial class Tracker
             if(Btn(Word("Refresh goals")))goals.Requested=true;
         }
         ImGui.Separator();
-        if (!edit && (p==null || !p.Standalone) && d.Description.Length>0) ImGui.TextWrapped(d.Description);
         int room = Math.Max(0,(int)(ImGui.GetContentRegionAvail().Y/ImGui.GetFrameHeightWithSpacing())-2);
         bool Row(Node n,Node parent,PhaseKey? key,bool? done,long count,long total,bool initial)
         {

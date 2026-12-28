@@ -187,3 +187,7 @@ Die Zwischenabnahme im Lab umfasst feste Spalten und Settings. Spalten können a
 ## UI-Integration bis 0.3.5.3 · abgenommen
 
 [Abnahme](UI_INTEGRATION_TESTPLAN.md) und [Hotfix](UI_INTEGRATION_HOTFIX_TESTPLAN.md) abgeschlossen. Keine offenen Befunde aus diesen Abläufen.
+
+## 0.3.5.4
+
+Nur [D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) offen. Bei sehr wenig Platz ist die Beschreibung über dem Titel per Tooltip erreichbar. Die tatsächliche Darstellung im Spiel prüft der Nutzer.

@@ -76,3 +76,9 @@ Lokal 466 Checks erfolgreich (435 bisher, sieben Suchfälle, 24 Fokus- und Rück
 ## Nutzerabnahme am 28.12.2026
 
 [HF-01 und HF-02](UI_INTEGRATION_HOTFIX_TESTPLAN.md) bestanden. Materialsuche bestätigt, Fokus und Escape gemeinsam geprüft. Gestaltung und Funktion der UI-Integration einschließlich Hotfix abgenommen. Keine Wiederholungen vorgesehen.
+
+## 0.3.5.4 · Detailanpassungen nach Abnahme df82490
+
+Gemeinsamer Editor ohne zweiten Edit-Schalter oder Sichtbarkeitszustand. Eingaben bleiben an Draft.Name und Draft.Data.Description gebunden. Validierung, Speichern und Entwurfsschutz unverändert. Projekt und Vorlage nutzen dieselbe einzeilige Beschriftung mit Ellipse und umbrochenem Tooltip. Nach Titel samt Status und Strukturangaben bleiben 16 logische Pixel Abstand. Unter 48 Pixeln Restbreite ist der Beschreibungstext nur per Tooltip verfügbar. Keine zusätzliche Höhe oder Änderung an Datenformaten.
+
+Lokal 468 Checks erfolgreich. Die vier Prüfungen des entfallenen Schalters wurden durch vier Platzprüfungen und zwei Prüfungen zu geänderter und wiederhergestellter Beschreibung ersetzt. Lokaler API-Build, Paket und Manifest erfolgreich. Nächster Schritt SDK-Build und Veröffentlichung, danach ausschließlich [D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) durch den Nutzer.

@@ -20,7 +20,6 @@ internal sealed partial class Tracker
         public DraftStamp Snapshot()=>DraftStamp.Capture(Name,Data,Inventory);
     }
     private Draft? editor;
-    private bool details;
     private Action? deferred;
     private void Start(Draft draft)
     {
@@ -32,7 +31,7 @@ internal sealed partial class Tracker
             throw new InvalidOperationException(Word("Save or cancel the open draft first."));
         }
         layout.Expanded.Remove(Guid.Empty);
-        ResetLinks(); structureSearch=""; details=draft.Name.Length==0;
+        ResetLinks(); structureSearch="";
         editorOwner=dialog?.Owner??drawing;
         draft.Initial=draft.Snapshot();
         editor=draft;
@@ -157,33 +156,25 @@ internal sealed partial class Tracker
         {
             if(e.SaveRequested) { e.SaveRequested=false; SaveDraft(e); return; }
             string summary=StructureSummary(e.Data);
-            float actions=ButtonWidth(Word("Save"))+ButtonWidth(Word("Cancel"))+ButtonWidth(Word("Edit"))+2*Gap;
+            float actions=ButtonWidth(Word("Save"))+ButtonWidth(Word("Cancel"))+Gap;
             var at=ImGui.GetCursorScreenPos();
             bool inline=ImGui.GetContentRegionAvail().X>actions+Unit*15;
             Lab.Title(Word(e.Template?"Preset editor":"Project editor").ToUpperInvariant(),e.Name,summary,inline?actions/Lab.Scale+22:0);
-            // Title reserves the full card. Exclude the inline actions from its press target.
             float actionsX=ImGui.GetContentRegionAvail().X-actions-Space*2;
             bool onTitle=!inline || ImGui.GetMousePos().X<at.X+actionsX;
-            bool titlePressed=onTitle && ImGui.IsItemClicked();
             if(onTitle) Tip(e.Name+"\n"+summary+"\n"+e.Data.Description);
             var below=ImGui.GetCursorScreenPos();
             if(inline) ImGui.SetCursorScreenPos(at+new Vector2(actionsX,
                 ((Lab.Width<=850?68:76)*Lab.Scale-ImGui.GetFrameHeight())/2));
             if(Primary(Word("Save"))) { SaveDraft(e); return; }
             Same(); if(Btn(Word("Cancel")) || CanCloseEditor() && KeyPressed(ImGuiKey.Escape)) { cancelled=true; return; }
-            Same();
-            bool editClicked=Btn(Word("Edit"));
-            details=Presentation.EditorDetails(details,titlePressed,editClicked);
             if(inline) ImGui.SetCursorScreenPos(below); else Flow(16);
             Automation(e.Data,null);
-            if(details)
-            {
-                ImGui.SetNextItemWidth(-1);
-                ImGui.InputTextWithHint("##title",Word("Name"),ref e.Name,140);
-                var desc=e.Data.Description;
-                ImGui.SetNextItemWidth(-1);
-                if(ImGui.InputTextWithHint("##desc",Word("Description"),ref desc,1024)) e.Data.Description=desc;
-            }
+            ImGui.SetNextItemWidth(-1);
+            ImGui.InputTextWithHint("##title",Word("Name"),ref e.Name,140);
+            var desc=e.Data.Description;
+            ImGui.SetNextItemWidth(-1);
+            if(ImGui.InputTextWithHint("##desc",Word("Description"),ref desc,1024)) e.Data.Description=desc;
             if(!e.Template) { Flow(15); if(Btn(Word("Project Settings"))) SettingsDialog(e); }
             Flow(11); if(Btn(Word("+ Instance"))) Ask(WindowKind.NewInstance,Word("New instance"),"",name=>e.Data.Instances.Add(new(){Name=name}));
             Flow(9); if(Btn(Word("Groups")) && e.Data.Instances.Count>0)

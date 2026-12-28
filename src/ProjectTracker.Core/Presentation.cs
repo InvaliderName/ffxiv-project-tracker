@@ -57,9 +57,12 @@ public class AppearanceSettings
 
 public static class Presentation
 {
-    // Only starting a new draft resets this UI state. Neither input toggles it off.
-    public static bool EditorDetails(bool visible,bool titlePressed,bool editClicked)
-        => visible || titlePressed || editClicked;
+    // Logical pixels after reserving the title, summary and right-hand controls.
+    public static float DescriptionWidth(float available,float title,float summary,string description)
+    {
+        float remaining=available-Math.Max(title,summary)-16;
+        return remaining>=48 && !string.IsNullOrWhiteSpace(description)?remaining:0;
+    }
 
     public static int SectionColumns(float logicalWidth,int count)=>count>=2 && logicalWidth>=880 ? 2 : 1;
 

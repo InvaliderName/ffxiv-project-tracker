@@ -94,7 +94,7 @@ Unter Einstellungen → Erscheinungsbild Layout und Bedienart getrennt wählen. 
 - Nach Name, Pfad oder exakter G-Nummer suchen. Gruppe öffnen und zuordnen. „Frei“ zeigt ungebundene Elemente der Ebene. „+ Gruppe“ erstellt eine Gruppe mit dem gewählten Element. „Lösen“ entfernt dessen Zuordnung.
 - Ab 0.3.4.0 stehen Seitenleiste und Popover zur Wahl. Ältere Werte für die entfernte Direktwahl fallen auf die Seitenleiste zurück.
 - Über Mitglieder die Fusion prüfen oder alle Verbindungen der Gruppe löschen. Speichern übernimmt den Entwurf. Bei Änderungen fragt der neue Editor vor dem Verwerfen nach.
-- Titel oder Bearbeiten öffnet die Namens- und Beschreibungsfelder. … am Element enthält Ergänzungen sowie u. a. Automatik, Umbenennen und Sortieren.
+- Bearbeiten öffnet den Editor mit direkt zugänglichem Namen und Beschreibung. Die Beschreibung steht im freien Bereich des Projekt- oder Vorlagenkopfs. Bei wenig Platz zeigt der Tooltip über dem Titel den ganzen Text. … am Element enthält Ergänzungen sowie u. a. Automatik, Umbenennen und Sortieren.
 
 In Hybrid die senkrechte Linie rechts der Instanzen ziehen. Im Editor lässt sich die Gruppenleiste über ihre linke Kante anpassen. Doppelklick stellt die jeweilige Standardbreite wieder her. Beide Werte gelten projektübergreifend.
 
