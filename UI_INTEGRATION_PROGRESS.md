@@ -86,3 +86,9 @@ Lokal 468 Checks erfolgreich. Die vier Prüfungen des entfallenen Schalters wurd
 [Release 0.3.5.4](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.5.4) vom 28.12.2026 · Kandidat 4be3415, Veröffentlichung 288d9f6. [Release-Lauf](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52205853678) mit 468 erfolgreichen Checks, 0 Warnungen und 0 Fehlern. Paket und Manifest validiert. Öffentliches repo.json und latest.zip per SHA-256 gegen die veröffentlichten Artefakte geprüft. ZIP `5743FE74CC8025D047902E59DD406516012A8B8423492FB3D3AE995C1D2F4413`. Einmaliger Auslöser zurückgesetzt. Keine Ingame-Tests durch Work.
 
 28.12.2026 · [D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) nutzerseitig bestanden mit Wunsch nach automatischem Zeilenumbruch im Kopf. Sporadischer Fokusverlust bei mehreren Fenstern gemeldet, darunter „Create Project“. Die Ursache bleibt offen.
+
+## 0.3.5.5 · Beschreibungen im Kopf
+
+Projekt und Vorlage teilen die vorhandene Restbreite und Kopfhöhe. Bis zu drei Zeilen mit 16 logischen Pixeln Zeilenabstand, Wortgrenzen und Rückfall auf vollständige Unicode-Textelemente. Der Renderer merkt sich die letzte Aufteilung je lebendem Text abhängig von Breite und Schriftmaßen. Kein Schreiben in Nutzerdaten. Tooltip und Priorität der Bedienelemente unverändert.
+
+Lokal 477 Checks erfolgreich, darunter neun neue Umbruchprüfungen. API-Build, Paket und Manifest erfolgreich. Fokus nur untersucht, Ergebnis in [KNOWN_ISSUES](KNOWN_ISSUES.md). Nach SDK-Prüfung und Veröffentlichung nur [D-02](UI_INTEGRATION_DETAILS_TESTPLAN.md#d-02) durch den Nutzer.

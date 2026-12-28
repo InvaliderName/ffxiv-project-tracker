@@ -64,6 +64,40 @@ public static class Presentation
         return remaining>=48 && !string.IsNullOrWhiteSpace(description)?remaining:0;
     }
 
+    // Measure rendered text, keeping grapheme clusters intact even in unbroken names.
+    public static string[] DescriptionLines(string text,float width,Func<string,float> measure)
+    {
+        if(width<=0 || string.IsNullOrWhiteSpace(text))return [];
+        text=text.ReplaceLineEndings(" ").Trim();
+        if(measure(text)<=width)return [text];
+        var lines=new List<string>(3);
+        while(text.Length>0)
+        {
+            if(measure(text)<=width){lines.Add(text);break;}
+            string suffix=lines.Count==2?"...":"";
+            var starts=System.Globalization.StringInfo.ParseCombiningCharacters(text);
+            int lo=0,hi=starts.Length-1;
+            while(lo<hi)
+            {
+                int mid=(lo+hi+1)/2;
+                if(measure(text[..starts[mid]]+suffix)<=width)lo=mid;
+                else hi=mid-1;
+            }
+            if(lo==0)
+            {
+                if(measure("...")<=width)lines.Add("...");
+                break;
+            }
+            int cut=starts[lo];
+            if(lines.Count==2){lines.Add(text[..cut].TrimEnd()+suffix);break;}
+            for(int i=lo;i>0;i--)
+                if(char.IsWhiteSpace(text[starts[i]])){cut=starts[i];break;}
+            lines.Add(text[..cut].TrimEnd());
+            text=text[cut..].TrimStart();
+        }
+        return lines.ToArray();
+    }
+
     public static int SectionColumns(float logicalWidth,int count)=>count>=2 && logicalWidth>=880 ? 2 : 1;
 
     public static (string Title,string Detail) InstanceLabel(string name,string fallback)

@@ -12,3 +12,12 @@ Fensterbreite wiederherstellen. Der gespeicherte Teststand darf bleiben. Falls e
 Gesamtrückmeldung für 0.3.5.4 positiv. Der Screenshot zeigt die gekürzte Beschreibung mit vollständigem Tooltip. Wunsch für lange Texte ist ein automatischer Umbruch innerhalb der bestehenden Kopfhöhe. Keine gesonderte Aussage zu optionalen Einzelvarianten.
 
 Der sporadische Fokusverlust bei „Create Project“ aus einer Vorlage und weiteren Fenstern wurde gemeldet und bleibt [separat offen](KNOWN_ISSUES.md).
+
+## D-02
+
+**0.3.5.5 · Zeilenumbruch · Nutzerprüfung offen.** Vorhandenes Testprojekt mit langer Beschreibung aus D-01 und Testvorlage verwenden. Fensterbreite merken. Falls nötig nur im Testbestand einen langen Satz mit einer langen Folge ohne Leerzeichen ergänzen und speichern.
+
+1. Im Projektkopf das Fenster breiter und schmaler ziehen. Der Text soll an Wortgrenzen, bei langen Zeichenketten auch innerhalb des Worts umbrechen. Bis zu drei Zeilen bleiben vertikal zentriert. Die Beschreibung darf Höhe, Status, Fortschritt und Aktionen nicht verschieben.
+2. Bei Überlänge Auslassungspunkte und vollständigen Tooltip über dem Titel prüfen. Bei sehr wenig Platz darf der Text ganz dem Tooltip weichen. Kurz im Vorlagenkopf vergleichen. Ausgangsbreite und ggf. Testtexte wiederherstellen.
+
+Ist, Datum und Abweichungen nach Rückmeldung ergänzen. Keine Wiederholung von D-01 oder der Fokusprüfung.

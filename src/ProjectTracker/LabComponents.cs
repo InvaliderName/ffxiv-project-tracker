@@ -84,10 +84,32 @@ internal static partial class Lab
         return hit;
     }
 
+    // Each live description keeps only its latest layout, including during resizing.
+    private sealed class HeaderLayout
+    {
+        public float Width,FontSize,Probe;
+        public string[] Lines=[];
+    }
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<string,HeaderLayout> headerLayouts=new();
+
     internal static void HeaderDescription(Canvas c,float x,float cy,float available,float title,float summary,string description)
     {
         float width=Core.Presentation.DescriptionWidth(available,title,summary,description);
-        if(width>0)c.Label(x+available-width,cy,description,Dim,13,width,false,.5f);
+        if(width<=0)return;
+        var layout=headerLayouts.GetValue(description,static _=>new HeaderLayout());
+        float fontSize=ImGui.GetFontSize(),probe=c.Length("MWil 0123");
+        if(layout.Width!=width || layout.FontSize!=fontSize || layout.Probe!=probe)
+        {
+            layout.Lines=Core.Presentation.DescriptionLines(description,width,t=>c.Length(t,13));
+            layout.Width=width;
+            layout.FontSize=fontSize;
+            layout.Probe=probe;
+        }
+        var lines=layout.Lines;
+        const float spacing=16;
+        float first=cy-(lines.Length-1)*spacing/2;
+        for(int i=0;i<lines.Length;i++)
+            c.Label(x+available-width,first+i*spacing,lines[i],Dim,13,width,false,.5f);
     }
 
     internal static void HeaderTip(string info,string description)

@@ -190,10 +190,14 @@ Die Zwischenabnahme im Lab umfasst feste Spalten und Settings. Spalten können a
 
 ## 0.3.5.4
 
-[D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) abgeschlossen. UX-Vorschlag für Projekt und Vorlage: Beschreibung im vorhandenen mittleren Freiraum auf bis zu drei Zeilen umbrechen, bei Überlänge kürzen und den Tooltip erhalten. Name, Status, Fortschritt, Aktionen und Kopfhöhe bleiben fest. Noch nicht umgesetzt.
+[D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) abgeschlossen. Der gewünschte Umbruch ist in 0.3.5.5 umgesetzt, Sichtprüfung [D-02](UI_INTEGRATION_DETAILS_TESTPLAN.md#d-02) offen.
 
 ### Sporadischer Fokusverlust bei mehreren Fenstern · Nutzerbefund vom 28.12.2026
 
 Im Abnahmekontext 0.3.5.4 meldet der Nutzer, dass das erwartete Fenster bei „Create Project“ aus einem Preset nicht in den Vordergrund kam. Beim direkten zweiten Versuch funktionierte der Fokus laut Nutzer. Laut weiterer Rückmeldung tritt das Problem sporadisch auch bei anderen Fenstern auf. Die weiteren Fenstertypen sind noch nicht benannt. Eine gemeinsame Ursache ist nicht nachgewiesen. Ein verlässlicher Auslöser ist noch unbekannt. Erwartet wird beim Aufruf der Projekteditor mit dem neuen Entwurf. Ob der Editor hinter dem Hauptfenster lag oder erst das Projektfenster nach Save betroffen war, ist noch zu klären. Keine Aussage über Escape oder Datenverlust.
 
 Beim Beispiel „Create Project“ rufen der Button und das Vorlagen-Kontextmenü FromPreset und Start auf. Start fordert Editorfokus an. Die Fokuskorrektur HF-02 für blockierende Unterdialoge greift bei einem eigenständigen Editor nicht. Ursache offen, keine Korrektur oder eigene Ingame-Prüfung. Getrennt von HF-02 und D-01 verfolgen.
+
+Untersuchung 28.12.2026 · WindowFlow.Take verbraucht eine Anforderung vor Begin. Hauptfenster, Navigation und Pop-outs verwenden SetNextWindowFocus. Für aktive Editoren und Dialoge verwendet Windows.cs BringToFront. In der lokal geprüften Dalamud-Version 15.0.5.0 setzt Window.BringToFront bei geöffnetem Fenster RequestFocus. WindowHost.DrawInternal gibt dies einmal an SetNextWindowFocus weiter und löscht die Anforderung. Der Tracker prüft bei verwalteten Fenstern im selben Frame zusätzlich IsWindowFocused und setzt ggf. SetWindowFocus. ObserveOwner reagiert auf einen erneut fokussierten gesperrten Aufrufer eines Dialogs.
+
+Ein späterer Fokuswechsel wäre bei frei bedienbaren Fenstern damit nicht von einem absichtlichen Wechsel unterscheidbar. Weder ein solcher Ablauf noch ein allgemeiner Dalamud-Fehler ist nachgewiesen. Keine Änderung der Fokussteuerung. Beim nächsten zufälligen Auftreten wären Aufrufer, Zielfenster, Zeitpunkt (Öffnen oder Speichern), Monitor und Reaktion auf Tastatureingabe hilfreich.

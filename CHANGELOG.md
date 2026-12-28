@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.3.5.5 – 2026-12-28
+
+- Beschreibungen im Projekt- und Vorlagenkopf nutzen bis zu drei Zeilen bei gleicher Kopfhöhe. Lange Wörter umbrechen, bei Überlänge bleibt der vollständige Text im Tooltip.
+
 ## 0.3.5.4 – 2026-12-28
 
 - Name und Beschreibung sind in beiden Editoren sofort bearbeitbar. Speichern und Verwerfen gelten weiterhin für den gesamten Entwurf.

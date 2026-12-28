@@ -14,6 +14,16 @@ internal static class WindowTests
         check(Presentation.DescriptionWidth(500,220,180,new string('X',1024))==264,"long note respects title and status");
         check(Presentation.DescriptionWidth(240,220,180,"Note")==0,"narrow header prefers controls");
         check(Presentation.DescriptionWidth(500,100,180,"  ")==0,"no placeholder for empty description");
+        static string[] Lines(string s,int w)=>Presentation.DescriptionLines(s,w,t=>t.Length);
+        check(Lines("Kurz",4).SequenceEqual(["Kurz"]),"exact header fit");
+        check(Lines("Name und Text",8).SequenceEqual(["Name und","Text"]),"wrap at word boundary");
+        check(Lines("AA BBB CCCC",4).SequenceEqual(["AA","BBB","CCCC"]),"three lines without truncation");
+        check(Lines(new string('L',1024),6).SequenceEqual(["LLLLLL","LLLLLL","LLL..."]),"bound unbroken text to three lines");
+        check(Lines("abc😀def",4).SequenceEqual(["abc","😀de","f"]),"keep surrogate pairs intact");
+        check(Lines("abce\u0301fg",4).SequenceEqual(["abc","e\u0301fg"]),"keep combining accents intact");
+        check(Lines("A\r\nB",3).SequenceEqual(["A B"]),"normalize line endings for display only");
+        check(Lines("  ",10).Length==0 && Lines("note",0).Length==0,"empty or hidden description");
+        check(Presentation.DescriptionLines("WW ii",5,t=>t.Sum(ch=>ch=='W'?2:1)).SequenceEqual(["WW","ii"]),"respect glyph widths");
         var def=MatrixTests.Large();
         var inventory=new InventoryOptions();
         DraftStamp Capture()=>DraftStamp.Capture("Demo",def,inventory);
