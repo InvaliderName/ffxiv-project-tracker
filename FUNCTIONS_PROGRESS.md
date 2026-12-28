@@ -11,3 +11,7 @@ Vorhandene Widgets, Mengenfelder, Menüs und Dialoge reichen aus. Keine neue Lab
 ## B · Custom Tasks
 
 A b3808a6. Aufgaben in Phasen und Steps über die vorhandenen Menüs, gruppenfähig oder individuell. Eigene IDs je Kopie, stabiler Link statt Zuordnung über identische Namen oder Mengen. Keine Messabfrage, kein Materialbedarf. Zähler direkt oder per ±, Checkbox für Abschluss und Rücksetzung auf null. Bestehende Sicherungen und Versionsvergleiche greifen weiter. 555 lokale Prüfungen inklusive 25 neuer Fälle bestanden, API-Build erfolgreich. Keine visuelle Abnahme. Weiter mit C.
+
+## C · Manueller Bestand
+
+B 45c3dbb. Projektmodus und manuelle NQ/HQ-Paare umgesetzt. Leere Erfassung bleibt unbekannt, explizite Null ist bekannt. Bestehende Zuteilung teilt einen Bestand über alle Instanzen. Änderungen unter Materialien, keine parallele Progress-Eingabe. 576 lokale Prüfungen inklusive 21 neuer Fälle bestanden, API-Build erfolgreich. Weiter mit D, Integration beider Funktionen, Nutzerablauf und Release.

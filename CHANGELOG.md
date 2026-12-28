@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Projektweise zwischen Allagan Tools und selbst erfasstem NQ/HQ-Bestand wählen. Manuelle Mengen unter Materialien bearbeiten oder als unbekannt markieren.
 - Eigene Aufgaben mit Checkbox oder manuellem Zähler in Phasen und Steps. Synchronisierung teilt die Definition, jede Instanz behält ihren Fortschritt.
 
 ## 0.3.6.1 – 2026-12-28

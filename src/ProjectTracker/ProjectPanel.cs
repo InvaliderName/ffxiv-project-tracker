@@ -80,7 +80,7 @@ internal sealed partial class Tracker
         var d=p.Definition;
         var c=Canvas.Here();
         bool editable=p.Status!=ProjectStatus.Archived,has=session.Data!=null;
-        string status=Word(p.Status.ToString()),stock=has?Word(session.Status):Word("Unavailable");
+        string status=Word(p.Status.ToString()),stock=p.Inventory.ManualStock?Word("Manual inventory"):has?Word(session.Status):Word("Unavailable");
         float w=c.width,h=c.Narrow?96:c.Medium?68:76,x=c.Medium?9:17,cy=c.Narrow?27:h/2;
         c.Box(0,0,w,h,0x241f3b,7,0x40375c);
         c.Sky(w,0,h);
@@ -110,11 +110,11 @@ internal sealed partial class Tracker
         c.Move(tx,cy); ImGui.Dummy(Lab.V(bar,17));
         Tip($"{Word("Project · phases")} {a} / {b}");
         Gauge(c.At(tx,cy+13),bar*Lab.Scale,6*Lab.Scale,b>0?(double)a/b:0,Hex(Canvas.Tone(a,b)));
-        int tone=!has?Canvas.Bad:session.Current?Canvas.Good:Canvas.Warn;
-        if(c.Hit("inventory",tx,cy-24,bar,18,out bool over))Request=true;
+        int tone=p.Inventory.ManualStock?Canvas.Violet:!has?Canvas.Bad:session.Current?Canvas.Good:Canvas.Warn;
+        if(c.Hit("inventory",tx,cy-24,bar,18,out bool over) && !p.Inventory.ManualStock)Request=true;
         ImGui.GetWindowDrawList().AddCircleFilled(c.At(tx+3,cy-15),2.5f*Lab.Scale,Canvas.Ink(tone));
         c.Label(tx+11,cy-15,stock,over?Canvas.White:tone,12,bar-11);
-        Tip($"Allagan Tools · {(Connected ? Word("connected") : Word("offline"))}\n{Word("Last success")}: {session.Data?.Success.LocalDateTime:G}\n{Error}\n{Word("Click to refresh")}");
+        Tip(p.Inventory.ManualStock?Word("Stock hint"):$"Allagan Tools · {(Connected ? Word("connected") : Word("offline"))}\n{Word("Last success")}: {session.Data?.Success.LocalDateTime:G}\n{Error}\n{Word("Click to refresh")}");
         int font=c.Narrow?17:21;
         float tw=c.Length(status,11)+16,room=tx-x-10;
         float nameWidth=Math.Max(15,room-tw-10);
@@ -520,6 +520,35 @@ internal sealed partial class Tracker
         }
     }
 
+    private void StockDialog(Project project,uint item)
+    {
+        var prior=project.Counts?.GetValueOrDefault(item);
+        string nq=prior?.Nq.ToString()??"0",hq=prior?.Hq.ToString()??"0";
+        ShowDialog(WindowKind.ManualStock,Word("Manual inventory"),()=>
+        {
+            ImGui.TextWrapped(ItemName(item));
+            ImGui.TextWrapped(Word("Stock entry"));
+            ImGui.SetNextItemWidth(Unit*9);
+            ImGui.InputText("NQ",ref nq,16,ImGuiInputTextFlags.CharsDecimal);
+            ImGui.SetNextItemWidth(Unit*9);
+            ImGui.InputText("HQ",ref hq,16,ImGuiInputTextFlags.CharsDecimal);
+            bool valid=int.TryParse(nq,out int normal) & int.TryParse(hq,out int high);
+            valid=valid && normal>=0 && high>=0;
+            void Apply(StockPair? pair)
+            {
+                Keep(store.SetStock(projects[project.Id],item,pair));
+                flow.Close();
+            }
+            if(!valid)Warning(Word("Stock input"));
+            ImGui.BeginDisabled(!valid);
+            bool submit=Primary(Word("Save")) || KeyPressed(ImGuiKey.Enter);
+            ImGui.EndDisabled();
+            if(valid && submit){Apply(new(normal,high));return;}
+            Same(); if(Cancel()){flow.Close();return;}
+            if(prior!=null && Btn(Word("Forget stock")))Apply(null);
+        });
+    }
+
     private void Materials(Project p,Balance b)
     {
         if (!filters.TryGetValue(p.Id,out var f)) filters[p.Id]=f=new();
@@ -581,7 +610,26 @@ internal sealed partial class Tracker
                 Icon(d.Key.Item,settings.MaterialIcons,null,18);
                 var name=ItemName(d.Key.Item)+" · "+Q(d.Key.Quality);
                 float left=(ImGui.GetCursorScreenPos().X-material.origin.X)/Lab.Scale;
-                material.Label(left,cy,name,Canvas.White,13,material.width-left);
+                float room=material.width-left;
+                if(p.Inventory.ManualStock)
+                {
+                    var pair=p.Counts?.GetValueOrDefault(d.Key.Item);
+                    name+="\n"+Word("Manual inventory")+" · NQ "+(pair?.Nq.ToString()??"?")+" / HQ "+(pair?.Hq.ToString()??"?");
+                    if(p.Status!=ProjectStatus.Archived)
+                    {
+                        ImGui.PushID($"{d.Key.Item}-{d.Key.Quality}");
+                        try
+                        {
+                            float w=material.Length(Word("Edit"))+16;
+                            room-=w+6;
+                            if(material.Button(Word("Edit"),Math.Max(0,material.width-w-2),cy-11,w,Lab.Raised,22))
+                                StockDialog(p,d.Key.Item);
+                            Tip(name);
+                        }
+                        finally { ImGui.PopID(); }
+                    }
+                }
+                material.Label(left,cy,ItemName(d.Key.Item)+" · "+Q(d.Key.Quality),Canvas.White,13,Math.Max(0,room));
                 material.End(Lab.RowHeight);
                 Tip(name);
                 var amount=b.Amount(d);

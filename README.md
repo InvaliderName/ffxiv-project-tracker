@@ -14,6 +14,12 @@ Im Projekt- oder Vorlageneditor bei Phase oder Step über **… → + Eigene Auf
 
 Im Projekt die Phase bzw. den Step aufklappen. Für Ziel 1 genügt die Checkbox. Bei größeren Zielen mit + und − zählen oder eine Menge eingeben und Enter drücken. Die Checkbox setzt auf das Ziel oder zurück auf null. Das Bestätigen eines übergeordneten Abschlusses erfüllt enthaltene Aufgaben. Eine Korrektur unter das Ziel öffnet betroffene Abschlüsse wieder. Automatik zählt keine Ereignisse. „Manuellen Step-Abschluss verlangen“ erzwingt weiterhin den bewussten Abschluss des Steps.
 
+## Manueller Bestand
+
+Projekteinstellungen → Inventarquellen → **Manueller Bestand** wählen, in den Entwurf übernehmen und Projekt speichern. Unter **Materialien → Bearbeiten** beide Bestände für das ganze Projekt eingeben. Speichern bestätigt auch 0/0. Ohne Eintrag steht „?“. „Als unbekannt markieren“ entfernt die Erfassung des Items. NQ und HQ gelten gemeinsam für alle Vorkommen dieses Items. Ein Tooltip zeigt beide gespeicherten Werte.
+
+Automatisch verwendet ausschließlich Allagan Tools bzw. dessen Cache. Ein Ausfall wechselt den Modus nicht. Beim Umschalten bleiben beide Quellen getrennt erhalten. Manuelle Bestände selbst aktualisieren, auch nach Abgaben. Volle Deckung schließt keinen Schritt ab. Reset erhält den Bestand. Eine Projektkopie startet mit unabhängig kopiertem Bestand und ohne Fortschritt. Vorlagen enthalten keine Bestände.
+
 ## Installation
 
 Voraussetzungen sind XIVLauncher mit Dalamud API 15 und optional Allagan Tools (Referenz 1.15.1.1). Für die erste Bestandsabfrage muss Allagan Tools aktiv sein.

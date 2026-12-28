@@ -5,6 +5,13 @@ public static class Words
     private static readonly Dictionary<string,(string En,string De)> Labels=new()
     {
         ["Drag to resize · Double-click to reset"]=("Drag to resize · Double-click to reset","Ziehen zum Anpassen · Doppelklick für Standardbreite"),
+        ["Manual inventory"]=("Manual stock","Manueller Bestand"),
+        ["Stock source"]=("Automatic · Allagan Tools","Automatisch · Allagan Tools"),
+        ["Stock hint"]=("Edit NQ and HQ in Materials. Stock is not deducted on completion.","NQ und HQ unter Materialien eintragen. Abschlüsse ziehen keine Mengen ab."),
+        ["Manual stock unavailable"]=("Manual stock unavailable","Manueller Bestand nicht verfügbar"),
+        ["Stock entry"]=("Enter both counts for the whole project. Zero confirms no stock.","Beide Mengen für das gesamte Projekt eingeben. Null bestätigt einen leeren Bestand."),
+        ["Stock input"]=("Enter two non-negative whole numbers.","Zwei ganze Zahlen ab null eingeben."),
+        ["Forget stock"]=("Mark unknown","Als unbekannt markieren"),
         ["+ Task"]=("+ Custom task","+ Eigene Aufgabe"),
         ["Task"]=("Custom task","Eigene Aufgabe"),
         ["Target count"]=("Target count","Zielmenge"),

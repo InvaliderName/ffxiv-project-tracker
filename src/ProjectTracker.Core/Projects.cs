@@ -2,8 +2,12 @@ namespace ProjectTracker.Core;
 
 public enum ProjectStatus { Active, Inactive, Archived }
 
+public sealed record StockPair(int Nq,int Hq);
+
 public sealed record InventoryOptions
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool ManualStock { get; init; }
     public HashSet<Source> Sources { get; init; } = [Source.Bags, Source.Crystals, Source.Retainer,
         Source.Saddlebag, Source.Premium];
     public HashSet<ulong> ExcludedOwners { get; init; } = [];
@@ -29,6 +33,8 @@ public sealed partial record Project
     public required List<Guid> Selected { get; init; }
     public ProjectStatus Status { get; set; }
     public InventoryOptions Inventory { get; init; } = new();
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<uint,StockPair>? Counts { get; init; }
     public List<Progress> Done { get; init; } = [];
     public DateTimeOffset Created { get; init; } = DateTimeOffset.UtcNow;
     public DateTimeOffset Modified { get; init; } = DateTimeOffset.UtcNow;
@@ -116,7 +122,7 @@ public sealed partial record Project
             !Enum.IsDefined(Status) || Created == default || Modified == default ||
             Definition.Version < 1 || Definition.Created == default || Definition.Modified == default ||
             Validation.Errors(Definition).Count != 0 || Inventory.Sources.Any(x => !Enum.IsDefined(x)) ||
-            Inventory.ExcludedOwners.Contains(0))
+            Inventory.ExcludedOwners.Contains(0) || Counts?.Any(x=>x.Key==0 || x.Value is not {Nq:>=0,Hq:>=0})==true)
             throw new InvalidDataException("Ungültiges Projekt oder falscher Charakter.");
         var allowed = Definition.Instances.Select(i => i.Id).DefaultIfEmpty(Guid.Empty);
         if (Selected.Count == 0 || Selected.Distinct().Count() != Selected.Count || Selected.Except(allowed).Any())
@@ -189,7 +195,8 @@ public record Balance(string Freshness, Line[] Lines)
 
     public static Balance Calculate(Project project, Snapshot? snapshot, bool current)
     {
-        if (snapshot?.Character != project.Character) snapshot = null;
+        bool manual=project.Inventory.ManualStock;
+        if (manual || snapshot?.Character != project.Character) snapshot = null;
         snapshot?.Validate(project.Character);
         var known = snapshot != null && (project.Inventory.Sources.Count == 0 ||
             snapshot.Places.Any(project.Inventory.Includes));
@@ -198,6 +205,8 @@ public record Balance(string Freshness, Line[] Lines)
         var pool = (snapshot?.Rows ?? []).Where(x => project.Inventory.Includes(x.Place) &&
                 (project.Inventory.Sources.Contains(Source.Company) || !companyOwners.Contains(x.Place.Owner)))
             .GroupBy(x => x.Item).ToDictionary(g => g.Key, g => (Nq: g.Sum(x => x.Nq), Hq: g.Sum(x => x.Hq)));
+        if(manual && project.Counts!=null)
+            foreach(var (id,pair) in project.Counts)pool[id]=((long)pair.Nq,(long)pair.Hq);
         List<Line> lines = [];
         foreach (var run in project.Runs())
         {
@@ -209,25 +218,25 @@ public record Balance(string Freshness, Line[] Lines)
                 lines.Add(new(run.Key, new(item.Key, item.Total, done, null, null)));
             }
         }
-        if (known)
+        if (manual || known)
         {
             // Stable ordering retains phase and selected-instance order within both priority groups.
             foreach (var index in Enumerable.Range(0, lines.Count).OrderBy(i => lines[i].Demand.Key.Quality == Quality.Any))
             {
                 var line = lines[index];
                 var d = line.Demand;
-                var available = pool.GetValueOrDefault(d.Key.Item);
+                if(!pool.TryGetValue(d.Key.Item,out var available) && manual)continue;
                 long nq = d.Key.Quality == Quality.HqOnly ? 0 : Math.Min(available.Nq, d.Remaining);
                 long hq = d.Key.Quality == Quality.NqOnly ? 0 : Math.Min(available.Hq, d.Remaining - nq);
                 pool[d.Key.Item] = (available.Nq - nq, available.Hq - hq);
                 lines[index] = line with { Demand = d with { Nq = nq, Hq = hq } };
             }
         }
-        var result = new Balance(!known ? "—" : current ? "Current" : "Cached", lines.ToArray());
-        if (known)
+        var result = new Balance(manual ? "Manual" : !known ? "—" : current ? "Current" : "Cached", lines.ToArray());
+        if (manual || known)
             foreach (var g in result.Total().GroupBy(x => x.Key.Item))
             {
-                var left = pool.GetValueOrDefault(g.Key);
+                if(!pool.TryGetValue(g.Key,out var left) && manual)continue;
                 foreach (var d in g.OrderByDescending(x => x.Key.Quality == Quality.Any))
                 {
                     long nq = d.Key.Quality == Quality.HqOnly ? 0 : left.Nq;

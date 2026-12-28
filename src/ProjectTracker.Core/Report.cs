@@ -26,7 +26,8 @@ public static class Report
             var b=Balance.Calculate(p,session.Data,session.Current);
             sb.AppendLine($"\nProject {++index} · {p.Status} · revision {p.Revision} · linked={!p.Standalone} · version {p.Definition.Version}");
             sb.AppendLine($"Instances {p.Selected.Count} · phases {p.Done.Count(x=>x.Closed)}/{p.Runs().Count()} · rules {p.Rules.Count} · groups {new Structure(p.Definition).Nodes.Where(x=>x.Group!=null).Select(x=>x.Group).Distinct().Count()}");
-            sb.AppendLine($"Sources {string.Join(", ",p.Inventory.Sources)} · {b.Freshness}");
+            if(p.Inventory.ManualStock)sb.AppendLine("Sources Manual");
+            else sb.AppendLine($"Sources {string.Join(", ",p.Inventory.Sources)} · {b.Freshness}");
             foreach(var d in b.Total())
                 sb.AppendLine($"Item {d.Key.Item} {d.Key.Quality} · need {d.Total} · done {d.Completed} · credit {d.Credited?.ToString()??"?"} · missing {d.Missing?.ToString()??"?"}");
             int phase=0;

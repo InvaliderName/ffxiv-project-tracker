@@ -10,6 +10,7 @@ internal static class FunctionTests
 
     public static void Run(string root,Action<bool,string> check)
     {
+        Inventory(Path.Combine(root,"inventory"),check);
         var templates=new PresetStore(root);
         var store=new ProjectStore(root,55);
         var d=Structure.Empty("Example");
@@ -109,5 +110,74 @@ internal static class FunctionTests
         var loaded=store.Load(store.Save(old).Id);
         check(loaded.State(run.Key).Steps.SetEquals([ph.Steps[0].Id]) && loaded.Runs().Single().Definition.Steps.All(x=>x.Manual) &&
             loaded.Definition.Phases[0].Steps[0].Description=="Original" && !loaded.State(run.Key).Closed,"legacy gate and both states survive");
+    }
+
+    private static void Inventory(string root,Action<bool,string> check)
+    {
+        var templates=new PresetStore(root);
+        var store=new ProjectStore(root,55);
+        var d=Structure.Empty("Inventory");
+        var tree=new Structure(d);
+        var a=(Phase)tree.Add(d.Instances[0],"First");
+        var step=(Step)tree.Add(a,"Batch");
+        a.Materials.Add(new(42,60));
+        step.Materials.Add(new(42,25));
+        var second=new Instance{Name="Second"};
+        d.Instances.Add(second);
+        var b=(Phase)tree.Add(second,"Second");
+        b.Materials.Add(new(42,30));
+        b.Materials.AddRange([new(99,5),new(99,4,Quality.HqOnly),new(99,2,Quality.NqOnly)]);
+        var version=templates.Save(d).Saved!;
+        var p=store.Create(version.Id,"Inventory check");
+        var place=new Location(55,Source.Bags);
+        var snapshot=new Snapshot(1,55,DateTimeOffset.UtcNow,[place],[new(place,42,12,3)]);
+        var cacheBytes=System.Text.Json.JsonSerializer.Serialize(snapshot);
+        var key=p.Runs().First().Key;
+        Balance Calc(Snapshot? snap=null,bool current=false)=>Balance.Calculate(p,snap,current);
+        Demand Iron()=>Calc().Total().Single(x=>x.Key.Item==42);
+        void Mode(bool manual)=>p=store.Edit(p,p.Draft(),p.Name,inventory:p.Inventory with {ManualStock=manual});
+        check(!p.Inventory.ManualStock && p.Counts==null && Iron().Missing==null,"automatic without provider remains unknown");
+        check(Throws<InvalidOperationException>(()=>store.SetStock(p,42,new(1,0))),"automatic rejects manual writes");
+        check(EditWorkspace.NeedsDecision(DraftStamp.Capture(p.Name,d,p.Inventory),DraftStamp.Capture(p.Name,d,p.Inventory with {ManualStock=true})),"mode included in draft guard");
+        Mode(true);
+        check(Calc(snapshot,true).Freshness=="Manual" && Calc(snapshot,true).Total().All(x=>x.Credited==null),"unknown manual ignores active provider");
+        p=store.SetStock(p,42,new(0,0));
+        check(Iron() is {Credited:0,Missing:90} && Calc().Total().Where(x=>x.Key.Item==99).All(x=>x.Missing==null),"confirmed zero is per item");
+        p=store.SetStock(p,42,new(35,5));
+        check(Iron() is {Total:90,Credited:40,Missing:50} && Calc(snapshot,true).Total().Single(x=>x.Key.Item==42).Credited==40,"60 plus 30 shares forty without mixing");
+        check(Calc().Portions(p.Runs().First(),p.State(key)).Sum(x=>x.Credit)==40 && Calc().ByInstance(b.Target).First().Credited==0,"phase and step shares not counted twice");
+        p=store.SetStock(p,99,new(3,5));
+        var quality=Calc().Total().Where(x=>x.Key.Item==99).ToDictionary(x=>x.Key.Quality);
+        check(quality[Quality.HqOnly].Credited==4 && quality[Quality.NqOnly].Credited==2 &&
+              quality[Quality.Any] is {Nq:1,Hq:1,Missing:3},"quality priority in manual pool");
+        check(Throws<ArgumentOutOfRangeException>(()=>store.SetStock(p,42,new(-1,0))),"negative input rejected");
+        p=store.SetStock(p,42,new(95,0));
+        check(!p.Evaluate(new(55)) && p.Done.Count==0 && Iron().Missing==0 && Calc().Amount(Iron())==95,"full coverage is not completion");
+        p.SetProgress(key,true,step.Id);
+        p=store.Save(p);
+        check(Iron().Remaining==65 && p.Counts![42].Nq==95,"manual closure never debits stock");
+        Mode(false);
+        check(Calc(snapshot).Freshness=="Cached" && Calc(snapshot,true).Freshness=="Current" &&
+            Calc(snapshot).Total().Single(x=>x.Key.Item==42).Credited==15 && Iron().Missing==null,"switch back uses automatic only");
+        check(p.State(key).Steps.Contains(step.Id) && System.Text.Json.JsonSerializer.Serialize(snapshot)==cacheBytes,"mode switch preserves completion and cache");
+        Mode(true);
+        p=new ProjectStore(root,55).Load(p.Id);
+        check(p.Inventory.ManualStock && p.Counts![42].Nq==95 && Iron().Completed==25,"manual mode survives reload");
+        var clone=store.Duplicate(p);
+        check(clone.Counts![42].Nq==95 && clone.Done.Count==0 && !ReferenceEquals(clone.Counts,p.Counts),"copy takes independent snapshot");
+        store.SetStock(clone,42,new(0,1));
+        check(store.Load(p.Id).Counts![42].Nq==95,"editing copy leaves original intact");
+        var exported=templates.Save(p.Definition.Duplicate("Copy")).Saved!;
+        check(store.Create(exported.Id,"New from preset").Counts==null,"preset carries no quantities");
+        version.Description="Revision";
+        version=templates.Save(version).Saved!;
+        p=store.Upgrade(p,version.Version);
+        check(p.Inventory.ManualStock && p.Counts![99].Hq==5 && Iron().Completed==25,"upgrade retains stock and compatible progress");
+        p=store.Reset(p);
+        check(p.Done.Count==0 && p.Counts![42].Nq==95 && Iron().Remaining==90,"reset preserves stock");
+        p=store.SetStock(p,42,null);
+        check(Iron().Missing==null && p.Counts![99].Hq==5,"forget just one item");
+        p=store.ChangeStatus(p,ProjectStatus.Archived);
+        check(Throws<InvalidOperationException>(()=>store.SetStock(p,99,null)) && store.Load(p.Id).Counts![99].Hq==5,"archived is read-only");
     }
 }

@@ -308,14 +308,22 @@ internal sealed partial class Tracker
             if(!e.Template && Lab.Fold("sources",Word("General · Inventory sources"),ref inventoryOpen))
             {
 
-                bool first=true;
-                foreach(var source in Enum.GetValues<Source>())
+                if(ImGui.RadioButton(Word("Stock source"),!e.Inventory.ManualStock))
+                    e.Inventory=e.Inventory with {ManualStock=false};
+                if(ImGui.RadioButton(Word("Manual inventory"),e.Inventory.ManualStock))
+                    e.Inventory=e.Inventory with {ManualStock=true};
+                if(e.Inventory.ManualStock)ImGui.TextWrapped(Word("Stock hint"));
+                else
                 {
-                    bool use=e.Inventory.Sources.Contains(source);
-                    string name=source switch { Source.Company=>Word("FC Chest"),Source.Bags=>Word("Character Inventory"),Source.Premium=>Word("Premium Saddlebags"),_=>Word(source.ToString()) };
-                    if(!first) Flow(LabelWidth(name)/Unit+3);
-                    first=false;
-                    if(Lab.Option(name,ref use)) { if(use)e.Inventory.Sources.Add(source);else e.Inventory.Sources.Remove(source); }
+                    bool first=true;
+                    foreach(var source in Enum.GetValues<Source>())
+                    {
+                        bool use=e.Inventory.Sources.Contains(source);
+                        string name=source switch { Source.Company=>Word("FC Chest"),Source.Bags=>Word("Character Inventory"),Source.Premium=>Word("Premium Saddlebags"),_=>Word(source.ToString()) };
+                        if(!first) Flow(LabelWidth(name)/Unit+3);
+                        first=false;
+                        if(Lab.Option(name,ref use)) { if(use)e.Inventory.Sources.Add(source);else e.Inventory.Sources.Remove(source); }
+                    }
                 }
             }
             if(Primary(Word("Apply to draft"))) { original.Inventory=e.Inventory; flow.Close();}

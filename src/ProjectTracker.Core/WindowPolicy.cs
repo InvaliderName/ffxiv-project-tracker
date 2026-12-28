@@ -7,7 +7,7 @@ public enum WindowKind
     CreateProject, ProjectSettings, PresetSettings, EditMaterial, NewInstance, NewPhase, NewStep,
     Rename, Description, NewFolder, RenameFolder, DeleteFolder, RenamePreset, DeletePreset,
     RenameProject, ResetProject, DeleteProject, DeleteNode, ReviewRequirements, SaveChanges,
-    ApplyPreset, Complete, SwitchGroup, DeleteGroup, UnsavedDraft, CustomTask
+    ApplyPreset, Complete, SwitchGroup, DeleteGroup, UnsavedDraft, CustomTask, ManualStock
 }
 
 public readonly record struct WindowId(WindowKind Kind, Guid Project=default)
@@ -158,5 +158,5 @@ public sealed record DraftStamp(string Name,string Definition,string Inventory)
     // Take snapshots only on open and attempted close. Set iteration order is not a user change.
     public static DraftStamp Capture(string name,Preset data,InventoryOptions inventory)
         =>new(name,System.Text.Json.JsonSerializer.Serialize(data),
-            System.Text.Json.JsonSerializer.Serialize(new { Sources=inventory.Sources.Order(), Owners=inventory.ExcludedOwners.Order() }));
+            System.Text.Json.JsonSerializer.Serialize(new { inventory.ManualStock, Sources=inventory.Sources.Order(), Owners=inventory.ExcludedOwners.Order() }));
 }

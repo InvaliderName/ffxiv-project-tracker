@@ -210,6 +210,19 @@ public sealed class ProjectStore
         return Commit(stored with { Name = input.Name, Inventory = Copies.Of(input.Inventory), Done = Copies.Of(input.Done), Rules = Copies.Of(input.Rules) });
     }
 
+    // Persist the pair atomically. An absent pair is unknown, even when other items are known.
+    public Project SetStock(Project input,uint item,StockPair? pair)
+    {
+        var stored=Latest(input);
+        stored.Editable();
+        if(!stored.Inventory.ManualStock || !stored.Definition.Phases.Any(p=>p.Materials.Any(m=>m.Item==item)))
+            throw new InvalidOperationException("Manual stock unavailable");
+        if(pair is {Nq:<0} or {Hq:<0})throw new ArgumentOutOfRangeException(nameof(pair));
+        var counts=stored.Counts??[];
+        if(pair==null)counts.Remove(item); else counts[item]=pair;
+        return Commit(stored with {Counts=counts.Count==0?null:counts});
+    }
+
     public Project ChangeStatus(Project input, ProjectStatus status) => Commit(Latest(input) with { Status = status });
 
     public Project Reset(Project input)
