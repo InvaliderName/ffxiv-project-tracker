@@ -1,13 +1,13 @@
 # Project Tracker · Roadmap
 
-**Stand 28.12.2026 · [Version 0.3.6.1](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.6.1) ist veröffentlicht und abgenommen.** Die UI-Integration, der integrierte Editor, die Bibliothek und die anschließenden Korrekturen sind abgeschlossen. Für diese Abschnitte stehen keine manuellen Prüfungen mehr aus.
+**Stand 28.12.2026 · [Version 0.3.7.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.7.0) veröffentlicht.** [Nutzerabnahme](FUNCTIONS_TESTPLAN.md) offen. Die UI-Integration einschließlich Workspace und Hotfixes bis 0.3.6.1 bleibt abgenommen.
 
-## In Entwicklung · 0.3.7.0
+## Implementiert · 0.3.7.0
 
 - **Custom Tasks** auf Phasen und Steps mit Name, Beschreibung, Checkbox oder Zähler. Die bisherige Pflicht zum bewussten Step-Abschluss bleibt eine eigenständige Einstellung.
 - **Manuelle Materialerfassung** als Alternative zu Allagan Tools. Pro Projekt und Item werden NQ und HQ gemeinsam für alle Instanzen erfasst. Eine Bestandsangabe ist kein Abschluss.
 
-[Plan und Fortschritt](FUNCTIONS_PROGRESS.md)
+[Plan und Fortschritt](FUNCTIONS_PROGRESS.md) · [Technischer Abschluss](FUNCTIONS_ABSCHLUSS.md)
 
 ## Weitere geplante Entwicklungsabschnitte
 

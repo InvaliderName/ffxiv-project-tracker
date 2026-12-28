@@ -19,3 +19,7 @@ B 45c3dbb. Projektmodus und manuelle NQ/HQ-Paare umgesetzt. Leere Erfassung blei
 ## D · Gesamtprüfung
 
 Paket C f133f8e im [SDK-Lauf](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52332244034) mit 576 Prüfungen bestätigt. Zehn zusätzliche Integrationsfälle, schmale Zähler und ausdrücklicher Hinweis vor dem Füllen offener Aufgaben. Lokaler API-Build für 0.3.7.0, 586 Prüfungen, ZIP und Manifest erfolgreich. [Nutzerablauf](FUNCTIONS_TESTPLAN.md) vorbereitet. Als Nächstes SDK-Prüfung, Veröffentlichung und öffentlicher Downloadabgleich.
+
+## Release
+
+[SDK-Kandidat 11c73d2](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52333162810) und [Veröffentlichung 4daeb82](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52333457015) erfolgreich mit jeweils 586 Prüfungen, null Fehlern und null Warnungen. Paket und Manifest öffentlich geladen und mit den Release-Artefakten abgeglichen. Einmaligen Push-Auslöser mit festem Vorgänger und Committext entfernt und Standardworkflow wiederhergestellt. Nächster Schritt ist die Nutzerabnahme F-01 bis F-03.
