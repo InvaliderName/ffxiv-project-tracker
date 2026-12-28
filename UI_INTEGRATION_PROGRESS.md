@@ -71,4 +71,8 @@ Windows verwendet für verwaltete Fenster BringToFront und prüft beim angeforde
 
 Lokal 466 Checks erfolgreich (435 bisher, sieben Suchfälle, 24 Fokus- und Rückgabefälle). API-Build und Paket-/Manifestprüfung erfolgreich. Nächster Schritt SDK-Build und Veröffentlichung, danach ausschließlich [HF-01 und HF-02](UI_INTEGRATION_HOTFIX_TESTPLAN.md). Keine Ingame-Prüfung durch Work.
 
-[Release 0.3.5.3](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.5.3) · Kandidat 93462df, Veröffentlichung 94bd828. [GitHub-Lauf](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52201189795) mit 466 erfolgreichen Checks, 0 Fehlern und 0 Warnungen. Paket und API-15-Manifest gültig. Beide öffentlichen Downloads stimmen per SHA-256 mit den Release-Artefakten überein. ZIP `1C292780CE030523462374ED8F0DC3084EC7C7315456A06745C4572542FDA094`. Einmaliger Auslöser zurückgesetzt. Nur HF-01 und HF-02 offen. Auf Nutzerabnahme warten.
+[Release 0.3.5.3](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.5.3) · Kandidat 93462df, Veröffentlichung 94bd828. [GitHub-Lauf](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52201189795) mit 466 erfolgreichen Checks, 0 Fehlern und 0 Warnungen. Paket und API-15-Manifest gültig. Beide öffentlichen Downloads stimmen per SHA-256 mit den Release-Artefakten überein. ZIP `1C292780CE030523462374ED8F0DC3084EC7C7315456A06745C4572542FDA094`. Einmaliger Auslöser zurückgesetzt.
+
+## Nutzerabnahme am 28.12.2026
+
+[HF-01 und HF-02](UI_INTEGRATION_HOTFIX_TESTPLAN.md) bestanden. Materialsuche bestätigt, Fokus und Escape gemeinsam geprüft. Gestaltung und Funktion der UI-Integration einschließlich Hotfix abgenommen. Keine Wiederholungen vorgesehen.

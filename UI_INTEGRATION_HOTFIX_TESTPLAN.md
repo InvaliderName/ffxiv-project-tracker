@@ -1,6 +1,6 @@
 # Nutzerabnahme · Project Tracker 0.3.5.3
 
-Nur diese zwei Abläufe sind offen. Mit /ptracker ein gespeichertes, bearbeitbares Testprojekt aus der bisherigen Prüfung verwenden. Ein offenes Material mit dem Namensende „of Fending“ sowie ein zweites mit anderem Ende genügen. Bei deutscher Anzeige das tatsächlich sichtbare Namensende einsetzen. Falls nötig die beiden Items einmal im Testprojekt ergänzen und speichern. Dasselbe Projekt für beide Abläufe offen lassen. Keine echten Projektdaten ändern.
+Am 28.12.2026 nutzerseitig geprüft und abgenommen. Beide Abläufe abgeschlossen, keine Restschritte. Historischer Aufbau – Mit /ptracker ein gespeichertes, bearbeitbares Testprojekt aus der bisherigen Prüfung verwenden. Ein offenes Material mit dem Namensende „of Fending“ sowie ein zweites mit anderem Ende genügen. Bei deutscher Anzeige das tatsächlich sichtbare Namensende einsetzen. Falls nötig die beiden Items einmal im Testprojekt ergänzen und speichern. Dasselbe Projekt für beide Abläufe offen lassen. Keine echten Projektdaten ändern.
 
 ## HF-01 · Materialsuche
 
@@ -9,7 +9,7 @@ Nur diese zwei Abläufe sind offen. Mit /ptracker ein gespeichertes, bearbeitbar
 
 Soll – Teilbegriffe und Sternmuster treffen die passenden Namen unabhängig von der Schreibweise. Das andere Namensende wird bei der Endungssuche ausgeschlossen. Sortierung und Mengenfilter bleiben wirksam.
 
-Nicht begonnen · Ist, Fehler und UX offen. Weiter mit HF-02.
+**HF-01 bestanden** · Nutzer bestätigt die Wildcard-Suche in der Materialansicht. Keine Abweichung gemeldet.
 
 ## HF-02 · Unterdialog, Reihenfolge und Escape
 
@@ -19,4 +19,4 @@ Nicht begonnen · Ist, Fehler und UX offen. Weiter mit HF-02.
 
 Soll – Der Unterdialog erhält Fokus, der blockierte Editor kann ihn nicht verdecken. Escape bricht den Dialog ab und gibt den Fokus zurück. Keine andere Aktion wird ausgelöst.
 
-Nicht begonnen · Ist, Fehler und UX offen. Für die Rückmeldung je ID Version, Datum, Ergebnis und etwaige Abweichung festhalten.
+**HF-02 bestanden** · Nutzer bestätigt Fensterreihenfolge, Fokus und Escape gemeinsam in einem Durchlauf. Keine Abweichung gemeldet.

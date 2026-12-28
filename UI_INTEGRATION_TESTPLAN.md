@@ -11,7 +11,7 @@ Grundfunktionen | UI-01 | Bestanden
 4 · Oberfläche | UI-05, UI-05a, UI-06, UI-07a, Dialogbedienung aus UI-10/12/17 | Abgeschlossen. Escape öffnet bei fehlendem Unterdialogfokus das FFXIV-Systemmenü.
 5 · Einstellungen und Fenster | UI-15 bis UI-17 | Bestanden
 
-Die drei Befunde werden separat im Hotfix behandelt. Ursprüngliche Schritte und damalige Ergebnisse folgen ausschließlich als historische Referenz. Automatisierte Ergebnisse siehe [Fortschritt](UI_INTEGRATION_PROGRESS.md).
+Die drei Befunde sind im [Hotfix](UI_INTEGRATION_HOTFIX_TESTPLAN.md) nutzerseitig bestätigt und abgeschlossen. Ursprüngliche Schritte und damalige Ergebnisse folgen ausschließlich als historische Referenz. Automatisierte Ergebnisse siehe [Fortschritt](UI_INTEGRATION_PROGRESS.md).
 
 ## Vorbereitung
 
