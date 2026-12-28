@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Bei rechts nebeneinander angeordneten Titelleistenbuttons überlappen sich die regulären Trefferflächen von Einklappen und Schließen nicht mehr.
+
 ## 0.3.6.0 – 2026-12-28
 
 - Projekte und Vorlagen öffnen eine gemeinsame Bibliothek. Einträge und Ordner lassen sich ziehen. „Bibliothek offen lassen“ ersetzt die optionale Navigation. Separate Projektfenster und Wiederherstellung bleiben verfügbar.

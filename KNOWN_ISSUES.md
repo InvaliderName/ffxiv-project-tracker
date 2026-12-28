@@ -204,4 +204,4 @@ Ein späterer Fokuswechsel wäre bei frei bedienbaren Fenstern damit nicht von e
 
 ## WS-03 · Titelleiste
 
-Nutzerbeobachtung in 0.3.6.0 beim Bewegen zwischen X und Einklappen. Gelegentlich wirkt die jeweils benachbarte Schaltfläche aktiv. Ursache offen, kein Hindernis für die abgeschlossene [Workspace-Abnahme](WORKSPACE_TESTPLAN.md).
+Nutzerbeobachtung in 0.3.6.0 beim Bewegen zwischen X und Einklappen. Gelegentlich wirkt die jeweils benachbarte Schaltfläche aktiv. [Workspace-Abnahme](WORKSPACE_TESTPLAN.md) abgeschlossen. Überlappung im Code bestätigt und lokal korrigiert, tatsächliches Hover- und Klickverhalten in beiden Richtungen noch nutzerseitig zu prüfen. Die Reihenfolge bevorzugt Einklappen und erklärt für sich allein keine umgekehrte Priorität.

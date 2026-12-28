@@ -131,6 +131,11 @@ internal sealed partial class Tracker
         }
         if(blocked) flags|=ImGuiWindowFlags.NoBringToFrontOnFocus;
         string label=title.Replace("##","#\u200b#")+"###"+key;
+        // gc-imgui 33d28f5 positions the two right-hand buttons one font size
+        // apart, but adds twice FramePadding.X to both hit rectangles.
+        var padding=ImGui.GetStyle().FramePadding;
+        bool adjacent=!blocked && ImGui.GetStyle().WindowMenuButtonPosition==ImGuiDir.Right;
+        if(adjacent)ImGui.PushStyleVar(ImGuiStyleVar.FramePadding,new Vector2(0,padding.Y));
         try
         {
             if(managed!=null)
@@ -172,11 +177,13 @@ internal sealed partial class Tracker
         }
         finally
         {
+            if(adjacent)ImGui.PopStyleVar();
             drawing=default;
         }
 
         void Render(bool visible)
         {
+            if(adjacent)ImGui.PushStyleVar(ImGuiStyleVar.FramePadding,padding);
             drawing=id;
             try
             {
@@ -225,6 +232,7 @@ internal sealed partial class Tracker
                 finally { ImGui.EndDisabled(); }
             }
             catch(Exception ex){notice=ex.Message;}
+            finally { if(adjacent)ImGui.PopStyleVar(); }
         }
     }
 }
