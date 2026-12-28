@@ -11,7 +11,7 @@
 
 ## In Entwicklung · 0.3.8.0 · Erweiterte Materialübersicht und Herkunftsnachweise
 
-Gesamtbedarf, erfüllte Mengen, angerechneten Bestand und Fehlmenge nachvollziehbar darstellen. Erfüllte Mengen nach Instanz, Phase und Step aufschlüsseln, ohne sie doppelt anzurechnen. Suche, Filter und Sortierung berücksichtigen. Das [Onyx-Beispiel](PHASE_3_ABSCHLUSS.md) erläutert die Mengen. Die produktive Oberfläche folgt nach Freigabe der nativen ImGuiLab-Probe. [Entwicklungsstand](MATERIALS_PROGRESS.md).
+Gesamtbedarf, erfüllte Mengen, angerechneten Bestand und Fehlmenge nachvollziehbar darstellen. Erfüllte Mengen nach Instanz, Phase und Step aufschlüsseln, ohne sie doppelt anzurechnen. Suche, Filter und Sortierung berücksichtigen. Das [Onyx-Beispiel](PHASE_3_ABSCHLUSS.md) erläutert die Mengen. Die Lab-Probe ist freigegeben, die Integration ist implementiert. [Nutzerabnahme](MATERIALS_TESTPLAN.md) offen. [Entwicklungsstand](MATERIALS_PROGRESS.md).
 
 ## Danach geplante Entwicklungsabschnitte
 

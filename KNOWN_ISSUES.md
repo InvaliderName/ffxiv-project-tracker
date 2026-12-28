@@ -1,5 +1,9 @@
 # Prüfstand und bekannte Einschränkungen
 
+## 0.3.8.0 · Nutzerabnahme offen
+
+[Materialübersicht M-01 und M-02](MATERIALS_TESTPLAN.md). Die Designprobe wurde freigegeben. Die Prüfung mit echten Projektansichten und beiden Bestandsquellen steht noch aus.
+
 ## 0.3.7.0 · Bedienung und Kompatibilität
 
 Die Mengen sind ganze Zahlen bis 2.147.483.647 je Feld. Bei sehr schmalen Zeilen rücken die Zähler unter den Namen. NQ und HQ werden gemeinsam bestätigt. Keine Rückwärtskompatibilität älterer Plugin-Versionen mit neu gespeicherten Aufgaben oder manuellen Beständen.

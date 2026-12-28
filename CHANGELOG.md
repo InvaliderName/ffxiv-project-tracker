@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.8.0 – 2026-12-28
 
 - Materialien zeigen den Gesamtbedarf einschließlich abgeschlossener Anteile. Grün markiert Abschlüsse, Gelb zugeteilten Bestand, Rot Fehlmengen und Grau unbekannten Bestand.
 - Herkunft nach Instanz, Phase und Step beim Überfahren des Balkens. Lange Listen mit Bild auf/ab durchblättern.

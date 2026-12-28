@@ -25,3 +25,7 @@ Der Nutzer hat die native Materialdarstellung visuell freigegeben und C und D be
 Die Materialtabelle verwendet den freigegebenen Balken und den Herkunftstooltip aus ImGuiLab ac79beb mit Tracker-Canvas und realen Anteilen. Der manuelle Dialog bleibt erhalten. Labels sind auf Deutsch und Englisch verfügbar. Der Filter für Fehlmengen verwendet Shortfall, zusätzlich sind Gesamtbedarf, Deckung und Deckung in Prozent filter- und sortierbar. Der erste Testlauf erkannte eine geänderte Reihenfolge unbekannter Bestände. Die bisherige Sortierregel wurde wiederhergestellt.
 
 Lokaler API-Build erfolgreich, 641 Prüfungen bestanden. 25 neue Fälle prüfen unter anderem Beschriftungen, Herkunft, kombinierte Filter und beide Sortierrichtungen. Als Nächstes folgen D mit Gesamtprüfung, Nutzerablauf und Veröffentlichung. Keine Ingame-Tests durch Work.
+
+## D · Releasevorbereitung
+
+[SDK-Prüfung C](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52359098718) mit 641 erfolgreichen Prüfungen. Zielversion 0.3.8.0. Fünf zusätzliche Prüfungen für 640 Herkunftszeilen. Lokal insgesamt 646 bestanden und Paket mit beiden Assemblies und Manifest validiert. [Abschlussbericht](MATERIALS_ABSCHLUSS.md) und [Nutzerablauf](MATERIALS_TESTPLAN.md) vorbereitet. Nächster Schritt ist der SDK-Build des Release-Kandidaten, danach Veröffentlichung und öffentlicher Downloadabgleich.

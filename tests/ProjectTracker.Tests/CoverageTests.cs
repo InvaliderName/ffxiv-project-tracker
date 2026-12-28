@@ -5,6 +5,7 @@ internal static class CoverageTests
     public static void Run(string root, Action<bool,string> check)
     {
         FiltersAndLabels(check);
+        LargeTrace(check);
         var d = Structure.Empty("Coverage");
         var tree = new Structure(d);
         var i = d.Instances.Single();
@@ -78,6 +79,33 @@ internal static class CoverageTests
         p=store.Reset(p);
         check(Total(Unknown()) is {Completed:0,Covered:14,Shortfall:286},"reset retains stock");
         Reconcile(Unknown(),"manual after reset");
+    }
+
+    private static void LargeTrace(Action<bool,string> check)
+    {
+        // Older shared phases enumerate by phase, while the tooltip groups by instance.
+        var preset=new Preset { Name="Trace", Instances=Enumerable.Range(1,10)
+            .Select(i=>new Instance{Name="Instance "+i}).ToList() };
+        for(int i=1;i<=8;i++)
+            preset.Phases.Add(new Phase { Name="Phase "+i, Materials=[new(42,8)],
+                Steps=Enumerable.Range(1,7).Select(j=>new Step {Name="Step "+j,Materials=[new(42,1)]}).ToList() });
+        var p=new Project {Character=55,Name="Large",Definition=preset,
+            Selected=preset.Instances.Select(i=>i.Id).ToList(),Inventory=new(){ManualStock=true},
+            Counts=new(){[42]=new(11,6)}};
+        var runs=p.Runs().ToArray();
+        p.SetProgress(runs[0].Key,true,runs[0].Definition.Steps[0].Id);
+        var b=Balance.Calculate(p,null,false);
+        var key=new MaterialKey(42,Quality.Any);
+        var rows=Coverage.Trace(b,p,key);
+        check(rows.Length==640 && rows.Count(x=>x.Part.Step==Guid.Empty)==80,"560 step and 80 free portions");
+        check(rows.Chunk(64).Select((chunk,i)=>chunk.All(x=>x.Phase.Instance==p.Selected[i])).All(x=>x),
+            "stable groups even with identical labels");
+        check(rows.Sum(x=>x.Completed)==1 && rows.Sum(x=>x.Part.Credit)==17 &&
+            rows.Sum(x=>x.Missing)==622 && b.Total().Single().Shortfall==622,"large trace agrees with allocation");
+        check(runs.All(run=>rows.Where(x=>x.Phase==run.Key).Select(x=>x.Part)
+            .SequenceEqual(b.Portions(run,p.State(run.Key)))),"regrouping retains all progress credits");
+        check(rows.Where(x=>x.Phase==runs[1].Key).Sum(x=>x.Part.Credit)==8 &&
+            rows.Where(x=>x.Phase==runs[10].Key).Sum(x=>x.Part.Credit)==0,"display grouping never reprioritizes inventory");
     }
 
     private static void FiltersAndLabels(Action<bool,string> check)
