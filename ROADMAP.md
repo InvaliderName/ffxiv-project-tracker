@@ -2,18 +2,12 @@
 
 **Stand 28.12.2026 · [Version 0.3.6.1](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.6.1) ist veröffentlicht und abgenommen.** Die UI-Integration, der integrierte Editor, die Bibliothek und die anschließenden Korrekturen sind abgeschlossen. Für diese Abschnitte stehen keine manuellen Prüfungen mehr aus.
 
-## Nächster Abschnitt · Funktionale Erweiterungen
+## In Entwicklung · 0.3.7.0
 
-Beide Funktionen sind gemeinsam vorgesehen. Die fachliche und technische Konzeption sowie die Umsetzung benötigen einen gesonderten Auftrag.
+- **Custom Tasks** auf Phasen und Steps mit Name, Beschreibung, Checkbox oder Zähler. Die bisherige Pflicht zum bewussten Step-Abschluss bleibt eine eigenständige Einstellung.
+- **Manuelle Materialerfassung** als Alternative zu Allagan Tools. Pro Projekt und Item werden NQ und HQ gemeinsam für alle Instanzen erfasst. Eine Bestandsangabe ist kein Abschluss.
 
-| Funktion | Geplanter Umfang |
-|---|---|
-| **Custom Tasks** | Frei definierbare manuelle Aufgaben mit Namen, optionaler Beschreibung und eigener Zielmenge. Der Fortschritt ist binär oder mengenbasiert. Aufgaben erscheinen unabhängig von Materialanforderungen. |
-| **Partieller Materialfortschritt** | Bereits verbrauchte oder abgegebene Mengen manuell erfassen. Diese Teilmengen verringern den verbleibenden Bedarf. Bereits erfüllte Mengen und aktuell verfügbarer Bestand bleiben getrennt erkennbar. |
-
-Ein Beispiel verdeutlicht die Trennung. Von 100 benötigten Einheiten wurden 30 abgegeben. Der Restbedarf beträgt 70. Liegen davon 20 im Inventar, fehlen noch 50. Die 20 im Inventar sind noch keine erfüllte Menge.
-
-Wie Custom Tasks mit der bisherigen manuellen Aufgabe zusammenwirken, bleibt für die Konzeption offen.
+[Plan und Fortschritt](FUNCTIONS_PROGRESS.md)
 
 ## Weitere geplante Entwicklungsabschnitte
 
@@ -30,6 +24,7 @@ Die Reihenfolge ist vorläufig. Die einzelnen Abschnitte sind noch nicht zur Ums
 
 Diese Ideen haben weder eine feste Reihenfolge noch eine Umsetzungsfreigabe.
 
+- Partieller Materialabschluss durch Buchung abgegebener oder verbrauchter Teilmengen. Bis dahin Teilabgaben über Steps aufteilen.
 - Wiederholbare Projekte und Kostenplanung.
 - Weitere Inventarquellen und gegebenenfalls native Inventarerfassung. Allagan Tools bleibt der optionale Standard.
 - Projektübergreifende Planung, Materialreservierung und Synchronisierung über Projektgrenzen hinweg.
