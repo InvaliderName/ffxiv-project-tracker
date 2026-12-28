@@ -123,25 +123,32 @@ internal sealed partial class Tracker
             }
             else if(first) ImGui.SetNextWindowSize(new Vector2(fit.Width,fit.Height),ImGuiCond.FirstUseEver);
         }
+        bool blocked=dialog!=null && dialog.Id!=id;
+        bool isEditor=!blocked && id.Kind is WindowKind.ProjectEditor or WindowKind.PresetEditor;
+        if(isEditor)managed=editorHost??=CreateHost(editorSystem);
         if(request)
         {
             ImGui.SetNextWindowCollapsed(false);
-            ImGui.SetNextWindowFocus();
+            if(managed==null) ImGui.SetNextWindowFocus();
+            else flags&=~ImGuiWindowFlags.NoFocusOnAppearing;
         }
-        bool blocked=dialog!=null && dialog.Id!=id;
         if(blocked) flags|=ImGuiWindowFlags.NoBringToFrontOnFocus;
         string label=title.Replace("##","#\u200b#")+"###"+key;
         try
         {
-            bool isEditor=!blocked && id.Kind is WindowKind.ProjectEditor or WindowKind.PresetEditor;
-            if(isEditor)managed=editorHost??=CreateHost(editorSystem);
             if(managed!=null)
             {
                 managed.WindowName=label;
                 managed.Flags=flags;
                 managed.IsOpen=true;
+                // Let the host submit focus immediately before its own Begin.
+                if(request) managed.BringToFront();
                 managed.Content=()=>
                 {
+                    // Recover a missed handoff before processing input and before
+                    // Dalamud samples IsFocused for close-hotkey arbitration.
+                    if(request && !ImGui.IsWindowFocused(ImGuiFocusedFlags.RootAndChildWindows))
+                        ImGui.SetWindowFocus();
                     bool allowClose=!isEditor || CanCloseEditor();
                     Render(true);
                     managed.RespectCloseHotkey=allowClose && (!isEditor || CanCloseEditor());
@@ -170,6 +177,7 @@ internal sealed partial class Tracker
             drawing=id;
             try
             {
+                if(blocked)flow.ObserveOwner(id,ImGui.IsWindowFocused(ImGuiFocusedFlags.RootAndChildWindows));
                 var pos=ImGui.GetWindowPos();
                 var extent=ImGui.GetWindowSize();
                 var actual=new Bounds(pos.X,pos.Y,extent.X,extent.Y);

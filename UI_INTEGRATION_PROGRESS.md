@@ -62,3 +62,11 @@ Ausgang f1c154f. [Alle bisherigen UI-Prüfgruppen und Ergänzungen](UI_INTEGRATI
 ## Hotfix · Materialsuche
 
 Abnahme vor Änderungen abgeschlossen in 7bd8aab und 057b38d. Filters.Apply behandelte Sterne über Contains wörtlich. Jetzt wird Search.Match wie im Picker für Materialnamen verwendet. Mengenfilter, Spalten und Sortierung bleiben unverändert. Lokaler API-Build mit 442 bestandenen Checks inklusive sieben neuen Suchprüfungen. Nächster Schritt ist der gemeinsame Dialogpfad für Reihenfolge und Escape. Nur die beiden Hotfix-Abläufe werden neu geplant.
+
+## 0.3.5.3 · Dialogfokus und Escape
+
+Suchcheckpoint ecce0e1. Bisher wurde das Fokusgesuch vor dem Fensteraufbau einmal konsumiert. Deaktivierte Inhalte und NoBringToFrontOnFocus verhindern keinen Fokuswechsel zum Elternfenster. Es fehlten Rückleitung und Prüfung beim tatsächlichen Zeichnen. Der genaue Auslöser des ursprünglichen Fokuswechsels im Client ist nicht aufgezeichnet. Bei Fokusverlust scheitert KeyPressed am Fensterkontext. Die lokal geprüfte Dalamud-API 15.0.5.0 berücksichtigt für die Spielmenüunterdrückung fokussierte Fenster mit RespectCloseHotkey und ohne Pinning oder Durchklicken.
+
+Windows verwendet für verwaltete Fenster BringToFront und prüft beim angeforderten Aufbau den tatsächlichen Fokus vor der Dialogeingabe. WindowFlow leitet den Fokus nur beim Übergang zum blockierten Besitzer an das oberste Dialogfenster zurück. Spiel und fremde Fenster lösen keine Rückholung aus. Derselbe Pfad gilt für Picker, Gruppendialoge, Vergleiche, Bestätigungen und Rückkehr zum Editor. Escape und Cancel nutzen weiterhin die bestehende Abbruchlogik. Keine Änderung an Eingabe-Hooks, Gestaltung, Daten oder Berechnungen.
+
+Lokal 466 Checks erfolgreich (435 bisher, sieben Suchfälle, 24 Fokus- und Rückgabefälle). API-Build und Paket-/Manifestprüfung erfolgreich. Nächster Schritt SDK-Build und Veröffentlichung, danach ausschließlich [HF-01 und HF-02](UI_INTEGRATION_HOTFIX_TESTPLAN.md). Keine Ingame-Prüfung durch Work.

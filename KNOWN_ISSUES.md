@@ -187,3 +187,7 @@ Die Zwischenabnahme im Lab umfasst feste Spalten und Settings. Spalten können a
 ## UI-Integration bis 0.3.5.2 · Abnahme abgeschlossen
 
 [Historische Ergebnisse](UI_INTEGRATION_TESTPLAN.md) einschließlich UI-05a, UI-07a und UI-INT-01. Drei gemeldete Befunde für den Hotfix sind die fehlende Wildcard-Suche in Materialien, die Reihenfolge und der Fokus von Unterdialogen sowie Escape bei fehlendem Dialogfokus.
+
+## 0.3.5.3 · Hotfix implementiert, Bestätigung im Spiel offen
+
+Ausschließlich [HF-01 und HF-02](UI_INTEGRATION_HOTFIX_TESTPLAN.md) sind für die UI-Integration offen. Die Zustandsprüfungen decken Fokusanforderungen und Rückgabe ab. Ob Dalamud im laufenden Client den Fokus und die Escape-Priorität wie erwartet umsetzt, bestätigt der Nutzer. Keine globale Eingabesperre.

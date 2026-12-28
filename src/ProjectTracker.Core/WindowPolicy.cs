@@ -75,6 +75,18 @@ public sealed class WindowFlow
 {
     public WindowDialog? Current {get;private set;}
     private WindowId? pending;
+    private WindowDialog? focusedOwnerOf;
+
+    // Disabled widgets do not prevent ImGui from focusing their top-level window.
+    // Redirect only on entry into the blocked owner, never on loss to the game.
+    public void ObserveOwner(WindowId id,bool focused)
+    {
+        if(Current is not {} child || child.Owner!=id)return;
+        if(!focused){focusedOwnerOf=null;return;}
+        if(ReferenceEquals(focusedOwnerOf,child))return;
+        focusedOwnerOf=child;
+        Focus(child.Id);
+    }
     public void Focus(WindowId id)=>pending=Current?.Id??id;
     public bool Take(WindowId id)
     {
@@ -96,10 +108,11 @@ public sealed class WindowFlow
     public void Close(bool all=false)
     {
         if(Current is not {} old)return;
+        focusedOwnerOf=null;
         Current=all?null:old.Parent;
         Focus(old.Owner);
     }
-    public void Clear(){Current=null;pending=null;}
+    public void Clear(){Current=null;pending=null;focusedOwnerOf=null;}
 }
 
 public sealed record DraftStamp(string Name,string Definition,string Inventory)

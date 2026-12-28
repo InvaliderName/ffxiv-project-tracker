@@ -44,6 +44,33 @@ internal static class WindowTests
         var preset=new WindowId(WindowKind.PresetEditor);
         var picker=new WindowId(WindowKind.Materials);
         check(!editor.Size.Compact && !picker.Size.Compact && new WindowId(WindowKind.EditMaterial).Size.Compact && new WindowId(WindowKind.NewInstance).Size.Compact,"compact dialogs vs workspaces");
+        foreach(var owner in new[]{editor,preset,one})
+        {
+            var route=new WindowFlow();
+            route.Open(WindowKind.Merge,"Merge",()=>{},owner);
+            var merge=route.Current!;
+            check(route.Take(merge.Id)&&!route.Take(owner),"initial child focus "+owner.Kind);
+            route.ObserveOwner(two,true);
+            route.ObserveOwner(owner,false);
+            check(!route.Take(merge.Id),"game or unrelated window retains focus "+owner.Kind);
+            route.ObserveOwner(owner,true);
+            check(route.Take(merge.Id),"blocked owner redirects to dialog "+owner.Kind);
+            route.ObserveOwner(owner,true);
+            check(!route.Take(merge.Id),"no continuous focus forcing "+owner.Kind);
+            route.ObserveOwner(owner,false);
+            route.ObserveOwner(owner,true);
+            check(route.Take(merge.Id),"later owner click reactivates dialog "+owner.Kind);
+            route.Open(WindowKind.ReviewRequirements,"Review",()=>{},merge.Id);
+            var review=route.Current!;
+            route.ObserveOwner(owner,true);
+            check(route.Take(review.Id)&&!route.Take(merge.Id),"deepest child wins "+owner.Kind);
+            route.Cancel(review);
+            route.Cancel(review);
+            check(route.Current==merge && route.Take(merge.Id),"single Escape returns to parent dialog "+owner.Kind);
+            route.Cancel(merge);
+            route.ObserveOwner(owner,true);
+            check(route.Current==null && route.Take(owner)&&!route.Take(owner),"return once and stop interception "+owner.Kind);
+        }
         var nested=new WindowFlow();
         int applied=0;
         nested.Open(picker.Kind,"Picker",()=>applied++,editor);
