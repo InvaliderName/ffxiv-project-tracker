@@ -19,3 +19,11 @@
 Editor direkt im Arbeitsbereich umgesetzt. Ein Draft mit SaveDraft, Issues und vorhandenen Sicherungen. Bei X, Cancel, angenommenem Escape, Tabwechsel oder konkurrierender Bearbeitung bleibt der Entwurf bis zur Entscheidung erhalten. Picker, Gruppen und Vergleiche nutzen den Arbeitsbereich als Besitzer. Alte Fensteridentitäten für beide Editoren entfernt. Inaktive gespeicherte Geometrien werden ignoriert. Scrollpositionen verschiedener Baumcontainer werden nicht erzwungen. Keine Änderung der Fachmodelle.
 
 Lokal gegen API 15 gebaut, alle 484 Checks erfolgreich. Geänderte Fensterprüfungen und sieben zusätzliche Prüfungen für Besitzer, Änderungsprüfung und einmalige Fortsetzung. Kein Ingame-Nachweis. Bisherige Navigation nur bis Paket B im Quellstand. Kein Tracker-Release. Nächster Schritt native Library-Vorschau in ImGuiLab und gezielte Freigabe.
+
+## B · Freigabepunkt 28.12.2026
+
+[A 885f680](https://github.com/InvaliderName/ffxiv-project-tracker/commit/885f680) hat im [SDK-Lauf](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52209428385) alle 484 Checks, Build und Paketprüfung bestanden. Kein Tracker-Release.
+
+[ImGuiLab 0.2.1.0](https://github.com/InvaliderName/ImGuiLab/releases/tag/v0.2.1.0) veröffentlicht, [Library.cs aus ee84ef9](https://github.com/InvaliderName/ImGuiLab/blob/ee84ef9/src/ProjectTrackerUiLab/Library.cs) als native Referenz. [Öffentliche Paket- und Manifestprüfung](https://github.com/InvaliderName/ImGuiLab/actions/runs/52209894371) erfolgreich. Nutzer prüft mit /ptui → Projekte bzw. Vorlagen die vertikale Liste, Breite, Auswahl, Klappen, Drag-Ziele, Kontextmenü und Offenhalten. Nur temporäre Beispieldaten. Freigabe noch offen.
+
+Erst nach Freigabe den Lab-Renderer in die produktive Library übernehmen. Die Haupt-Tabs Projekte und Vorlagen dürfen dann nur die Library öffnen. Auswahl, Entwurfswechsel über Leave/Change, Ordner, Reihenfolge, leere Built-in-Ansicht und getrennte Pop-outs anbinden. Interimsnavigation, Separate und alte Texte entfernen. Fenstergeometrie und kompatible Einstellungen prüfen. Anschließend Paket C mit eigenem Testplan und Tracker-Release. Offener Fokusbefund bleibt separat.
