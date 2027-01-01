@@ -1,12 +1,12 @@
 # Project Tracker · Roadmap
 
-**Stand 01.01.2027 · [0.3.9.1 veröffentlicht](EXCHANGE_ABSCHLUSS.md) · [0.3.9.0 fachlich abgenommen](EXCHANGE_ABSCHLUSS.md) · [0.3.8.1 vollständig abgenommen](MATERIALS_HOTFIX_TESTPLAN.md).**
+**Stand 01.01.2027 · [Project Tracker 0.3.9.1](EXCHANGE_ABSCHLUSS.md) ist technisch geprüft und im vereinbarten Umfang vollständig nutzerseitig abgenommen.**
 
-## Fachlich abgenommen · [Import und Export 0.3.9.0](EXCHANGE_TESTPLAN.md)
+Die aktive Feature-Entwicklung pausiert auf unbestimmte Zeit. Das Projekt bleibt bestehen und das Repository bleibt unarchiviert. Eine Fortsetzung erfordert einen neuen Auftrag.
 
-Vorlagen als versionierten Text über die Zwischenablage austauschen. Jeder Import erzeugt nach Prüfung eine unabhängige eigene Vorlage. Die bisher erwogene Vorschau entfällt zugunsten des direkten Imports.
+## Abgeschlossen · 0.3.9.0 und 0.3.9.1 · Import und Export
 
-Nach erfolgreicher Nutzerabnahme der [Benachrichtigungskorrektur HF-01 und HF-02](EXCHANGE_TESTPLAN.md) pausiert die aktive Weiterentwicklung bis zu einem neuen Auftrag.
+Vorlagen lassen sich als versionierter Text über die Zwischenablage austauschen. Jeder Import erzeugt nach Prüfung eine unabhängige eigene Vorlage. Der Nutzer hat [EX-01 mit sechs Schritten sowie HF-01 und HF-02](EXCHANGE_TESTPLAN.md) erfolgreich abgeschlossen.
 
 ## Abgeschlossen · 0.3.7.0
 
@@ -19,7 +19,7 @@ Nach erfolgreicher Nutzerabnahme der [Benachrichtigungskorrektur HF-01 und HF-02
 
 Gesamtbedarf, erfüllte Mengen, angerechneten Bestand und Fehlmenge nachvollziehbar darstellen. Erfüllte Mengen nach Instanz, Phase und Step aufschlüsseln, ohne sie doppelt anzurechnen. Suche, Filter und Sortierung berücksichtigen. Das [Onyx-Beispiel](PHASE_3_ABSCHLUSS.md) erläutert die Mengen. [Nutzerabnahme](MATERIALS_TESTPLAN.md) abgeschlossen. Alle vier UI-Befunde bestätigt behoben. [Entwicklungsstand](MATERIALS_PROGRESS.md) · [Abschlussbericht](MATERIALS_ABSCHLUSS.md).
 
-## Danach geplante Entwicklungsabschnitte
+## Geplante Entwicklungsabschnitte · vorerst pausiert
 
 Die Reihenfolge ist vorläufig. Die einzelnen Abschnitte sind noch nicht zur Umsetzung freigegeben.
 

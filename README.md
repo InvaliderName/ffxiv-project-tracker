@@ -1,5 +1,7 @@
 # Project Tracker
 
+**Aktueller Stand · [0.3.9.1 vollständig im vereinbarten Umfang abgenommen](EXCHANGE_ABSCHLUSS.md).** Die aktive Feature-Entwicklung pausiert auf unbestimmte Zeit. Die [Roadmap](ROADMAP.md) enthält alle weiteren Vorhaben.
+
 [0.3.8.0 · Materialübersicht und Herkunft](MATERIALS_ABSCHLUSS.md) · [Fachliche Abnahme](MATERIALS_TESTPLAN.md) · [Tabellenkorrektur 0.3.8.1](MATERIALS_HOTFIX_TESTPLAN.md)
 
 [0.3.7.0 · Eigene Aufgaben und manueller Bestand](FUNCTIONS_ABSCHLUSS.md) · [Nutzerabnahme bestanden](FUNCTIONS_TESTPLAN.md)

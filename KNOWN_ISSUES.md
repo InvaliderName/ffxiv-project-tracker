@@ -1,8 +1,8 @@
 # Prüfstand und bekannte Einschränkungen
 
-## 0.3.9.1 · Nutzerprüfung offen
+## 0.3.9.1 · Vorlagenaustausch abgenommen
 
-[HF-01 und HF-02](EXCHANGE_TESTPLAN.md) prüfen die einmalige Anzeige und das automatische Ausblenden der Austauschmeldungen. EX-01 ist fachlich bestanden.
+[EX-01, HF-01 und HF-02](EXCHANGE_TESTPLAN.md) sind nutzerseitig bestanden. Für den Vorlagenaustausch sind keine Prüfungen offen.
 
 ## 0.3.8.1 · Materialübersicht abgenommen
 
