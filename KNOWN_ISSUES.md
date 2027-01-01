@@ -1,5 +1,9 @@
 # Prüfstand und bekannte Einschränkungen
 
+## 0.3.9.1 · Nutzerprüfung offen
+
+[HF-01 und HF-02](EXCHANGE_TESTPLAN.md) prüfen die einmalige Anzeige und das automatische Ausblenden der Austauschmeldungen. EX-01 ist fachlich bestanden.
+
 ## 0.3.8.1 · Materialübersicht abgenommen
 
 [HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) bestätigen die Behebung von UI-01 bis UI-04. Zur historisch nicht erreichten automatischen Bestandskonstellation siehe [M-02](MATERIALS_TESTPLAN.md).

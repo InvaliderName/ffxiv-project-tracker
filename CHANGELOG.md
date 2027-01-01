@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.9.1 – 2027-01-01
+
+- UI-01 · Meldungen zu Vorlagenimport und -export verschwinden nach etwa zehn Sekunden automatisch und lassen sich vorher schließen.
+- UI-02 · Pro Aktion erscheint eine einzelne Dalamud-Meldung, auch bei mehreren geöffneten Tracker-Fenstern.
+
 ## 0.3.9.0 – 2027-01-01
 
 - Versionierter, komprimierter Austausch vollständiger Vorlagendefinitionen mit unabhängigen Kopien und Prüfung vor dem Speichern.

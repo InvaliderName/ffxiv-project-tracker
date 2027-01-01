@@ -283,3 +283,7 @@ Filters.Apply kombiniert die Namenssuche und sechs numerische Bedingungen. Restb
 PresetExchange prüft Größe (2 Mi Zeichen ASCII, entpackt 4 MiB), vollständigen Datenstrom, JSON-Tiefe bis 16, maximal 512 Instanzen und 512 Rollen, 2048 Phasen, je Liste bis 2048 Steps, Materialien oder Ziele und zusammen bis 20000 Einträge dieser drei Arten. Namen bis 1024, Beschreibungen bis 32768 UTF-16-Einheiten. Prüfung von Identitäten, Gruppentypen und Verweisen vor der Domänenprüfung über Validation.Errors. Preset.Duplicate ersetzt beim Export und erneut beim Import alle internen Identitäten samt Verweisen. Rollen bleiben Definitionen, persönliche Bindungen liegen ausschließlich im Projekt. Freitexte werden unverändert geteilt.
 
 PresetStore.Import prüft Katalogziele über den Aufrufer, löst Namenskollisionen ohne Beachtung der Großschreibung mit (2), (3) usw. auf und nutzt Save mit Itemprüfung und atomarer Speicherung als lokale Version 1. Am Längenlimit wird nur bei Kollision das Namensende zugunsten des Zusatzes gekürzt. Keine Änderung des lokalen Formats oder Migration.
+
+### Benachrichtigungen zum Vorlagenaustausch
+
+Die Library übergibt das lokalisierte Aktionsergebnis einmal an Dalamuds INotificationManager (Success oder Error, InitialDuration 10 s, ExtensionDurationSinceLastInterest null Sekunden, UserDismissable aktiv). Die Fenster zeichnen dafür keine eigene Meldung. Das gemeinsame Feld notice bleibt für andere Vorgänge unverändert.

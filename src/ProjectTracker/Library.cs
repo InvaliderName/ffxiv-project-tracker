@@ -1,6 +1,7 @@
 // Native Library renderer from ImGuiLab ee84ef9, bound to the existing catalog and character layout.
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.ImGuiNotification;
 using ProjectTracker.Core;
 using static ProjectTracker.Canvas;
 
@@ -43,25 +44,39 @@ internal sealed partial class Tracker
 
     // The catalog currently ships empty. A built-in is only ever edited as a copy.
     private static readonly Preset[] builtIns=[];
+    // Submit once per clipboard action, outside the per-window notice renderer.
+    private static Notification ExchangeNotification(string key) => new()
+    {
+        Content=Word(key),
+        Type=key is "Preset exported" or "Preset imported" ? NotificationType.Success : NotificationType.Error,
+        InitialDuration=TimeSpan.FromSeconds(10),
+        ExtensionDurationSinceLastInterest=TimeSpan.Zero,
+        UserDismissable=true
+    };
+
     private void ExportEntry(Preset entry)
     {
         if(!ImGui.MenuItem(Word("Export to Clipboard")))return;
+        string result;
         try
         {
             var text=PresetExchange.Export(entry);
             ImGui.SetClipboardText(text);
-            notice=Word(ImGui.GetClipboardText()==text?"Preset exported":"Clipboard failed");
+            result=ImGui.GetClipboardText()==text?"Preset exported":"Clipboard failed";
         }
-        catch(InvalidDataException ex){notice=Word(ex.Message);}
-        catch(Exception){notice=Word("Clipboard failed");}
+        catch(InvalidDataException ex){result=ex.Message;}
+        catch(Exception){result="Clipboard failed";}
+        notifications.AddNotification(ExchangeNotification(result));
     }
 
-    private void ImportEntry()
+    private void ImportEntry() => notifications.AddNotification(ExchangeNotification(ImportClipboard()));
+
+    private string ImportClipboard()
     {
         try
         {
             var bytes=ImGui.GetClipboardTextU8();
-            if(bytes.Length>PresetExchange.MaxText){notice=Word("Preset too large");return;}
+            if(bytes.Length>PresetExchange.MaxText)return "Preset too large";
             var catalogs=new Dictionary<GoalKind,HashSet<uint>>();
             bool Known(GoalTarget target)
             {
@@ -71,15 +86,15 @@ internal sealed partial class Tracker
             }
             var saved=library.Import(System.Text.Encoding.UTF8.GetString(bytes),Known);
             presets[saved.Id]=saved;
-            notice=Word("Preset imported");
+            return "Preset imported";
         }
         catch(InvalidDataException ex)
         {
-            notice=Word(ex.Message is "Preset too large" or "Unsupported requirement" or "Empty clipboard"
+            return ex.Message is "Preset too large" or "Unsupported requirement" or "Empty clipboard"
                 or "Not a preset" or "Unsupported exchange version" or "Invalid preset data" or "Invalid preset items"
-                ?ex.Message:"Import failed");
+                ?ex.Message:"Import failed";
         }
-        catch(Exception){notice=Word("Import failed");}
+        catch(Exception){return "Import failed";}
     }
 
     private void BuiltInRows()

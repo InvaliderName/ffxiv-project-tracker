@@ -6,7 +6,7 @@ using Item = Lumina.Excel.Sheets.Item;
 
 namespace ProjectTracker;
 
-internal sealed partial class Tracker(InventorySession session, IDataManager data, Settings settings, Action save, string root, GameGoals goals, ITextureProvider textures)
+internal sealed partial class Tracker(InventorySession session, IDataManager data, Settings settings, Action save, string root, GameGoals goals, ITextureProvider textures, INotificationManager notifications)
 {
     public bool Open, Request, Connected;
     public string Error = "";

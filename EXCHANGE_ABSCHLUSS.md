@@ -15,3 +15,9 @@ Die Library exportiert gespeicherte eigene Vorlagen sowie künftig vorhandene ei
 - UI-02 · Bei mehreren geöffneten Fenstern erschien dieselbe Rückmeldung in jedem Fenster.
 
 Die fachliche Abnahme von Import und Export ist abgeschlossen.
+
+## 0.3.9.1 · Korrektur der Benachrichtigungen
+
+UI-01 entstand durch das dauerhaft gesetzte Feld `notice` ohne Ablaufzeit. UI-02 entstand, weil jedes ungesperrte Tracker-Fenster dieses Feld im gemeinsamen Zeichenpfad ausgab. Nur der Vorlagenaustausch übergibt das Ergebnis jetzt einmal pro Aktion an Dalamud. Erfolgs- und Fehlertypen bleiben unterscheidbar. Zehn Sekunden Laufzeit ohne Hover-Verlängerung, vorzeitiges Schließen möglich. Austauschformat 1, Validierung, Speicherung und andere Fensterhinweise unverändert.
+
+Lokal 694 bestehende Prüfungen bestanden. `tests/ExchangeNotifications.ps1` prüft zusätzlich am kompilierten Plugin 11 Ergebnisse in je zwei Sprachen auf Inhalt, Typ, Dauer und Schließbarkeit sowie im Quellcode beide Auslösestellen. Erfolgreich mit API 15.0.5.0. ZIP und Manifest lokal validiert. Tatsächliche Darstellung und Dauer ingame nur durch [HF-01 und HF-02](EXCHANGE_TESTPLAN.md) zu bestätigen.

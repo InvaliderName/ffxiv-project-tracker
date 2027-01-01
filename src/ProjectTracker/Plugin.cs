@@ -31,7 +31,8 @@ public sealed class Plugin : IDalamudPlugin
     private bool registered;
 
     public Plugin(IDalamudPluginInterface pi, ICommandManager commands, IFramework framework,
-        IPlayerState player, IClientState client, IDataManager data, IPluginLog log, IUnlockState unlock, ITextureProvider textures)
+        IPlayerState player, IClientState client, IDataManager data, IPluginLog log, IUnlockState unlock, ITextureProvider textures,
+        INotificationManager notifications)
     {
         this.pi = pi;
         this.commands = commands;
@@ -47,7 +48,7 @@ public sealed class Plugin : IDalamudPlugin
         var root = Workspace.Prepare(pi.GetPluginConfigDirectory());
         goals = new(root, player, unlock, data, log);
         Tracker.SetLanguage(data.Language.ToString());
-        ui = new(session, data, settings, () => pi.SavePluginConfig(settings), root, goals, textures);
+        ui = new(session, data, settings, () => pi.SavePluginConfig(settings), root, goals, textures, notifications);
         goals.Saved += ui.Updated;
         try
         {

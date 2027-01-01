@@ -1,4 +1,13 @@
-# Nutzerabnahme · Project Tracker 0.3.9.0
+# Nutzerabnahme · Vorlagenaustausch
+
+## 0.3.9.1 · Nur Benachrichtigungen
+
+Hauptfenster und Bibliothek gleichzeitig geöffnet lassen, gegebenenfalls auch ein ausgelagertes Projektfenster. Bei beiden Schritten zwischen den Fenstern wechseln und die Meldung von selbst auslaufen lassen.
+
+- **HF-01 · Exportbestätigung · offen** — Unter Bibliothek → Vorlagen → Eigene eine vorhandene Vorlage per Rechtsklick in die Zwischenablage exportieren. Die Erfolgsmeldung erscheint genau einmal, wiederholt sich beim Fensterwechsel nicht und verschwindet nach etwa zehn Sekunden.
+- **HF-02 · Importfehler · offen** — Danach `ProjectTrackerPreset:1:!!!` kopieren und „Aus Zwischenablage importieren“ wählen. Die Fehlermeldung erscheint genau einmal, wiederholt sich beim Fensterwechsel nicht und verschwindet nach etwa zehn Sekunden.
+
+## 0.3.9.0 · Abgeschlossen
 
 **EX-01 · Vorlagenaustausch · bestanden, nutzerseitig ingame geprüft am 01.01.2027.** Ein vorhandenes komplexes Testpreset genügt. Die Zwischenablage wird ersetzt. Keine Änderungen am Original erforderlich.
 
