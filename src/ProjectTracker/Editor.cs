@@ -148,6 +148,7 @@ internal sealed partial class Tracker
             PresetAction("Edit",EditPreset);
             PresetAction("Rename",d=>Ask(WindowKind.RenamePreset,Word("Preset name"),d.Name,name=>SavePreset(d with { Name=name })));
             PresetAction("Duplicate",d=>EditPreset(d.Duplicate(d.Name+Word(" (copy)"))));
+            ExportEntry(presets[id]);
             PresetAction("Delete",d=>Ask(WindowKind.DeletePreset,Word("Delete preset ")+d.Name+Word("? Existing projects will remain available."),null,_=>
             {
                 library.Delete(id,d.Version); presets.Remove(id); catalog.Forget(id); dirty=true;

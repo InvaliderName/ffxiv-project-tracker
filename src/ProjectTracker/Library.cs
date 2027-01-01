@@ -43,6 +43,45 @@ internal sealed partial class Tracker
 
     // The catalog currently ships empty. A built-in is only ever edited as a copy.
     private static readonly Preset[] builtIns=[];
+    private void ExportEntry(Preset entry)
+    {
+        if(!ImGui.MenuItem(Word("Export to Clipboard")))return;
+        try
+        {
+            var text=PresetExchange.Export(entry);
+            ImGui.SetClipboardText(text);
+            notice=Word(ImGui.GetClipboardText()==text?"Preset exported":"Clipboard failed");
+        }
+        catch(InvalidDataException ex){notice=Word(ex.Message);}
+        catch(Exception){notice=Word("Clipboard failed");}
+    }
+
+    private void ImportEntry()
+    {
+        try
+        {
+            var bytes=ImGui.GetClipboardTextU8();
+            if(bytes.Length>PresetExchange.MaxText){notice=Word("Preset too large");return;}
+            var catalogs=new Dictionary<GoalKind,HashSet<uint>>();
+            bool Known(GoalTarget target)
+            {
+                if(!catalogs.TryGetValue(target.Kind,out var rows))
+                    catalogs[target.Kind]=rows=goals.Catalog(target.Kind).Select(x=>x.Id).ToHashSet();
+                return rows.Contains(target.Row);
+            }
+            var saved=library.Import(System.Text.Encoding.UTF8.GetString(bytes),Known);
+            presets[saved.Id]=saved;
+            notice=Word("Preset imported");
+        }
+        catch(InvalidDataException ex)
+        {
+            notice=Word(ex.Message is "Preset too large" or "Unsupported requirement" or "Empty clipboard"
+                or "Not a preset" or "Unsupported exchange version" or "Invalid preset data" or "Invalid preset items"
+                ?ex.Message:"Import failed");
+        }
+        catch(Exception){notice=Word("Import failed");}
+    }
+
     private void BuiltInRows()
     {
         if(builtIns.Length==0){ImGui.TextWrapped(Word("No built-in presets in this version."));return;}
@@ -57,6 +96,7 @@ internal sealed partial class Tracker
                 try
                 {
                     if(ImGui.MenuItem(Word("Copy as custom preset")))Copy();
+                    ExportEntry(entry);
                 }
                 finally { ImGui.EndPopup(); }
             }
@@ -87,6 +127,12 @@ internal sealed partial class Tracker
             if(c.Button(Word("+ Folder"),13+w/2,y,w/2-3,Soft,26))
                 Ask(WindowKind.NewFolder,Word("Folder name"),"",name=>{map.Folders.Add(new(Guid.NewGuid(),name));dirty=true;});
             y+=33;
+            if(preset)
+            {
+                if(c.Button(Word("Import from Clipboard"),10,y,w,Soft,26,Canvas.Violet))ImportEntry();
+                y+=33;
+                height=Math.Max(height,y+80);
+            }
         }
         c.Box(10,y,w,1,Edge);
         c.Move(8,y+5);

@@ -1,8 +1,9 @@
 # Changelog
 
-## Unveröffentlicht
+## 0.3.9.0 – 2027-01-01
 
 - Versionierter, komprimierter Austausch vollständiger Vorlagendefinitionen mit unabhängigen Kopien und Prüfung vor dem Speichern.
+- Rechtsklick auf eine Vorlage zum Export in die Zwischenablage. Import unter Vorlagen → Eigene mit automatischem Namenszusatz bei Konflikten.
 
 ## 0.3.8.1 – 2027-01-01
 

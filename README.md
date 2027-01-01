@@ -12,6 +12,14 @@ Dalamud-Plugin für eigene FFXIV-Projekte. Das Plugin liest Fortschrittsziele un
 
 Aufruf über `/ptracker`. **Bibliothek** öffnet den letzten Bibliotheksbereich, ohne die Ansicht zu wechseln. **Arbeitsbereich** führt aus Einstellungen oder Diagnose direkt zum letzten Projekt oder zur letzten Vorlage im Hauptfenster zurück. Rechtsklick öffnet das jeweilige Menü. Einträge auf Ordner oder „Ohne Ordner“ ziehen. Zum Sortieren oberhalb oder unterhalb der Mitte einer Zielzeile ablegen. Ordner bleiben auf einer Ebene. Im Tab Fortschritt stehen Suche und Ansicht für Aufklappaktionen zur Verfügung. Notizen stehen in der Zeile. Im Editor öffnet die Gruppenkennung die Zuordnung, das Punktmenü die Strukturaktionen. „Phasenbedarf bearbeiten“ öffnet die Gesamtmengen. Bei zugeklappter Bearbeitung erscheinen nur unzugeordnete Mengen über den Steps.
 
+## Vorlagen teilen · 0.3.9.0
+
+Unter **Bibliothek → Vorlagen → Eigene** eine gespeicherte Vorlage rechts anklicken und **In Zwischenablage exportieren** wählen. Den kompletten Text einschließlich `ProjectTrackerPreset:1:` kopieren oder separat aufbewahren. Namen, Beschreibungen und Notizen sind enthalten. Bitte vor dem Teilen auf persönliche Angaben prüfen. Fortschritte, Inventare, Charakterbindungen, Ordner und Versionshistorien bleiben lokal.
+
+Mit **Aus Zwischenablage importieren** entsteht direkt eine unabhängige eigene Vorlage ohne Ordner. Bei Namensgleichheit folgt ein Zusatz wie „(2)“. Der Import ersetzt keine bestehende Vorlage. Beim Export aus einem geöffneten Bearbeitungskontext zählt der letzte gespeicherte Stand.
+
+[Format und Grenzen](ARCHITECTURE.md) · [Technischer Abschluss](EXCHANGE_ABSCHLUSS.md) · [Nutzerabnahme](EXCHANGE_TESTPLAN.md)
+
 ## Eigene Aufgaben
 
 Im Projekt- oder Vorlageneditor bei Phase oder Step über **… → + Eigene Aufgabe** Namen, optionale Beschreibung und Zielmenge eintragen. Im Gruppenverbund „Gemeinsam“ oder „Individuell“ wählen. Das Menü an der Aufgabe bietet Bearbeiten, Duplizieren, Verschieben und Entfernen. Den gesamten Entwurf speichern.
