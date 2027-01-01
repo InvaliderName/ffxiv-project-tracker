@@ -1,5 +1,7 @@
 # Project Tracker 0.3.8.1 · Tabellenkorrektur
 
+**Nutzerseitig abgeschlossen am 01.01.2027.** Alle sechs Prüfschritte bestanden. Keine Abweichungen.
+
 Ein vorhandenes Projekt mit mehreren Materialzeilen öffnen. Unter Materialien mit einem mittelbreiten Fenster beginnen. Die Ausgangsbreiten bei Bedarf zum Schluss wieder einstellen. Keine Daten ändern.
 
 ## HF-01 · Beide Spaltentrenner
@@ -12,5 +14,5 @@ Während des Verschiebens und nach dem Schmaler- und Breiterziehen des Fensters 
 
 | ID | Befund | Status Nutzerprüfung | Datum und Ist | Abweichungen |
 |---|---|---|---|---|
-| HF-01 | UI-01 | Nicht begonnen | offen | offen |
-| HF-02 | UI-02 bis UI-04 | Nicht begonnen | offen | offen |
+| HF-01 | UI-01 | Bestanden | 01.01.2027 · Beide Grenzen unabhängig in beide Richtungen verschoben, angrenzende Breiten korrekt. | Keine |
+| HF-02 | UI-02 bis UI-04 | Bestanden | 01.01.2027 · Überschriften und Fehlmengen zentriert, Materialnamen links. | Keine |

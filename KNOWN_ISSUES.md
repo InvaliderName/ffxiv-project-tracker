@@ -1,8 +1,8 @@
 # Prüfstand und bekannte Einschränkungen
 
-## 0.3.8.1 · Tabellenkorrektur zur Nutzerprüfung
+## 0.3.8.1 · Materialübersicht abgenommen
 
-UI-01 bis UI-04 sind technisch korrigiert. [HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) prüfen die unabhängigen Spaltentrenner und die Ausrichtung im Spiel. [M-01 und M-02](MATERIALS_TESTPLAN.md) sind abgeschlossen. Current mit bestätigtem Nullbestand war kein Berechnungsfehler.
+[HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) bestätigen die Behebung von UI-01 bis UI-04. Zur historisch nicht erreichten automatischen Bestandskonstellation siehe [M-02](MATERIALS_TESTPLAN.md).
 
 ## 0.3.7.0 · Bedienung und Kompatibilität
 

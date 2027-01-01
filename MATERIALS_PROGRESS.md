@@ -47,3 +47,7 @@ UI-02 bis UI-04 entstanden durch den spaltenabhängigen Ausrichtungsfaktor im He
 ## Veröffentlichung 0.3.8.1
 
 [Kandidat bd2ec4f](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/53148964557) und [Release d5ca093](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/53149101867) mit jeweils 646 bestandenen Prüfungen, null Fehlern und null Warnungen. Paket und Manifest validiert. Der einmalige Auslöser war an den geprüften Vorgänger und die Veröffentlichungsnachricht gebunden. Regulärer Workflow wiederhergestellt. Es folgt nur noch die Nutzerprüfung HF-01 und HF-02.
+
+## Nutzerabnahme 0.3.8.1 · 01.01.2027
+
+[HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) nutzerseitig bestanden. Alle sechs Schritte erfolgreich, keine Abweichungen. UI-01 bis UI-04 sind bestätigt behoben. Die Materialübersicht und Herkunftsnachweise sind im vereinbarten Umfang vollständig abgenommen. Die [historische Einschränkung zu M-02](MATERIALS_TESTPLAN.md) bleibt erhalten. Keine Nachtests offen.

@@ -33,3 +33,7 @@ Die Größensperre von Missing leitete die Größenänderung auf Material um. Di
 [Build und Veröffentlichung](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/53149101867) erfolgreich. 646 Prüfungen bestanden, 0 Fehler, 0 Warnungen. Installationspaket und Repository-Manifest öffentlich abgerufen und per SHA-256 bestätigt. ZIP-Prüfsumme `771EB98AA033C11C6062579F0C163C645E61B72D52F0245A767D06F59206A9DF`.
 
 Separat 24 automatisierte Ziehbewegungen in ImGui 1.88 bestanden und Ausrichtungsparameter geprüft. [Details](MATERIALS_PROGRESS.md). Keine Ingame-Prüfung durch Work. Ausschließlich [HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) sind offen.
+
+## Nutzerabnahme 0.3.8.1 · 01.01.2027
+
+[HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) nutzerseitig bestanden. Alle sechs Schritte erfolgreich, keine Abweichungen. UI-01 bis UI-04 sind bestätigt behoben. Die Materialübersicht und Herkunftsnachweise sind im vereinbarten Umfang vollständig abgenommen. Die [historische Einschränkung zu M-02](MATERIALS_TESTPLAN.md) bleibt erhalten. Keine Nachtests offen.

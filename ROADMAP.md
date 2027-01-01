@@ -1,6 +1,12 @@
 # Project Tracker · Roadmap
 
-**Stand 01.01.2027 · [Version 0.3.8.1 veröffentlicht](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.8.1).** [0.3.8.0 fachlich abgenommen](MATERIALS_TESTPLAN.md). Für 0.3.8.1 sind ausschließlich [HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) offen.
+**Stand 01.01.2027 · [0.3.8.1 vollständig abgenommen](MATERIALS_HOTFIX_TESTPLAN.md).**
+
+## In Entwicklung · Import und Export
+
+Vorlagen als versionierten Text über die Zwischenablage austauschen. Jeder Import erzeugt nach Prüfung eine unabhängige eigene Vorlage. Die bisher erwogene Vorschau entfällt zugunsten des direkten Imports.
+
+Nach Umsetzung und Nutzerabnahme dieses Abschnitts pausiert die aktive Weiterentwicklung bis zu einem neuen Auftrag.
 
 ## Abgeschlossen · 0.3.7.0
 
@@ -9,9 +15,9 @@
 
 [Plan und Fortschritt](FUNCTIONS_PROGRESS.md) · [Abschlussbericht](FUNCTIONS_ABSCHLUSS.md)
 
-## Veröffentlicht · 0.3.8.0 · Erweiterte Materialübersicht und Herkunftsnachweise
+## Abgeschlossen · 0.3.8.0 und 0.3.8.1 · Erweiterte Materialübersicht und Herkunftsnachweise
 
-Gesamtbedarf, erfüllte Mengen, angerechneten Bestand und Fehlmenge nachvollziehbar darstellen. Erfüllte Mengen nach Instanz, Phase und Step aufschlüsseln, ohne sie doppelt anzurechnen. Suche, Filter und Sortierung berücksichtigen. Das [Onyx-Beispiel](PHASE_3_ABSCHLUSS.md) erläutert die Mengen. [Nutzerabnahme](MATERIALS_TESTPLAN.md) abgeschlossen. Die vier UI-Befunde betreffen die Spaltentrenner und Ausrichtung. [Entwicklungsstand](MATERIALS_PROGRESS.md) · [Abschlussbericht](MATERIALS_ABSCHLUSS.md).
+Gesamtbedarf, erfüllte Mengen, angerechneten Bestand und Fehlmenge nachvollziehbar darstellen. Erfüllte Mengen nach Instanz, Phase und Step aufschlüsseln, ohne sie doppelt anzurechnen. Suche, Filter und Sortierung berücksichtigen. Das [Onyx-Beispiel](PHASE_3_ABSCHLUSS.md) erläutert die Mengen. [Nutzerabnahme](MATERIALS_TESTPLAN.md) abgeschlossen. Alle vier UI-Befunde bestätigt behoben. [Entwicklungsstand](MATERIALS_PROGRESS.md) · [Abschlussbericht](MATERIALS_ABSCHLUSS.md).
 
 ## Danach geplante Entwicklungsabschnitte
 
@@ -19,9 +25,8 @@ Die Reihenfolge ist vorläufig. Die einzelnen Abschnitte sind noch nicht zur Ums
 
 1. **Weitere automatische Anforderungstypen und Datenprovider.** Mindestbestand, Erwerb und Abschlusszähler sind vorgemerkt. Die [Machbarkeitsstudie](PHASE_2_5_RECHERCHE.md) bewertet unter anderem Sammlungen, Quests, Dungeons, Erfolge, Desynthese, Retainer, FC-Werkstatt und Währungen. Welche Quellen zuverlässig nutzbar sind und zuerst folgen, ist je Typ zu entscheiden.
 2. **Compact Tracker.** Eine platzsparende Fortschrittsansicht für den Spielbetrieb.
-3. **Import und Export.** Eigene Vorlagen austauschen, einschließlich Import aus der Zwischenablage mit Vorschau.
-4. **Praxiserprobung und gezielte Verbesserungen.** Selbst erstellte Vorlagen in typischen Spielabläufen einsetzen und daraus funktionalen Verbesserungsbedarf ableiten.
-5. **Built-in Presets.** Integrierte Vorlagen auf Grundlage der erprobten Editor- und Exportfunktionen bereitstellen. Zodiac ist als Beispiel vorgesehen. Fehlende allgemeine Funktionen vorher klären.
+3. **Praxiserprobung und gezielte Verbesserungen.** Selbst erstellte Vorlagen in typischen Spielabläufen einsetzen und daraus funktionalen Verbesserungsbedarf ableiten.
+4. **Built-in Presets.** Integrierte Vorlagen auf Grundlage der erprobten Editor- und Exportfunktionen bereitstellen. Zodiac ist als Beispiel vorgesehen. Fehlende allgemeine Funktionen vorher klären.
 
 ## Langfristige Optionen
 
