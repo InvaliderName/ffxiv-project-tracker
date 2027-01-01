@@ -2,6 +2,12 @@
 
 [Spielerhandbuch](../README.md) · [Regeln](../AGENTS.md) · [Architektur](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Bekannte Einschränkungen](../KNOWN_ISSUES.md) · [Changelog](../CHANGELOG.md)
 
+## Orientierung
+
+- [Aktueller Funktionsumfang](../README.md) und [verbleibende Vorhaben](../ROADMAP.md) beschreiben den Stand während der Entwicklungspause.
+- Für neue Aufgaben zuerst [AGENTS.md](../AGENTS.md) lesen. Für die spätere Arbeit an Datenquellen gibt es einen [Recherchebericht](archive/foundation/PHASE_2_5_RECHERCHE.md). Die Ergebnisse sind historisch und müssen vor einer Umsetzung überprüft werden.
+- Die beiden lokalen PowerShell-Prüfungen laufen separat vom Konsolentest. Keine der drei Prüfungen erfordert eine laufende Spielsitzung.
+
 ## [Entwicklungsarchiv](archive/README.md)
 
 Dort liegen die 47 bisherigen Einzelberichte und Testunterlagen, die frühere README und der vollständige frühere Befundkatalog sowie alle drei Designartefakte. Die alten Dateinamen der Einzelberichte bleiben suchbar. Keine versionierten Inhalte wurden verworfen. Lokale Build-Ausgaben unter `artifacts/` sind durch .gitignore ausgeschlossen.

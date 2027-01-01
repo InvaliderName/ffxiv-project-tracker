@@ -4,6 +4,8 @@
 
 Diese Unterlagen dokumentieren den jeweiligen Versionsstand. Frühere offene Prüfschritte, Bedienwege und Freigaberegeln gelten nur im damaligen Kontext. Für die spätere Weiterentwicklung gelten die aktuellen [Entwicklungsregeln](../../AGENTS.md). Alle Pfade in Befehlen beziehen sich auf den Repository-Stamm.
 
+[Fundament](#technisches-fundament-projektmodell-und-datenquellen) · [Struktur](structure) · [Darstellung](presentation) · [Synchronisierung](sync) · [Editor](editor) · [UI](ui) · [Arbeitsbereich](workspace) · [Aufgaben](tasks) · [Materialien](materials) · [Vorlagen](exchange) · [Design](design) · [Frühere Übersichten](history)
+
 ## Technisches Fundament, Projektmodell und Datenquellen
 
 - [PHASE_1_ABSCHLUSS.md](foundation/PHASE_1_ABSCHLUSS.md)
