@@ -5,4 +5,4 @@
 - b7966f9 · Kern auch im [SDK-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/53152863690) erfolgreich.
 - Integration · Library-Aktionen für eigene und zukünftige eingebaute Vorlagen, Katalogprüfung und DE/EN. Lokal 694 Prüfungen, Kompilierung und Paketprüfung 0.3.9.0 erfolgreich. [EX-01](EXCHANGE_TESTPLAN.md) vorbereitet.
 - 0b70fe0 · [SDK-Prüfung](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/53153102013) erfolgreich. c8f0603 · Einmalige Auslösung für diesen geprüften Stand. [Veröffentlichung und öffentliche Downloads bestätigt](EXCHANGE_ABSCHLUSS.md). Standardauslöser wiederhergestellt.
-- Offen · Nur EX-01 durch den Nutzer. Erst nach erfolgreicher Abnahme die Entwicklungspause abschließend dokumentieren. Keine Ingame-Tests durch Work.
+- 01.01.2027 · EX-01 nutzerseitig bestanden (6/6). Nur UI-01 und UI-02 zu korrigieren. Die Pause wird nach der Hotfix-Abnahme abschließend dokumentiert.

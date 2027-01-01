@@ -1,12 +1,12 @@
 # Project Tracker · Roadmap
 
-**Stand 01.01.2027 · [0.3.9.0 veröffentlicht](EXCHANGE_ABSCHLUSS.md) · [0.3.8.1 vollständig abgenommen](MATERIALS_HOTFIX_TESTPLAN.md).**
+**Stand 01.01.2027 · [0.3.9.0 fachlich abgenommen](EXCHANGE_ABSCHLUSS.md) · [0.3.8.1 vollständig abgenommen](MATERIALS_HOTFIX_TESTPLAN.md).**
 
-## Nutzerabnahme offen · [Import und Export 0.3.9.0](EXCHANGE_TESTPLAN.md)
+## Fachlich abgenommen · [Import und Export 0.3.9.0](EXCHANGE_TESTPLAN.md)
 
 Vorlagen als versionierten Text über die Zwischenablage austauschen. Jeder Import erzeugt nach Prüfung eine unabhängige eigene Vorlage. Die bisher erwogene Vorschau entfällt zugunsten des direkten Imports.
 
-Nach erfolgreicher Nutzerabnahme dieses Abschnitts pausiert die aktive Weiterentwicklung bis zu einem neuen Auftrag.
+Nach erfolgreicher Nutzerabnahme der Benachrichtigungskorrektur pausiert die aktive Weiterentwicklung bis zu einem neuen Auftrag.
 
 ## Abgeschlossen · 0.3.7.0
 
