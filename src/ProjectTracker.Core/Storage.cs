@@ -101,6 +101,25 @@ public sealed class PresetStore(string root, Func<uint, bool>? knownItem = null)
         return version == null ? items[^1] : items.Single(x => x.Version == version);
     }
 
+    public Preset Import(string text, Func<GoalTarget,bool>? knownGoal=null)
+    {
+        var source=PresetExchange.Decode(text);
+        if(knownGoal!=null && source.Phases.SelectMany(p=>p.Goals).Any(g=>!g.IsTask && !knownGoal(g.Target)))
+            throw new InvalidDataException("Unsupported requirement");
+        var names=Ids.Select(id=>Load(id).Name.Trim()).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        string name=source.Name;
+        for(int suffix=2;names.Contains(name.Trim());suffix++)
+        {
+            var tail=$" ({suffix})";
+            int length=Math.Min(source.Name.Length,1024-tail.Length);
+            if(char.IsHighSurrogate(source.Name[length-1]))length--;
+            name=source.Name[..length]+tail;
+        }
+        // Never save any identity supplied by the clipboard, even for an export from this installation.
+        var result=Save(source.Duplicate(name));
+        return result.Saved ?? throw new InvalidDataException("Invalid preset items");
+    }
+
     public SaveResult Save(Preset draft)
     {
         var errors = Validation.Errors(draft, knownItem);

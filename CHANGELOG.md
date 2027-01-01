@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Versionierter, komprimierter Austausch vollständiger Vorlagendefinitionen mit unabhängigen Kopien und Prüfung vor dem Speichern.
+
 ## 0.3.8.1 – 2027-01-01
 
 - In Materialien lassen sich beide Spaltentrenner unabhängig verschieben. Die Grenze zwischen Fortschritt und Fehlend verändert nur die angrenzenden Spalten.

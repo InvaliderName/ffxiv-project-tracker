@@ -106,6 +106,7 @@ try
     session.Switch(0);
     Check(session.Data == null, "logout clears view");
     CoverageTests.Run(Path.Combine(root.FullName,"coverage"),Check);
+    ExchangeTests.Run(Path.Combine(root.FullName,"exchange"),Check);
     FunctionTests.Run(Path.Combine(root.FullName,"functions"),Check);
     ProjectTests.Run(root.FullName, Check);
     GoalTests.Run(Path.Combine(root.FullName, "goals"), Check);
