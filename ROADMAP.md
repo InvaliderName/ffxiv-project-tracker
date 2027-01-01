@@ -1,6 +1,6 @@
 # Project Tracker · Roadmap
 
-**Stand 28.12.2026 · [Version 0.3.8.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.8.0) veröffentlicht.** [Nutzerabnahme der Materialübersicht](MATERIALS_TESTPLAN.md) offen. Bis einschließlich [0.3.7.0](FUNCTIONS_TESTPLAN.md) nutzerseitig abgenommen.
+**Stand 01.01.2027 · [0.3.8.0 fachlich abgenommen](MATERIALS_TESTPLAN.md).** Für 0.3.8.1 sind ausschließlich [HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) offen.
 
 ## Abgeschlossen · 0.3.7.0
 
@@ -11,7 +11,7 @@
 
 ## Veröffentlicht · 0.3.8.0 · Erweiterte Materialübersicht und Herkunftsnachweise
 
-Gesamtbedarf, erfüllte Mengen, angerechneten Bestand und Fehlmenge nachvollziehbar darstellen. Erfüllte Mengen nach Instanz, Phase und Step aufschlüsseln, ohne sie doppelt anzurechnen. Suche, Filter und Sortierung berücksichtigen. Das [Onyx-Beispiel](PHASE_3_ABSCHLUSS.md) erläutert die Mengen. Die Lab-Probe ist freigegeben, die Integration ist implementiert. [Nutzerabnahme](MATERIALS_TESTPLAN.md) offen. [Entwicklungsstand](MATERIALS_PROGRESS.md) · [Abschlussbericht](MATERIALS_ABSCHLUSS.md).
+Gesamtbedarf, erfüllte Mengen, angerechneten Bestand und Fehlmenge nachvollziehbar darstellen. Erfüllte Mengen nach Instanz, Phase und Step aufschlüsseln, ohne sie doppelt anzurechnen. Suche, Filter und Sortierung berücksichtigen. Das [Onyx-Beispiel](PHASE_3_ABSCHLUSS.md) erläutert die Mengen. [Nutzerabnahme](MATERIALS_TESTPLAN.md) abgeschlossen. Die vier UI-Befunde betreffen die Spaltentrenner und Ausrichtung. [Entwicklungsstand](MATERIALS_PROGRESS.md) · [Abschlussbericht](MATERIALS_ABSCHLUSS.md).
 
 ## Danach geplante Entwicklungsabschnitte
 

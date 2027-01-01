@@ -32,4 +32,14 @@ Lokaler API-Build erfolgreich, 641 Prüfungen bestanden. 25 neue Fälle prüfen 
 
 ## D · Veröffentlicht
 
-[Release-Kandidat e772172](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52359460758) und [Veröffentlichung 77d7a5d](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52359689296) erfolgreich. Beide Läufe bestätigten 646 Prüfungen, null Fehler und null Warnungen. Öffentliche Downloads von ZIP und Manifest stimmen mit den geprüften Artefakten überein. Regulärer Workflow nach einmaligem Auslöser wiederhergestellt. Es folgt nur noch die Nutzerabnahme M-01 und M-02.
+[Release-Kandidat e772172](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52359460758) und [Veröffentlichung 77d7a5d](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52359689296) erfolgreich. Beide Läufe bestätigten 646 Prüfungen, null Fehler und null Warnungen. Öffentliche Downloads von ZIP und Manifest stimmen mit den geprüften Artefakten überein. Regulärer Workflow nach einmaligem Auslöser wiederhergestellt.
+
+## 01.01.2027 · Nutzerabnahme und Hotfix 0.3.8.1
+
+[M-01 und M-02](MATERIALS_TESTPLAN.md) fachlich abgeschlossen. Unbekannter automatischer Bestand war im Lauf nicht gegeben. Die vier im [Abschlussbericht](MATERIALS_ABSCHLUSS.md) beschriebenen UI-Befunde werden getrennt geprüft.
+
+UI-01 ließ sich in einem isolierten ImGui-1.88-Kontext reproduzieren. Bei 800 Pixel Fensterbreite und einem Zug um 30 Pixel nach links blieb die rechte Grenze bei 722. Die linke bewegte sich von 313 auf 340. Die Sperre NoResize verhinderte den Ausgleich über die dritte Spalte. Nach Entfernen nur dieser Sperre blieb die linke Grenze bei 313 und die rechte verschob sich von 722 auf 692. WidthFixed bestimmt weiterhin die Startbreite.
+
+UI-02 bis UI-04 entstanden durch den spaltenabhängigen Ausrichtungsfaktor im Header und den Faktor 1 bei Fehlmengen. Der Faktor 0,5 bezieht sich jetzt jeweils auf die aktuelle Zellbreite. Materialtexte und Fortschrittsbalken bleiben unverändert.
+
+646 bisherige Prüfungen, lokaler API-Build, ZIP und Manifest erfolgreich. [MaterialTable.ps1](tests/MaterialTable.ps1) mit PowerShell 7 und DALAMUD_HOME separat ausgeführt. 24 simulierte Ziehbewegungen mit 400, 800 und 1400 Pixeln, beiden Modi, beiden Grenzen und beiden Richtungen bestanden. Ausrichtungsargumente im Quellcode geprüft. Keine Ingame-Tests durch Work. Keine Änderung von Datenformat, Speicherung oder Fachlogik. Nach SDK-Prüfung und Veröffentlichung nur [HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) durch den Nutzer.

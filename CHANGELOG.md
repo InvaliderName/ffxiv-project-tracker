@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.8.1 – 2027-01-01
+
+- In Materialien lassen sich beide Spaltentrenner unabhängig verschieben. Die Grenze zwischen Fortschritt und Fehlend verändert nur die angrenzenden Spalten.
+- Alle drei Überschriften und die Fehlmengen sind in der aktuellen Spaltenbreite zentriert. Materialnamen bleiben linksbündig.
+
 ## 0.3.8.0 – 2026-12-28
 
 - Materialien zeigen den Gesamtbedarf einschließlich abgeschlossener Anteile. Grün markiert Abschlüsse, Gelb zugeteilten Bestand, Rot Fehlmengen und Grau unbekannten Bestand.

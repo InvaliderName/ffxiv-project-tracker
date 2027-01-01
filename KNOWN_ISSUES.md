@@ -1,8 +1,8 @@
 # Prüfstand und bekannte Einschränkungen
 
-## 0.3.8.0 · Nutzerabnahme offen
+## 0.3.8.1 · Tabellenkorrektur zur Nutzerprüfung
 
-[Materialübersicht M-01 und M-02](MATERIALS_TESTPLAN.md). Die Designprobe wurde freigegeben. Die Prüfung mit echten Projektansichten und beiden Bestandsquellen steht noch aus.
+UI-01 bis UI-04 sind technisch korrigiert. [HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) prüfen die unabhängigen Spaltentrenner und die Ausrichtung im Spiel. [M-01 und M-02](MATERIALS_TESTPLAN.md) sind abgeschlossen. Current mit bestätigtem Nullbestand war kein Berechnungsfehler.
 
 ## 0.3.7.0 · Bedienung und Kompatibilität
 

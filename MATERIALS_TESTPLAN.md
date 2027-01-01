@@ -1,6 +1,6 @@
 # Project Tracker 0.3.8.0 · Manuelle Nutzerabnahme
 
-Ein Durchlauf mit einem aktiven Testprojekt. Keine produktiven Daten ändern. Nur die neue Materialübersicht prüfen. Ergebnisse mit Datum, Ist und eventuellen Abweichungen melden.
+**Nutzerseitig abgeschlossen · Rückmeldung vom 01.01.2027.** Der Ablauf bleibt als historischer Nachweis erhalten. Die vier UI-Befunde werden ausschließlich im [Hotfix-Testplan](MATERIALS_HOTFIX_TESTPLAN.md) nachgeprüft.
 
 ## M-01 · Bedarf einmal vorbereiten und Teilabschluss prüfen
 
@@ -19,5 +19,7 @@ Ein Durchlauf mit einem aktiven Testprojekt. Keine produktiven Daten ändern. Nu
 
 | ID | Nutzerprüfung | Datum und Ist | Fehler oder UX-Hinweise |
 |---|---|---|---|
-| M-01 | Nicht begonnen | offen | offen |
-| M-02 | Nicht begonnen | offen | offen |
+| M-01 | Fachlich bestanden | 01.01.2027 · Fortschritt, Mengen und Herkunft nutzerseitig bestätigt. | UI-01 bis UI-04 separat erfasst. |
+| M-02 | Fachlich bestanden mit Einschränkung | 01.01.2027 · Filter, Quellenwechsel, unbekannter manueller Bestand und übrige Schritte bestätigt. | Bei automatischer Erfassung lag Current mit bekanntem Nullbestand vor. Rot war korrekt. Ein unbekannter automatischer Bestand wurde nicht separat bestätigt. |
+
+Keine offenen fachlichen Nachtests. Die Einschränkung betrifft nur die erreichte Testkonstellation.

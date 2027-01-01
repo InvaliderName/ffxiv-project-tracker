@@ -603,7 +603,8 @@ internal sealed partial class Tracker
         {
             ImGui.TableSetupColumn("Material",ImGuiTableColumnFlags.WidthStretch,p.Inventory.ManualStock?1.1f:.75f);
             ImGui.TableSetupColumn(Word("Progress"),ImGuiTableColumnFlags.WidthStretch,1);
-            ImGui.TableSetupColumn(Word("Missing column"),ImGuiTableColumnFlags.WidthFixed|ImGuiTableColumnFlags.NoResize,
+            // WidthFixed sets the starting width. Blocking resize here redirects the second divider to Material.
+            ImGui.TableSetupColumn(Word("Missing column"),ImGuiTableColumnFlags.WidthFixed,
                 Math.Max(62*Lab.Scale,ImGui.CalcTextSize(Word("Missing column")).X+8*Lab.Scale));
             ImGui.TableSetupScrollFreeze(0,1);
             ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
@@ -611,7 +612,7 @@ internal sealed partial class Tracker
             {
                 ImGui.TableSetColumnIndex(col);
                 var header=Canvas.Here();
-                header.Label(0,17,col==0?"Material":Word(col==1?"Progress":"Missing column"),Canvas.White,13,header.width,true,col*.5f);
+                header.Label(0,17,col==0?"Material":Word(col==1?"Progress":"Missing column"),Canvas.White,13,header.width,true,.5f);
                 header.End(34);
             }
             foreach(var d in f.Apply(b,ItemName))
@@ -667,7 +668,7 @@ internal sealed partial class Tracker
                 ImGui.TableSetColumnIndex(2);
                 var lack=Canvas.Here();
                 lack.Label(0,cy,Coverage.CountText(d.Shortfall),d.Shortfall switch
-                    {null=>Canvas.Dim,0=>Canvas.Good,_=>Canvas.Bad},13,lack.width,true,1);
+                    {null=>Canvas.Dim,0=>Canvas.Good,_=>Canvas.Bad},13,lack.width,true,.5f);
                 lack.End(Lab.RowHeight);
             }
             if(!traceVisible && hoveredMaterial?.Project==p.Id)hoveredMaterial=null;

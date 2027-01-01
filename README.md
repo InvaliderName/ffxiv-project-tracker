@@ -1,6 +1,6 @@
 # Project Tracker
 
-[0.3.8.0 · Materialübersicht und Herkunft](MATERIALS_ABSCHLUSS.md) · [Nutzerabnahme](MATERIALS_TESTPLAN.md)
+[0.3.8.0 · Materialübersicht und Herkunft](MATERIALS_ABSCHLUSS.md) · [Fachliche Abnahme](MATERIALS_TESTPLAN.md) · [Tabellenkorrektur 0.3.8.1](MATERIALS_HOTFIX_TESTPLAN.md)
 
 [0.3.7.0 · Eigene Aufgaben und manueller Bestand](FUNCTIONS_ABSCHLUSS.md) · [Nutzerabnahme bestanden](FUNCTIONS_TESTPLAN.md)
 
