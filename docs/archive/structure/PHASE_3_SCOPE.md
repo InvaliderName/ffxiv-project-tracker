@@ -1532,12 +1532,12 @@ Nach Abschluss aller Arbeitspakete ist eine vollständige Konsistenzprüfung der
 
 Insbesondere:
 
-- README.md
-- AGENTS.md
-- ARCHITECTURE.md
-- ROADMAP.md
-- CHANGELOG.md
-- KNOWN_ISSUES.md
+- [README.md](../../../README.md)
+- [AGENTS.md](../../../AGENTS.md)
+- [ARCHITECTURE.md](../../../ARCHITECTURE.md)
+- [ROADMAP.md](../../../ROADMAP.md)
+- [CHANGELOG.md](../../../CHANGELOG.md)
+- [KNOWN_ISSUES-0.3.9.1.md](../history/KNOWN_ISSUES-0.3.9.1.md)
 - PHASE_3_PROGRESS.md
 
 Erstelle zusätzlich:

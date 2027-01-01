@@ -28,7 +28,7 @@ Alle Zahlen bezeichnen Prüfungen der Konsolen-Suite. Ein erfolgreicher Build be
 
 ## Installation und Daten
 
-Unter `/xlplugins` die vorhandene Installation aktualisieren. [Bestehendes Dalamud-Manifest](https://github.com/InvaliderName/ffxiv-project-tracker/releases/latest/download/repo.json). [Bedienung und Erstinstallation](README.md).
+Unter `/xlplugins` die vorhandene Installation aktualisieren. [Bestehendes Dalamud-Manifest](https://github.com/InvaliderName/ffxiv-project-tracker/releases/latest/download/repo.json). [Bedienung und Erstinstallation](../history/README-0.3.9.1.md).
 
 Das erste Laden sichert die bisherigen Verzeichnisse projects und presets unter backups/pre-v3-… und prüft die Kopien mit SHA-256. Die alte Ablage bleibt zusätzlich erhalten. Ein neuer Unterordner tracker-v3 im selben Pluginverzeichnis trennt den aktiven Bestand von den Testdaten. Die Testprojekte werden nicht übernommen. Die alte Konfiguration und der Inventarcache bleiben am bisherigen Ort. Erststart am 17.12.2026 per Screenshot bestätigt. Vier Haupttabs und leerer Projektbereich sichtbar. Lesender SHA-256-Vergleich aller 24 Dateien im bisherigen Projektordner und 8 Dateien im Vorlagenordner mit der Sicherung ergab 32 Übereinstimmungen. Die bisherige Itemauswahl ist gespeichert und der letzte Inventarstand stammt aus der Zeit vor dem Erststart. Diagnostics in 0.3.0.0 bestätigt Cached. Onyx stimmt mit dem gespeicherten Stand überein. 3 NQ und 7 HQ beim Retainer sowie 2 HQ in der FC-Truhe ergeben 12 insgesamt.
 
@@ -45,7 +45,7 @@ Der [Windows-Build 50131416215](https://github.com/InvaliderName/ffxiv-project-t
 | repo.json | `FB4CBA20E8B9B12396E495479B47FA116EA829A8BB79BE278CD06EFAD0CB3994` |
 | latest.zip | `93529EEEB834FC8EBE7CCA8B1CF2945F67A746A04EF10C60BAC0FAE3DDC17C75` |
 
-Der einmalige Push-Auslöser wurde nach der Veröffentlichung entfernt. Die damalige separate Freigabepflicht wurde durch AGENTS.md abgelöst.
+Der einmalige Push-Auslöser wurde nach der Veröffentlichung entfernt. Die damalige separate Freigabepflicht wurde durch [AGENTS.md](../../../AGENTS.md) abgelöst.
 
 ## Ingame-Ergebnisse vom 17. bis 20.12.2026
 
@@ -68,12 +68,12 @@ Der einmalige Push-Auslöser wurde nach der Veröffentlichung entfernt. Die dama
 
 Die folgenden Punkte sind Arbeitsgrundlage für den Entwurf. Die veröffentlichte Version bleibt unverändert.
 
-1. **Materialübersicht.** Heute zeigt die Tabelle beim Onyx-Beispiel 200 Restbedarf, 14 Bestand und 186 fehlend. Für die Projektansicht sind 300 Gesamtbedarf und **114 (100) / 300 · 38 %** vorgesehen. Die 100 aus erledigten Schritten sind in den 114 enthalten. Der Tooltip soll die 100 der Herstellung in der Instanz Produktion zuordnen und die 14 aus dem Bestand separat zeigen. Wie sich wiederkehrende Phasen- und Schrittnamen knapp unterscheiden lassen, bleibt offen. [Aktuelle Planung der Materialübersicht](ROADMAP.md#weitere-geplante-entwicklungsabschnitte)
+1. **Materialübersicht.** Heute zeigt die Tabelle beim Onyx-Beispiel 200 Restbedarf, 14 Bestand und 186 fehlend. Für die Projektansicht sind 300 Gesamtbedarf und **114 (100) / 300 · 38 %** vorgesehen. Die 100 aus erledigten Schritten sind in den 114 enthalten. Der Tooltip soll die 100 der Herstellung in der Instanz Produktion zuordnen und die 14 aus dem Bestand separat zeigen. Wie sich wiederkehrende Phasen- und Schrittnamen knapp unterscheiden lassen, bleibt offen. [Späterer Abschluss der Materialübersicht](../materials/MATERIALS_ABSCHLUSS.md)
 2. **Gruppen und Konflikte.** Vor der Übernahme anzeigen, welche Elemente neu entstehen und welche zusammengehören. Im Test verbindet die Fusion Verpackung mit Verpackung und Versand mit Versand über beide Instanzen hinweg. Für Onyx die Wahl zwischen 120 und 150 samt Auswirkung auf die Verteilung erklären. JSON, interne Schlüssel und technische Gruppenangaben aus der Nutzeransicht heraushalten.
 3. **Fenster und Lesbarkeit.** Alle gezielt geöffneten Fenster einmalig nach vorne holen. Lange Namen zugänglich machen, die Hierarchie lesbar ausrichten und leere Phasen verständlich kennzeichnen. Der Fokus ist eine ergänzende Prüfung außerhalb der 32 Fälle.
 4. **Sprache.** Einheitlich Deutsch, Englisch oder Anpassung an die Spielsprache festlegen. Bei automatischer Auswahl die Ersatzsprache klären. Selbst vergebene Namen bleiben erhalten.
 
-[Weitere Einschränkungen und frühere Restprüfungen](KNOWN_ISSUES.md) bleiben dokumentiert. Der Bereich für integrierte Vorlagen ist weiterhin leer.
+[Weitere Einschränkungen und frühere Restprüfungen](../history/KNOWN_ISSUES-0.3.9.1.md) bleiben dokumentiert. Der Bereich für integrierte Vorlagen ist weiterhin leer.
 
 ## Gesicherte Arbeitsschritte
 
@@ -87,4 +87,4 @@ Die folgenden Punkte sind Arbeitsgrundlage für den Entwurf. Die veröffentlicht
 - [cf811e4](https://github.com/InvaliderName/ffxiv-project-tracker/commit/cf811e44fe7fdd3f430e8a71c1d5e1b22c6825d9) P3-E1 Diagnose und Paketprüfung
 - [9235183](https://github.com/InvaliderName/ffxiv-project-tracker/commit/923518389623578823cf26b97f87b6be02d9d2ff) P3-E2 Stabile Zuordnung nach Umbenennung
 
-[Fortschrittsprotokoll](PHASE_3_PROGRESS.md) · [Architektur](ARCHITECTURE.md) · [Entwicklungsregeln](AGENTS.md)
+[Fortschrittsprotokoll](PHASE_3_PROGRESS.md) · [Architektur](../../../ARCHITECTURE.md) · [Entwicklungsregeln](../../../AGENTS.md)

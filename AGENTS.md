@@ -18,6 +18,12 @@ Vor jedem Auftrag README.md, CHANGELOG.md, ROADMAP.md, ARCHITECTURE.md, KNOWN_IS
 4. Fehler, Grenzen, offene Fragen und ausstehende manuelle Prüfungen in KNOWN_ISSUES.md führen. Behobene Fehler dort entfernen und im Changelog dokumentieren.
 5. Tests ergänzen und ausführen. Lokale, CI- und Ingame-Ergebnisse getrennt belegen. Keine ungetestete Funktion als bestanden dokumentieren. Betroffene Dokumentation zusammen mit der Änderung committen.
 
+### Ablage und Verweise
+
+- Die [README](README.md) bleibt ein kompakter englischer Einstieg für Spieler. Build- und Prüfhinweise stehen im [Entwicklerleitfaden](docs/README.md). Im Stamm bleiben die aktuellen Referenzen AGENTS, ROADMAP, ARCHITECTURE, CHANGELOG und KNOWN_ISSUES.
+- Fortschrittsberichte, Testpläne und Abschlussberichte für neue Aufträge unter `docs/<thema>/` führen. Abgeschlossene Unterlagen einschließlich historischer Befunde nach `docs/archive/<thema>/` verschieben und im [Archivindex](docs/archive/README.md) verlinken. Die ursprünglichen Ergebnisse und Einschränkungen erhalten. Alte Arbeitsaufträge im Archiv sind keine aktuellen Anweisungen.
+- Bei Verschiebungen relative Links, Abschnittsanker und Pfade in Skripten und Workflows prüfen. In KNOWN_ISSUES bleiben aktuelle Einschränkungen und offene Prüfungen. Die Entwicklungspause bleibt bis zu einem ausdrücklichen neuen Auftrag bestehen.
+
 ## Zustandsziele ab Phase 2.6
 
 - Nur projektbezogene Spielwerte lesen, keine XP- oder Statistikprofile. Nur öffentliche Dalamud-Dienste für Mounts und Joblevel. Native Inventarerfassung ist zurückgestellt.

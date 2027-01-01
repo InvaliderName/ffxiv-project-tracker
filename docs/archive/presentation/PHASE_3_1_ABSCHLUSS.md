@@ -8,7 +8,7 @@
 
 | Checkpoint | Ergebnis |
 | --- | --- |
-| d31eab4 | [Freigegebene HTML-Referenz](docs/design/Project-Tracker-Design.html), Designregeln und gemeinsames Theme mit lokal begrenzten ImGui-Stilen |
+| d31eab4 | [Freigegebene HTML-Referenz](../design/Project-Tracker-Design.html), Designregeln und gemeinsames Theme mit lokal begrenzten ImGui-Stilen |
 | 9ca94e2 | A Hybrid als Standard, B Hierarchie, C Abschnitte. Gemeinsame Strukturdarstellung für Projekt und Editor, globale Auswahl in den Darstellungseinstellungen |
 | 2732b73 | Navigation und Materialansicht mit Suche, vier Sortierkriterien, Richtung, Filtern und Rücksetzen |
 | fa16c58 | Projekteinstellungen, Gruppenmatrix, Fusion und Vorlagenabgleich |

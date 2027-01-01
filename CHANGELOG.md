@@ -5,7 +5,7 @@
 - UI-01 · Meldungen zu Vorlagenimport und -export verschwinden nach etwa zehn Sekunden automatisch und lassen sich vorher schließen.
 - UI-02 · Pro Aktion erscheint eine einzelne Dalamud-Meldung, auch bei mehreren geöffneten Tracker-Fenstern.
 
-[Nutzerabnahme](EXCHANGE_TESTPLAN.md) am 01.01.2027 ohne Abweichungen abgeschlossen. Die aktive Feature-Entwicklung pausiert auf unbestimmte Zeit.
+[Nutzerabnahme](docs/archive/exchange/EXCHANGE_TESTPLAN.md) am 01.01.2027 ohne Abweichungen abgeschlossen. Die aktive Feature-Entwicklung pausiert auf unbestimmte Zeit.
 
 ## 0.3.9.0 – 2027-01-01
 
@@ -25,7 +25,7 @@
 
 ## 0.3.7.0 – 2026-12-28
 
-Der Nutzer hat [F-01 bis F-03](FUNCTIONS_TESTPLAN.md) am 28.12.2026 ohne Abweichungen bestanden.
+Der Nutzer hat [F-01 bis F-03](docs/archive/tasks/FUNCTIONS_TESTPLAN.md) am 28.12.2026 ohne Abweichungen bestanden.
 
 - Projektweise zwischen Allagan Tools und selbst erfasstem NQ/HQ-Bestand wählen. Manuelle Mengen unter Materialien bearbeiten oder als unbekannt markieren.
 - Eigene Aufgaben mit Checkbox oder manuellem Zähler in Phasen und Steps. Synchronisierung teilt die Definition, jede Instanz behält ihren Fortschritt.
@@ -33,7 +33,7 @@ Der Nutzer hat [F-01 bis F-03](FUNCTIONS_TESTPLAN.md) am 28.12.2026 ohne Abweich
 
 ## 0.3.6.1 – 2026-12-28
 
-[HF-01 und HF-02](WORKSPACE_HOTFIX_TESTPLAN.md) am 28.12.2026 nutzerseitig bestanden. Die Korrekturen an Navigation und Titelleiste sind abgenommen.
+[HF-01 und HF-02](docs/archive/workspace/WORKSPACE_HOTFIX_TESTPLAN.md) am 28.12.2026 nutzerseitig bestanden. Die Korrekturen an Navigation und Titelleiste sind abgenommen.
 
 - Bibliothek öffnet den zuletzt verwendeten Bereich ohne Ansichtswechsel. Arbeitsbereich kehrt aus Einstellungen und Diagnose zum aktuellen Projekt oder zur Vorlage zurück.
 - Bei rechts nebeneinander angeordneten Titelleistenbuttons überlappen sich die regulären Trefferflächen von Einklappen und Schließen nicht mehr.
@@ -79,7 +79,7 @@ Der Nutzer hat [F-01 bis F-03](FUNCTIONS_TESTPLAN.md) am 28.12.2026 ohne Abweich
 
 ## 0.3.3.5 – 2026-12-26 (Testversion)
 
-**Abnahme vom 27.12.2026** · Window Management im [geprüften Umfang](WINDOW_MANAGEMENT_TESTPLAN.md#nutzerabnahme-0335) abgenommen. Alle vier Korrekturen nutzerseitig bestätigt. Kein neuer Build.
+**Abnahme vom 27.12.2026** · Window Management im [geprüften Umfang](docs/archive/ui/WINDOW_MANAGEMENT_TESTPLAN.md#nutzerabnahme-0335) abgenommen. Alle vier Korrekturen nutzerseitig bestätigt. Kein neuer Build.
 
 - WM-21 · Aktive Dialoge nutzen Dalamuds Fensterverwaltung für Escape. Ein zweites Schließsignal kann den übergeordneten Entwurf nicht mit schließen.
 - WM-05/07 · Skalierten Materialinhalt auf volle Pixel aufrunden und neue Materialauswahlen oben beginnen lassen.
@@ -168,7 +168,7 @@ Der Nutzer hat [F-01 bis F-03](FUNCTIONS_TESTPLAN.md) am 28.12.2026 ohne Abweich
 - Unabhängige Projektentwürfe, Rollen, Drei-Wege-Vergleich, explizite Konfliktauflösung und geprüfte Sicherung beim ersten Schreiben von Schema 1 in Hülle 2.
 - Phase 2.5 formal abgenommen. Keine Änderung der Inventar-IPC.
 
-- Dokumentation vom 16.12.2026 – Phase 2 formal abgenommen und [Phase 2.5](PHASE_2_5_RECHERCHE.md) als Recherche abgeschlossen. Keine Änderungen an Plugin, Datenformaten oder Abhängigkeiten.
+- Dokumentation vom 16.12.2026 – Phase 2 formal abgenommen und [Phase 2.5](docs/archive/foundation/PHASE_2_5_RECHERCHE.md) als Recherche abgeschlossen. Keine Änderungen an Plugin, Datenformaten oder Abhängigkeiten.
 
 ## 0.2.0.0 – 2026-12-15 (Phase-2-Test)
 

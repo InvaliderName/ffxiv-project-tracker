@@ -4,7 +4,7 @@
 
 ## M-01 · Bedarf einmal vorbereiten und Teilabschluss prüfen
 
-1. Wenn vorhanden, das zurückgesetzte Testprojekt aus [Test 037](FUNCTIONS_TESTPLAN.md) verwenden. Sonst über /ptracker → Bibliothek → Projekte → + Projekt zwei Instanzen A und B mit je einer Phase „Herstellung“ und in A einem Step „Läufe“ anlegen. Alles offen lassen. Im Projekteditor bei synchronisierten Elementen **Individuell** wählen.
+1. Wenn vorhanden, das zurückgesetzte Testprojekt aus [Test 037](../tasks/FUNCTIONS_TESTPLAN.md) verwenden. Sonst über /ptracker → Bibliothek → Projekte → + Projekt zwei Instanzen A und B mit je einer Phase „Herstellung“ und in A einem Step „Läufe“ anlegen. Alles offen lassen. Im Projekteditor bei synchronisierten Elementen **Individuell** wählen.
 2. Unter „Herstellung“ in A 60 und in B 30 desselben Materials (X, beliebige Qualität) verwenden. Vorhandene Mengen beibehalten. In A am Step über … → + Material → Phasenmaterial 30 von X zuweisen. Ein zweites Material Y mit Menge 2 nur diesem Step über „Alle Gegenstände“ hinzufügen. Im Phasenbedarf muss Y genau einmal mit Menge 2 stehen. Unter Projekteinstellungen → Allgemein · Inventarquellen den manuellen Bestand wählen, übernehmen und speichern.
 3. Materialien → Zurücksetzen für die Filter. Bei X über Bearbeiten (schmal ggf. …) NQ 35 und HQ 5, bei Y 2 und 0 setzen. X zeigt **40 (0) / 90 · 44 %**, 50 fehlen. Y ist vollständig gelb. Step und Phase bleiben offen.
 4. Im Fortschritt nur „Läufe“ abschließen, ggf. offene Testaufgaben bestätigen. Jetzt zeigt X **70 (30) / 90 · 78 %** und 20 fehlend. Y bleibt sichtbar, vollständig grün mit **2 (2) / 2 · 100 %**.

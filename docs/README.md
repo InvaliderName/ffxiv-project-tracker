@@ -2,6 +2,10 @@
 
 [Spielerhandbuch](../README.md) · [Regeln](../AGENTS.md) · [Architektur](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Bekannte Einschränkungen](../KNOWN_ISSUES.md) · [Changelog](../CHANGELOG.md)
 
+## [Entwicklungsarchiv](archive/README.md)
+
+Dort liegen die 47 bisherigen Einzelberichte und Testunterlagen, die frühere README und der vollständige frühere Befundkatalog sowie alle drei Designartefakte. Die alten Dateinamen der Einzelberichte bleiben suchbar. Keine versionierten Inhalte wurden verworfen. Lokale Build-Ausgaben unter `artifacts/` sind durch .gitignore ausgeschlossen.
+
 ## Bestand vor der Neuordnung
 
 Grundlage ist [3e92e33](https://github.com/InvaliderName/ffxiv-project-tracker/tree/3e92e335459fdc4b0f1867d55256f6bffc57c1e6) mit 121 versionierten Dateien. Die aktive Feature-Entwicklung pausiert.

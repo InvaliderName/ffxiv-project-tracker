@@ -11,7 +11,7 @@ Fensterbreite wiederherstellen. Der gespeicherte Teststand darf bleiben. Falls e
 
 Gesamtrückmeldung für 0.3.5.4 positiv. Der Screenshot zeigt die gekürzte Beschreibung mit vollständigem Tooltip. Wunsch für lange Texte ist ein automatischer Umbruch innerhalb der bestehenden Kopfhöhe. Keine gesonderte Aussage zu optionalen Einzelvarianten.
 
-Der sporadische Fokusverlust bei „Create Project“ aus einer Vorlage und weiteren Fenstern wurde gemeldet und bleibt [separat offen](KNOWN_ISSUES.md).
+Der sporadische Fokusverlust bei „Create Project“ aus einer Vorlage und weiteren Fenstern wurde gemeldet und bleibt [separat offen](../history/KNOWN_ISSUES-0.3.9.1.md).
 
 ## D-02
 

@@ -1,6 +1,6 @@
 # Phase 3.1 · Wiedereinstieg
 
-Stand 20.12.2026. Auftraggeber hat Phase 3 technisch und die [Referenz](docs/design/Project-Tracker-Design.html) gestalterisch abgenommen. Ausgangspunkt 4e5085e. Ziel 0.3.1.0, kein Release ohne Freigabe. Status in chronologischer Reihenfolge, letzter Eintrag maßgeblich. Checkpoints über git log --oneline abrufen.
+Stand 20.12.2026. Auftraggeber hat Phase 3 technisch und die [Referenz](../design/Project-Tracker-Design.html) gestalterisch abgenommen. Ausgangspunkt 4e5085e. Ziel 0.3.1.0, kein Release ohne Freigabe. Status in chronologischer Reihenfolge, letzter Eintrag maßgeblich. Checkpoints über git log --oneline abrufen.
 
 Geplante Reihenfolge: A Fundament, B Layout und Editor, C Navigation und Material, D Gruppen und Vergleich, E Sprache und Integration, F Paket, Testplan und Bericht. Anschließend separate Ingame-Abnahme je Block. Keine Änderung produktiver Daten. Lokale Prüfung mit Roslyn, .NET 10 und Dalamud 15.0.4.3, kein lokales SDK. CI prüft den SDK-Build separat.
 

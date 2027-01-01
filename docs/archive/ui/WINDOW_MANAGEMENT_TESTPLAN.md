@@ -120,4 +120,4 @@ WM-01 bis 03, 09, 13 bis 15, 20 und 22 benötigen ohne weitere Auffälligkeiten 
 
 **WM-29** · Der ursprüngliche Plan setzte eine separate Rückfrage voraus. Die korrigierte Prüfanleitung oben berücksichtigt beide Speicherwege. Der getestete Ablauf ohne sichtbare Rückfrage belegt weder das Fehlen dieser Funktion noch eine konkrete Sicherung. [Codeeinordnung WM-19 und WM-29](WINDOW_MANAGEMENT.md#einordnung-der-nutzerabnahme).
 
-**Außerhalb der Testfälle** · X und Cancel verwarfen Editorentwürfe ohne Warnung. Dieser UX-Befund ist getrennt von WM-29 vorgemerkt. Der einmalige Absturz ist unter [Bekannte Hinweise](KNOWN_ISSUES.md#window-management-0335) dokumentiert. Keine bestätigten Abnahmeblocker.
+**Außerhalb der Testfälle** · X und Cancel verwarfen Editorentwürfe ohne Warnung. Dieser UX-Befund ist getrennt von WM-29 vorgemerkt. Der einmalige Absturz ist unter [Bekannte Hinweise](../history/KNOWN_ISSUES-0.3.9.1.md#window-management-0335) dokumentiert. Keine bestätigten Abnahmeblocker.

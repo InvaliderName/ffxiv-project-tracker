@@ -1,6 +1,6 @@
 # 0.3.8.0 · Erweiterte Materialübersicht
 
-[Entwicklung](MATERIALS_PROGRESS.md) · [Berechnungsregeln](ARCHITECTURE.md) · [Nutzerabnahme](MATERIALS_TESTPLAN.md)
+[Entwicklung](MATERIALS_PROGRESS.md) · [Berechnungsregeln](../../../ARCHITECTURE.md) · [Nutzerabnahme](MATERIALS_TESTPLAN.md)
 
 - A · 01cf301. Gesamtbedarf, Abschlüsse und Zuteilung stammen aus Balance. Der Tooltip nutzt dieselben Anteile wie Progress. Bei unbekanntem Bestand bleiben abgeschlossene Anteile bekannt.
 - B · ImGuiLab 0.2.2.0, Quellstand ac79beb. Native Materialdarstellung vom Nutzer freigegeben.

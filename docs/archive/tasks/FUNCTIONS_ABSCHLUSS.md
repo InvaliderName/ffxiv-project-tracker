@@ -1,6 +1,6 @@
 # 0.3.7.0 · Technischer Abschluss
 
-[Entwicklungsstand](FUNCTIONS_PROGRESS.md) · [Bedienung](README.md) · [Architektur](ARCHITECTURE.md) · [Nutzerabnahme](FUNCTIONS_TESTPLAN.md)
+[Entwicklungsstand](FUNCTIONS_PROGRESS.md) · [Bedienung](../history/README-0.3.9.1.md) · [Architektur](../../../ARCHITECTURE.md) · [Nutzerabnahme](FUNCTIONS_TESTPLAN.md)
 
 | Paket | Ergebnis |
 |---|---|

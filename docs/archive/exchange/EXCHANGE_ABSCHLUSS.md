@@ -2,7 +2,7 @@
 
 Die Library exportiert gespeicherte eigene Vorlagen sowie künftig vorhandene eingebaute Einträge über denselben Befehl. Der eingebaute Katalog bleibt leer. Die Kopierbestätigung folgt auf den Vergleich mit der Zwischenablage. Import direkt unter Vorlagen → Eigene mit DE/EN-Rückmeldungen. Kein neuer Editor oder Wechsel des Arbeitsbereichs.
 
-[Format 1 und Grenzen](ARCHITECTURE.md) · [Entwicklungsstand](EXCHANGE_PROGRESS.md) · [Nutzerabnahme EX-01, HF-01 und HF-02](EXCHANGE_TESTPLAN.md)
+[Format 1 und Grenzen](../../../ARCHITECTURE.md) · [Entwicklungsstand](EXCHANGE_PROGRESS.md) · [Nutzerabnahme EX-01, HF-01 und HF-02](EXCHANGE_TESTPLAN.md)
 
 - Vollständige Definition inklusive Beschreibungen, Materialaufteilung, Manual-Steps, Custom Tasks, automatischen Zielen, Rollen, Gruppen und individuellen Anforderungen. Freitexte sind lesbar und können persönliche Angaben enthalten.
 - Nur lokale neue Identitäten. Bestehende Projekte, Bindungen und Versionsreihen bleiben unangetastet. Unbekannte Typen, Katalogeinträge, ungültige Verweise und beschädigte Eingaben werden abgewiesen. Keine Migration und keine neuen Abhängigkeiten.
@@ -28,4 +28,4 @@ Lokal 694 bestehende Prüfungen bestanden. `tests/ExchangeNotifications.ps1` pr�
 
 Nach EX-01 mit sechs bestandenen fachlichen Schritten hat der Nutzer auch HF-01 und HF-02 ingame ohne Abweichungen bestanden. Bei mehreren geöffneten Pluginfenstern erschienen Exportbestätigung und Importfehler jeweils einmal und verschwanden nach ungefähr zehn Sekunden automatisch.
 
-**Project Tracker 0.3.9.1 ist technisch geprüft und im vereinbarten Umfang vollständig nutzerseitig abgenommen.** Die aktive Feature-Entwicklung pausiert auf unbestimmte Zeit. Alle weiteren Vorhaben bleiben in der [Roadmap](ROADMAP.md) erhalten.
+**Project Tracker 0.3.9.1 ist technisch geprüft und im vereinbarten Umfang vollständig nutzerseitig abgenommen.** Die aktive Feature-Entwicklung pausiert auf unbestimmte Zeit. Alle weiteren Vorhaben bleiben in der [Roadmap](../../../ROADMAP.md) erhalten.

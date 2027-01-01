@@ -10,7 +10,7 @@ Die technische Kernfunktionalität von Phase 1 ist abgenommen. Die Projektlogik 
 - [Erster Windows-Build](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49614840504)
 - [Release-Commit](https://github.com/InvaliderName/ffxiv-project-tracker/commit/8144ea0d4a993aa5f3163b3c30d764b8415f12b5) und [Release-Workflow](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/49615263367)
 - [Testrelease 0.2.0.0](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.2.0.0)
-- [Architektur](ARCHITECTURE.md) · [Testmatrix](KNOWN_ISSUES.md) · [Roadmap](ROADMAP.md)
+- [Architektur](../../../ARCHITECTURE.md) · [Testmatrix](../history/KNOWN_ISSUES-0.3.9.1.md) · [Roadmap](../../../ROADMAP.md)
 
 InternalName ProjectTracker und der bestehende Kanal bleiben unverändert. Die Installations- und Update-URL lautet `https://github.com/InvaliderName/ffxiv-project-tracker/releases/latest/download/repo.json`. Keine zweite Installation einrichten.
 
@@ -40,7 +40,7 @@ Lokal bestanden mit Roslyn und .NET 10 alle 116 synthetischen Prüfungen (42 bes
 
 SHA-256 von latest.zip für v0.2.0.0: `038E8DC0CF0635A81CDB232F7DAA4F508BE6BFC58900FA552FAE8F8C6A3208C2`.
 
-Die GitHub-Anbindung unterstützte keinen direkten manuellen Workflow-Start. Die ausdrückliche Freigabe wurde deshalb mit einem einmaligen Auslöser auf main umgesetzt, begrenzt auf den geprüften Vorgängercommit, das Repository und die Release-Nachricht für 0.2.0.0. Die reguläre Versions- und Paketprüfung blieb aktiv. Der Abschlusscommit entfernt diesen Auslöser. Die damalige separate Freigabepflicht wurde durch AGENTS.md abgelöst.
+Die GitHub-Anbindung unterstützte keinen direkten manuellen Workflow-Start. Die ausdrückliche Freigabe wurde deshalb mit einem einmaligen Auslöser auf main umgesetzt, begrenzt auf den geprüften Vorgängercommit, das Repository und die Release-Nachricht für 0.2.0.0. Die reguläre Versions- und Paketprüfung blieb aktiv. Der Abschlusscommit entfernt diesen Auslöser. Die damalige separate Freigabepflicht wurde durch [AGENTS.md](../../../AGENTS.md) abgelöst.
 
 Die Tests nutzen temporäre Verzeichnisse und synthetische Daten. Sie prüfen unter anderem das Rechenbeispiel 90 Bedarf, 30 erledigt, 45 angerechnet und 15 fehlend, die Priorisierung von HQ und NQ, unveränderte gespeicherte Stände nach Fehlern, Charaktertrennung, Archivschutz und das tatsächliche Wiedereinlesen von Sicherungen. Die Prüfung von Assemblies und JSON ersetzt keinen Test in einem laufenden Spiel.
 
@@ -63,7 +63,7 @@ Ergänzend wurden lokal der identische Cache-Hash vor und nach dem Update sowie 
 
 Für die Projektansicht stehen der Vergleich von Current und Cached sowie das Verhalten ganz ohne Bestand im Spiel aus. Der vollständige Spielneustart mit Projektdaten ist ebenfalls offen. Der Plugin-Neustart wurde geprüft. Den produktiven Cache für diese Tests erhalten.
 
-Aus Phase 1 bleiben unter anderem der Mengenvergleich der Saddlebags, Start ohne Cache, Zu- und Abgänge, Rücktransfer, Stapelteilung, manuelle Aktualisierung und die Anzahl aktiver Installationen offen. Der Charakterwechsel wurde mangels Zweitcharakter nur automatisiert geprüft. Details stehen in der [Testmatrix](KNOWN_ISSUES.md).
+Aus Phase 1 bleiben unter anderem der Mengenvergleich der Saddlebags, Start ohne Cache, Zu- und Abgänge, Rücktransfer, Stapelteilung, manuelle Aktualisierung und die Anzahl aktiver Installationen offen. Der Charakterwechsel wurde mangels Zweitcharakter nur automatisiert geprüft. Details stehen in der [Testmatrix](../history/KNOWN_ISSUES-0.3.9.1.md).
 
 ## Empfehlung
 

@@ -160,7 +160,7 @@ Materialverbrauch, Mindestbestand, Beobachtung, manuelle Aufgaben und Inhaltszä
 
 ## Historischer Vorschlag 2.5 – maßgeblich sind die Entscheidungen oben
 
-[Bericht und Entscheidungsfragen](PHASE_2_5_RECHERCHE.md) vom 16.12.2026. Stand vor Phase 2.6.
+[Bericht und Entscheidungsfragen](docs/archive/foundation/PHASE_2_5_RECHERCHE.md) vom 16.12.2026. Stand vor Phase 2.6.
 
 - Verbrauch und gemeinsame HQ-/NQ-Zuteilung erhalten. Zusätzliche Ziele über stabile IDs und typisierte Werte ergänzen. Aktuelle Beobachtungen von dauerhaften Projektabschlüssen trennen.
 - Bei gemischten Phasen alle Pflichtziele in die Abschlussprüfung aufnehmen. Manuelle Ausnahmen, Bindungen und lokale Abweichungen eigenständig speichern. Schema 1 vor jeder Konvertierung prüfen und sichern.
@@ -168,7 +168,7 @@ Materialverbrauch, Mindestbestand, Beobachtung, manuelle Aufgaben und Inhaltszä
 
 ## 3.1 · Native Darstellung
 
-docs/design/Project-Tracker-Design.html ist eine reine Referenz. Theme kapselt ImGui-Farben und Größen im Draw-Aufruf per IDisposable. Presentation enthält UI-nahe, ohne Spiel testbare Entscheidungen. Keine neue Datenmigration.
+[Der HTML-Entwurf](docs/archive/design/Project-Tracker-Design.html) ist eine reine Referenz. Theme kapselt ImGui-Farben und Größen im Draw-Aufruf per IDisposable. Presentation enthält UI-nahe, ohne Spiel testbare Entscheidungen. Keine neue Datenmigration.
 
 ViewMode liegt in der Dalamud-Konfiguration. Der gemeinsame Hierarchy-Renderer ordnet RenderInstance über Auswahl, linearen Baum oder Tabellenzellen an. Nur Auswahl und Aufklappzustand betreffen die Darstellung. Die Karten einer Zeile teilen die Höhe des längsten Inhalts.
 
@@ -203,13 +203,13 @@ InstanceWidth und GroupWidth sind unabhängige Anzeigeoptionen in Textzeilen. Nu
 
 ## Lab-Komponenten
 
-Lab.cs und LabComponents.cs enthalten übernommene Zeichen- und Interaktionsfunktionen. ProjectPanel und Editor liefern echte Baumdaten und Aktionen, Matrix liefert Gruppen. Presentation trennt Anzeigetexte von gespeicherten Namen. Quellstand und Pflege siehe [Integrationsprotokoll](UI_LAB_PROGRESS.md).
+Lab.cs und LabComponents.cs enthalten übernommene Zeichen- und Interaktionsfunktionen. ProjectPanel und Editor liefern echte Baumdaten und Aktionen, Matrix liefert Gruppen. Presentation trennt Anzeigetexte von gespeicherten Namen. Quellstand und Pflege siehe [Integrationsprotokoll](docs/archive/ui/UI_LAB_PROGRESS.md).
 
 
 0.3.3.3 · AppearanceSettings.Density ist eine additive Darstellungsoption mit Standard Compact. LayoutMetrics steuert Lab-Zeichnung und Trefferflächen in logischen Einheiten sowie die Theme-Abstände. Die Kopfkarte reserviert anhand gemessener Textbreiten Platz für Aktionen. Keine Migration von Fach- oder Inventardaten.
 
 
-WindowPolicy trennt stabile Identitäten, Layoutgrenzen und Fokusereignisse von der ImGui-Ausgabe. Siehe [Fensterinventar](WINDOW_MANAGEMENT.md).
+WindowPolicy trennt stabile Identitäten, Layoutgrenzen und Fokusereignisse von der ImGui-Ausgabe. Siehe [Fensterinventar](docs/archive/ui/WINDOW_MANAGEMENT.md).
 
 
 Windows.cs bindet WindowPolicy an ImGui an. Layout.Geometry bleibt pro Charakter im vorhandenen Format mit atomarem Austausch und .bak. PTnav, ProjectTracker und PT plus Projekt-GUID bleiben stabil. Die mehrdeutigen ImGui-Schlüssel PTeditor und PTdialog werden nicht vererbt oder gelöscht. Die Arbeitstypen PT.ProjectEditor, PT.PresetEditor, PT.Materials, PT.Goals, PT.Merge und PT.Compare haben eigene Einträge. Kompakte Fenster verwenden AlwaysAutoResize und NoSavedSettings. WindowFlow trägt Dialogkörper und Aufrufer durch verschachtelte Rückfragen.
@@ -248,7 +248,7 @@ In layout-0.json (Vorlagen) bzw. dem Charakterlayout bleiben Folders und InFolde
 
 Windows.cs ruft Begin direkt oder über [Dalamud 15.0.5.0 WindowHost](https://github.com/goatcorp/Dalamud/blob/15.0.5.0/Dalamud/Interface/Windowing/WindowHost.cs) auf. Beide verwenden die native ImGui-Titelleiste. Die Submodule führen über gc-cimgui ecd32e5 zu gc-imgui 33d28f5 (1.88). [Anordnung](https://github.com/goatcorp/gc-imgui/blob/33d28f5aa3a8e81aac1fd5843c6476c6175856c0/imgui.cpp) und [Trefferflächen](https://github.com/goatcorp/gc-imgui/blob/33d28f5aa3a8e81aac1fd5843c6476c6175856c0/imgui_widgets.cpp) sind verschieden. Rechts liegen die Symbolzentren eine Schriftgröße auseinander. Die normalen Rechtecke sind je eine Schriftgröße plus zweimal FramePadding.X breit. Bei 9 × Skalierung ergibt das 18 × Skalierung Überschneidung. Einklappen wird zuerst verarbeitet. Der Hover-Kreis ist kleiner als die bisherige Trefferfläche. Extrem beschnittene Fenster können eine verkleinerte X-Fläche besitzen.
 
-Für benachbarte native Buttons setzt Windows.cs nur während der Fensterhülle das horizontale FramePadding auf null. Damit grenzen die normalen Rechtecke direkt aneinander. Der native Titel und die Symbole rücken an den Rand. Vertikale Abstände und der Inhalt behalten ihre bisherigen Werte. Kein eigener Hit-Test, keine Änderung an ImGui oder Dalamud. Lokaler API-Build mit 518 erfolgreichen Prüfungen. Der Nutzer bestätigte die Mausinteraktion am 28.12.2026 in [HF-02](WORKSPACE_HOTFIX_TESTPLAN.md).
+Für benachbarte native Buttons setzt Windows.cs nur während der Fensterhülle das horizontale FramePadding auf null. Damit grenzen die normalen Rechtecke direkt aneinander. Der native Titel und die Symbole rücken an den Rand. Vertikale Abstände und der Inhalt behalten ihre bisherigen Werte. Kein eigener Hit-Test, keine Änderung an ImGui oder Dalamud. Lokaler API-Build mit 518 erfolgreichen Prüfungen. Der Nutzer bestätigte die Mausinteraktion am 28.12.2026 in [HF-02](docs/archive/workspace/WORKSPACE_HOTFIX_TESTPLAN.md).
 
 ### Hauptnavigation 0.3.6.1
 

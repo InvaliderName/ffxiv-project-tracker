@@ -58,4 +58,4 @@ Abnahme d9c8a8e, Korrektur der horizontalen Titelleistenpolsterung 1c7e40e. Ursa
 
 ### Abschluss am 28.12.2026
 
-Der Nutzer hat [HF-01 und HF-02](WORKSPACE_HOTFIX_TESTPLAN.md) in 0.3.6.1 ingame bestanden. Damit sind [UI-Integration](UI_INTEGRATION_PROGRESS.md), [Integrated Edit Mode und Library Navigation](WORKSPACE_TESTPLAN.md) einschließlich der Korrekturen abgenommen. Keine weiteren Prüfungen dieser Abschnitte vorgesehen. Die [Roadmap](ROADMAP.md) enthält die weitere Planung.
+Der Nutzer hat [HF-01 und HF-02](WORKSPACE_HOTFIX_TESTPLAN.md) in 0.3.6.1 ingame bestanden. Damit sind [UI-Integration](../ui/UI_INTEGRATION_PROGRESS.md), [Integrated Edit Mode und Library Navigation](WORKSPACE_TESTPLAN.md) einschließlich der Korrekturen abgenommen. Keine weiteren Prüfungen dieser Abschnitte vorgesehen. Die [Roadmap](../../../ROADMAP.md) enthält die weitere Planung.

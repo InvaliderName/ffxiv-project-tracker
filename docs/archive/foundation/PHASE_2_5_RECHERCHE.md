@@ -4,7 +4,7 @@
 
 Phase 2 ist formal abgenommen. **Empfehlung zur Diskussion:** Vor dem vollständigen Editor einen kleinen Kernschritt für Zustandsziele einplanen. Als erste Kombination eignen sich Joblevel und Mounts. Sie prüfen Zahlen und Freischaltungen, nutzen öffentliche Dienste und brauchen keine weiteren Plugins. Die funktionierende Allagan-Tools-Anbindung bleibt Standard. Native Taschen separat erproben, Werkstatt und Ereigniszähler zurückstellen.
 
-**Status:** Recherchiert wurden die unten verlinkten Stände. Alle neuen Regeln, Modelle, Aufwände und Prioritäten sind Vorschläge ohne Umsetzungsfreigabe. Keine neuen Provider, Hooks, UI, Datenänderungen oder Releases. Die 116 automatisierten Prüfungen und die [Ingame-Ergebnisse](KNOWN_ISSUES.md) betreffen ausschließlich den bisherigen Stand. Keine der neuen Funktionen wurde in diesem Auftrag kompiliert oder im Spiel getestet.
+**Status:** Recherchiert wurden die unten verlinkten Stände. Alle neuen Regeln, Modelle, Aufwände und Prioritäten sind Vorschläge ohne Umsetzungsfreigabe. Keine neuen Provider, Hooks, UI, Datenänderungen oder Releases. Die 116 automatisierten Prüfungen und die [Ingame-Ergebnisse](../history/KNOWN_ISSUES-0.3.9.1.md) betreffen ausschließlich den bisherigen Stand. Keine der neuen Funktionen wurde in diesem Auftrag kompiliert oder im Spiel getestet.
 
 ## 1. Prüfbasis und Kompatibilität
 

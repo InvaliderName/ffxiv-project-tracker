@@ -33,7 +33,7 @@ C2 4be012f, GitHub-Build 52183186465 grün. 229 Funktionen in 17 Prüfgruppen zu
 
 ## E · Kandidat 0.3.5.0
 
-D de705bc. Alle 229 Einträge implementierungsseitig geprüft. Lokaler Release-Vorabcheck mit Roslyn, API 15, 427 Checks und build/Package.ps1 erfolgreich. Zwei Tracker-Assemblies und Innenmanifest, Repo-Eintrag, Versionsgleichheit, Installations- und Update-URL geprüft. Keine neue Abhängigkeit und keine Datenmigration. Vor dem Veröffentlichen den vollständigen GitHub-SDK-Build dieses Kandidaten prüfen. Anschließend vorhandenen Publish-Job einmal für den geprüften Stand auslösen, beide öffentlichen Dateien vergleichen und Auslöser wieder zurücksetzen. Offene Prüfpunkte in KNOWN_ISSUES.md, keine bekannten technischen Blocker.
+D de705bc. Alle 229 Einträge implementierungsseitig geprüft. Lokaler Release-Vorabcheck mit Roslyn, API 15, 427 Checks und build/Package.ps1 erfolgreich. Zwei Tracker-Assemblies und Innenmanifest, Repo-Eintrag, Versionsgleichheit, Installations- und Update-URL geprüft. Keine neue Abhängigkeit und keine Datenmigration. Vor dem Veröffentlichen den vollständigen GitHub-SDK-Build dieses Kandidaten prüfen. Anschließend vorhandenen Publish-Job einmal für den geprüften Stand auslösen, beide öffentlichen Dateien vergleichen und Auslöser wieder zurücksetzen. Offene Prüfpunkte in [KNOWN_ISSUES-0.3.9.1.md](../history/KNOWN_ISSUES-0.3.9.1.md), keine bekannten technischen Blocker.
 
 ## E · Technisch veröffentlicht, Nutzerabnahme offen
 
@@ -57,7 +57,7 @@ Gestaltung auf 0.3.5.1 nutzerseitig freigegeben. Ausgang ceb9437. Lab.Title erze
 
 ## 28.12.2026 · Abschluss vor Hotfix
 
-Ausgang f1c154f. [Alle bisherigen UI-Prüfgruppen und Ergänzungen](UI_INTEGRATION_TESTPLAN.md) im kombinierten Ablauf nutzerseitig abgeschlossen. Frühere offene Statusangaben sind historisch. Keine Wiederholung. Gestaltung freigegeben. AGENTS.md dauerhaft auf abhängige Abläufe mit wiederverwendbaren Daten umgestellt. Erst nach diesem Dokumentationscheckpoint folgen Materialsuche, Dialogfokus und Escape. Nur die beiden gezielten Hotfix-Abläufe werden zur Prüfung vorgelegt.
+Ausgang f1c154f. [Alle bisherigen UI-Prüfgruppen und Ergänzungen](UI_INTEGRATION_TESTPLAN.md) im kombinierten Ablauf nutzerseitig abgeschlossen. Frühere offene Statusangaben sind historisch. Keine Wiederholung. Gestaltung freigegeben. [AGENTS.md](../../../AGENTS.md) dauerhaft auf abhängige Abläufe mit wiederverwendbaren Daten umgestellt. Erst nach diesem Dokumentationscheckpoint folgen Materialsuche, Dialogfokus und Escape. Nur die beiden gezielten Hotfix-Abläufe werden zur Prüfung vorgelegt.
 
 ## Hotfix · Materialsuche
 
@@ -91,7 +91,7 @@ Lokal 468 Checks erfolgreich. Die vier Prüfungen des entfallenen Schalters wurd
 
 Projekt und Vorlage teilen die vorhandene Restbreite und Kopfhöhe. Bis zu drei Zeilen mit 16 logischen Pixeln Zeilenabstand, Wortgrenzen und Rückfall auf vollständige Unicode-Textelemente. Der Renderer merkt sich die letzte Aufteilung je lebendem Text abhängig von Breite und Schriftmaßen. Kein Schreiben in Nutzerdaten. Tooltip und Priorität der Bedienelemente unverändert.
 
-Lokal 477 Checks erfolgreich, darunter neun neue Umbruchprüfungen. API-Build, Paket und Manifest erfolgreich. Fokus nur untersucht, Ergebnis in [KNOWN_ISSUES](KNOWN_ISSUES.md). Nach SDK-Prüfung und Veröffentlichung nur [D-02](UI_INTEGRATION_DETAILS_TESTPLAN.md#d-02) durch den Nutzer.
+Lokal 477 Checks erfolgreich, darunter neun neue Umbruchprüfungen. API-Build, Paket und Manifest erfolgreich. Fokus nur untersucht, Ergebnis in [KNOWN_ISSUES](../history/KNOWN_ISSUES-0.3.9.1.md). Nach SDK-Prüfung und Veröffentlichung nur [D-02](UI_INTEGRATION_DETAILS_TESTPLAN.md#d-02) durch den Nutzer.
 
 [Release 0.3.5.5](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.5.5) am 28.12.2026 · Kandidat 1c3d2de, Veröffentlichung daf4cc4. [GitHub-Lauf](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/52207498890) mit 477 bestandenen Checks, 0 Fehlern und 0 Warnungen. Paket und Manifest validiert. Öffentliche Downloads von repo.json und latest.zip per SHA-256 bestätigt. ZIP `447B5D7F766EDBCFED5FC5157AA7FED469FB4E8864ADF88E567A23BCCCB0B3DE`. Einmaliger Auslöser zurückgesetzt. Keine Ingame-Tests durch Work.
 

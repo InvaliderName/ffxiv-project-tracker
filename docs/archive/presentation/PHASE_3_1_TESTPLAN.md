@@ -2,7 +2,7 @@
 
 ## Sichere Durchführung
 
-Voraussetzung für jeden Fall ist die Freigabe des jeweiligen Blocks und der Testdaten. Nur im isolierten Profil mit Dalamud API 15, genau einer geladenen Plugin-Version und freigegebenen Testkopien arbeiten. Für A01 zuerst 0.3.1.0, danach 0.3.1.1 über den bestehenden Dalamud-Kanal verwenden. Der direkte Sprung von 0.3.0.0 bleibt separat unbelegt. Keine parallele Installation oder produktive Datenänderung. Keine Automatisierung im Spiel. Die [Designreferenz](docs/design/Project-Tracker-Design.html) lokal daneben öffnen. Ingame-Skalierung und Sprache vor Beginn notieren.
+Voraussetzung für jeden Fall ist die Freigabe des jeweiligen Blocks und der Testdaten. Nur im isolierten Profil mit Dalamud API 15, genau einer geladenen Plugin-Version und freigegebenen Testkopien arbeiten. Für A01 zuerst 0.3.1.0, danach 0.3.1.1 über den bestehenden Dalamud-Kanal verwenden. Der direkte Sprung von 0.3.0.0 bleibt separat unbelegt. Keine parallele Installation oder produktive Datenänderung. Keine Automatisierung im Spiel. Die [Designreferenz](../design/Project-Tracker-Design.html) lokal daneben öffnen. Ingame-Skalierung und Sprache vor Beginn notieren.
 
 Testdaten ohne Vorgänger selbst über Projekte → + Projekt → Leeres Projekt bzw. Vorlagen → Eigene → + Vorlage anlegen. Präfix PT31 und Fall-ID nutzen. Automatik aus, sofern nicht ausdrücklich geprüft. Nur den gewünschten Testbestand als Quelle aktivieren. Mengen vorher in der Diagnose ablesen. Ein Schritt wird über + Schritt unter seiner Phase erstellt. Für Zuweisungen zunächst Material an der Phase anlegen, dann über + Material im Schritt auswählen. Bei Bestätigungsvorschauen auch die Auswirkungen lesen.
 

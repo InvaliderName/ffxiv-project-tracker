@@ -2,17 +2,17 @@
 
 ## 0.3.9.1 · Vorlagenaustausch abgenommen
 
-[EX-01, HF-01 und HF-02](EXCHANGE_TESTPLAN.md) sind nutzerseitig bestanden. Für den Vorlagenaustausch sind keine Prüfungen offen.
+[EX-01, HF-01 und HF-02](docs/archive/exchange/EXCHANGE_TESTPLAN.md) sind nutzerseitig bestanden. Für den Vorlagenaustausch sind keine Prüfungen offen.
 
 ## 0.3.8.1 · Materialübersicht abgenommen
 
-[HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) bestätigen die Behebung von UI-01 bis UI-04. Zur historisch nicht erreichten automatischen Bestandskonstellation siehe [M-02](MATERIALS_TESTPLAN.md).
+[HF-01 und HF-02](docs/archive/materials/MATERIALS_HOTFIX_TESTPLAN.md) bestätigen die Behebung von UI-01 bis UI-04. Zur historisch nicht erreichten automatischen Bestandskonstellation siehe [M-02](docs/archive/materials/MATERIALS_TESTPLAN.md).
 
 ## 0.3.7.0 · Bedienung und Kompatibilität
 
 Die Mengen sind ganze Zahlen bis 2.147.483.647 je Feld. Bei sehr schmalen Zeilen rücken die Zähler unter den Namen. NQ und HQ werden gemeinsam bestätigt. Keine Rückwärtskompatibilität älterer Plugin-Versionen mit neu gespeicherten Aufgaben oder manuellen Beständen.
 
-**Stand 28.12.2026 · 0.3.6.1.** UI-Integration und Arbeitsbereich einschließlich der Korrekturen sind [abgenommen](WORKSPACE_HOTFIX_TESTPLAN.md). Frühere Prüfanweisungen und Statusangaben zu abgelösten Oberflächen dokumentieren den damaligen Stand. Sie sind keine aktuellen Abnahmeaufgaben. Unabhängige Befunde bleiben dokumentiert.
+**Stand 28.12.2026 · 0.3.6.1.** UI-Integration und Arbeitsbereich einschließlich der Korrekturen sind [abgenommen](docs/archive/workspace/WORKSPACE_HOTFIX_TESTPLAN.md). Frühere Prüfanweisungen und Statusangaben zu abgelösten Oberflächen dokumentieren den damaligen Stand. Sie sind keine aktuellen Abnahmeaufgaben. Unabhängige Befunde bleiben dokumentiert.
 
 **0.3.1.1 · Historische Sichtprüfung.** In 0.3.1.0 fehlte bei einer abgeschlossenen Instanz die visuelle Trennung der Ebenen. Korrektur in Ansicht und Editor im Spiel gegen die HTML-Referenz prüfen, auch mit langen Namen und UI-Skalierung.
 
@@ -28,7 +28,7 @@ Die Mengen sind ganze Zahlen bis 2.147.483.647 je Feld. Bei sehr schmalen Zeilen
 
 0.3.0.0 ist veröffentlicht. Beide Downloads sind geprüft. Erststart und Sicherung bestätigt. Cached in der Inventarsuche bestätigt. Bei aufgeklappter Inventarliste mit vielen leeren Quellen bleibt dem Bericht nur wenig Platz.
 
-[Stand 20.12.2026](PHASE_3_TESTS.md) · 29 bestätigt, 3 teilweise geprüft. [Nachweise](PHASE_3_BLOCK_5_6.md) einschließlich vollständigem Neustart.
+[Stand 20.12.2026](docs/archive/structure/PHASE_3_TESTS.md) · 29 bestätigt, 3 teilweise geprüft. [Nachweise](docs/archive/structure/PHASE_3_BLOCK_5_6.md) einschließlich vollständigem Neustart.
 
 **Veraltete Fehler (13).** Nach Korrektur auf 150/150 blieben beide Meldungen bis zum erneuten Speicherversuch sichtbar. Nach Änderungen nur noch zutreffende Fehler anzeigen. Beide Editoren nachprüfen.
 
@@ -42,7 +42,7 @@ Die Gruppenfusion verweigert mehrdeutige Namen oder überlappende untergeordnete
 
 ## Phase 2.6 – technisch abgenommen, Einzelprüfungen offen
 
-- [Abschlussbericht und Testmatrix](PHASE_2_6_ABSCHLUSS.md) – 9 Fälle bestätigt, 7 teilweise bestätigt, 4 offen. Beide Konfliktentscheidungen samt Sicherungen sind geprüft.
+- [Abschlussbericht und Testmatrix](docs/archive/foundation/PHASE_2_6_ABSCHLUSS.md) – 9 Fälle bestätigt, 7 teilweise bestätigt, 4 offen. Beide Konfliktentscheidungen samt Sicherungen sind geprüft.
 - Vorrangig offen sind die gemischte Phase, eine manuelle Zielkorrektur, das Wiederöffnen eines automatischen Steps (9–11) und die Übernahme unabhängig ergänzter lokaler und vorlagenseitiger Steps (19).
 - Aktiven Job direkt abgleichen (4), Level-Sync prüfen (8) und Sonderfälle zu unbenutztem Mount-Item und geteiltem Jobindex nachholen (3, 5). Blue Mage wurde erfolgreich abgeglichen.
 - Vorlagen- und Archivinhalt sowie Offline-Cache beim Update (1), Reset-Abbruch (14) und weitere Ausnahmen, Zielabschlüsse und Cached bei Ausfall nach Neuladen (17) bleiben offen.
@@ -55,7 +55,7 @@ Die Gruppenfusion verweigert mehrdeutige Namen oder überlappende untergeordnete
 
 ## Phase 2.5 – offene Forschungsfragen, keine Fehler der Testversion
 
-Die [Recherche und der spätere Testplan](PHASE_2_5_RECHERCHE.md) sind dokumentiert. Insbesondere Jobzugang bei geteilter Erfahrung, Desynthesegrenze, Retainer-EP, Schiffsgenerationen, Slotfreischaltungen sowie Vollständigkeit nativer Lager sind vor einer Nutzung zu prüfen. Keine neuen Ingame-Tests in Phase 2.5.
+Die [Recherche und der spätere Testplan](docs/archive/foundation/PHASE_2_5_RECHERCHE.md) sind dokumentiert. Insbesondere Jobzugang bei geteilter Erfahrung, Desynthesegrenze, Retainer-EP, Schiffsgenerationen, Slotfreischaltungen sowie Vollständigkeit nativer Lager sind vor einer Nutzung zu prüfen. Keine neuen Ingame-Tests in Phase 2.5.
 
 ## Phase 2 – Prüfstand für 0.2.0.0
 
@@ -165,14 +165,14 @@ Die ImGui-Probe verwendet eine Ersatzschrift. Lange Namen werden teilweise gekü
 
 ## Lab-Integration B
 
-Reale Schrift, Hover, Scrollen und Laufzeit bei vollständig geöffnetem Großprojekt noch ingame prüfen. Lokale Messwerte und Unterschiede siehe [Vergleich](UI_LAB_PROGRESS.md).
+Reale Schrift, Hover, Scrollen und Laufzeit bei vollständig geöffnetem Großprojekt noch ingame prüfen. Lokale Messwerte und Unterschiede siehe [Vergleich](docs/archive/ui/UI_LAB_PROGRESS.md).
 
 
 0.3.3.3 · Kompakte Bedienflächen und Umbruch des Kopfbereichs bei Spielschrift, langer deutscher Beschriftung und individueller UI-Skalierung ingame prüfen. Sehr lange Namen bleiben per Tooltip lesbar.
 
 ## Window Management 0.3.3.5
 
-Am 27.12.2026 im geprüften Umfang abgenommen. [Nutzerergebnisse](WINDOW_MANAGEMENT_TESTPLAN.md#nutzerabnahme-0335) · [Codeeinordnung](WINDOW_MANAGEMENT.md#einordnung-der-nutzerabnahme). Die vier Korrekturen sind bestätigt.
+Am 27.12.2026 im geprüften Umfang abgenommen. [Nutzerergebnisse](docs/archive/ui/WINDOW_MANAGEMENT_TESTPLAN.md#nutzerabnahme-0335) · [Codeeinordnung](docs/archive/ui/WINDOW_MANAGEMENT.md#einordnung-der-nutzerabnahme). Die vier Korrekturen sind bestätigt.
 
 - **WM-08** bleibt fehlgeschlagen und bewusst zurückgestellt. Direct Selection wurde im UI Refinement entfernt. Sidebar und Popover bleiben.
 - **WM-19** · Escape öffnete das Spielmenü bei offenem Preseteditor. Auslöser ungeklärt. Wiederöffnung von Pop-outs ist an drei Einstellungen gebunden. Deren Zustand beim Test ist unbekannt.
@@ -196,15 +196,15 @@ Project Tracker erschien im sichtbaren Ausschnitt nicht. ReShade blieb installie
 
 WM-08 bleibt historisch fehlgeschlagen. Die Bedienvariante ist im Entwicklungsstand entfernt, die beiden verbleibenden Varianten und der Rückfall alter Einstellungen benötigen Nutzerprüfung. Der neue Entwurfsschutz einschließlich Escape und der Wechsel zwischen Dialog- und Editorfokus sind ingame offen.
 
-Die Zwischenabnahme im Lab umfasst feste Spalten und Settings. Spalten können am Ende unterschiedlich lang sein. Bei schmalem Editor bleibt das Popover die Ausweichdarstellung der Seitenleiste. Reale Eingabefolge, Skalierung und Leistung sind im [Testplan 0.3.4.0](UI_REFINEMENT_TESTPLAN.md) offen. Keine belegte neue releasekritische Störung.
+Die Zwischenabnahme im Lab umfasst feste Spalten und Settings. Spalten können am Ende unterschiedlich lang sein. Bei schmalem Editor bleibt das Popover die Ausweichdarstellung der Seitenleiste. Reale Eingabefolge, Skalierung und Leistung sind im [Testplan 0.3.4.0](docs/archive/ui/UI_REFINEMENT_TESTPLAN.md) offen. Keine belegte neue releasekritische Störung.
 
 ## UI-Integration bis 0.3.5.3 · abgenommen
 
-[Abnahme](UI_INTEGRATION_TESTPLAN.md) und [Hotfix](UI_INTEGRATION_HOTFIX_TESTPLAN.md) abgeschlossen. Keine offenen Befunde aus diesen Abläufen.
+[Abnahme](docs/archive/ui/UI_INTEGRATION_TESTPLAN.md) und [Hotfix](docs/archive/ui/UI_INTEGRATION_HOTFIX_TESTPLAN.md) abgeschlossen. Keine offenen Befunde aus diesen Abläufen.
 
 ## 0.3.5.4
 
-[D-01](UI_INTEGRATION_DETAILS_TESTPLAN.md) abgeschlossen. Der gewünschte Umbruch ist in 0.3.5.5 umgesetzt, [D-02](UI_INTEGRATION_DETAILS_TESTPLAN.md#d-02) nutzerseitig bestanden.
+[D-01](docs/archive/ui/UI_INTEGRATION_DETAILS_TESTPLAN.md) abgeschlossen. Der gewünschte Umbruch ist in 0.3.5.5 umgesetzt, [D-02](docs/archive/ui/UI_INTEGRATION_DETAILS_TESTPLAN.md#d-02) nutzerseitig bestanden.
 
 ### Sporadischer Fokusverlust bei mehreren Fenstern · Nutzerbefund vom 28.12.2026
 

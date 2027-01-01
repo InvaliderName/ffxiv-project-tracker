@@ -1,16 +1,16 @@
 # Project Tracker
 
-**Aktueller Stand · [0.3.9.1 vollständig im vereinbarten Umfang abgenommen](EXCHANGE_ABSCHLUSS.md).** Die aktive Feature-Entwicklung pausiert auf unbestimmte Zeit. Die [Roadmap](ROADMAP.md) enthält alle weiteren Vorhaben.
+**Aktueller Stand · [0.3.9.1 vollständig im vereinbarten Umfang abgenommen](docs/archive/exchange/EXCHANGE_ABSCHLUSS.md).** Die aktive Feature-Entwicklung pausiert auf unbestimmte Zeit. Die [Roadmap](ROADMAP.md) enthält alle weiteren Vorhaben.
 
-[0.3.8.0 · Materialübersicht und Herkunft](MATERIALS_ABSCHLUSS.md) · [Fachliche Abnahme](MATERIALS_TESTPLAN.md) · [Tabellenkorrektur 0.3.8.1](MATERIALS_HOTFIX_TESTPLAN.md)
+[0.3.8.0 · Materialübersicht und Herkunft](docs/archive/materials/MATERIALS_ABSCHLUSS.md) · [Fachliche Abnahme](docs/archive/materials/MATERIALS_TESTPLAN.md) · [Tabellenkorrektur 0.3.8.1](docs/archive/materials/MATERIALS_HOTFIX_TESTPLAN.md)
 
-[0.3.7.0 · Eigene Aufgaben und manueller Bestand](FUNCTIONS_ABSCHLUSS.md) · [Nutzerabnahme bestanden](FUNCTIONS_TESTPLAN.md)
+[0.3.7.0 · Eigene Aufgaben und manueller Bestand](docs/archive/tasks/FUNCTIONS_ABSCHLUSS.md) · [Nutzerabnahme bestanden](docs/archive/tasks/FUNCTIONS_TESTPLAN.md)
 
 Dalamud-Plugin für eigene FFXIV-Projekte. Das Plugin liest Fortschrittsziele und optionale Inventardaten. Spielaktionen bleiben manuell.
 
-[Roadmap](ROADMAP.md) · [Nutzerabnahme 0.3.6.1 bestanden](WORKSPACE_HOTFIX_TESTPLAN.md) · [Abnahme 0.3.6.0](WORKSPACE_TESTPLAN.md) · [Umsetzung](WORKSPACE_PROGRESS.md)
+[Roadmap](ROADMAP.md) · [Nutzerabnahme 0.3.6.1 bestanden](docs/archive/workspace/WORKSPACE_HOTFIX_TESTPLAN.md) · [Abnahme 0.3.6.0](docs/archive/workspace/WORKSPACE_TESTPLAN.md) · [Umsetzung](docs/archive/workspace/WORKSPACE_PROGRESS.md)
 
-[Hotfix 0.3.5.3 · abgenommen](UI_INTEGRATION_HOTFIX_TESTPLAN.md) · [Abgeschlossene UI-Abnahme](UI_INTEGRATION_TESTPLAN.md) · [Funktionsmatrix](UI_INTEGRATION_MATRIX.md) · [Integrationsstand](UI_INTEGRATION_PROGRESS.md)
+[Hotfix 0.3.5.3 · abgenommen](docs/archive/ui/UI_INTEGRATION_HOTFIX_TESTPLAN.md) · [Abgeschlossene UI-Abnahme](docs/archive/ui/UI_INTEGRATION_TESTPLAN.md) · [Funktionsmatrix](docs/archive/ui/UI_INTEGRATION_MATRIX.md) · [Integrationsstand](docs/archive/ui/UI_INTEGRATION_PROGRESS.md)
 
 Aufruf über `/ptracker`. **Bibliothek** öffnet den letzten Bibliotheksbereich, ohne die Ansicht zu wechseln. **Arbeitsbereich** führt aus Einstellungen oder Diagnose direkt zum letzten Projekt oder zur letzten Vorlage im Hauptfenster zurück. Rechtsklick öffnet das jeweilige Menü. Einträge auf Ordner oder „Ohne Ordner“ ziehen. Zum Sortieren oberhalb oder unterhalb der Mitte einer Zielzeile ablegen. Ordner bleiben auf einer Ebene. Im Tab Fortschritt stehen Suche und Ansicht für Aufklappaktionen zur Verfügung. Notizen stehen in der Zeile. Im Editor öffnet die Gruppenkennung die Zuordnung, das Punktmenü die Strukturaktionen. „Phasenbedarf bearbeiten“ öffnet die Gesamtmengen. Bei zugeklappter Bearbeitung erscheinen nur unzugeordnete Mengen über den Steps.
 
@@ -22,7 +22,7 @@ Mit **Aus Zwischenablage importieren** entsteht direkt eine unabhängige eigene 
 
 Dalamud zeigt pro Import oder Export eine Meldung für etwa zehn Sekunden. Du kannst sie vorher schließen.
 
-[Format und Grenzen](ARCHITECTURE.md) · [Technischer Abschluss](EXCHANGE_ABSCHLUSS.md) · [Nutzerabnahme](EXCHANGE_TESTPLAN.md)
+[Format und Grenzen](ARCHITECTURE.md) · [Technischer Abschluss](docs/archive/exchange/EXCHANGE_ABSCHLUSS.md) · [Nutzerabnahme](docs/archive/exchange/EXCHANGE_TESTPLAN.md)
 
 ## Eigene Aufgaben
 
@@ -50,7 +50,7 @@ Unter /xlplugins nach Project Tracker suchen und installieren. Weitere Versionen
 
 Ab 0.3.1.1 zeigt Hybrid bei mehreren Instanzen eine Kartenauswahl. Bei einer Instanz steht die ganze Breite für die Struktur zur Verfügung. Details zum Zielstatus stehen im Tooltip.
 
-[Stand von Phase 3](PHASE_3_ABSCHLUSS.md) · [Aktuelle Testversion](https://github.com/InvaliderName/ffxiv-project-tracker/releases/latest) · [Window Management und Nutzerprüfung](WINDOW_MANAGEMENT_TESTPLAN.md)
+[Stand von Phase 3](docs/archive/structure/PHASE_3_ABSCHLUSS.md) · [Aktuelle Testversion](https://github.com/InvaliderName/ffxiv-project-tracker/releases/latest) · [Window Management und Nutzerprüfung](docs/archive/ui/WINDOW_MANAGEMENT_TESTPLAN.md)
 
 Öffne `/ptracker`. Die erste Nutzung legt im vorhandenen Konfigurationsverzeichnis einen aktiven Bestand unter `tracker-v3` an. Die alten Testprojekte und Vorlagen erscheinen dort absichtlich nicht. Vorhandene Originale bleiben zusätzlich zur geprüften Sicherung unter `backups/pre-v3-…` bestehen. Itemauswahl und Allagan-Tools-Cache werden weiterverwendet.
 
@@ -64,7 +64,7 @@ Ab 0.3.1.1 zeigt Hybrid bei mehreren Instanzen eine Kartenauswahl. Bei einer Ins
 8. **Keep Library Open** in der Bibliothek oder unter **Settings → Appearance** lässt das Fenster nach der Auswahl offen. Standardmäßig schließt es sich. **Pop out** öffnet ein eigenes Projektfenster. Eine erneute Auswahl fokussiert dieses Fenster. Für die Wiederherstellung beim Start **Always open projects in separate windows** und danach **Restore open project windows on startup** einschalten.
 9. **Diagnostics** zeigt einen Bericht ohne Charakter-ID, Projekt- oder Instanznamen. **Refresh** erzeugt ihn neu. Kopie und Export verwenden diesen Stand. Export überschreibt nur `tracker-v3/diagnostics.txt`. Vor dem Teilen prüfen. **Inventory lookup** zeigt die Aufschlüsselung nach Quelle.
 
-[Fortschritt](PHASE_3_PROGRESS.md) · [Testmatrix](PHASE_3_TESTS.md) · [Abschlussbericht 2.6](PHASE_2_6_ABSCHLUSS.md)
+[Fortschritt](docs/archive/structure/PHASE_3_PROGRESS.md) · [Testmatrix](docs/archive/structure/PHASE_3_TESTS.md) · [Abschlussbericht 2.6](docs/archive/foundation/PHASE_2_6_ABSCHLUSS.md)
 
 ## Aufbau
 
@@ -86,13 +86,13 @@ dotnet build src/ProjectTracker -c Release -o artifacts/bin
 
 Der Workflow baut bei Push und Pull Request. Für die abschließende Testversion gemäß AGENTS.md auf main „Build and verify“ manuell mit exakter vierteiliger Versionsnummer starten. Ohne Eingabe erfolgt keine Veröffentlichung. Version in Directory.Build.props und Changelog vorher abgleichen. Nur das einmal gebaute und geprüfte Paket wird veröffentlicht. Die letzte reguläre GitHub-Version liefert das Repository-Manifest.
 
-[Recherche Phase 2.5](PHASE_2_5_RECHERCHE.md) · [Abschlussbericht Phase 2](PHASE_2_ABSCHLUSS.md) · [Abschlussbericht Phase 1](PHASE_1_ABSCHLUSS.md) · [Architektur](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Testmatrix und Grenzen](KNOWN_ISSUES.md) · [Änderungen](CHANGELOG.md) · [Entwicklungsregeln](AGENTS.md)
+[Recherche Phase 2.5](docs/archive/foundation/PHASE_2_5_RECHERCHE.md) · [Abschlussbericht Phase 2](docs/archive/foundation/PHASE_2_ABSCHLUSS.md) · [Abschlussbericht Phase 1](docs/archive/foundation/PHASE_1_ABSCHLUSS.md) · [Architektur](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Testmatrix und Grenzen](KNOWN_ISSUES.md) · [Änderungen](CHANGELOG.md) · [Entwicklungsregeln](AGENTS.md)
 
 Lizenz AGPL-3.0-only. Der Quellstand gehört zum jeweiligen Release-Tag. Keine Übernahme von Influx-Code.
 
 ## Entwicklung 3.1
 
-[Historischer Entwurf 3.1](docs/design/Project-Tracker-Design.html) · [Entwicklungsstand](PHASE_3_1_PROGRESS.md). Die HTML-Datei lässt sich offline öffnen. Das Plugin zeichnet nativ über ImGui. Die aktuelle Oberfläche ist mit 0.3.6.1 abgenommen.
+[Historischer Entwurf 3.1](docs/archive/design/Project-Tracker-Design.html) · [Entwicklungsstand](docs/archive/presentation/PHASE_3_1_PROGRESS.md). Die HTML-Datei lässt sich offline öffnen. Das Plugin zeichnet nativ über ImGui. Die aktuelle Oberfläche ist mit 0.3.6.1 abgenommen.
 
 Unter Einstellungen → Darstellung schaltet die globale Wahl Hybrid (Standard), Hierarchie oder Abschnitte sofort zwischen Instanzdetail, Baum und Karten um. Sie gilt auch für Entwürfe. Im schmalen Hybridfenster öffnet die Auswahl oben die Instanzliste.
 
@@ -106,7 +106,7 @@ Die Projekteinstellungen enthalten die Inventarquellen. Für den Vorlagenverglei
 
 Bei deutschem Client erscheint die Bedienoberfläche auf Deutsch, sonst auf Englisch. Eigene Bezeichnungen bleiben erhalten. Spieldaten folgen der verfügbaren Spielsprache. Suchmuster wie *onyx* ignorieren die Großschreibung. Über Diagnose bleiben Bericht, Kopieren und Dateiexport verfügbar.
 
-[Entwicklungsbericht 0.3.1.x](PHASE_3_1_ABSCHLUSS.md) · [Ingame-Testplan](PHASE_3_1_TESTPLAN.md) · [Teststatus](PHASE_3_1_TESTSTATUS.md)
+[Entwicklungsbericht 0.3.1.x](docs/archive/presentation/PHASE_3_1_ABSCHLUSS.md) · [Ingame-Testplan](docs/archive/presentation/PHASE_3_1_TESTPLAN.md) · [Teststatus](docs/archive/presentation/PHASE_3_1_TESTSTATUS.md)
 
 ## Entwicklung 3.2
 
@@ -118,7 +118,7 @@ Die Matrix aus 3.2 wurde in 3.3 durch die Gruppenwahl im Editor ersetzt.
 
 Testversion 0.3.2.0. Beim Verbinden abweichende Werte prüfen. Individuelle Ausnahmen bleiben erhalten. Die Mengenanzeige in Materials ist größer.
 
-[UI Lab](UI_LAB.md) · Eigenständiger, optionaler Designprototyp mit /ptui und Beispieldaten.
+[UI Lab](docs/archive/ui/UI_LAB.md) · Eigenständiger, optionaler Designprototyp mit /ptui und Beispieldaten.
 
 ## 3.3 · Gruppen im Editor
 
@@ -135,7 +135,7 @@ In Hybrid die senkrechte Linie rechts der Instanzen ziehen. Im Editor lässt sic
 
 ## ImGuiLab · historischer Zwischenstand B
 
-[Vergleich und Grenzen](UI_LAB_PROGRESS.md) · [Manuelle Prüfungen](UI_LAB_TESTPLAN.md). Der Tracker läuft eigenständig.
+[Vergleich und Grenzen](docs/archive/ui/UI_LAB_PROGRESS.md) · [Manuelle Prüfungen](docs/archive/ui/UI_LAB_TESTPLAN.md). Der Tracker läuft eigenständig.
 
 
 In Sections stehen ab 880 logischen Pixeln Inhaltsbreite die Instanzen 1, 3, 5 … links und 2, 4, 6 … rechts. Beide Spalten scrollen zusammen. Schmal stehen alle Instanzen in Projektfolge untereinander.
@@ -143,10 +143,10 @@ In Sections stehen ab 880 logischen Pixeln Inhaltsbreite die Instanzen 1, 3, 5 �
 Unter Settings → Appearance → Display density (Einstellungen → Darstellung → Darstellungsdichte) sind Comfortable, Compact (Standard) und Dense global für alle Layouts und Editoren wählbar. Bei wenig Platz rücken Status und Werkzeuge in eine weitere Zeile.
 
 
-[Window Management](WINDOW_MANAGEMENT.md) wurde mit 0.3.3.5 im geprüften Umfang abgenommen.
+[Window Management](docs/archive/ui/WINDOW_MANAGEMENT.md) wurde mit 0.3.3.5 im geprüften Umfang abgenommen.
 
 
 Fenster · Es wird direkt im Hauptfenster oder im ausgelagerten Projekt bearbeitet. Es gibt einen Entwurf. Unterdialoge bleiben separat. Bei Änderungen schützen Speichern, Verwerfen und Abbrechen den Entwurf auch vor einem Wechsel.
 
 
-Die [Fensterverwaltung](WINDOW_MANAGEMENT.md) beschreibt Fensteridentitäten, Größen und Fokus. Die [Testmatrix](WINDOW_MANAGEMENT_TESTPLAN.md) erfasst die Ingame-Abnahme.
+Die [Fensterverwaltung](docs/archive/ui/WINDOW_MANAGEMENT.md) beschreibt Fensteridentitäten, Größen und Fokus. Die [Testmatrix](docs/archive/ui/WINDOW_MANAGEMENT_TESTPLAN.md) erfasst die Ingame-Abnahme.

@@ -22,9 +22,9 @@ A auf main in c396a68. Aus Lab wurden Titelkarte, Listeneintrag, Zeilen, Gruppen
 
 Native ImGui-Zeichenlisten mit Ersatzschrift, 1050 × 780, Englisch, Direktwahl, erste Phase offen, gleich aufgebaute synthetische Daten. Keine Nutzerdaten. Originale Lab-Navigation und Testleiste gehören zum Lab-Fenster. Der separate Tracker-Editor braucht Speichern, Abbrechen, Automatik und Strukturaktionen. Kompakte Menüs und Rechtsklick bündeln Aktionen. Verschiebbare Trennung, echte Anforderungen, Zuordnung und Fortschrittsfelder benötigen eigenen Platz. Im Spiel Typografie, Auswahl, Hover, Abstand und Bedienbarkeit gesondert vergleichen.
 
-![Lab-Referenz](docs/design/reference.png)
+![Lab-Referenz](../design/reference.png)
 
-![Tracker-Editor](docs/design/editDirect.png)
+![Tracker-Editor](../design/editDirect.png)
 
 ### Technische Prüfung
 

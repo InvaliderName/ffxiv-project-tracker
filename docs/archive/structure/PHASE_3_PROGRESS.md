@@ -1,6 +1,6 @@
 # Phase 3 · Entwicklungsstand 19.12.2026
 
-Ziel ist 0.3.0.0 mit unabhängigen Instanzen und regulärer Oberfläche. [Verbindlicher Funktionsumfang](PHASE_3_SCOPE.md). Vor Fortsetzung AGENTS.md und die dort genannten Dateien lesen. Ausgangsstand 3f507da178cf347dec759ea6e93d8dea72165fcc.
+Ziel ist 0.3.0.0 mit unabhängigen Instanzen und regulärer Oberfläche. [Verbindlicher Funktionsumfang](PHASE_3_SCOPE.md). Vor Fortsetzung [AGENTS.md](../../../AGENTS.md) und die dort genannten Dateien lesen. Ausgangsstand 3f507da178cf347dec759ea6e93d8dea72165fcc.
 
 | Paket | Umfang | Stand |
 |---|---|---|
@@ -12,7 +12,7 @@ Ziel ist 0.3.0.0 mit unabhängigen Instanzen und regulärer Oberfläche. [Verbin
 
 ## Checkpoint P3-00 · Vorbereitung
 
-Phase 2.6 technisch abgenommen. Offene Ingame-Fälle bleiben in KNOWN_ISSUES.md. Kein Implementierungspaket abgeschlossen. Die 184 bisherigen Tests sind der Ausgangsstand. Für Phase 3 noch keine Prüfungen oder Freigabe zur Abnahme. Keine bekannten Abweichungen. Die bestehende Installation bleibt bis zum Release unverändert.
+Phase 2.6 technisch abgenommen. Offene Ingame-Fälle bleiben in [KNOWN_ISSUES-0.3.9.1.md](../history/KNOWN_ISSUES-0.3.9.1.md). Kein Implementierungspaket abgeschlossen. Die 184 bisherigen Tests sind der Ausgangsstand. Für Phase 3 noch keine Prüfungen oder Freigabe zur Abnahme. Keine bekannten Abweichungen. Die bestehende Installation bleibt bis zum Release unverändert.
 
 Nächster Schritt ist der Abgleich der Quellkopie und der Basistests, danach Paket A. Die Definition soll je Instanz eigene Phasen halten. Testprojekte und Vorlagen nur nach Sicherung aus dem aktiven Bestand nehmen. Konfiguration und Inventarcache erhalten.
 
@@ -103,7 +103,7 @@ Der [Windows-Build 50131416215](https://github.com/InvaliderName/ffxiv-project-t
 | repo.json | `FB4CBA20E8B9B12396E495479B47FA116EA829A8BB79BE278CD06EFAD0CB3994` |
 | latest.zip | `93529EEEB834FC8EBE7CCA8B1CF2945F67A746A04EF10C60BAC0FAE3DDC17C75` |
 
-Der einmalige Push-Auslöser wurde nach der Veröffentlichung entfernt. Die damalige separate Freigabepflicht wurde durch AGENTS.md abgelöst.
+Der einmalige Push-Auslöser wurde nach der Veröffentlichung entfernt. Die damalige separate Freigabepflicht wurde durch [AGENTS.md](../../../AGENTS.md) abgelöst.
 
 Nächster Schritt ist die technische und visuelle Ingame-Abnahme anhand der [32 offenen Szenarien](PHASE_3_TESTS.md). Keine lokale Installation ausgeführt. Phase 4 bleibt gesperrt.
 
@@ -190,7 +190,7 @@ Das Testprojekt bleibt gespeichert. Für den Vergleich „unbekannt“ mit einem
 Ingame mit 0.3.0.0 bei 2560 × 1440 geprüft. Fälle 18–21 und 23 bestätigt, Fall 22 teilweise bestätigt.
 
 - **Fall 18.** Horizontale Projektleiste durch separates vertikales Fenster ersetzt. Nach Schließen über Open navigation wieder verfügbar. Rückwechsel mit allen vier Projekten bestätigt.
-- **Fall 19.** Zwei Testordner angelegt, Filtertest 17 verschoben, Ordner umbenannt und per Down umsortiert. Beide Ordner entfernt. Das Projekt bleibt mit fünf Materialien erhalten. Langer Ordnername in schmaler Navigation abgeschnitten, siehe KNOWN_ISSUES.md.
+- **Fall 19.** Zwei Testordner angelegt, Filtertest 17 verschoben, Ordner umbenannt und per Down umsortiert. Beide Ordner entfernt. Das Projekt bleibt mit fünf Materialien erhalten. Langer Ordnername in schmaler Navigation abgeschnitten, siehe [KNOWN_ISSUES-0.3.9.1.md](../history/KNOWN_ISSUES-0.3.9.1.md).
 - **Fall 20.** Filtertest 17 und Materialtest gleichzeitig abgekoppelt. Erneute Auswahl holt das verdeckte Fenster nach vorn. Schließen lässt die Hauptansicht leer, erneute Auswahl öffnet das Projekt dort. Im permanenten Modus öffnet die Auswahl eigene Fenster ohne sichtbare Duplikate. Beide und die Navigation bleiben nach Schließen des Hauptfensters offen.
 - **Fall 21.** Mit Restore project windows on startup Project Tracker über Dalamud deaktiviert und reaktiviert. Beide Projekte und die Navigation erschienen automatisch an ihren vorherigen Positionen. Das verkleinerte Fenster blieb klein. Kein Neustart des Spiels.
 - **Fall 22.** Alle Äste geschlossen, erste Instanz einzeln geöffnet und Zustand nach erneuter Auswahl bestätigt. ++ öffnet wieder alle. − Steps klappt Herstellung und Sichtprüfung ein, Nachbearbeitung bleibt offen. Mit Remember blieb nach Plugin-Reload Produktion geschlossen und Produktion 2 offen. Für − Phases fehlte eine abgeschlossene Phase als Positivbeispiel.

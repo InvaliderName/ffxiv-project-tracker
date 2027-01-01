@@ -2,7 +2,7 @@
 
 **15. Dezember 2026 · Project Tracker 0.1.0.1 · Dalamud API 15**
 
-Die technische Umsetzung ist abgeschlossen. Die Kernfunktionen haben sich im Spiel bewährt. Die Planung von Phase 2 kann beginnen. Die vollständige manuelle Abnahme steht noch aus. Der Bericht hält den Stand der Testversion fest. Den laufenden Prüfstand führt die [Testmatrix](KNOWN_ISSUES.md).
+Die technische Umsetzung ist abgeschlossen. Die Kernfunktionen haben sich im Spiel bewährt. Die Planung von Phase 2 kann beginnen. Die vollständige manuelle Abnahme steht noch aus. Der Bericht hält den Stand der Testversion fest. Den laufenden Prüfstand führt die [Testmatrix](../history/KNOWN_ISSUES-0.3.9.1.md).
 
 ## Was funktioniert
 
@@ -61,7 +61,7 @@ Der erste lokale Stand wurde mit Roslyn gegen die vorhandenen Assemblies geprüf
 
 Die öffentliche IPC liefert technische Owner-IDs. Die Diagnose behält sie bei. Namen und genaue Lagerorte kann der Nutzer in Allagan Tools nachschlagen. Eine erfasste FC-Menge sagt nichts über Entnahmerechte aus. Ein nie erfasstes Lager fehlt in der Liste. Verschwindet eine bisher bekannte Quelle dauerhaft, kann der Schutz vor unvollständigen Antworten den Stand auf Cached halten. Das numerische IPC-Format hat keine eigene Versionskennung.
 
-Für Phase 2 sind die Regeln in [ARCHITECTURE.md](ARCHITECTURE.md) maßgeblich. Die Phase legt den Bedarf je Item und Qualität fest. Steps verteilen ihn. Manueller Fortschritt reduziert den Restbedarf. Der Bestand dient dem Vergleich. Ein unbekannter Bestand muss auch bei der Berechnung der Fehlmenge erkennbar bleiben. Als erste Planungsentscheidung empfiehlt sich die Auswahl der anrechenbaren Quellen pro Projekt, insbesondere der FC-Truhe.
+Für Phase 2 sind die Regeln in [ARCHITECTURE.md](../../../ARCHITECTURE.md) maßgeblich. Die Phase legt den Bedarf je Item und Qualität fest. Steps verteilen ihn. Manueller Fortschritt reduziert den Restbedarf. Der Bestand dient dem Vergleich. Ein unbekannter Bestand muss auch bei der Berechnung der Fehlmenge erkennbar bleiben. Als erste Planungsentscheidung empfiehlt sich die Auswahl der anrechenbaren Quellen pro Projekt, insbesondere der FC-Truhe.
 
 Phase 2 wurde nicht begonnen. Projektverwaltung, Editor, Import und Built-ins bleiben den vorgesehenen Phasen vorbehalten.
 

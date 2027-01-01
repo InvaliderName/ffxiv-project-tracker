@@ -1,6 +1,6 @@
 # Window Management · Entwicklungsstand und Abschlussprotokoll
 
-Historischer Stand. Seit 0.3.6.0 läuft der Editor im Arbeitsfenster. Die Bibliothek übernimmt die Geometrie der früheren Navigation. Siehe [Arbeitsbereich](WORKSPACE_PROGRESS.md).
+Historischer Stand. Seit 0.3.6.0 läuft der Editor im Arbeitsfenster. Die Bibliothek übernimmt die Geometrie der früheren Navigation. Siehe [Arbeitsbereich](../workspace/WORKSPACE_PROGRESS.md).
 
 ## A · Bestandsaufnahme und technische Grundlage
 
@@ -47,7 +47,7 @@ Alle 29 Ergebnisse von 0.3.3.4 ausgewertet, einschließlich WM-22 bestanden. 18 
 
 Paket A · WM-17 aus dem Protokoll im Code nachvollzogen. Nach Kopf, Werkzeugleisten und horizontaler Instanzwahl bekamen Detail- und Baum-Child mit Höhe null nur den verbleibenden Rest. Der äußere Scrollbereich kann den kollabierten Child nicht vergrößern. Schmal entfällt der zusätzliche Detail-Child, der Baum behält fünf Textzeilen. Breite geteilte Bereiche bekommen mindestens zehn, der Editor für alle Layouts sechzehn Zeilen mit äußerem Scrollen. Die Materialtabelle erhält ebenfalls eine Untergrenze. Hierarchy und Sections nutzen ansonsten weiter den normalen Inhaltsfluss. Fenstergrenzen, Schlüssel und Datenformate unverändert. Lokal Roslyn mit API 15.0.5.0 und 401 Checks erfolgreich, darunter neun Höhenprüfungen. Ingame offen.
 
-AGENTS.md regelt dauerhaft Nutzerprüfung, gezielte Nachtests und technische Veröffentlichung im Auftrag. Frühere separate Freigabevorgaben ersetzt. Als Nächstes Dialogfokus, Scrollverhalten, Nachtestmatrix, CI und Release. Keine Ingame-Tests durch Work.
+[AGENTS.md](../../../AGENTS.md) regelt dauerhaft Nutzerprüfung, gezielte Nachtests und technische Veröffentlichung im Auftrag. Frühere separate Freigabevorgaben ersetzt. Als Nächstes Dialogfokus, Scrollverhalten, Nachtestmatrix, CI und Release. Keine Ingame-Tests durch Work.
 
 ### Paket B · Dialoge und Scrollen
 
@@ -77,14 +77,14 @@ Paket B 573c5e3, [CI 52008867027](https://github.com/InvaliderName/ffxiv-project
 
 ### WM-19 · Geometrie, Wiederöffnung und Escape
 
-[Diagnostics.cs](src/ProjectTracker/Diagnostics.cs) speichert die Liste offener Projektfenster nur bei gemeinsam aktiven Optionen unter Settings → Appearance. Erst „Separate navigation window“ blendet „Always open projects in separate windows“ ein. Erst darunter erscheint „Restore open project windows on startup“. Beim Laden berücksichtigt [Layout.Restore](src/ProjectTracker.Core/Layout.cs) nur noch vorhandene Projekte. Ein manuell geöffnetes Pop-out allein aktiviert die Wiederöffnung nicht. Ohne alle drei Optionen ist das Ausbleiben erwartbar. Die konkrete Schalterstellung wurde nicht bestätigt. Größen und Positionen bleiben davon unabhängig erhalten.
+[Diagnostics.cs](../../../src/ProjectTracker/Diagnostics.cs) speichert die Liste offener Projektfenster nur bei gemeinsam aktiven Optionen unter Settings → Appearance. Erst „Separate navigation window“ blendet „Always open projects in separate windows“ ein. Erst darunter erscheint „Restore open project windows on startup“. Beim Laden berücksichtigt [Layout.Restore](../../../src/ProjectTracker.Core/Layout.cs) nur noch vorhandene Projekte. Ein manuell geöffnetes Pop-out allein aktiviert die Wiederöffnung nicht. Ohne alle drei Optionen ist das Ausbleiben erwartbar. Die konkrete Schalterstellung wurde nicht bestätigt. Größen und Positionen bleiben davon unabhängig erhalten.
 
-[Editor.cs](src/ProjectTracker/Editor.cs) sieht Escape zum Abbruch auch im Preseteditor vor, sofern der Editor Tastaturfokus hat und kein Dialog, keine Gruppenansicht oder Direktwahl, kein aktives Eingabeelement und kein Popup die Verarbeitung verhindern. Der Editor selbst läuft außerhalb des speziellen Dialoghosts in [Windows.cs](src/ProjectTracker/Windows.cs). Die Beobachtung mit dem Spielmenü lässt sich ohne den konkreten Fokus- und Eingabezustand nicht abschließend erklären. WM-21 für untergeordnete Dialoge bleibt bestanden.
+[Editor.cs](../../../src/ProjectTracker/Editor.cs) sieht Escape zum Abbruch auch im Preseteditor vor, sofern der Editor Tastaturfokus hat und kein Dialog, keine Gruppenansicht oder Direktwahl, kein aktives Eingabeelement und kein Popup die Verarbeitung verhindern. Der Editor selbst läuft außerhalb des speziellen Dialoghosts in [Windows.cs](../../../src/ProjectTracker/Windows.cs). Die Beobachtung mit dem Spielmenü lässt sich ohne den konkreten Fokus- und Eingabezustand nicht abschließend erklären. WM-21 für untergeordnete Dialoge bleibt bestanden.
 
 ### WM-29 · Bestätigung und Sicherung
 
-Bei bestehenden Projekten ruft [SaveDraft](src/ProjectTracker/Editor.cs) die Änderungsvorschau auf. Nur wenn diese mindestens eine Struktur- oder Materialänderung meldet, ist „Save with backup?“ vorgesehen. Sonst wird direkt gespeichert. [Migration.Plan](src/ProjectTracker.Core/Migration.cs) wertet etwa eine neu hinzugefügte Phase als Strukturänderung. Welcher Unterschied im Test tatsächlich erkannt wurde, ist unbelegt. Die beobachtete fehlende Abfrage bleibt eine Abweichung vom ursprünglichen Plan.
+Bei bestehenden Projekten ruft [SaveDraft](../../../src/ProjectTracker/Editor.cs) die Änderungsvorschau auf. Nur wenn diese mindestens eine Struktur- oder Materialänderung meldet, ist „Save with backup?“ vorgesehen. Sonst wird direkt gespeichert. [Migration.Plan](../../../src/ProjectTracker.Core/Migration.cs) wertet etwa eine neu hinzugefügte Phase als Strukturänderung. Welcher Unterschied im Test tatsächlich erkannt wurde, ist unbelegt. Die beobachtete fehlende Abfrage bleibt eine Abweichung vom ursprünglichen Plan.
 
-[ProjectStore.Edit und Storage.Write](src/ProjectTracker.Core/Storage.cs) sichern beim Bearbeiten eines bestehenden Projekts den bisherigen Stand automatisch vor dem Ersetzen als `<Projekt-ID>.json.edit.<GUID>.bak` und lesen ihn zur Validierung zurück. Beim Ersetzen entsteht außerdem die reguläre `.json.bak`. Mehrere Dateien im Verzeichnis belegen für sich allein keine bestimmte Änderung. Der Zeit- und Inhaltsabgleich bleibt offen. WM-29 ist teilweise bestätigt.
+[ProjectStore.Edit und Storage.Write](../../../src/ProjectTracker.Core/Storage.cs) sichern beim Bearbeiten eines bestehenden Projekts den bisherigen Stand automatisch vor dem Ersetzen als `<Projekt-ID>.json.edit.<GUID>.bak` und lesen ihn zur Validierung zurück. Beim Ersetzen entsteht außerdem die reguläre `.json.bak`. Mehrere Dateien im Verzeichnis belegen für sich allein keine bestimmte Änderung. Der Zeit- und Inhaltsabgleich bleibt offen. WM-29 ist teilweise bestätigt.
 
-WM-08 bleibt zurückgestellt. Monitorwegfall und Auflösungswechsel sind ungeprüft. [Kompatibilität und Absturz](KNOWN_ISSUES.md#window-management-0335) bleiben dokumentiert. Nächster Abschnitt ist [UI Refinement](ROADMAP.md), erst nach eigenem Auftrag.
+WM-08 bleibt zurückgestellt. Monitorwegfall und Auflösungswechsel sind ungeprüft. [Kompatibilität und Absturz](../history/KNOWN_ISSUES-0.3.9.1.md#window-management-0335) bleiben dokumentiert. Nächster Abschnitt ist [UI Refinement](../../../ROADMAP.md), erst nach eigenem Auftrag.
