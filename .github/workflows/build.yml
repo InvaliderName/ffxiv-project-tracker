@@ -54,7 +54,7 @@ jobs:
           path: artifacts/ProjectTrackerUiLab.zip
   publish:
     needs: build
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release != ''
+    if: github.event_name == 'push' && github.repository == 'InvaliderName/ffxiv-project-tracker' && github.ref == 'refs/heads/main' && github.event.before == '0b70fe027de12c0e84db0124fd6592149372ab99' && github.event.head_commit.message == 'Publish approved Project Tracker 0.3.9.0'
     runs-on: windows-latest
     timeout-minutes: 10
     permissions:
@@ -68,7 +68,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.release }}
+          VERSION: '0.3.9.0'
         run: |
           $manifest = (Get-Content repo.json -Raw | ConvertFrom-Json)
           if ($env:VERSION -cne $manifest.AssemblyVersion -or $env:VERSION -notmatch '^\d+\.\d+\.\d+\.\d+$') { throw 'Wrong version' }
@@ -83,4 +83,5 @@ jobs:
             $url = if ($file -eq 'repo.json') { "https://github.com/$repo/releases/latest/download/repo.json" } else { $manifest.DownloadLinkInstall }
             Invoke-WebRequest $url -OutFile "public-$file" -MaximumRetryCount 4 -RetryIntervalSec 5
             if ((Get-FileHash $file).Hash -ne (Get-FileHash "public-$file").Hash) { throw "Mismatch $file" }
+            Write-Host "Verified $url"
           }
