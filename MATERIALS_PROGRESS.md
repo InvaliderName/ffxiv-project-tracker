@@ -43,3 +43,7 @@ UI-01 ließ sich in einem isolierten ImGui-1.88-Kontext reproduzieren. Bei 800 P
 UI-02 bis UI-04 entstanden durch den spaltenabhängigen Ausrichtungsfaktor im Header und den Faktor 1 bei Fehlmengen. Der Faktor 0,5 bezieht sich jetzt jeweils auf die aktuelle Zellbreite. Materialtexte und Fortschrittsbalken bleiben unverändert.
 
 646 bisherige Prüfungen, lokaler API-Build, ZIP und Manifest erfolgreich. [MaterialTable.ps1](tests/MaterialTable.ps1) mit PowerShell 7 und DALAMUD_HOME separat ausgeführt. 24 simulierte Ziehbewegungen mit 400, 800 und 1400 Pixeln, beiden Modi, beiden Grenzen und beiden Richtungen bestanden. Ausrichtungsargumente im Quellcode geprüft. Keine Ingame-Tests durch Work. Keine Änderung von Datenformat, Speicherung oder Fachlogik. Nach SDK-Prüfung und Veröffentlichung nur [HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) durch den Nutzer.
+
+## Veröffentlichung 0.3.8.1
+
+[Kandidat bd2ec4f](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/53148964557) und [Release d5ca093](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/53149101867) mit jeweils 646 bestandenen Prüfungen, null Fehlern und null Warnungen. Paket und Manifest validiert. Der einmalige Auslöser war an den geprüften Vorgänger und die Veröffentlichungsnachricht gebunden. Regulärer Workflow wiederhergestellt. Es folgt nur noch die Nutzerprüfung HF-01 und HF-02.

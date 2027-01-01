@@ -25,3 +25,11 @@ Vier UI-Befunde gehen in die [separate Nachprüfung](MATERIALS_HOTFIX_TESTPLAN.m
 - UI-02 · Die Überschrift Material stand links.
 - UI-03 · Die Überschrift Missing stand rechts.
 - UI-04 · Die Fehlmengen standen rechts.
+
+## [Hotfix 0.3.8.1](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.8.1)
+
+Die Größensperre von Missing leitete die Größenänderung auf Material um. Die Startbreite bleibt erhalten, die Sperre entfällt. Überschriften und Fehlmengen verwenden die Mitte der jeweils aktuellen Zellbreite. Keine Änderungen an der Berechnung oder gespeicherten Daten.
+
+[Build und Veröffentlichung](https://github.com/InvaliderName/ffxiv-project-tracker/actions/runs/53149101867) erfolgreich. 646 Prüfungen bestanden, 0 Fehler, 0 Warnungen. Installationspaket und Repository-Manifest öffentlich abgerufen und per SHA-256 bestätigt. ZIP-Prüfsumme `771EB98AA033C11C6062579F0C163C645E61B72D52F0245A767D06F59206A9DF`.
+
+Separat 24 automatisierte Ziehbewegungen in ImGui 1.88 bestanden und Ausrichtungsparameter geprüft. [Details](MATERIALS_PROGRESS.md). Keine Ingame-Prüfung durch Work. Ausschließlich [HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) sind offen.

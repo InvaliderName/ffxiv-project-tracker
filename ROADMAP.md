@@ -1,6 +1,6 @@
 # Project Tracker · Roadmap
 
-**Stand 01.01.2027 · [0.3.8.0 fachlich abgenommen](MATERIALS_TESTPLAN.md).** Für 0.3.8.1 sind ausschließlich [HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) offen.
+**Stand 01.01.2027 · [Version 0.3.8.1 veröffentlicht](https://github.com/InvaliderName/ffxiv-project-tracker/releases/tag/v0.3.8.1).** [0.3.8.0 fachlich abgenommen](MATERIALS_TESTPLAN.md). Für 0.3.8.1 sind ausschließlich [HF-01 und HF-02](MATERIALS_HOTFIX_TESTPLAN.md) offen.
 
 ## Abgeschlossen · 0.3.7.0
 
